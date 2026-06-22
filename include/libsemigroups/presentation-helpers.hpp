@@ -47,11 +47,13 @@
 #include "ukkonen.hpp"             // for Ukkonen, add_words
 #include "words-helpers.hpp"       // for human_readable_letter
 
-#include "detail/fmt.hpp"        // for format
-#include "detail/int-range.hpp"  // for IntRange
-#include "detail/print.hpp"      // for to_printable
-#include "detail/string.hpp"     // for group_digits, maximu...
-#include "detail/uf.hpp"         // for Duf
+#include "detail/containers.hpp"      // for DynamicArray2
+#include "detail/fmt.hpp"             // for format
+#include "detail/int-range.hpp"       // for IntRange
+#include "detail/print.hpp"           // for to_printable
+#include "detail/string.hpp"          // for group_digits, maximu...
+#include "detail/uf.hpp"              // for Duf
+#include "detail/weight-finding.hpp"  // for get_weights
 
 namespace libsemigroups {
 
@@ -1287,6 +1289,30 @@ namespace libsemigroups {
                         Word const&               rhs) {
       return find_rule_no_checks(const_cast<Presentation<Word>&>(p), lhs, rhs);
     }
+
+    //! \brief Attempt to find weights such that the rules of the presentation
+    //! are oriented with respect to weighted len-lex.
+    //!
+    //! This function attempts to find a weight for each letter in the alphabet
+    //! of \p p such that, for each relation, the left-hand-side is greater than
+    //! or equal to the right-hand-side with respect to weighted len-lex. If
+    //! this succeeds (that is, if `has_value()` returns true when called on the
+    //! returned value of this function), the \f$i\f$-th value in the vector of
+    //! weights corresponds to the letter in the alphabet of \p p with index
+    //! \f$i\f$.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //!
+    //! \param p the presentation.
+    //!
+    //! \returns A \c std::optional containing a \c std::vector of weights if
+    //! the search succeeds, and \c std::nullopt otherwise.
+    //!
+    //! \throws LibsemigroupsException if
+    //! `p.throw_if_bad_alphabet_or_rules()` throws.
+    template <typename Word>
+    [[nodiscard]] std::optional<std::vector<size_t>>
+    find_weights(Presentation<Word> const& p);
 
     //! \brief Greedily reduce the length of the presentation using
     //! `longest_subword_reducing_length`.
