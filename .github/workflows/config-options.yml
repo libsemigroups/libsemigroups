@@ -13,6 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        alglib:
+          - --enable-alglib
+          - --disable-alglib
         debug:
           - --enable-debug
           - --disable-debug
@@ -22,14 +25,16 @@ jobs:
         hpcombi:
           - --enable-hpcombi
           - --disable-hpcombi
+          # Don't test the combination that corresponds to the default values
         exclude:
-          - debug: --disable-debug
+          - alglib: --enable-alglib
+            debug: --disable-debug
             eigen: --enable-eigen
             hpcombi: --enable-hpcombi
     env:
       CXX: ccache g++
       CXXFLAGS: -fdiagnostics-color
-      CONFIGFLAGS: ${{ matrix.debug }} ${{ matrix.eigen }} ${{ matrix.hpcombi }}
+      CONFIGFLAGS: ${{ matrix.alglib }} ${{ matrix.debug }} ${{ matrix.eigen }} ${{ matrix.hpcombi }}
     steps:
       - uses: actions/checkout@v7
       - name: Setup ccache . . .

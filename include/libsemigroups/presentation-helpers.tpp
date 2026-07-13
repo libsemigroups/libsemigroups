@@ -594,6 +594,7 @@ namespace libsemigroups {
       return p.rules.end();
     }
 
+#ifdef LIBSEMIGROUPS_ALGLIB_ENABLED
     template <typename Word>
     std::optional<std::vector<size_t>>
     find_weights(Presentation<Word> const& p) {
@@ -639,6 +640,7 @@ namespace libsemigroups {
       coefficients.shrink_rows_to(next_row_index);
       return detail::get_weights(coefficients, is_strict);
     }
+#endif  // LIBSEMIGROUPS_ALGLIB_ENABLED
 
     template <typename Word>
     void greedy_reduce_length(Presentation<Word>& p) {

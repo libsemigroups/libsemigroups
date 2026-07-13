@@ -37,6 +37,7 @@
 #include "adapters.hpp"            // for Hash, EqualTo
 #include "alphabet-class.hpp"      // for Alphabet
 #include "alphabet-helpers.hpp"    // for first_unused_letter
+#include "config.hpp"              // for LIBSEMIGROUPS_ALGLIB_ENABLED
 #include "constants.hpp"           // for UNDEFINED, POSITIVE_...
 #include "debug.hpp"               // for LIBSEMIGROUPS_ASSERT
 #include "exception.hpp"           // for throw_if_duplicates
@@ -1290,6 +1291,7 @@ namespace libsemigroups {
       return find_rule_no_checks(const_cast<Presentation<Word>&>(p), lhs, rhs);
     }
 
+#ifdef LIBSEMIGROUPS_ALGLIB_ENABLED
     //! \brief Attempt to find weights such that the rules of the presentation
     //! are oriented with respect to weighted len-lex.
     //!
@@ -1313,6 +1315,7 @@ namespace libsemigroups {
     template <typename Word>
     [[nodiscard]] std::optional<std::vector<size_t>>
     find_weights(Presentation<Word> const& p);
+#endif  // LIBSEMIGROUPS_ALGLIB_ENABLED
 
     //! \brief Greedily reduce the length of the presentation using
     //! `longest_subword_reducing_length`.

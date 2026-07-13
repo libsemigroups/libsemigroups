@@ -36,12 +36,13 @@
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
-#include "libsemigroups/alphabet-class.hpp"        // for Alphabet
-#include "libsemigroups/alphabet-helpers.hpp"      // for can_be_normalized
-#include "libsemigroups/bipart.hpp"                // for Bipartition
-#include "libsemigroups/constants.hpp"             // for operator==, operator!=
-#include "libsemigroups/exception.hpp"             // for LibsemigroupsException
-#include "libsemigroups/froidure-pin.hpp"          // for FroidurePin
+#include "libsemigroups/alphabet-class.hpp"    // for Alphabet
+#include "libsemigroups/alphabet-helpers.hpp"  // for can_be_normalized
+#include "libsemigroups/bipart.hpp"            // for Bipartition
+#include "libsemigroups/config.hpp"        // for LIBSEMIGROUPS_ALGLIB_ENABLED
+#include "libsemigroups/constants.hpp"     // for operator==, operator!=
+#include "libsemigroups/exception.hpp"     // for LibsemigroupsException
+#include "libsemigroups/froidure-pin.hpp"  // for FroidurePin
 #include "libsemigroups/knuth-bendix-helpers.hpp"  // for redundant_rule
 #include "libsemigroups/order.hpp"                 // for LexCmp, etc.
 #include "libsemigroups/presentation-class.hpp"    // for Presentation
@@ -4117,6 +4118,7 @@ End;)xxx");
     check_sort_rules<RevLenWtLexCmp>(p, alphabet, weights);
   }
 
+#ifdef LIBSEMIGROUPS_ALGLIB_ENABLED
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "112",
                                    "find_weights simple",
@@ -4205,4 +4207,5 @@ End;)xxx");
     auto result = presentation::find_weights(p);
     REQUIRE(!result.has_value());
   }
+#endif  // LIBSEMIGROUPS_ALGLIB_ENABLED
 }  // namespace libsemigroups
