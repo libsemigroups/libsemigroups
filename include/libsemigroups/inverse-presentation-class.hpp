@@ -1,0 +1,306 @@
+//
+// libsemigroups - C++ library for semigroups and monoids
+// Copyright (C) 2026 James D. Mitchell
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+
+#ifndef LIBSEMIGROUPS_INVERSE_PRESENTATION_CLASS_HPP_
+#define LIBSEMIGROUPS_INVERSE_PRESENTATION_CLASS_HPP_
+
+#include <utility>  // for move
+
+#include "exception.hpp"             // for LIBSEMIGROUPS_EXCEPTION
+#include "presentation-class.hpp"    // for Presentation
+#include "presentation-helpers.hpp"  // for throw_if_bad_inverses
+
+namespace libsemigroups {
+
+  //! \ingroup presentations_group
+  //!
+  //! \brief For an implementation of inverse presentations for semigroups or
+  //! monoids.
+  //!
+  //! Defined in `presentation.hpp`.
+  //!
+  //! This class template can be used to construction inverse presentations for
+  //! semigroups or monoids and is intended to be used as the input to other
+  //! algorithms in `libsemigroups`. This class inherits from
+  //! \ref Presentation<Word>.
+  //!
+  //! \tparam Word the type of the underlying words.
+  template <typename Word>
+  class InversePresentation : public Presentation<Word> {
+   public:
+    //! \brief Type of the words in the rules of an InversePresentation
+    //! object.
+    using word_type = typename Presentation<Word>::native_word_type;
+
+    //! \brief Type of the letters in the words that constitute the rules of
+    //! an InversePresentation object.
+    using letter_type = typename Presentation<Word>::native_letter_type;
+
+    //! \brief Type of a const iterator to either side of a rule.
+    using const_iterator = typename Presentation<Word>::const_iterator;
+
+    //! \brief Type of an iterator to either side of a rule.
+    using iterator = typename Presentation<Word>::iterator;
+
+    //! \brief Size type for rules.
+    using size_type = typename Presentation<Word>::size_type;
+
+   private:
+    word_type _inverses;
+
+   public:
+    ////////////////////////////////////////////////////////////////////////
+    // Constructors + initializers
+    ////////////////////////////////////////////////////////////////////////
+
+    InversePresentation()                                      = default;
+    InversePresentation(InversePresentation const&)            = default;
+    InversePresentation(InversePresentation&&)                 = default;
+    InversePresentation& operator=(InversePresentation const&) = default;
+    InversePresentation& operator=(InversePresentation&&)      = default;
+
+    ~InversePresentation() = default;
+
+    //! \brief Remove the alphabet, rules, and inverses.
+    //!
+    //! This function clears the alphabet, rules, and inverses, putting the
+    //! presentation back into the state it would be in if it was newly
+    //! default constructed.
+    //!
+    //! \returns A reference to `this`.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    InversePresentation& init() {
+      Presentation<Word>::init();
+      _inverses.clear();
+      return *this;
+    }
+
+    //! \brief Construct an InversePresentation from a Presentation reference.
+    //!
+    //! Construct an InversePresentation, initially with empty inverses, from a
+    //! reference to a Presentation.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p a reference to the Presentation to construct from.
+    explicit InversePresentation(Presentation<Word> const& p)
+        : Presentation<Word>(p), _inverses() {}
+
+    //! \brief Construct an InversePresentation from a Presentation rvalue
+    //! reference.
+    //!
+    //! Construct an InversePresentation, initially with empty inverses, from a
+    //! Presentation rvalue reference
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p an rvalue reference to the Presentation to construct from.
+    explicit InversePresentation(Presentation<Word>&& p)
+        : Presentation<Word>(p), _inverses() {}
+
+    ////////////////////////////////////////////////////////////////////////
+    // Overrides of Presentation mem fns
+    ////////////////////////////////////////////////////////////////////////
+
+    // The following mostly exist so that the return type of the mem fns is
+    // correct, even though they do nothing special here.
+
+    using Presentation<Word>::add_generator;
+    using Presentation<Word>::contains_empty_word;
+
+    //! \copydoc Presentation<Word>::alphabet() const
+    [[nodiscard]] word_type const& alphabet() const noexcept {
+      return Presentation<Word>::alphabet();
+    }
+
+    //! \copydoc Presentation<Word>::alphabet(size_type)
+    InversePresentation& alphabet(size_type n) {
+      Presentation<Word>::alphabet(n);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::alphabet(word_type const&)
+    InversePresentation& alphabet(word_type const& lphbt) {
+      Presentation<Word>::alphabet(lphbt);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::alphabet(word_type&&)
+    InversePresentation& alphabet(word_type&& lphbt) {
+      Presentation<Word>::alphabet(std::move(lphbt));
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::alphabet_from_rules
+    InversePresentation& alphabet_from_rules() {
+      Presentation<Word>::alphabet_from_rules();
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::add_rule_no_checks
+    template <typename Iterator1, typename Iterator2>
+    InversePresentation& add_rule_no_checks(Iterator1 lhs_begin,
+                                            Iterator1 lhs_end,
+                                            Iterator2 rhs_begin,
+                                            Iterator2 rhs_end) {
+      Presentation<Word>::add_rule_no_checks(
+          lhs_begin, lhs_end, rhs_begin, rhs_end);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::add_rule
+    template <typename Iterator1, typename Iterator2>
+    InversePresentation& add_rule(Iterator1 lhs_begin,
+                                  Iterator1 lhs_end,
+                                  Iterator2 rhs_begin,
+                                  Iterator2 rhs_end) {
+      Presentation<Word>::add_rule(lhs_begin, lhs_end, rhs_begin, rhs_end);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::add_generator_no_checks
+    InversePresentation& add_generator_no_checks(letter_type x) {
+      Presentation<Word>::add_generator_no_checks(x);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::add_generator(letter_type)
+    InversePresentation& add_generator(letter_type x) {
+      Presentation<Word>::add_generator(x);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::remove_generator_no_checks
+    InversePresentation& remove_generator_no_checks(letter_type x) {
+      Presentation<Word>::remove_generator_no_checks(x);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::remove_generator
+    InversePresentation& remove_generator(letter_type x) {
+      Presentation<Word>::remove_generator(x);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::contains_empty_word(bool)
+    InversePresentation& contains_empty_word(bool val) noexcept {
+      Presentation<Word>::contains_empty_word(val);
+      return *this;
+    }
+
+    ////////////////////////////////////////////////////////////////////////
+    // InversePresentation specific mem fns
+    ////////////////////////////////////////////////////////////////////////
+
+    //! \brief Set the inverse of each letter in the alphabet.
+    //!
+    //! This function sets the inverse of each letter in the alphabet.
+    //!
+    //! \param w a word containing the inverses.
+    //!
+    //! \returns A reference to `this`.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! This function does no checks on its argument. In particular, it does not
+    //! check that the letters in \p w belong to the alphabet, nor does it add
+    //! new letters to the alphabet.
+    InversePresentation& inverses_no_checks(word_type const& w);
+
+    //! \copydoc inverses_no_checks(word_type const&)
+    InversePresentation& inverses_no_checks(word_type&& w);
+
+    //! \brief Set the inverse of each letter in the alphabet.
+    //!
+    //! Set the inverse of each letter in the alphabet.
+    //!
+    //! \param w a word containing the inverses.
+    //!
+    //! \returns A reference to `this`.
+    //!
+    //! \throw LibsemigroupsException if:
+    //! * the alphabet contains duplicate letters
+    //! * the inverses do not act as semigroup inverses
+    //!
+    //! \note
+    //! Whilst the alphabet is not specified as an argument to this function, it
+    //! is necessary to throw_if_bad_alphabet_or_rules the alphabet here; a
+    //! specification of inverses cannot make sense if the alphabet contains
+    //! duplicate letters.
+    //!
+    //! \sa
+    //! * \ref Alphabet::throw_if_duplicate_letters
+    //! * \ref presentation::throw_if_bad_inverses
+    InversePresentation& inverses(word_type const& w) {
+      this->alphabet_v4().throw_if_duplicate_letters();
+      presentation::throw_if_bad_inverses(*this, w);
+      return inverses_no_checks(w);
+    }
+
+    //! \brief Return the inverse of each letter in the alphabet.
+    //!
+    //! Returns the inverse of each letter in the alphabet.
+    //!
+    //! \returns A value of type \ref word_type.
+    //!
+    //! \exceptions
+    //! \noexcept
+    word_type const& inverses() const noexcept {
+      return _inverses;
+    }
+
+    //! \brief Return the inverse of a letter in the alphabet.
+    //!
+    //! Returns the inverse of the letter \p x.
+    //!
+    //! \param x the letter whose index is sought.
+    //!
+    //! \returns A value of type \ref letter_type.
+    //!
+    //! \throws LibsemigroupsException if no inverses have been set, or if
+    //! `index(letter_type x) const` throws.
+    letter_type inverse(letter_type x) const;
+
+    //! \brief Check if the InversePresentation is valid.
+    //!
+    //! Check if the InversePresentation is valid. Specifically, check that the
+    //! alphabet does not contain duplicate letters, that all rules only contain
+    //! letters defined in the alphabet, and that the inverses act as semigroup
+    //! inverses.
+    //!
+    //! \throw LibsemigroupsException if:
+    //! * the alphabet contains duplicate letters
+    //! * the rules contain letters not defined in the alphabet
+    //! * the inverses do not act as semigroup inverses
+    //!
+    //! \sa
+    //! * \ref Presentation<Word>::throw_if_bad_alphabet_or_rules
+    //! * \ref presentation::throw_if_bad_inverses
+    void throw_if_bad_alphabet_rules_or_inverses() const {
+      // TODO(0) check if this is used appropriately after rename
+      Presentation<Word>::throw_if_bad_alphabet_or_rules();
+      presentation::throw_if_bad_inverses(*this, inverses());
+    }
+  };  // class InversePresentation
+}  // namespace libsemigroups
+
+#include "inverse-presentation-class.tpp"
+
+#endif  // LIBSEMIGROUPS_INVERSE_PRESENTATION_CLASS_HPP_

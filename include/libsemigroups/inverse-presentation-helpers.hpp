@@ -1,0 +1,263 @@
+//
+// libsemigroups - C++ library for semigroups and monoids
+// Copyright (C) 2026 James D. Mitchell
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+
+#ifndef LIBSEMIGROUPS_INVERSE_PRESENTATION_HELPERS_HPP_
+#define LIBSEMIGROUPS_INVERSE_PRESENTATION_HELPERS_HPP_
+
+#include <string>       // for string
+#include <type_traits>  // for is_same_v, enable_...
+
+#include "inverse-presentation-class.hpp"  // for InversePresentation
+#include "presentation-helpers.hpp"        // for to
+#include "words-helpers.hpp"               // for human_readable_letter
+
+namespace libsemigroups {
+
+  namespace presentation {
+    //! \brief Return an inverse semigroup generating set.
+    //!
+    //! This function returns an inverse semigroup generating set of the
+    //! semigroup defined by an inverse presentation. More specifically, for
+    //! every letter \f$x\f$ in the alphabet of \p p the returned \c Word
+    //! contains precisely one of \f$x\f$ and \f$x^{-1}\f$.
+    //!
+    //! \param p the InversePresentation
+    //! \returns the inverse semigroup generating set.
+    //!
+    //! \warning
+    //! This function does no checks on its arguments.
+    //!
+    //! \sa inverse_alphabet
+    template <typename Word>
+    Word inverse_alphabet_no_checks(InversePresentation<Word> const& p);
+
+    //! \brief Return an inverse semigroup generating set.
+    //!
+    //! This function returns an inverse semigroup generating set of the
+    //! semigroup defined by an inverse presentation. More specifically, for
+    //! every letter \f$x\f$ in the alphabet of \p p the returned \c Word
+    //! contains precisely one of \f$x\f$ and \f$x^{-1}\f$.
+    //!
+    //! \param p the InversePresentation
+    //! \returns the inverse semigroup generating set.
+    //!
+    //! \throws LibsemigroupsException if
+    //! `p.throw_if_bad_alphabet_rules_or_inverses()` throws.
+    //!
+    //! \sa inverse_alphabet
+    template <typename Word>
+    Word inverse_alphabet(InversePresentation<Word> const& p) {
+      p.throw_if_bad_alphabet_rules_or_inverses();
+      return inverse_alphabet_no_checks(p);
+    }
+
+    //! \brief Normalize the alphabet to \f$\{0, \ldots, n - 1\}\f$.
+    //!
+    //! Modify the presentation in-place so that the alphabet is \f$\{0, \ldots,
+    //! n - 1\}\f$ (or equivalent) and rewrites the inverses and the rules to
+    //! use this alphabet.
+    //!
+    //! If the alphabet is already normalized, then no changes are made to the
+    //! presentation.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation.
+    //!
+    //! \throws LibsemigroupsException if
+    //! \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses throws
+    //! on the initial presentation.
+    template <typename Word>
+    void normalize_alphabet(InversePresentation<Word>& p);
+
+    //! \brief Change or re-order the alphabet without checking.
+    //!
+    //! This function replaces `p.alphabet()` with \p new_alphabet and
+    //! re-writes the rules and inverses in \p p using the new alphabet.
+    //!
+    //! \tparam Word the type of the words in the inverse presentation.
+    //! \param p the inverse presentation.
+    //! \param new_alphabet the replacement alphabet.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! This function does not validate its arguments. The inverse presentation
+    //! must be valid, the old and new alphabets must have the same size, and
+    //! the new alphabet must not contain duplicate letters. If \p new_alphabet
+    //! is passed as an rvalue, it must not refer to an element of `p.rules`.
+    template <typename Word>
+    void change_alphabet_no_checks(InversePresentation<Word>& p,
+                                   Word&&                     new_alphabet);
+
+    //! \copydoc change_alphabet_no_checks(InversePresentation<Word>&, Word&&)
+    template <typename Word>
+    void change_alphabet_no_checks(InversePresentation<Word>& p,
+                                   Word const&                new_alphabet) {
+      change_alphabet_no_checks(p, Word(new_alphabet));
+    }
+
+    //! \copydoc change_alphabet(InversePresentation<Word>&, Word const&)
+    template <typename Word>
+    void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet);
+
+    //! \brief Change or re-order the alphabet.
+    //!
+    //! This function replaces `p.alphabet()` with \p new_alphabet, where
+    //! possible, and re-writes the rules and inverses in the presentation using
+    //! the new alphabet.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the inverse presentation.
+    //! \param new_alphabet the replacement alphabet.
+    //!
+    //! \throws LibsemigroupsException if:
+    //! * \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses
+    //!   throws on the initial presentation;
+    //! * the size of `p.alphabet()` and \p new_alphabet do not agree;
+    //! * \p new_alphabet contains duplicate letters; or
+    //! * \p new_alphabet is passed as an rvalue and refers to an element of
+    //!   `p.rules`.
+    template <typename Word>
+    void change_alphabet(InversePresentation<Word>& p,
+                         Word const&                new_alphabet) {
+      change_alphabet(p, Word(new_alphabet));
+    }
+  }  // namespace presentation
+
+  ////////////////////////////////////////////////////////////////////////
+  // Helpers in the global libsemigroups namespace
+  ////////////////////////////////////////////////////////////////////////
+
+  //! \ingroup presentations_group
+  //!
+  //! \brief Compare for equality.
+  //!
+  //! Returns \c true if \p lhop equals \p rhop by comparing the
+  //! the alphabets and the rules.
+  //!
+  //! \tparam Word the type of the words in the inverse presentations.
+  //! \param lhop an inverse presentation that is to be compared.
+  //! \param rhop an inverse presentation that is to be compared.
+  //!
+  //! \returns A value of type \c bool.
+  //!
+  //! \exceptions
+  //! \no_libsemigroups_except
+  //!
+  //! \complexity
+  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
+  // TODO(later) also we could do a more sophisticated version of this
+  template <typename Word>
+  bool operator==(InversePresentation<Word> const& lhop,
+                  InversePresentation<Word> const& rhop) {
+    return lhop.alphabet() == rhop.alphabet() && lhop.rules == rhop.rules
+           && lhop.inverses() == rhop.inverses();
+  }
+
+  //! \ingroup presentations_group
+  //!
+  //! \brief Compare for inequality.
+  //!
+  //! Returns \c true if \p lhop does not equal \p rhop by comparing the
+  //! the alphabets and the rules.
+  //!
+  //! \tparam Word the type of the words in the inverse presentations.
+  //! \param lhop an inverse presentation that is to be compared.
+  //! \param rhop an inverse presentation that is to be compared.
+  //!
+  //! \returns A value of type \c bool.
+  //!
+  //! \exceptions
+  //! \no_libsemigroups_except
+  //!
+  //! \complexity
+  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
+  template <typename Word>
+  bool operator!=(InversePresentation<Word> const& lhop,
+                  InversePresentation<Word> const& rhop) {
+    return !(lhop == rhop);
+  }
+
+  //! \ingroup presentations_group
+  //!
+  //! \brief Return a human readable representation of an InversePresentation.
+  //!
+  //! Return a human readable representation of an InversePresentation.
+  //!
+  //! \tparam Word the type of the words in the InversePresentation.
+  //! \param p the InversePresentation.
+  //!
+  //! \exceptions
+  //! \no_libsemigroups_except
+  template <typename Word>
+  std::string to_human_readable_repr(InversePresentation<Word> const& p);
+
+  // NOTE: This stuff is in the v4 namespace because it used to be in
+  // to-presentation.hpp but due to header include difficulties, we decided to
+  // put it back here.
+  namespace v4 {
+    ////////////////////////////////////////////////////////////////////////
+    // InversePresentation + function -> InversePresentation
+    ////////////////////////////////////////////////////////////////////////
+
+    template <typename Result, typename Word, typename Func>
+    auto to(InversePresentation<Word> const& ip, Func&& f) -> std::enable_if_t<
+        std::is_same_v<InversePresentation<typename Result::native_word_type>,
+                       Result>,
+        Result>;
+
+    ////////////////////////////////////////////////////////////////////////
+    // InversePresentation -> InversePresentation
+    ////////////////////////////////////////////////////////////////////////
+
+    template <typename Result, typename Word>
+    auto to(InversePresentation<Word> const& ip) -> std::enable_if_t<
+        std::is_same_v<InversePresentation<typename Result::word_type>, Result>
+            && !std::is_same_v<Word, typename Result::word_type>,
+        Result> {
+      using WordOutput = typename Result::word_type;
+      return v4::to<InversePresentation<WordOutput>>(ip, [&ip](auto val) {
+        return words::human_readable_letter<WordOutput>(ip.index(val));
+      });
+    }
+
+    // This function is documented above because Doxygen conflates these two
+    // functions.
+    template <typename Result, typename Word>
+    auto to(InversePresentation<Word> const& ip) noexcept
+        -> std::enable_if_t<std::is_same_v<InversePresentation<Word>, Result>,
+                            Result const&> {
+      return ip;
+    }
+
+    ////////////////////////////////////////////////////////////////////////
+    // Presentation -> InversePresentation
+    ////////////////////////////////////////////////////////////////////////
+
+    template <template <typename...> typename Thing, typename Word>
+    auto to(Presentation<Word> const& p) -> std::enable_if_t<
+        std::is_same_v<InversePresentation<Word>, Thing<Word>>,
+        InversePresentation<Word>>;
+  }  // namespace v4
+
+}  // namespace libsemigroups
+
+#include "inverse-presentation-helpers.tpp"
+
+#endif  // LIBSEMIGROUPS_INVERSE_PRESENTATION_HELPERS_HPP_

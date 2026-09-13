@@ -1,0 +1,134 @@
+//
+// libsemigroups - C++ library for semigroups and monoids
+// Copyright (C) 2026 James D. Mitchell
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+//
+
+namespace libsemigroups {
+
+  namespace detail {
+    template <typename Iterator>
+    void throw_if_odd_number_of_rules(Iterator first, Iterator last) {
+      if ((std::distance(first, last) % 2) == 1) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "expected even number of words in \"rules\", found {}",
+            std::distance(first, last));
+      }
+    }
+
+    template <typename Word, typename Iterator>
+    void throw_if_bad_rules(Presentation<Word> const& p,
+                            Iterator                  first,
+                            Iterator                  last) {
+      for (auto it = first; it != last; ++it) {
+        p.throw_if_empty_word_not_allowed(it->cbegin(), it->cend());
+        p.alphabet_v4().throw_if_letter_not_in_alphabet(it->cbegin(),
+                                                        it->cend());
+      }
+    }
+  }  // namespace detail
+
+  template <typename Word>
+  Presentation<Word>::Presentation()
+      : _alphabet(), _contains_empty_word(false), rules() {}
+
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::init() {
+    _alphabet.init();
+    _contains_empty_word = false;
+    rules.clear();
+    return *this;
+  }
+
+  template <typename Word>
+  Presentation<Word>::Presentation(Presentation const&) = default;
+
+  template <typename Word>
+  Presentation<Word>::Presentation(Presentation&&) = default;
+
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::operator=(Presentation const&)
+      = default;
+
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::operator=(Presentation&&) = default;
+
+  template <typename Word>
+  Presentation<Word>::~Presentation() = default;
+
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::alphabet(size_type n) {
+    _alphabet.init(n);
+    return *this;
+  }
+
+  template <typename Word>
+  Presentation<Word>&
+  Presentation<Word>::alphabet(native_word_type const& lphbt) {
+    _alphabet.init(lphbt);
+    return *this;
+  }
+
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::alphabet(native_word_type&& lphbt) {
+    _alphabet.init(std::move(lphbt));
+    return *this;
+  }
+
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::alphabet_from_rules() {
+    _alphabet.init();
+    for (auto const& rel : rules) {
+      if (rel.empty()) {
+        contains_empty_word(true);
+      } else {
+        for (auto letter : rel) {
+          if (!_alphabet.contains(letter)) {
+            _alphabet.add_letter_no_checks(letter);
+          }
+        }
+      }
+    }
+    return *this;
+  }
+
+  template <typename Word>
+  template <typename Iterator1, typename Iterator2>
+  void
+  Presentation<Word>::throw_if_empty_word_not_allowed(Iterator1 first,
+                                                      Iterator2 last) const {
+    if (first == last && !contains_empty_word()) {
+      LIBSEMIGROUPS_EXCEPTION(
+          "the presentation does not contain the empty word, did you mean to "
+          "call contains_empty_word(true) first?");
+    }
+  }
+
+  template <typename Word>
+  template <typename Iterator1, typename Iterator2>
+  void
+  Presentation<Word>::throw_if_letter_not_in_alphabet(Iterator1 first,
+                                                      Iterator2 last) const {
+    throw_if_empty_word_not_allowed(first, last);
+    _alphabet.throw_if_letter_not_in_alphabet(first, last);
+  }
+
+  template <typename Word>
+  void Presentation<Word>::throw_if_bad_rules() const {
+    detail::throw_if_odd_number_of_rules(rules.cbegin(), rules.cend());
+    detail::throw_if_bad_rules(*this, rules.cbegin(), rules.cend());
+  }
+
+}  // namespace libsemigroups
