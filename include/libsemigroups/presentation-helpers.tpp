@@ -524,7 +524,8 @@ namespace libsemigroups {
 
       for (auto& rule : p.rules) {
         std::for_each(rule.begin(), rule.end(), [&p](native_letter_type& x) {
-          x = words::human_readable_letter<Word>(p.index(x));
+          x = words::human_readable_letter<Word>(
+              p.alphabet_v4().index_no_checks(x));
         });
       }
 
@@ -1283,7 +1284,8 @@ namespace libsemigroups {
         Result> {
       using WordOutput = typename Result::native_word_type;
       return v4::to<Result>(p, [&p](auto val) {
-        return words::human_readable_letter<WordOutput>(p.index(val));
+        return words::human_readable_letter<WordOutput>(
+            p.alphabet_v4().index(val));
       });
     }
 

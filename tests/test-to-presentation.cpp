@@ -202,7 +202,7 @@ namespace libsemigroups {
     }
 
     auto f1 = [&p](auto val) {
-      return words::human_readable_letter<W2>(p.index(val) + 7);
+      return words::human_readable_letter<W2>(p.alphabet_v4().index(val) + 7);
     };
     Presentation<W2> q = v4::to<Presentation<W2>>(p, f1);
     REQUIRE(q.contains_empty_word());
@@ -215,7 +215,7 @@ namespace libsemigroups {
     }
     validate(q);
 
-    auto             f2 = [&p](auto val) { return p.index(val); };
+    auto             f2 = [&p](auto val) { return p.alphabet_v4().index(val); };
     Presentation<W2> r  = v4::to<Presentation<W2>>(p, f2);
     REQUIRE(r.contains_empty_word());
     REQUIRE(r.alphabet_v4().letters() == W2({0, 1, 2}));
@@ -329,7 +329,7 @@ namespace libsemigroups {
     // started
     REQUIRE(ip == v4::to<InversePresentation<W1>>(iq));
 
-    auto                    f  = [&ip](auto val) { return ip.index(val) + 3; };
+    auto f = [&ip](auto val) { return ip.alphabet_v4().index(val) + 3; };
     InversePresentation<W2> ir = v4::to<InversePresentation<W2>>(ip, f);
     REQUIRE(ir.contains_empty_word());
     REQUIRE(ir.alphabet_v4().letters() == W2({3, 4, 5}));

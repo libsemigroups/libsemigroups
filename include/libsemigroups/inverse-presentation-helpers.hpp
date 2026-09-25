@@ -233,7 +233,8 @@ namespace libsemigroups {
         Result> {
       using WordOutput = typename Result::word_type;
       return v4::to<InversePresentation<WordOutput>>(ip, [&ip](auto val) {
-        return words::human_readable_letter<WordOutput>(ip.index(val));
+        return words::human_readable_letter<WordOutput>(
+            ip.alphabet_v4().index(val));
       });
     }
 

@@ -164,11 +164,11 @@ namespace libsemigroups {
         p, W({4, 1}), W({0, 1, 1, 1, 1, 1, 1, 1, 1, 1}));
     p.alphabet_from_rules();
     REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2, 4, 5}));
-    REQUIRE(p.index(0) == 0);
-    REQUIRE(p.index(1) == 1);
-    REQUIRE(p.index(2) == 2);
-    REQUIRE(p.index(4) == 3);
-    REQUIRE(p.index(5) == 4);
+    REQUIRE(p.alphabet_v4().index(0) == 0);
+    REQUIRE(p.alphabet_v4().index(1) == 1);
+    REQUIRE(p.alphabet_v4().index(2) == 2);
+    REQUIRE(p.alphabet_v4().index(4) == 3);
+    REQUIRE(p.alphabet_v4().index(5) == 4);
 
     REQUIRE(!p.contains_empty_word());
     presentation::add_rule_no_checks(p, W({4, 1}), W({}));
@@ -199,11 +199,11 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, "eb"s, "abbbbbb"s);
     p.alphabet_from_rules();
     REQUIRE(p.alphabet_v4().letters() == "abcef");
-    REQUIRE(p.index('a') == 0);
-    REQUIRE(p.index('b') == 1);
-    REQUIRE(p.index('c') == 2);
-    REQUIRE(p.index('e') == 3);
-    REQUIRE(p.index('f') == 4);
+    REQUIRE(p.alphabet_v4().index('a') == 0);
+    REQUIRE(p.alphabet_v4().index('b') == 1);
+    REQUIRE(p.alphabet_v4().index('c') == 2);
+    REQUIRE(p.alphabet_v4().index('e') == 3);
+    REQUIRE(p.alphabet_v4().index('f') == 4);
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
@@ -2858,18 +2858,18 @@ namespace libsemigroups {
     } else {
       REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2, 3, 5, 6, 8}));
     }
-    REQUIRE(p.index(human_readable_letter<W>(0)) == 0);
-    REQUIRE(p.index(human_readable_letter<W>(1)) == 1);
-    REQUIRE(p.index(human_readable_letter<W>(2)) == 2);
-    REQUIRE(p.index(human_readable_letter<W>(3)) == 3);
-    REQUIRE_THROWS_AS(p.index(human_readable_letter<W>(4)),
+    REQUIRE(p.alphabet_v4().index(human_readable_letter<W>(0)) == 0);
+    REQUIRE(p.alphabet_v4().index(human_readable_letter<W>(1)) == 1);
+    REQUIRE(p.alphabet_v4().index(human_readable_letter<W>(2)) == 2);
+    REQUIRE(p.alphabet_v4().index(human_readable_letter<W>(3)) == 3);
+    REQUIRE_THROWS_AS(p.alphabet_v4().index(human_readable_letter<W>(4)),
                       LibsemigroupsException);
-    REQUIRE(p.index(human_readable_letter<W>(5)) == 4);
-    REQUIRE(p.index(human_readable_letter<W>(6)) == 5);
-    REQUIRE_THROWS_AS(p.index(human_readable_letter<W>(7)),
+    REQUIRE(p.alphabet_v4().index(human_readable_letter<W>(5)) == 4);
+    REQUIRE(p.alphabet_v4().index(human_readable_letter<W>(6)) == 5);
+    REQUIRE_THROWS_AS(p.alphabet_v4().index(human_readable_letter<W>(7)),
                       LibsemigroupsException);
-    REQUIRE(p.index(human_readable_letter<W>(8)) == 6);
-    REQUIRE_THROWS_AS(p.index(human_readable_letter<W>(9)),
+    REQUIRE(p.alphabet_v4().index(human_readable_letter<W>(8)) == 6);
+    REQUIRE_THROWS_AS(p.alphabet_v4().index(human_readable_letter<W>(9)),
                       LibsemigroupsException);
     REQUIRE(p.alphabet_v4().letter(0) == human_readable_letter<W>(0));
     REQUIRE(p.alphabet_v4().letter(1) == human_readable_letter<W>(1));

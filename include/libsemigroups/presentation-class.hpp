@@ -16,6 +16,10 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+// TODO:
+// * finish deprecating pass through functionality of Alphabet
+// * remove Iterator1/2 if possible
+
 #ifndef LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
 #define LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
 
@@ -471,8 +475,6 @@ namespace libsemigroups {
     //!
     //! \warning This function does not verify that its argument belongs to the
     //! alphabet.
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn of the same name
     [[deprecated]] [[nodiscard]] size_type
     index_no_checks(native_letter_type val) const {
       return _alphabet.index_no_checks(val);
@@ -488,9 +490,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref index_no_checks
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn of the same name
-    [[nodiscard]] size_type index(native_letter_type val) const {
+    [[deprecated]] [[nodiscard]] size_type index(native_letter_type val) const {
       return _alphabet.index(val);
     }
 
