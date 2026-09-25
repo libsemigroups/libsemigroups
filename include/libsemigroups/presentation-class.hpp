@@ -18,7 +18,8 @@
 
 // TODO:
 // * finish deprecating pass through functionality of Alphabet
-// * remove Iterator1/2 if possible
+// * remove/deprecate Iterator1/2 if possible
+// * add deprecation notices to the doc
 
 #ifndef LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
 #define LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
@@ -507,9 +508,8 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant on average, worst case linear in the size of the alphabet.
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn "contains"
-    [[nodiscard]] bool in_alphabet(native_letter_type val) const {
+    [[deprecated]] [[nodiscard]] bool
+    in_alphabet(native_letter_type val) const {
       return _alphabet.contains(val);
     }
 

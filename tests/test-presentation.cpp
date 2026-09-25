@@ -739,7 +739,7 @@ namespace libsemigroups {
     validate(p);
 
     presentation::add_rule_no_checks(p, "abcb"s, "ecb"s);
-    REQUIRE(!p.in_alphabet('e'));
+    REQUIRE(!p.alphabet_v4().contains('e'));
     // Not valid
     REQUIRE_THROWS_AS(presentation::normalize_alphabet(p),
                       LibsemigroupsException);
@@ -1609,6 +1609,7 @@ namespace libsemigroups {
             {{0, 1, 2, 1}, {1, 2, 1}, {1, 1, 2, 1}, {1, 1}, {1, 2, 1}, {0}}));
   }
 
+  // TODO move to test-alphabet.cpp
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "038",
                                    "in_alphabet",
@@ -1623,18 +1624,18 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, W({1, 1, 2, 1}), W({1, 1}));
     presentation::add_rule_no_checks(p, W({1, 2, 1}), W({0}));
     // Alphabet not set, so everything false
-    REQUIRE(!p.in_alphabet(0));
-    REQUIRE(!p.in_alphabet(1));
-    REQUIRE(!p.in_alphabet(2));
-    REQUIRE(!p.in_alphabet(3));
-    REQUIRE(!p.in_alphabet(42));
+    REQUIRE(!p.alphabet_v4().contains(0));
+    REQUIRE(!p.alphabet_v4().contains(1));
+    REQUIRE(!p.alphabet_v4().contains(2));
+    REQUIRE(!p.alphabet_v4().contains(3));
+    REQUIRE(!p.alphabet_v4().contains(42));
 
     p.alphabet_from_rules();
-    REQUIRE(p.in_alphabet(0));
-    REQUIRE(p.in_alphabet(1));
-    REQUIRE(p.in_alphabet(2));
-    REQUIRE(!p.in_alphabet(3));
-    REQUIRE(!p.in_alphabet(42));
+    REQUIRE(p.alphabet_v4().contains(0));
+    REQUIRE(p.alphabet_v4().contains(1));
+    REQUIRE(p.alphabet_v4().contains(2));
+    REQUIRE(!p.alphabet_v4().contains(3));
+    REQUIRE(!p.alphabet_v4().contains(42));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
