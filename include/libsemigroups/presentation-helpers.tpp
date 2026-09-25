@@ -569,7 +569,7 @@ namespace libsemigroups {
         std::for_each(
             rule.begin(), rule.end(), [&p, &actual_new_alphabet](auto& letter) {
               letter = actual_new_alphabet.letter_no_checks(
-                  p.index_no_checks(letter));
+                  p.alphabet_v4().index_no_checks(letter));
             });
       }
       p.alphabet_no_checks(std::move(actual_new_alphabet));

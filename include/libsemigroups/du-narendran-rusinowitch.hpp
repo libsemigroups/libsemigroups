@@ -195,7 +195,7 @@ namespace libsemigroups {
         letter = *detail::next_letter_not_in(p, 0, result);
       } else {
         auto const it = detail::next_letter_not_in(
-            p, p.index_no_checks(letter) + 1, result);
+            p, p.alphabet_v4().index_no_checks(letter) + 1, result);
 
         // Backtrack if possible, or return if not.
         if (it == p.alphabet_v4().letters().end()) {

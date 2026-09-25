@@ -473,7 +473,8 @@ namespace libsemigroups {
     //! alphabet.
     // TODO(v4) remove in favour of direct call to Presentation::alphabet()
     // mem fn of the same name
-    [[nodiscard]] size_type index_no_checks(native_letter_type val) const {
+    [[deprecated]] [[nodiscard]] size_type
+    index_no_checks(native_letter_type val) const {
       return _alphabet.index_no_checks(val);
     }
 

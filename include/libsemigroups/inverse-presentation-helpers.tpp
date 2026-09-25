@@ -49,7 +49,8 @@ namespace libsemigroups {
 
       for (auto& rule : p.rules) {
         std::for_each(rule.begin(), rule.end(), [&p](letter_type& x) {
-          x = words::human_readable_letter<Word>(p.index_no_checks(x));
+          x = words::human_readable_letter<Word>(
+              p.alphabet_v4().index_no_checks(x));
         });
       }
 
@@ -59,7 +60,8 @@ namespace libsemigroups {
       std::for_each(new_inverses.begin(),
                     new_inverses.end(),
                     [&p, &new_alphabet](auto& letter) {
-                      letter = new_alphabet.letter(p.index_no_checks(letter));
+                      letter = new_alphabet.letter(
+                          p.alphabet_v4().index_no_checks(letter));
                     });
 
       p.alphabet_no_checks(std::move(new_alphabet));
@@ -79,11 +81,12 @@ namespace libsemigroups {
       }
 
       Word new_inverses(p.inverses());
-      std::for_each(new_inverses.begin(),
-                    new_inverses.end(),
-                    [&p, &new_alphabet](auto& letter) {
-                      letter = new_alphabet[p.index_no_checks(letter)];
-                    });
+      std::for_each(
+          new_inverses.begin(),
+          new_inverses.end(),
+          [&p, &new_alphabet](auto& letter) {
+            letter = new_alphabet[p.alphabet_v4().index_no_checks(letter)];
+          });
 
       change_alphabet_no_checks(static_cast<Presentation<Word>&>(p),
                                 std::move(new_alphabet));

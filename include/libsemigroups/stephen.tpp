@@ -264,7 +264,7 @@ namespace libsemigroups {
 
       for (auto src : s.word_graph_no_run().nodes()) {
         for (auto letter : alphabet) {
-          auto const index = p.index_no_checks(letter);
+          auto const index = p.alphabet_v4().index_no_checks(letter);
           auto const tgt   = wg.target(src, index);
           if (result.is_node(src) && tgt != UNDEFINED && result.is_node(tgt)) {
             result.add_edge(src, tgt)
