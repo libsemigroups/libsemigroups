@@ -451,9 +451,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref letter_no_checks
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn of the same name
-    [[nodiscard]] native_letter_type letter(size_type i) const {
+    [[deprecated]] [[nodiscard]] native_letter_type letter(size_type i) const {
       return _alphabet.letter(i);
     }
 

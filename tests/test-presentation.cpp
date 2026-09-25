@@ -2758,7 +2758,7 @@ namespace libsemigroups {
       REQUIRE_EXCEPTION_MSG(
           p.alphabet(257), "expected a value in the range [0, 257), found 257");
       REQUIRE(p.alphabet_v4().size() == 2);
-      REQUIRE_EXCEPTION_MSG(std::ignore = p.letter(3),
+      REQUIRE_EXCEPTION_MSG(std::ignore = p.alphabet_v4().letter(3),
                             "expected a value in [0, 2), found 3");
       REQUIRE_EXCEPTION_MSG(
           p.alphabet(std::vector<uint8_t>({0, 1, 0})),
@@ -2871,13 +2871,13 @@ namespace libsemigroups {
     REQUIRE(p.index(human_readable_letter<W>(8)) == 6);
     REQUIRE_THROWS_AS(p.index(human_readable_letter<W>(9)),
                       LibsemigroupsException);
-    REQUIRE(p.letter(0) == human_readable_letter<W>(0));
-    REQUIRE(p.letter(1) == human_readable_letter<W>(1));
-    REQUIRE(p.letter(2) == human_readable_letter<W>(2));
-    REQUIRE(p.letter(3) == human_readable_letter<W>(3));
-    REQUIRE(p.letter(4) == human_readable_letter<W>(5));
-    REQUIRE(p.letter(5) == human_readable_letter<W>(6));
-    REQUIRE(p.letter(6) == human_readable_letter<W>(8));
+    REQUIRE(p.alphabet_v4().letter(0) == human_readable_letter<W>(0));
+    REQUIRE(p.alphabet_v4().letter(1) == human_readable_letter<W>(1));
+    REQUIRE(p.alphabet_v4().letter(2) == human_readable_letter<W>(2));
+    REQUIRE(p.alphabet_v4().letter(3) == human_readable_letter<W>(3));
+    REQUIRE(p.alphabet_v4().letter(4) == human_readable_letter<W>(5));
+    REQUIRE(p.alphabet_v4().letter(5) == human_readable_letter<W>(6));
+    REQUIRE(p.alphabet_v4().letter(6) == human_readable_letter<W>(8));
 
     REQUIRE_THROWS_AS(p.remove_generator(human_readable_letter<W>(11)),
                       LibsemigroupsException);

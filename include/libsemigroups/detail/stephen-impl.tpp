@@ -54,7 +54,8 @@ namespace libsemigroups {
           // -> index of inverse of letter
           // There's no inverse_no_checks, so can't call that in the next line
           // :-)
-          auto ll = p.index_no_checks(p.inverse(p.letter_no_checks(letter)));
+          auto ll = p.index_no_checks(
+              p.inverse(p.alphabet_v4().letter_no_checks(letter)));
           auto inverse_target = target_no_checks(to, ll);
           if (inverse_target != UNDEFINED) {
             if (inverse_target != from) {

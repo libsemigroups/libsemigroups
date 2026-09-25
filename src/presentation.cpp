@@ -240,7 +240,7 @@ namespace libsemigroups {
     std::string to_gap_string(Presentation<std::string> const& p,
                               std::string const&               var_name) {
       auto func = [&p](letter_type a) -> std::string {
-        return std::string(1, p.letter(a));
+        return std::string(1, p.alphabet_v4().letter(a));
       };
       return to_gap_string(v4::to<Presentation<word_type>>(p), var_name, func);
     }
