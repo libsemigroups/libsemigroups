@@ -69,7 +69,7 @@ namespace libsemigroups {
   template <typename Word>
   Congruence<Word>& Congruence<Word>::init(congruence_kind           knd,
                                            Presentation<Word> const& p) {
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     detail::CongruenceCommon::init(knd);
     init_no_base_classes();
     _presentation = p;

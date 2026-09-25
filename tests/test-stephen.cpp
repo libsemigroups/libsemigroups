@@ -252,7 +252,7 @@ namespace libsemigroups {
                           "[quick][stephen][no-valgrind]") {
     size_t n = 5;
     auto   p = presentation::examples::full_transformation_monoid_II74(n);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
 
     Stephen s(std::move(p));
     stephen::set_word(s, 010111020120_w).run();
@@ -1564,7 +1564,7 @@ namespace libsemigroups {
       auto p = symmetric_inverse_monoid(4);
       REQUIRE(p.contains_empty_word());
       REQUIRE(p.alphabet().size() == 4);
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       tc.init(congruence_kind::twosided, p);
     }
 

@@ -162,8 +162,8 @@ namespace libsemigroups {
         std::is_same_v<InversePresentation<Word>, Thing<Word>>,
         InversePresentation<Word>> {
       InversePresentation<Word> result(p);
-      presentation::normalize_alphabet(static_cast<Presentation<Word>&>(
-          result));  // calls p.throw_if_bad_alphabet_or_rules
+      presentation::normalize_alphabet(
+          static_cast<Presentation<Word>&>(result));  // calls validate(p)
 
       result.alphabet(2 * result.alphabet().size());
       auto invs = result.alphabet();

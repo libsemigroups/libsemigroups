@@ -75,7 +75,7 @@ namespace libsemigroups {
                              })
                 ->size()
             == 8);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
   }
 
   LIBSEMIGROUPS_TEST_CASE("to<Presentation>",
@@ -146,7 +146,7 @@ namespace libsemigroups {
       presentation::add_rule_no_checks(p, W1({0, 1, 2}), W1({0, 1}));
       presentation::add_rule_no_checks(p, W1({0, 1, 2}), W1({}));
     }
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
 
     Presentation<W2> q = v4::to<Presentation<W2>>(p);
     REQUIRE(q.contains_empty_word());
@@ -158,7 +158,7 @@ namespace libsemigroups {
       REQUIRE(q.alphabet() == W2({0, 1, 2}));
       REQUIRE(q.rules == std::vector<W2>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
     }
-    q.throw_if_bad_alphabet_or_rules();
+    validate(q);
 
     // Check p hasn't been destroyed
     REQUIRE(p.contains_empty_word());
@@ -169,7 +169,7 @@ namespace libsemigroups {
       REQUIRE(p.alphabet() == W1({0, 1, 2}));
       REQUIRE(p.rules == std::vector<W1>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
     }
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
 
     // Check two conversions gets you back to where you started
     REQUIRE(p == v4::to<Presentation<W1>>(q));
@@ -213,7 +213,7 @@ namespace libsemigroups {
       REQUIRE(q.alphabet() == W2({7, 8, 9}));
       REQUIRE(q.rules == std::vector<W2>({{7, 8, 9}, {7, 8}, {7, 8, 9}, {}}));
     }
-    q.throw_if_bad_alphabet_or_rules();
+    validate(q);
 
     auto             f2 = [&p](auto val) { return p.index(val); };
     Presentation<W2> r  = v4::to<Presentation<W2>>(p, f2);
@@ -221,7 +221,7 @@ namespace libsemigroups {
     REQUIRE(r.alphabet() == W2({0, 1, 2}));
     REQUIRE(r.rules == std::vector<W2>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
 
-    r.throw_if_bad_alphabet_or_rules();
+    validate(r);
   }
 
   LIBSEMIGROUPS_TEST_CASE("to<Presentation>",
@@ -234,21 +234,20 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, 012_w, 01_w);
     presentation::add_rule_no_checks(p, 012_w, ""_w);
     // intentionally bad
-    REQUIRE_THROWS_AS(p.throw_if_bad_alphabet_or_rules(),
-                      LibsemigroupsException);
+    REQUIRE_THROWS_AS(validate(p), LibsemigroupsException);
     REQUIRE_THROWS_AS(v4::to<Presentation<std::string>>(p),
                       LibsemigroupsException);
 
     p.alphabet_from_rules();
     REQUIRE(p.alphabet() == word_type({0, 1, 2}));
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.contains_empty_word());
     auto q = v4::to<Presentation<std::string>>(p);
     presentation::change_alphabet(q, "abc"s);
     REQUIRE(q.alphabet() == "abc");
     REQUIRE(q.contains_empty_word());
     REQUIRE(q.rules == std::vector<std::string>({"abc", "ab", "abc", ""}));
-    q.throw_if_bad_alphabet_or_rules();
+    validate(q);
   }
 
   LIBSEMIGROUPS_TEST_CASE(
@@ -297,7 +296,7 @@ namespace libsemigroups {
       presentation::add_rule_no_checks(ip, W1({0, 1, 2}), W1({}));
       ip.inverses_no_checks({2, 1, 0});
     }
-    ip.throw_if_bad_alphabet_or_rules();
+    ivalidate(p);
 
     auto iq = v4::to<InversePresentation<W2>>(ip);
     REQUIRE(iq.contains_empty_word());
@@ -311,7 +310,7 @@ namespace libsemigroups {
       REQUIRE(iq.rules == std::vector<W2>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
       REQUIRE(iq.inverses() == W2({2, 1, 0}));
     }
-    iq.throw_if_bad_alphabet_or_rules();
+    validate(iq);
 
     // Check p hasn't been destroyed
     REQUIRE(ip.contains_empty_word());
@@ -324,7 +323,7 @@ namespace libsemigroups {
       REQUIRE(ip.rules == std::vector<W1>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
       REQUIRE(ip.inverses() == W1({2, 1, 0}));
     }
-    ip.throw_if_bad_alphabet_or_rules();
+    ivalidate(p);
 
     // Check two conversions gets you back to where you
     // started
@@ -337,7 +336,7 @@ namespace libsemigroups {
     REQUIRE(ir.rules == std::vector<W2>({{3, 4, 5}, {3, 4}, {3, 4, 5}, {}}));
     REQUIRE(ir.inverses() == W2({5, 4, 3}));
 
-    ir.throw_if_bad_alphabet_or_rules();
+    validate(ir);
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("to<InversePresentation>",
@@ -357,7 +356,7 @@ namespace libsemigroups {
           p, TestType({0, 1, 2}), TestType({0, 1}));
       presentation::add_rule_no_checks(p, TestType({0, 2, 1}), TestType({2}));
     }
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
 
     InversePresentation<TestType> ip = v4::to<InversePresentation>(p);
     REQUIRE(!ip.contains_empty_word());

@@ -324,7 +324,7 @@ namespace libsemigroups {
                           "[pres-examples][quick]") {
     size_t n = 5;
     auto   p = order_preserving_monoid(n);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
 
     ToddCoxeter tc(congruence_kind::twosided, p);
     REQUIRE(tc.number_of_classes() == 126);
@@ -349,7 +349,7 @@ namespace libsemigroups {
                           "monogenic_semigroup(4, 9)",
                           "[pres-examples][quick]") {
     auto p = monogenic_semigroup(4, 9);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     ToddCoxeter tc(congruence_kind::twosided, p);
     REQUIRE(tc.number_of_classes() == 12);
   }
@@ -360,7 +360,7 @@ namespace libsemigroups {
                           "[pres-examples][quick][no-valgrind]") {
     size_t n = 5;
     auto   p = dual_symmetric_inverse_monoid(n);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     ToddCoxeter tc(congruence_kind::twosided, p);
     REQUIRE(tc.number_of_classes() == 6'721);
   }
@@ -371,7 +371,7 @@ namespace libsemigroups {
                           "[pres-examples][quick][no-valgrind]") {
     size_t n = 5;
     auto   p = uniform_block_bijection_monoid(n);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     ToddCoxeter tc(congruence_kind::twosided, p);
     REQUIRE(tc.number_of_classes() == 1'496);
   }
@@ -1158,7 +1158,7 @@ namespace libsemigroups {
                           "double_catalan_monoid(n), 1 <= n <= 5",
                           "[pres-examples][quick]") {
     auto p = double_catalan_monoid(1);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.alphabet().empty());
     REQUIRE(p.rules.empty());
 
@@ -1166,7 +1166,7 @@ namespace libsemigroups {
     REQUIRE(tc.number_of_classes() == 1);
 
     p = double_catalan_monoid(2);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.alphabet().size() == 1);
     REQUIRE(p.rules.size() == 2);
 
@@ -1174,7 +1174,7 @@ namespace libsemigroups {
     REQUIRE(tc.number_of_classes() == 2);
 
     p = double_catalan_monoid(3);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.alphabet().size() == 2);
     REQUIRE(p.rules.size() == 6);
 
@@ -1182,7 +1182,7 @@ namespace libsemigroups {
     REQUIRE(tc.number_of_classes() == 6);
 
     p = double_catalan_monoid(4);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.alphabet().size() == 3);
     REQUIRE(p.rules.size() == 14);
     tc.init(congruence_kind::twosided, p);
@@ -1190,7 +1190,7 @@ namespace libsemigroups {
     REQUIRE(tc.number_of_classes() == 23);
 
     p = double_catalan_monoid(5);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.alphabet().size() == 4);
     REQUIRE(p.rules.size() / 2 == 3 * 5 - 6 + 3);
     tc.init(congruence_kind::twosided, p);
@@ -1211,7 +1211,7 @@ namespace libsemigroups {
                           "catalan_monoid(4)",
                           "[pres-examples][quick]") {
     auto p = catalan_monoid(4);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.alphabet().size() == 3);
     REQUIRE(p.rules.size() == 16);
 
@@ -1224,7 +1224,7 @@ namespace libsemigroups {
                           "catalan_monoid(10)",
                           "[pres-examples][quick]") {
     auto p = catalan_monoid(10);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
 
     REQUIRE(p.alphabet().size() == 9);
     REQUIRE(p.rules.size() / 2 == 3 * 10 - 5 + 4 * 7);
@@ -1251,7 +1251,7 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(okada_monoid_HS26(0), LibsemigroupsException);
 
     auto p = okada_monoid(1);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.contains_empty_word());
     REQUIRE(p.alphabet().empty());
     REQUIRE(p.rules.empty());
@@ -1261,7 +1261,7 @@ namespace libsemigroups {
       CAPTURE(n);
       expected_size *= n;
       p = okada_monoid(n);
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       REQUIRE(p == okada_monoid_HS26(n));
       REQUIRE(p.contains_empty_word());
       REQUIRE(p.alphabet().size() == n - 1);

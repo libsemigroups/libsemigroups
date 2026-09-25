@@ -19,6 +19,8 @@
 // This file contains implementations of the functions declared in
 // presentation.hpp
 
+// TODO rename this file
+
 #include <algorithm>      // for transform
 #include <cctype>         // for isprint
 #include <cstddef>        // for size_t
@@ -175,7 +177,7 @@ namespace libsemigroups {
       std::string to_gap_string(Presentation<word_type> const& p,
                                 std::string const&             var_name,
                                 Func&&                         func) {
-        p.throw_if_bad_alphabet_or_rules();
+        validate(p);
 
         std::string result = "F := Free";
         if (p.contains_empty_word()) {

@@ -182,7 +182,7 @@ namespace libsemigroups {
                                            Presentation<native_word_type>&& p,
                                            Args&&... args) {
       // TODO(1) assert that the alphabet + rules are good
-      // p.throw_if_bad_alphabet_or_rules();
+      // validate(p);
       LIBSEMIGROUPS_ASSERT(presentation::is_normalized(p));
       init();
       kind(knd);

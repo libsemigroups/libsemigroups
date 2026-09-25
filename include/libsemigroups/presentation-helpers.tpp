@@ -508,7 +508,7 @@ namespace libsemigroups {
       using native_letter_type =
           typename Presentation<Word>::native_letter_type;
 
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
 
       for (auto& rule : p.rules) {
         std::for_each(rule.begin(), rule.end(), [&p](native_letter_type& x) {
@@ -539,7 +539,7 @@ namespace libsemigroups {
       // "p._alphabet.init(p.alphabet().size())"
       // which does the same thing
 #ifdef LIBSEMIGROUPS_DEBUG
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
 #endif
     }
 
@@ -565,7 +565,7 @@ namespace libsemigroups {
 
     template <typename Word>
     void change_alphabet(Presentation<Word>& p, Word&& new_alphabet) {
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
 
       if (new_alphabet.size() != p.alphabet().size()) {
         LIBSEMIGROUPS_EXCEPTION("expected an alphabet of size {}, found {}",
@@ -1069,7 +1069,7 @@ namespace libsemigroups {
 
     template <typename Word>
     void balance(Presentation<Word>& p) {
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       if (!p.contains_empty_word()) {
         return;
       }
@@ -1081,7 +1081,7 @@ namespace libsemigroups {
     void try_detect_group_inverses(Presentation<Word> const& p,
                                    Word&                     letters,
                                    Word&                     inverses) {
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       using value_type = typename Word::value_type;
       // values in this map are pairs <p> such that <p.first> is a found
       // inverse for the key, and <p.second> is the index of the rule showing
@@ -1232,9 +1232,9 @@ namespace libsemigroups {
           std::is_invocable_v<std::decay_t<Func>,
                               typename Presentation<Word>::native_letter_type>);
 
-      // Must call p.throw_if_bad_alphabet_or_rules otherwise f(val) may
+      // Must call validate(p) otherwise f(val) may
       // segfault if val is not in the alphabet
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       // TODO(v4) use Alphabet object here instead of duplicating the code
       // from
       // ...

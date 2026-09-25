@@ -105,10 +105,10 @@ namespace libsemigroups {
   }
 
   template <typename Word>
-  template <typename Iterator1, typename Iterator2>
+  template <typename Iterator>
   void
-  Presentation<Word>::throw_if_empty_word_not_allowed(Iterator1 first,
-                                                      Iterator2 last) const {
+  Presentation<Word>::throw_if_empty_word_not_allowed(Iterator first,
+                                                      Iterator last) const {
     if (first == last && !contains_empty_word()) {
       LIBSEMIGROUPS_EXCEPTION(
           "the presentation does not contain the empty word, did you mean to "
@@ -129,6 +129,13 @@ namespace libsemigroups {
   void Presentation<Word>::throw_if_bad_rules() const {
     detail::throw_if_odd_number_of_rules(rules.cbegin(), rules.cend());
     detail::throw_if_bad_rules(*this, rules.cbegin(), rules.cend());
+  }
+
+  template <typename Word>
+  void validate(Presentation<Word> const& p) {
+    validate(p.alphabet_v4());
+    detail::throw_if_odd_number_of_rules(p.rules.cbegin(), p.rules.cend());
+    detail::throw_if_bad_rules(p, p.rules.cbegin(), p.rules.cend());
   }
 
 }  // namespace libsemigroups

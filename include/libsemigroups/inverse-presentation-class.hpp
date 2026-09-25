@@ -241,7 +241,7 @@ namespace libsemigroups {
     //!
     //! \note
     //! Whilst the alphabet is not specified as an argument to this function, it
-    //! is necessary to throw_if_bad_alphabet_or_rules the alphabet here; a
+    //! is necessary to validate the alphabet here; a
     //! specification of inverses cannot make sense if the alphabet contains
     //! duplicate letters.
     //!
@@ -291,11 +291,11 @@ namespace libsemigroups {
     //! * the inverses do not act as semigroup inverses
     //!
     //! \sa
-    //! * \ref Presentation<Word>::throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     //! * \ref presentation::throw_if_bad_inverses
+    // TODO remove
     void throw_if_bad_alphabet_rules_or_inverses() const {
-      // TODO(0) check if this is used appropriately after rename
-      Presentation<Word>::throw_if_bad_alphabet_or_rules();
+      validate(static_cast<Presentation<Word> const&>(*this));
       presentation::throw_if_bad_inverses(*this, inverses());
     }
   };  // class InversePresentation

@@ -47,7 +47,7 @@ namespace libsemigroups {
     } else {
       // PresentationType = Presentation<word_type> or
       // InversePresentation<word_type>
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       _presentation = p;  // copy p in to _presentation
       presentation::normalize_alphabet(p);
       StephenImpl_::init(std::move(p));

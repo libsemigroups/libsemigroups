@@ -544,7 +544,7 @@ namespace libsemigroups::detail {
 
   ToddCoxeterImpl& ToddCoxeterImpl::init(congruence_kind           knd,
                                          Presentation<word_type>&& p) {
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     presentation::throw_if_not_normalized(p);
     init();
     kind(knd);

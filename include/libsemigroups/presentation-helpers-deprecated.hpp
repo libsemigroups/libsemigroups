@@ -383,7 +383,7 @@ namespace libsemigroups {
     //! \param inverses the word to contain the inverses found.
     //!
     //! \throws LibsemigroupsException if
-    //! \ref Presentation::throw_if_bad_alphabet_or_rules throws.
+    //! \ref validate(Presentation<Word> const&) throws.
     //! \throws LibsemigroupsException if conflicting inverses for any letter
     //! are detected.
     //!
@@ -414,7 +414,7 @@ namespace libsemigroups {
     //! \param p the presentation.
     //!
     //! \throws LibsemigroupsException if
-    //! \ref Presentation::throw_if_bad_alphabet_or_rules throws.
+    //! \ref validate(Presentation<Word> const&) throws.
     //! \throws LibsemigroupsException if conflicting inverses for any letter
     //! are detected.
     //!

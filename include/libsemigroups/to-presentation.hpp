@@ -478,8 +478,7 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `Result`.
   //!
-  //! \throws LibsemigroupsException if `p.throw_if_bad_alphabet_or_rules()`
-  //! throws.
+  //! \throws LibsemigroupsException if `validate(p)` throws.
   //!
   //! \note \c Func must be a function type that is invocable with values of
   //! `Presentation<Word>::letter_type`. If this is not true, then template
@@ -531,7 +530,7 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `InversePresentation<WordOutput>`.
   //!
-  //! \throws LibsemigroupsException if `p.throw_if_bad_alphabet_or_rules()`
+  //! \throws LibsemigroupsException if `validate(p)`
   //! throws.
   //!
   //! \note \c Func must be a function type that is invocable with values of
@@ -583,7 +582,7 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `Result`.
   //!
-  //! \throws LibsemigroupsException if `p.throw_if_bad_alphabet_or_rules()`
+  //! \throws LibsemigroupsException if `validate(p)`
   //! throws.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
@@ -669,7 +668,7 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `InversePresentation<WordOutput>`.
   //!
-  //! \throws LibsemigroupsException if `p.throw_if_bad_alphabet_or_rules()`
+  //! \throws LibsemigroupsException if `validate(p)`
   //! throws.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
@@ -753,8 +752,7 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `InversePresentation<Word>`.
   //!
-  //! \throws LibsemigroupsException if `p.throw_if_bad_alphabet_or_rules()`
-  //! throws.
+  //! \throws LibsemigroupsException if `validate(p)` throws.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp` to
   //! `presentation.hpp` in v4 of libsemigroups.

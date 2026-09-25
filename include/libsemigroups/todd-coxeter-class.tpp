@@ -47,7 +47,7 @@ namespace libsemigroups {
       ToddCoxeterImpl::init(knd, v4::to<Presentation<word_type>>(p));
       _presentation = std::move(p);
     } else {
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       _presentation = p;  // copy p in to _presentation
       presentation::normalize_alphabet(p);
       ToddCoxeterImpl::init(knd, std::move(p));
@@ -95,7 +95,7 @@ namespace libsemigroups {
       ToddCoxeterImpl::init(knd, v4::to<Presentation<word_type>>(p), wg);
       _presentation = p;
     } else {
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       _presentation = p;  // copy p in to _presentation
       auto copy     = p;
       presentation::normalize_alphabet(copy);

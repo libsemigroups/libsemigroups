@@ -144,7 +144,7 @@ namespace libsemigroups {
     StephenImpl<PresentationType>& StephenImpl<PresentationType>::init(
         std::shared_ptr<PresentationType> const& ptr) {
       throw_if_presentation_empty(*ptr);
-      ptr->throw_if_bad_alphabet_or_rules();
+      validate(*ptr);
       presentation::throw_if_not_normalized(*ptr);
       init();
       _internal_presentation = ptr;

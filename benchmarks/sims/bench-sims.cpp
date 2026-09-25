@@ -1124,7 +1124,7 @@ namespace libsemigroups {
     REQUIRE(S.size() == 81);
 
     auto p = to<Presentation<word_type>>(S);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     REQUIRE(p.alphabet().size() == 10);
     REQUIRE(presentation::length(p) == 719);
 

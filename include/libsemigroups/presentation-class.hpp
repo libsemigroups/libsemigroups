@@ -116,7 +116,7 @@ namespace libsemigroups {
     //!
     //! The rules can be altered using the member functions of `std::vector`,
     //! and the presentation can be checked for validity using
-    //! \ref throw_if_bad_alphabet_or_rules.
+    //! \ref validate(Presentation<Word> const&).
     std::vector<native_word_type> rules;
 
     //! \brief Default constructor.
@@ -192,7 +192,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref presentation::change_alphabet
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation& alphabet_no_checks(native_word_type const& new_alphabet) {
       _alphabet.init(new_alphabet);
       return *this;
@@ -216,7 +216,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref presentation::change_alphabet
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation const& alphabet_no_checks(Alphabet<Word>&& new_alphabet) {
       _alphabet = std::move(new_alphabet);
       return *this;
@@ -241,7 +241,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref alphabet_no_checks(Alphabet<Word>&&)
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation const& alphabet(Alphabet<Word>&& new_alphabet) {
       validate(new_alphabet);
       return alphabet_no_checks(std::move(new_alphabet));
@@ -259,7 +259,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref presentation::change_alphabet
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation const& alphabet_no_checks(Alphabet<Word> const& new_alphabet) {
       _alphabet = new_alphabet;
       return *this;
@@ -284,7 +284,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref alphabet_no_checks(Alphabet<Word> const&)
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation const& alphabet(Alphabet<Word> const& new_alphabet) {
       validate(new_alphabet);
       return alphabet_no_checks(new_alphabet);
@@ -316,7 +316,7 @@ namespace libsemigroups {
     //! \sa
     //! * \ref throw_if_alphabet_has_duplicates
     //! * \ref throw_if_bad_rules
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     // TODO(v4) remove in favour of direct call to equivalent Alphabet mem fn
     Presentation& alphabet(size_type n);
 
@@ -337,7 +337,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref throw_if_bad_rules
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation& alphabet(native_word_type const& lphbt);
 
     //! \brief Set the alphabet from rvalue reference.
@@ -357,7 +357,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref throw_if_bad_rules
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation& alphabet(native_word_type&& lphbt);
 
     //! \brief Set the alphabet from string_view.
@@ -419,7 +419,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref throw_if_bad_rules
-    //! * \ref throw_if_bad_alphabet_or_rules
+    //! * \ref validate(Presentation<Word> const&)
     Presentation& alphabet_from_rules();
 
     //! \brief Return a letter in the alphabet by index.
@@ -722,40 +722,6 @@ namespace libsemigroups {
       return *this;
     }
 
-    //! \brief Check if the alphabet is valid.
-    //!
-    //! Check if the alphabet is valid.
-    //!
-    //! \throws LibsemigroupsException if there are duplicate letters in the
-    //! alphabet.
-    //!
-    //! \complexity
-    //! Linear in the length of the alphabet.
-    //!
-    //! \deprecated_warning{function} Use
-    //! `alphabet_v4().throw_if_duplicate_letters()` instead.
-    [[deprecated]] void throw_if_alphabet_has_duplicates() const {
-      _alphabet.throw_if_duplicate_letters();
-    }
-
-    //! \brief Check if a letter belongs to the alphabet or not.
-    //!
-    //! Check if a letter belongs to the alphabet or not.
-    //!
-    //! \param c the letter to check.
-    //!
-    //! \throws LibsemigroupsException if \p c does not belong to the alphabet.
-    //!
-    //! \complexity
-    //! Constant on average, worst case linear in the size of the alphabet.
-    //!
-    //! \deprecated_warning{function} Use
-    //! `alphabet_v4().throw_if_letter_not_in_alphabet(c)` instead.
-    [[deprecated]] void
-    throw_if_letter_not_in_alphabet(native_letter_type c) const {
-      _alphabet.throw_if_letter_not_in_alphabet(c);
-    }
-
     //! \brief Check if a range is an allowed empty word.
     //!
     //! Check if the range [\p first, \p last) is empty when
@@ -771,31 +737,8 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant.
-    template <typename Iterator1, typename Iterator2>
-    void throw_if_empty_word_not_allowed(Iterator1 first, Iterator2 last) const;
-
-    //! \brief Check if every letter in a range belongs to the alphabet.
-    //!
-    //! Check if every letter in a range belongs to the alphabet.
-    //!
-    //! \tparam Iterator1 the type of the first argument (an iterator).
-    //! \tparam Iterator2 the type of the second argument (an iterator).
-    //! \param first iterator pointing at the first letter to check.
-    //! \param last iterator pointing one beyond the last letter to check.
-    //!
-    //! \throws LibsemigroupsException if there is a letter not in the
-    //! alphabet between \p first and \p last
-    //!
-    //! \complexity
-    //! Worst case \f$O(mn)\f$ where \f$m\f$ is the length of the longest
-    //! word, and \f$n\f$ is the size of the alphabet.
-    //!
-    //! \deprecated_warning{function} Use
-    //! \ref throw_if_empty_word_not_allowed and
-    //! `alphabet_v4().throw_if_letter_not_in_alphabet(first, last)` instead.
-    template <typename Iterator1, typename Iterator2>
-    [[deprecated]] void throw_if_letter_not_in_alphabet(Iterator1 first,
-                                                        Iterator2 last) const;
+    template <typename Iterator>
+    void throw_if_empty_word_not_allowed(Iterator first, Iterator last) const;
 
     //! \brief Check if every word in every rule consists only of letters
     //! belonging to the alphabet.
@@ -828,14 +771,72 @@ namespace libsemigroups {
     //! Worst case \f$O(mnp)\f$ where \f$m\f$ is the length of length of the
     //! word, \f$n\f$ is the size of the alphabet and \f$p\f$ is the number of
     //! rules.
-    // TODO deprecate?
-    void throw_if_bad_alphabet_or_rules() const {
+    [[deprecated("Use \"validate\" instead")]] void
+    throw_if_bad_alphabet_or_rules() const {
       _alphabet.throw_if_duplicate_letters();
       throw_if_bad_rules();
     }
+
+    //! \brief Check if every letter in a range belongs to the alphabet.
+    //!
+    //! Check if every letter in a range belongs to the alphabet.
+    //!
+    //! \tparam Iterator1 the type of the first argument (an iterator).
+    //! \tparam Iterator2 the type of the second argument (an iterator).
+    //! \param first iterator pointing at the first letter to check.
+    //! \param last iterator pointing one beyond the last letter to check.
+    //!
+    //! \throws LibsemigroupsException if there is a letter not in the
+    //! alphabet between \p first and \p last
+    //!
+    //! \complexity
+    //! Worst case \f$O(mn)\f$ where \f$m\f$ is the length of the longest
+    //! word, and \f$n\f$ is the size of the alphabet.
+    //!
+    //! \deprecated_warning{function} Use
+    //! \ref throw_if_empty_word_not_allowed and
+    //! `alphabet_v4().throw_if_letter_not_in_alphabet(first, last)` instead.
+    template <typename Iterator1, typename Iterator2>
+    [[deprecated]] void throw_if_letter_not_in_alphabet(Iterator1 first,
+                                                        Iterator2 last) const;
+
+    //! \brief Check if the alphabet is valid.
+    //!
+    //! Check if the alphabet is valid.
+    //!
+    //! \throws LibsemigroupsException if there are duplicate letters in the
+    //! alphabet.
+    //!
+    //! \complexity
+    //! Linear in the length of the alphabet.
+    //!
+    //! \deprecated_warning{function} Use
+    //! `alphabet_v4().throw_if_duplicate_letters()` instead.
+    [[deprecated]] void throw_if_alphabet_has_duplicates() const {
+      _alphabet.throw_if_duplicate_letters();
+    }
+    //! \brief Check if a letter belongs to the alphabet or not.
+    //!
+    //! Check if a letter belongs to the alphabet or not.
+    //!
+    //! \param c the letter to check.
+    //!
+    //! \throws LibsemigroupsException if \p c does not belong to the alphabet.
+    //!
+    //! \complexity
+    //! Constant on average, worst case linear in the size of the alphabet.
+    //!
+    //! \deprecated_warning{function} Use
+    //! `alphabet_v4().throw_if_letter_not_in_alphabet(c)` instead.
+    [[deprecated]] void
+    throw_if_letter_not_in_alphabet(native_letter_type c) const {
+      _alphabet.throw_if_letter_not_in_alphabet(c);
+    }
   };  // class Presentation
 
-  // TODO impl validate
+  // TODO doc
+  template <typename Word>
+  void validate(Presentation<Word> const& p);
 
 }  // namespace libsemigroups
 

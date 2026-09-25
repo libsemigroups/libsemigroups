@@ -1556,7 +1556,7 @@ namespace libsemigroups {
   // TODO(1): (reiniscirpons) Change this in the same way as we do for Sims1,
   // Once we add the citw stuff
   SimsRefinerIdeals& SimsRefinerIdeals::init(Presentation<word_type> const& p) {
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     if (p.alphabet().empty()) {
       LIBSEMIGROUPS_EXCEPTION(
           "the argument (a presentation) must not have 0 generators");

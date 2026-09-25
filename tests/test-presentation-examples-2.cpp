@@ -338,7 +338,7 @@ namespace libsemigroups {
       REQUIRE(p == grammic_monoid_LXZ26(n));
       REQUIRE(p.alphabet().size() == n);
       REQUIRE(p.contains_empty_word());
-      REQUIRE_NOTHROW(p.throw_if_bad_alphabet_or_rules());
+      REQUIRE_NOTHROW(validate(p));
     }
   }
 

@@ -156,7 +156,7 @@ namespace libsemigroups {
     //!
     //! \param p the presentation.
     //!
-    //! \throws if \ref Presentation::throw_if_bad_alphabet_or_rules throws for
+    //! \throws if \ref validate(Presentation<Word> const&) throws for
     //! \p p or if \p has empty alphabet.
     // Not noexcept because allocated memory
     explicit Stephen(PresentationType const& p) : Stephen() {
@@ -170,7 +170,7 @@ namespace libsemigroups {
     //!
     //! \param p the presentation.
     //!
-    //! \throws if \ref Presentation::throw_if_bad_alphabet_or_rules throws for
+    //! \throws if \ref validate(Presentation<Word> const&) throws for
     //! \p p or if \p has empty alphabet.
     explicit Stephen(PresentationType&& p) : Stephen() {
       init(std::move(p));
@@ -191,7 +191,7 @@ namespace libsemigroups {
     //!
     //! \param p the std::shared_ptr.
     //!
-    //! \throws if \ref Presentation::throw_if_bad_alphabet_or_rules throws for
+    //! \throws if \ref validate(Presentation<Word> const&) throws for
     //! \p p or if \p has empty alphabet.
     //!
     //! \deprecated_warning{function}
@@ -224,7 +224,7 @@ namespace libsemigroups {
     //!
     //! \returns A reference to \c this.
     //!
-    //! \throws if \ref Presentation::throw_if_bad_alphabet_or_rules throws for
+    //! \throws if \ref validate(Presentation<Word> const&) throws for
     //! \p p or if \p has empty alphabet.
     Stephen& init(PresentationType const& p);
 
@@ -238,7 +238,7 @@ namespace libsemigroups {
     //!
     //! \returns A reference to \c this.
     //!
-    //! \throws if \ref Presentation::throw_if_bad_alphabet_or_rules throws for
+    //! \throws if \ref validate(Presentation<Word> const&) throws for
     //! \p p or if \p has empty alphabet.
     Stephen& init(PresentationType&& p);
 
@@ -254,8 +254,8 @@ namespace libsemigroups {
     //!
     //! \deprecated_warning{function}
     //!
-    //! \throws if \ref Presentation::throw_if_bad_alphabet_or_rules throws for
-    //! \p p or if \p has empty alphabet.
+    //! \throws if \ref validate(Presentation<Word> const&) throws for
+    //! \p p or if \p p has empty alphabet.
     [[deprecated]] Stephen& init(std::shared_ptr<PresentationType> const& p) {
       init(*p);
       return *this;

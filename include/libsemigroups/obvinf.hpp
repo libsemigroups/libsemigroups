@@ -507,7 +507,7 @@ namespace libsemigroups {
   //! semigroup or monoid defined by \p p is infinite.
   template <typename Word>
   bool is_obviously_infinite(Presentation<Word> const& p) {
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     if (p.alphabet().empty()) {
       return false;
     }

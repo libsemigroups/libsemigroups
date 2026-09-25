@@ -104,7 +104,7 @@ namespace libsemigroups {
   //! empty alphabet.
   //!
   //! \throws LibsemigroupsException if
-  //! \ref Presentation::throw_if_bad_alphabet_or_rules throws.
+  //! \ref validate(Presentation<Word> const&) throws.
   //!
   //! \sa
   //! \ref rpo_cmp
@@ -117,7 +117,7 @@ namespace libsemigroups {
   template <typename Word>
   Word du_narendran_rusinowitch(Presentation<Word> const& p) {
     using native_letter_type = typename Word::value_type;
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
 
     // Stores the partial-alphabet for which the rules are compatible from
     // biggest to smallest.

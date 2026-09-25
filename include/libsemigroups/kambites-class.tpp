@@ -144,7 +144,7 @@ namespace libsemigroups {
   Kambites<Word>& Kambites<Word>::init(congruence_kind                  knd,
                                        Presentation<native_word_type>&& p) {
     throw_if_1_sided(knd);
-    p.throw_if_bad_alphabet_or_rules();
+    validate(p);
     init();
     _presentation = std::move(p);
     ukkonen::add_words_no_checks(
