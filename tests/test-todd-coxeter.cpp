@@ -201,7 +201,7 @@ namespace libsemigroups {
       {
         tc.standardize(Order::lenlex);
         size_t const m = tc.number_of_classes();
-        size_t const n = tc.presentation().alphabet().size();
+        size_t const n = tc.presentation().alphabet_v4().size();
 
         v4::WordRange words;
         words.order(LenLexCmp(Alphabet<word_type>(n)))
@@ -231,7 +231,7 @@ namespace libsemigroups {
         tc.standardize(Order::lex);
 
         size_t const m = tc.number_of_classes();
-        size_t const n = tc.presentation().alphabet().size();
+        size_t const n = tc.presentation().alphabet_v4().size();
 
         v4::WordRange words;
         words.order(LexCmp(Alphabet<word_type>(n)))
@@ -286,8 +286,8 @@ namespace libsemigroups {
                })));
 
       // the following fails if the alphabet isn't sorted
-      if (std::is_sorted(tc.presentation().alphabet().begin(),
-                         tc.presentation().alphabet().end())) {
+      if (std::is_sorted(tc.presentation().alphabet_v4().letters().begin(),
+                         tc.presentation().alphabet_v4().letters().end())) {
         // TODO(1) allow specifying the alphabet order to LenLexCmp
         // and the other orders
         REQUIRE(is_sorted(normal_forms(tc), LenLexCmp{}));
@@ -1563,7 +1563,8 @@ namespace libsemigroups {
 
     ToddCoxeter copy(tc);
     REQUIRE(copy.presentation().rules == p.rules);
-    REQUIRE(copy.presentation().alphabet() == p.alphabet());
+    REQUIRE(copy.presentation().alphabet_v4().letters()
+            == p.alphabet_v4().letters());
     REQUIRE(copy.finished());
     REQUIRE(copy.number_of_classes() == 1);
 
@@ -1726,7 +1727,7 @@ namespace libsemigroups {
     SECTION("preprocess + Felsch") {
       presentation::greedy_reduce_length(p);
       REQUIRE(presentation::length(p) == 79);
-      REQUIRE(p.alphabet().size() == 10);
+      REQUIRE(p.alphabet_v4().size() == 10);
       tc.init(twosided, p);
       tc.strategy(options::strategy::felsch);
     }
@@ -1870,7 +1871,7 @@ namespace libsemigroups {
     // presentation::sort_rules(p);
     // presentation::sort_each_rule(p);
     // REQUIRE(!p.contains_empty_word());
-    REQUIRE(p.alphabet() == "013"_w);
+    REQUIRE(p.alphabet_v4().letters() == "013"_w);
     REQUIRE(!is_obviously_infinite(p));
     validate(p);
 
@@ -2527,7 +2528,7 @@ namespace libsemigroups {
     presentation::remove_trivial_rules(p);
 
     presentation::normalize_alphabet(p);
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
 
     presentation::sort_each_rule(p);
     presentation::sort_rules(p);
@@ -2582,7 +2583,7 @@ namespace libsemigroups {
     REQUIRE(presentation::length(p) == 87);
     presentation::greedy_reduce_length(p);
     REQUIRE(presentation::length(p) == 31);
-    REQUIRE(p.alphabet() == "abcd");
+    REQUIRE(p.alphabet_v4().letters() == "abcd");
     REQUIRE(p.rules
             == std::vector<std::string>({"dd",
                                          "a",
@@ -2680,7 +2681,7 @@ namespace libsemigroups {
     SECTION("preprocessing + Felsch") {
       presentation::greedy_reduce_length(p);
       REQUIRE(presentation::length(p) == 29);
-      REQUIRE(p.alphabet() == "abcd");
+      REQUIRE(p.alphabet_v4().letters() == "abcd");
       p.rules = std::vector<std::string>({"aaa",
                                           "a",
                                           "dbb",
@@ -2720,7 +2721,7 @@ namespace libsemigroups {
     REQUIRE(presentation::length(p) == 73);
     presentation::greedy_reduce_length(p);
     REQUIRE(presentation::length(p) == 34);
-    REQUIRE(p.alphabet() == "abcd");
+    REQUIRE(p.alphabet_v4().letters() == "abcd");
     REQUIRE(p.rules
             == std::vector<std::string>({"aaa",
                                          "a",
@@ -2775,7 +2776,7 @@ namespace libsemigroups {
     SECTION("preprocessing + Felsch") {
       presentation::greedy_reduce_length(p);
       REQUIRE(presentation::length(p) == 33);
-      REQUIRE(p.alphabet() == "abcd");
+      REQUIRE(p.alphabet_v4().letters() == "abcd");
       REQUIRE(p.rules
               == std::vector<std::string>({"aaa",
                                            "a",
@@ -2814,7 +2815,7 @@ namespace libsemigroups {
     REQUIRE(presentation::length(p) == 48);
     presentation::greedy_reduce_length(p);
     REQUIRE(presentation::length(p) == 28);
-    REQUIRE(p.alphabet() == "abcde");
+    REQUIRE(p.alphabet_v4().letters() == "abcde");
     REQUIRE(p.rules
             == std::vector<std::string>({"aaa",
                                          "a",
@@ -2906,7 +2907,7 @@ namespace libsemigroups {
     REQUIRE(presentation::length(p) == 46);
     // presentation::greedy_reduce_length(p);
     // REQUIRE(presentation::length(p) == 24);
-    // REQUIRE(p.alphabet() == "abcd");
+    // REQUIRE(p.alphabet_v4().letters() == "abcd");
     // REQUIRE(
     //     p.rules
     //     == std::vector<std::string>(
@@ -3116,7 +3117,7 @@ namespace libsemigroups {
     tc.strategy(options::strategy::hlt)
         .lookahead_extent(options::lookahead_extent::partial);
 
-    REQUIRE(tc.presentation().alphabet() == "0123456789"_w);
+    REQUIRE(tc.presentation().alphabet_v4().letters() == "0123456789"_w);
     REQUIRE(!is_obviously_infinite(tc));
 
     section_felsch(tc);
@@ -3176,7 +3177,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "accAABab"s, ""s);
 
     ToddCoxeter H(onesided, p);
-    REQUIRE(H.presentation().alphabet()
+    REQUIRE(H.presentation().alphabet_v4().letters()
             == std::string({97, 98, 99, 65, 66, 67}));
 
     todd_coxeter::add_generating_pair(H, "bc", ""s);
@@ -3309,16 +3310,16 @@ namespace libsemigroups {
     ToddCoxeter H(onesided, p);
 
     SECTION("HLT + preprocessing + save") {
-      REQUIRE(p.alphabet() == "abAB");
+      REQUIRE(p.alphabet_v4().letters() == "abAB");
       presentation::greedy_reduce_length(p);
-      REQUIRE(p.alphabet() == "abABcde");
+      REQUIRE(p.alphabet_v4().letters() == "abABcde");
       REQUIRE(presentation::length(p) == 49);
-      REQUIRE(H.internal_presentation().alphabet() == 0123_w);
-      REQUIRE(H.presentation().alphabet() == "abAB");
+      REQUIRE(H.internal_presentation().alphabet_v4().letters() == 0123_w);
+      REQUIRE(H.presentation().alphabet_v4().letters() == "abAB");
 
       H.init(onesided, p);
-      REQUIRE(H.internal_presentation().alphabet() == 0123456_w);
-      REQUIRE(H.presentation().alphabet() == "abABcde");
+      REQUIRE(H.internal_presentation().alphabet_v4().letters() == 0123456_w);
+      REQUIRE(H.presentation().alphabet_v4().letters() == "abABcde");
       H.strategy(options::strategy::hlt)
           .lookahead_extent(options::lookahead_extent::partial)
           .save(true);
@@ -3328,8 +3329,8 @@ namespace libsemigroups {
       H.strategy(options::strategy::hlt)
           .lookahead_extent(options::lookahead_extent::partial)
           .save(false);
-      REQUIRE(H.internal_presentation().alphabet() == 0123_w);
-      REQUIRE(H.presentation().alphabet() == "abAB");
+      REQUIRE(H.internal_presentation().alphabet_v4().letters() == 0123_w);
+      REQUIRE(H.presentation().alphabet_v4().letters() == "abAB");
     }
     // section_CR_style(H); // too slow
     section_R_over_C_style(H);
@@ -4655,9 +4656,9 @@ namespace libsemigroups {
 
     REQUIRE(S.size() == 11);
     auto p = to<Presentation<std::string>>(S);
-    REQUIRE(p.alphabet() == "abcd");
+    REQUIRE(p.alphabet_v4().letters() == "abcd");
     presentation::change_alphabet(p, "xyXY"s);
-    REQUIRE(p.alphabet() == "xyXY");
+    REQUIRE(p.alphabet_v4().letters() == "xyXY");
     auto it = knuth_bendix::redundant_rule(p, std::chrono::milliseconds(100));
     while (it != p.rules.end()) {
       // std::cout << std::endl
@@ -4740,7 +4741,8 @@ namespace libsemigroups {
     presentation::add_rule(p, "TACABacatACAbaca"_p, ""s);
     presentation::add_rule(p, "TB(AC)^2acabtBACA(ca)^2b"_p, ""s);
     presentation::add_rule(p, "tA^3ta^3BtAtabACA^2(A^3C)^2a^3ca^5ca"_p, ""s);
-    presentation::balance_no_checks(p, p.alphabet(), std::string("ABCTabct"));
+    presentation::balance_no_checks(
+        p, p.alphabet_v4().letters(), std::string("ABCTabct"));
 
     REQUIRE(presentation::length(p) == 183);
     presentation::reverse(p);
@@ -4769,7 +4771,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "(ACac)^4"_p, ""s);
     presentation::add_rule(p, "BabAA"s, ""s);
     presentation::add_rule(p, "(abc)^7"_p, ""s);
-    presentation::balance_no_checks(p, p.alphabet(), "ABCabc"s);
+    presentation::balance_no_checks(p, p.alphabet_v4().letters(), "ABCabc"s);
 
     ToddCoxeter tc(twosided, p);
     tc.strategy(options::strategy::felsch).use_relations_in_extra(true);

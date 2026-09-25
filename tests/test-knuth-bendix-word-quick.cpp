@@ -683,7 +683,7 @@ namespace libsemigroups {
         p, (rx::seq<size_t>() | rx::take(n) | rx::to_vector()));
     KnuthBendix<word_type, TestType> kb(congruence_kind::twosided, p);
     kb.run();
-    REQUIRE(kb.presentation().alphabet() == word_type({0, 1}));
+    REQUIRE(kb.presentation().alphabet_v4().letters() == word_type({0, 1}));
     REQUIRE((knuth_bendix::normal_forms(kb) | rx::filter([&kb](auto const& w) {
                auto ww = w;
                ww.insert(ww.begin(), w.begin(), w.end());
@@ -890,7 +890,7 @@ namespace libsemigroups {
 
     auto copy(kb);
     REQUIRE(copy.number_of_classes() == 746);
-    REQUIRE(copy.presentation().alphabet().size() == 2);
+    REQUIRE(copy.presentation().alphabet_v4().size() == 2);
     // the copy uses the "active rules" of kb, of which there are 105 since
     // knuth-bendix has already been run.
     REQUIRE(copy.rewriting_system().number_of_rules() == 105);

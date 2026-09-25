@@ -218,9 +218,10 @@ namespace libsemigroups {
       return false;
     }
     auto const&         p = tc.internal_presentation();
-    IsObviouslyInfinite ioi(p.alphabet().size());
-    ioi.add_rules_no_checks(p.alphabet(), p.rules.cbegin(), p.rules.cend());
-    ioi.add_rules_no_checks(p.alphabet(),
+    IsObviouslyInfinite ioi(p.alphabet_v4().size());
+    ioi.add_rules_no_checks(
+        p.alphabet_v4().letters(), p.rules.cbegin(), p.rules.cend());
+    ioi.add_rules_no_checks(p.alphabet_v4().letters(),
                             tc.internal_generating_pairs().cbegin(),
                             tc.internal_generating_pairs().cend());
     return ioi.result();
@@ -228,12 +229,13 @@ namespace libsemigroups {
 
   template <>
   bool is_obviously_infinite(Presentation<std::string> const& p) {
-    if (p.alphabet().empty()) {
+    if (p.alphabet_v4().empty()) {
       return false;
     }
-    IsObviouslyInfinite ioi(p.alphabet().size());
+    IsObviouslyInfinite ioi(p.alphabet_v4().size());
     // This function required because of the p.alphabet below!
-    ioi.add_rules_no_checks(p.alphabet(), p.rules.cbegin(), p.rules.cend());
+    ioi.add_rules_no_checks(
+        p.alphabet_v4().letters(), p.rules.cbegin(), p.rules.cend());
     return ioi.result();
   }
 

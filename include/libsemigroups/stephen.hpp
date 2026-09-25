@@ -655,16 +655,18 @@ namespace libsemigroups {
       auto result            = detail::stephen::words_accepted(s);
       if constexpr (std::is_same_v<native_word_type, word_type>) {
         // NOTE: piping "result" into rx::transform below isn't necessary if
-        // s.presentation().alphabet() and s.internal_presentation().alphabet()
-        // are identical, but we can't do anything else here because then the
-        // return type is different (type of "result") versus (type of "result |
+        // s.presentation().alphabet_v4().letters() and
+        // s.internal_presentation().alphabet_v4().letters() are identical, but
+        // we can't do anything else here because then the return type is
+        // different (type of "result") versus (type of "result |
         // rx::transform").
         //
         // TODO(1) improve the below to "do nothing" if
-        // presentation().alphabet() and internal_presentation().alphabet() are
-        // identical. This will require implementing a custom combinator,
-        // similar to but not the same as ToWord. This would also remove the
-        // requirement to copy everything that result spits out
+        // presentation().alphabet_v4().letters() and
+        // internal_presentation().alphabet_v4().letters() are identical. This
+        // will require implementing a custom combinator, similar to but not the
+        // same as ToWord. This would also remove the requirement to copy
+        // everything that result spits out
 
         // NOTE: we cannot use ToWord here because its output is always
         // normalised, e.g.
@@ -684,7 +686,7 @@ namespace libsemigroups {
                });
       } else {
         static_assert(std::is_same_v<native_word_type, std::string>);
-        return result | ToString(s.presentation().alphabet());
+        return result | ToString(s.presentation().alphabet_v4().letters());
       }
     }
 
@@ -729,7 +731,7 @@ namespace libsemigroups {
                });
       } else {
         static_assert(std::is_same_v<native_word_type, std::string>);
-        return result | ToString(s.presentation().alphabet());
+        return result | ToString(s.presentation().alphabet_v4().letters());
       }
     }
 

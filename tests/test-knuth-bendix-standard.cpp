@@ -77,7 +77,7 @@ namespace libsemigroups {
     Presentation<word_type> p;
     p.alphabet(2);
     presentation::add_idempotent_rules_no_checks(p, 01_w);
-    using words:: operator+;
+    using words::operator+;
     v4::WordRange words;
     words.order(LenLexCmp(Alphabet<word_type>(2)))
         .first({})
@@ -253,5 +253,4 @@ namespace libsemigroups {
     }
     REQUIRE(kb.number_of_classes() == 3'125);
   }
-
 }  // namespace libsemigroups

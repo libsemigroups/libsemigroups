@@ -718,7 +718,7 @@ namespace libsemigroups {
       "[stephen][quick]") {
     Presentation<word_type> p;
     p.alphabet(201_w);
-    REQUIRE(p.alphabet() == 201_w);
+    REQUIRE(p.alphabet_v4().letters() == 201_w);
 
     presentation::add_rule(p, 0012_w, 0210_w);
 
@@ -751,7 +751,7 @@ namespace libsemigroups {
       "[stephen][quick]") {
     Presentation<word_type> p;
     p.alphabet(271_w);
-    REQUIRE(p.alphabet() == 271_w);
+    REQUIRE(p.alphabet_v4().letters() == 271_w);
 
     presentation::add_rule(p, 7712_w, 7217_w);
 
@@ -867,7 +867,7 @@ namespace libsemigroups {
     REQUIRE(S.initial_state() == 0);
     REQUIRE(!S.is_word_set());
     REQUIRE(S.presentation() == p);
-    REQUIRE(S.internal_presentation().alphabet() == 01_w);
+    REQUIRE(S.internal_presentation().alphabet_v4().letters() == 01_w);
 
     auto w = 010_w;
     REQUIRE(&S.set_word(w.begin(), w.end()) == &S);
@@ -904,7 +904,7 @@ namespace libsemigroups {
     REQUIRE(impl.internal_presentation() == p);
     REQUIRE(!impl.is_word_set());
     REQUIRE(&impl.init() == &impl);
-    REQUIRE(impl.internal_presentation().alphabet().empty());
+    REQUIRE(impl.internal_presentation().alphabet_v4().empty());
 
     REQUIRE(&impl.init(p) == &impl);
     auto impl_word = 010_w;
@@ -1303,7 +1303,7 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(stephen::left_factors(S), LibsemigroupsException);
 
     REQUIRE(&S.init() == &S);
-    REQUIRE(S.presentation().alphabet().empty());
+    REQUIRE(S.presentation().alphabet_v4().empty());
     REQUIRE(!S.is_word_set());
   }
 
@@ -1510,7 +1510,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Stephen", "040", "empty word", "[stephen][quick]") {
     auto p = presentation::examples::symmetric_inverse_monoid(4);
     REQUIRE(p.contains_empty_word());
-    REQUIRE(p.alphabet().size() == 4);
+    REQUIRE(p.alphabet_v4().size() == 4);
 
     auto s = Stephen(p);
     stephen::set_word(s, ""_w).run();
@@ -1563,7 +1563,7 @@ namespace libsemigroups {
     {
       auto p = symmetric_inverse_monoid(4);
       REQUIRE(p.contains_empty_word());
-      REQUIRE(p.alphabet().size() == 4);
+      REQUIRE(p.alphabet_v4().size() == 4);
       validate(p);
       tc.init(congruence_kind::twosided, p);
     }
@@ -1984,7 +1984,7 @@ namespace libsemigroups {
 
     InversePresentation<word_type> p;
     p.alphabet(to_word("abcABC"));
-    REQUIRE(p.alphabet() == "012345"_w);
+    REQUIRE(p.alphabet_v4().letters() == "012345"_w);
     p.inverses_no_checks(to_word("ABCabc"));
 
     auto S  = Stephen(p);
@@ -1992,7 +1992,7 @@ namespace libsemigroups {
     auto T  = Stephen(p);
     auto Ti = Stephen(p);
 
-    REQUIRE(S.presentation().alphabet() == "012345"_w);
+    REQUIRE(S.presentation().alphabet_v4().letters() == "012345"_w);
 
     stephen::set_word(S, to_word("aBbcaABAabCc")).run();
     stephen::set_word(T, to_word("aBbcaABAabCc")).run();
@@ -2084,8 +2084,9 @@ namespace libsemigroups {
     using std::literals::operator""s;
 
     InversePresentation<std::string> p;
-    p.alphabet("AabBCc");  // TODO(later) can't chain with .inverses because
-                           // p.alphabet() returns Presentation const&)
+    p.alphabet(
+        "AabBCc");  // TODO(later) can't chain with .inverses because
+                    // p.alphabet_v4().letters() returns Presentation const&)
     p.inverses("aABbcC");
     p.contains_empty_word(true);
     p.rules = {"acb", "", "aCb", ""};

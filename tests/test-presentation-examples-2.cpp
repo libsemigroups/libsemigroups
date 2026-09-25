@@ -149,7 +149,7 @@ namespace libsemigroups {
                                          "bcb",
                                          "ccb",
                                          "cbc"}));
-    REQUIRE(kb.presentation().alphabet() == "abc");
+    REQUIRE(kb.presentation().alphabet_v4().letters() == "abc");
     REQUIRE(is_obviously_infinite(kb));
     kb.run();
     // using rule_type = KnuthBendix<>::rule_type;
@@ -298,7 +298,7 @@ namespace libsemigroups {
                           "[quick]") {
     KnuthBendix kb(congruence_kind::twosided, braid_group(5));
     REQUIRE(kb.presentation().contains_empty_word());
-    REQUIRE(kb.presentation().alphabet().size() == 8);
+    REQUIRE(kb.presentation().alphabet_v4().size() == 8);
     REQUIRE(kb.presentation().rules.size() == 40);
 
 #ifdef LIBSEMIGROUPS_EIGEN_ENABLED

@@ -86,7 +86,8 @@ namespace libsemigroups {
       }
 
       word_type to_word(Kambites<Word> const& k) const {
-        v4::ToWord<std::string> to_word(k.presentation().alphabet());
+        v4::ToWord<std::string> to_word(
+            k.presentation().alphabet_v4().letters());
         return to_word(_value);
       }
 

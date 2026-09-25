@@ -64,7 +64,7 @@ namespace libsemigroups {
 
       validate(p);
       Presentation<Word> q;
-      q.alphabet(p.alphabet());
+      q.alphabet(p.alphabet_v4().letters());
       q.contains_empty_word(p.contains_empty_word());
       ToddCoxeter<Word> tc;
 
@@ -128,8 +128,8 @@ namespace libsemigroups {
         tc.standardize(Order::lenlex);
       }
       if constexpr (std::is_same_v<Word, word_type>) {
-        // TODO is this correct if the presentation().alphabet() !=
-        // internal_presentation().alphabet()?
+        // TODO is this correct if the presentation().alphabet_v4().letters() !=
+        // internal_presentation().alphabet_v4().letters()?
         auto result = forest::PathsFromRoots(
             tc.current_word_graph().current_spanning_tree());
         if (!tc.presentation().contains_empty_word()) {
@@ -142,7 +142,7 @@ namespace libsemigroups {
         static_assert(std::is_same_v<Word, std::string>);
         auto result = forest::PathsFromRoots(
                           tc.current_word_graph().current_spanning_tree())
-                      | ToString(tc.presentation().alphabet());
+                      | ToString(tc.presentation().alphabet_v4().letters());
         if (!tc.presentation().contains_empty_word()) {
           result = result | rx::skip_n(1);
         }

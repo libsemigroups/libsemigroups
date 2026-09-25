@@ -66,7 +66,7 @@ namespace libsemigroups {
     using WordOut                      = typename Result::native_word_type;
     Presentation<WordIn> const& p_orig = kb.presentation();
     Presentation<WordIn>        p;
-    p.alphabet(p_orig.alphabet())
+    p.alphabet(p_orig.alphabet_v4().letters())
         .contains_empty_word(p_orig.contains_empty_word());
 
     for (auto const& rule : kb.active_rules()) {

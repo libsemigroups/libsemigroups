@@ -52,7 +52,7 @@ namespace libsemigroups::alphabet {
     // then the largest possible alphabet [0, max] has size one larger than
     // max. To prevent alphabet.size() overflowing, we don't allow this.
     if constexpr (sizeof(native_letter_type) >= sizeof(size_type)) {
-      if (alphabet.letters().size() == max_letter) {
+      if (alphabet.size() == max_letter) {
         // This is untestable at present, can't construct an alphabet with
         // such a large number of letters.
         LIBSEMIGROUPS_EXCEPTION(
@@ -61,7 +61,7 @@ namespace libsemigroups::alphabet {
             max_letter);
       }
     } else {
-      if (alphabet.letters().size() == max_letter + 1) {
+      if (alphabet.size() == max_letter + 1) {
         LIBSEMIGROUPS_EXCEPTION(
             "the alphabet of the 1st argument already has the maximum size "
             "of {}, there are no unused letters",

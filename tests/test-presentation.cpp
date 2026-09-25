@@ -66,9 +66,9 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     Presentation<word_type> p;
     p.alphabet(012_w);
-    REQUIRE(p.alphabet() == 012_w);
+    REQUIRE(p.alphabet_v4().letters() == 012_w);
     REQUIRE_THROWS_AS(p.alphabet(00_w), LibsemigroupsException);
-    REQUIRE(p.alphabet() == 012_w);
+    REQUIRE(p.alphabet_v4().letters() == 012_w);
     presentation::add_rule_no_checks(p, 000_w, 0_w);
     REQUIRE(std::distance(p.rules.cbegin(), p.rules.cend()) == 2);
     REQUIRE(std::vector(p.rules.cbegin(), p.rules.cend())
@@ -86,9 +86,9 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     Presentation<std::string> p;
     p.alphabet("abc"s);
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE_THROWS_AS(p.alphabet("aa"s), LibsemigroupsException);
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
     presentation::add_rule_no_checks(p, "aaa"s, "a"s);
     REQUIRE(std::distance(p.rules.cbegin(), p.rules.cend()) == 2);
     REQUIRE(std::vector(p.rules.cbegin(), p.rules.cend())
@@ -116,22 +116,22 @@ namespace libsemigroups {
     validate(p);
     Presentation<W> pp(p);
     validate(pp);
-    REQUIRE(pp.alphabet() == p.alphabet());
+    REQUIRE(pp.alphabet_v4().letters() == p.alphabet_v4().letters());
     REQUIRE(pp.rules == p.rules);
 
     Presentation<W> q(std::move(p));
     validate(q);
-    REQUIRE(q.alphabet() == pp.alphabet());
+    REQUIRE(q.alphabet_v4().letters() == pp.alphabet_v4().letters());
     REQUIRE(q.rules == pp.rules);
 
     p = q;
     validate(p);
-    REQUIRE(q.alphabet() == p.alphabet());
+    REQUIRE(q.alphabet_v4().letters() == p.alphabet_v4().letters());
     REQUIRE(q.rules == p.rules);
 
     p = std::move(q);
     validate(p);
-    REQUIRE(pp.alphabet() == p.alphabet());
+    REQUIRE(pp.alphabet_v4().letters() == p.alphabet_v4().letters());
     REQUIRE(pp.rules == p.rules);
   }
 
@@ -145,15 +145,15 @@ namespace libsemigroups {
     using W = TestType;
     Presentation<W> p;
     p.alphabet(W({0, 1, 2}));
-    REQUIRE(p.alphabet() == W({0, 1, 2}));
+    REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2}));
     REQUIRE(p.letter_no_checks(0) == 0);
     REQUIRE(p.letter_no_checks(1) == 1);
     REQUIRE(p.letter_no_checks(2) == 2);
     p.alphabet(4);
     if constexpr (std::is_same_v<W, std::string>) {
-      REQUIRE(p.alphabet() == "abcd");
+      REQUIRE(p.alphabet_v4().letters() == "abcd");
     } else {
-      REQUIRE(p.alphabet() == W({0, 1, 2, 3}));
+      REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2, 3}));
     }
     validate(p);
     REQUIRE_THROWS_AS(p.alphabet(W({0, 1, 1})), LibsemigroupsException);
@@ -163,7 +163,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(
         p, W({4, 1}), W({0, 1, 1, 1, 1, 1, 1, 1, 1, 1}));
     p.alphabet_from_rules();
-    REQUIRE(p.alphabet() == W({0, 1, 2, 4, 5}));
+    REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2, 4, 5}));
     REQUIRE(p.index(0) == 0);
     REQUIRE(p.index(1) == 1);
     REQUIRE(p.index(2) == 2);
@@ -176,7 +176,7 @@ namespace libsemigroups {
     REQUIRE(p.contains_empty_word());
 
     p.alphabet(W({0, 1, 2, 3}));
-    REQUIRE(p.alphabet() == W({0, 1, 2, 3}));
+    REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2, 3}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -185,12 +185,12 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     Presentation<std::string> p;
     p.alphabet("abc"s);
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE(p.letter_no_checks(0) == 'a');
     REQUIRE(p.letter_no_checks(1) == 'b');
     REQUIRE(p.letter_no_checks(2) == 'c');
     p.alphabet(4);
-    REQUIRE(p.alphabet().size() == 4);
+    REQUIRE(p.alphabet_v4().size() == 4);
     validate(p);
     REQUIRE_THROWS_AS(p.alphabet("abb"s), LibsemigroupsException);
 
@@ -198,7 +198,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, "eb"s, "af"s);
     presentation::add_rule_no_checks(p, "eb"s, "abbbbbb"s);
     p.alphabet_from_rules();
-    REQUIRE(p.alphabet() == "abcef");
+    REQUIRE(p.alphabet_v4().letters() == "abcef");
     REQUIRE(p.index('a') == 0);
     REQUIRE(p.index('b') == 1);
     REQUIRE(p.index('c') == 2);
@@ -731,7 +731,7 @@ namespace libsemigroups {
     REQUIRE(p.rules
             == std::vector<std::string>(
                 {"bb", "a", "bcb", "a", "abcb", "a", "bbcb", "a"}));
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
     presentation::normalize_alphabet(p);
     REQUIRE(p.letter_no_checks(0) == human_readable_letter(0));
     REQUIRE(p.letter_no_checks(1) == human_readable_letter(1));
@@ -1515,12 +1515,12 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, W({1, 2, 1}), W({0}));
 
     presentation::remove_redundant_generators(p);
-    REQUIRE(p.alphabet() == W({1, 2}));
+    REQUIRE(p.alphabet_v4().letters() == W({1, 2}));
     REQUIRE(p.rules
             == std::vector<W>(
                 {{1, 2, 1, 1, 2, 1}, {1, 2, 1}, {1, 1, 2, 1}, {1, 1}}));
     presentation::remove_redundant_generators(p);
-    REQUIRE(p.alphabet() == W({1, 2}));
+    REQUIRE(p.alphabet_v4().letters() == W({1, 2}));
     REQUIRE(p.rules
             == std::vector<W>(
                 {{1, 2, 1, 1, 2, 1}, {1, 2, 1}, {1, 1, 2, 1}, {1, 1}}));
@@ -1532,7 +1532,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, W({1}), W({0}));
     presentation::add_rule_no_checks(p, W({1, 2, 1}), W({0}));
     presentation::remove_redundant_generators(p);
-    REQUIRE(p.alphabet() == W({0, 2}));
+    REQUIRE(p.alphabet_v4().letters() == W({0, 2}));
     REQUIRE(
         p.rules
         == std::vector<W>(
@@ -1577,7 +1577,7 @@ namespace libsemigroups {
 
     presentation::remove_redundant_generators(p);
 
-    REQUIRE(p.alphabet() == "abcfgi");
+    REQUIRE(p.alphabet_v4().letters() == "abcfgi");
     REQUIRE(p.rules
             == std::vector<std::string>(
                 {"bcbc", "cc", "bbb", "ffg", "iii", "gg", "ffg", "iii"}));
@@ -1660,7 +1660,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, std::string({'a', 'a', 'a'}), ""s);
     validate(p);
     p.init();
-    REQUIRE(p.alphabet().empty());
+    REQUIRE(p.alphabet_v4().empty());
     REQUIRE(p.rules.empty());
   }
 
@@ -1674,26 +1674,26 @@ namespace libsemigroups {
     presentation::replace_word_with_new_generator(p, "ba"s);
     presentation::change_alphabet(p, "abc"s);
     REQUIRE(p.rules == std::vector<std::string>({"c", "acaaca", "c", "ba"}));
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE_NOTHROW(validate(p));
     // Alphabet wrong size
     REQUIRE_THROWS_AS(presentation::change_alphabet(p, "ab"s),
                       LibsemigroupsException);
     REQUIRE_THROWS_AS(presentation::change_alphabet(p, "aab"s),
                       LibsemigroupsException);
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE(p.rules == std::vector<std::string>({"c", "acaaca", "c", "ba"}));
     presentation::change_alphabet(p, "bac"s);
     REQUIRE(p.rules == std::vector<std::string>({"c", "bcbbcb", "c", "ab"}));
-    REQUIRE(p.alphabet() == "bac");
+    REQUIRE(p.alphabet_v4().letters() == "bac");
 
     presentation::change_alphabet(p, "xyz"s);
     REQUIRE(p.rules == std::vector<std::string>({"z", "xzxxzx", "z", "yx"}));
-    REQUIRE(p.alphabet() == "xyz");
+    REQUIRE(p.alphabet_v4().letters() == "xyz");
 
     presentation::change_alphabet(p, "xyt"s);
     REQUIRE(p.rules == std::vector<std::string>({"t", "xtxxtx", "t", "yx"}));
-    REQUIRE(p.alphabet() == "xyt");
+    REQUIRE(p.alphabet_v4().letters() == "xyt");
 
     p.alphabet("ab"s);
     p.rules = {"ba"s, "a"s};
@@ -1701,7 +1701,7 @@ namespace libsemigroups {
         presentation::change_alphabet(p, std::move(p.rules[0])),
         "the new alphabet \"ba\" cannot be one of the rules of the "
         "presentation, but it is item 0 in the rules");
-    REQUIRE(p.alphabet() == "ab");
+    REQUIRE(p.alphabet_v4().letters() == "ab");
     REQUIRE(p.rules == std::vector<std::string>({"ba", "a"}));
 
     p.rules = {"a"s, "ba"s};
@@ -1709,7 +1709,7 @@ namespace libsemigroups {
         presentation::change_alphabet(p, std::move(p.rules[1])),
         "the new alphabet \"ba\" cannot be one of the rules of the "
         "presentation, but it is item 1 in the rules");
-    REQUIRE(p.alphabet() == "ab");
+    REQUIRE(p.alphabet_v4().letters() == "ab");
     REQUIRE(p.rules == std::vector<std::string>({"a", "ba"}));
 
     Presentation<std::string> q;
@@ -1721,33 +1721,33 @@ namespace libsemigroups {
     std::string new_alphabet = "xy";
     presentation::change_alphabet_no_checks(q, new_alphabet);
     REQUIRE(new_alphabet == "xy");
-    REQUIRE(q.alphabet() == "xy");
+    REQUIRE(q.alphabet_v4().letters() == "xy");
     REQUIRE(q.rules == std::vector<std::string>({"xy", "yx"}));
 
     presentation::change_alphabet_no_checks(q, "ab"s);
-    REQUIRE(q.alphabet() == "ab");
+    REQUIRE(q.alphabet_v4().letters() == "ab");
     REQUIRE(q.rules == std::vector<std::string>({"ab", "ba"}));
 
     new_alphabet = "yx";
     presentation::change_alphabet(q, new_alphabet);
     REQUIRE(new_alphabet == "yx");
-    REQUIRE(q.alphabet() == "yx");
+    REQUIRE(q.alphabet_v4().letters() == "yx");
     REQUIRE(q.rules == std::vector<std::string>({"yx", "xy"}));
 
     presentation::change_alphabet(q, "yx"s);
-    REQUIRE(q.alphabet() == "yx");
+    REQUIRE(q.alphabet_v4().letters() == "yx");
     REQUIRE(q.rules == std::vector<std::string>({"yx", "xy"}));
 
     REQUIRE(&q.alphabet_no_checks("ab"s) == &q);
-    REQUIRE(q.alphabet() == "ab");
+    REQUIRE(q.alphabet_v4().letters() == "ab");
     REQUIRE_THROWS_AS(q.alphabet_no_checks("aa"s), LibsemigroupsException);
-    REQUIRE(q.alphabet() == "ab");
+    REQUIRE(q.alphabet_v4().letters() == "ab");
 
     Presentation<std::string> r;
     r.alphabet("ab"s);
     r.rules = {"ba"s, "a"s};
     presentation::change_alphabet(r, r.rules[0]);
-    REQUIRE(r.alphabet() == "ba");
+    REQUIRE(r.alphabet_v4().letters() == "ba");
     REQUIRE(r.rules == std::vector<std::string>({"ab", "b"}));
   }
 
@@ -1778,11 +1778,11 @@ namespace libsemigroups {
     Presentation<std::string> p;
     p.alphabet("axy"s);
     presentation::normalize_alphabet(p);
-    REQUIRE(p.alphabet() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
     Presentation<word_type> q;
     q.alphabet(word_type({0, 10, 12}));
     presentation::normalize_alphabet(q);
-    REQUIRE(q.alphabet() == word_type({0, 1, 2}));
+    REQUIRE(q.alphabet_v4().letters() == word_type({0, 1, 2}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -1968,16 +1968,16 @@ namespace libsemigroups {
     Presentation<std::string> q1(p1);
 
     REQUIRE(presentation::length(p1) == 20);
-    REQUIRE(p1.alphabet().size() == 2);
+    REQUIRE(p1.alphabet_v4().size() == 2);
 
     presentation::greedy_reduce_length_and_number_of_gens(p1);
     REQUIRE(presentation::length(p1) == 20);
-    REQUIRE(p1.alphabet().size() == 2);
+    REQUIRE(p1.alphabet_v4().size() == 2);
     REQUIRE(presentation::longest_subword_reducing_length(p1) != "");
 
     presentation::greedy_reduce_length(q1);
     REQUIRE(presentation::length(q1) == 18);
-    REQUIRE(q1.alphabet().size() == 4);
+    REQUIRE(q1.alphabet_v4().size() == 4);
     REQUIRE(presentation::longest_subword_reducing_length(q1) == "");
     REQUIRE(p1 != q1);
 
@@ -2757,7 +2757,7 @@ namespace libsemigroups {
       p.contains_empty_word(true);
       REQUIRE_EXCEPTION_MSG(
           p.alphabet(257), "expected a value in the range [0, 257), found 257");
-      REQUIRE(p.alphabet().size() == 2);
+      REQUIRE(p.alphabet_v4().size() == 2);
       REQUIRE_EXCEPTION_MSG(std::ignore = p.letter(3),
                             "expected a value in [0, 2), found 3");
       REQUIRE_EXCEPTION_MSG(
@@ -2784,19 +2784,19 @@ namespace libsemigroups {
       Presentation<std::string> p;
       p.alphabet("ab"s);
       p.add_generator();
-      REQUIRE(p.alphabet() == "abc");
+      REQUIRE(p.alphabet_v4().letters() == "abc");
     }
     {
       Presentation<std::string> p;
       p.alphabet("ac"s);
       p.add_generator();
-      REQUIRE(p.alphabet() == "acb");
+      REQUIRE(p.alphabet_v4().letters() == "acb");
     }
     {
       Presentation<std::string> p;
       p.alphabet("ac"s);
       p.add_generator('b');
-      REQUIRE(p.alphabet() == "acb");
+      REQUIRE(p.alphabet_v4().letters() == "acb");
     }
     {
       Presentation<std::string> p;
@@ -2815,19 +2815,19 @@ namespace libsemigroups {
       Presentation<word_type> p;
       p.alphabet(word_type({0, 1}));
       p.add_generator();
-      REQUIRE(p.alphabet() == word_type({0, 1, 2}));
+      REQUIRE(p.alphabet_v4().letters() == word_type({0, 1, 2}));
     }
     {
       Presentation<word_type> p;
       p.alphabet(word_type({0, 2}));
       p.add_generator();
-      REQUIRE(p.alphabet() == word_type({0, 2, 1}));
+      REQUIRE(p.alphabet_v4().letters() == word_type({0, 2, 1}));
     }
     {
       Presentation<word_type> p;
       p.alphabet(word_type({0, 2}));
       p.add_generator(1);
-      REQUIRE(p.alphabet() == word_type({0, 2, 1}));
+      REQUIRE(p.alphabet_v4().letters() == word_type({0, 2, 1}));
     }
     {
       Presentation<word_type> p;
@@ -2854,9 +2854,9 @@ namespace libsemigroups {
     p.remove_generator(human_readable_letter<W>(7));
     p.remove_generator_no_checks(human_readable_letter<W>(9));
     if constexpr (std::is_same_v<W, std::string>) {
-      REQUIRE(p.alphabet() == "abcdfgi");
+      REQUIRE(p.alphabet_v4().letters() == "abcdfgi");
     } else {
-      REQUIRE(p.alphabet() == W({0, 1, 2, 3, 5, 6, 8}));
+      REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2, 3, 5, 6, 8}));
     }
     REQUIRE(p.index(human_readable_letter<W>(0)) == 0);
     REQUIRE(p.index(human_readable_letter<W>(1)) == 1);
@@ -2947,7 +2947,7 @@ namespace libsemigroups {
     Presentation<std::string> p;
 
     p.alphabet("ab"s);
-    v4::ToWord to_word(p.alphabet());
+    v4::ToWord to_word(p.alphabet_v4().letters());
     REQUIRE(to_word("aaabbbab") == word_type({0, 0, 0, 1, 1, 1, 0, 1}));
 
     word_type output({1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1});
@@ -2963,7 +2963,7 @@ namespace libsemigroups {
     Presentation<std::string> p;
 
     p.alphabet("ab"s);
-    ToString to_string(p.alphabet());
+    ToString to_string(p.alphabet_v4().letters());
     REQUIRE(to_string(word_type({0, 0, 0, 1, 1, 1, 0, 1})) == "aaabbbab");
 
     std::string output("sample");
@@ -3067,25 +3067,25 @@ namespace libsemigroups {
     ip.throw_if_bad_alphabet_rules_or_inverses();
     InversePresentation<W> pp(ip);
     pp.throw_if_bad_alphabet_rules_or_inverses();
-    REQUIRE(pp.alphabet() == ip.alphabet());
+    REQUIRE(pp.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(pp.rules == ip.rules);
     REQUIRE(pp.inverses() == ip.inverses());
 
     InversePresentation<W> q(std::move(ip));
     q.throw_if_bad_alphabet_rules_or_inverses();
-    REQUIRE(q.alphabet() == pp.alphabet());
+    REQUIRE(q.alphabet_v4().letters() == pp.alphabet_v4().letters());
     REQUIRE(q.rules == pp.rules);
     REQUIRE(q.inverses() == pp.inverses());
 
     ip = q;
     ip.throw_if_bad_alphabet_rules_or_inverses();
-    REQUIRE(q.alphabet() == ip.alphabet());
+    REQUIRE(q.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(q.rules == ip.rules);
     REQUIRE(q.inverses() == ip.inverses());
 
     ip = std::move(q);
     ip.throw_if_bad_alphabet_rules_or_inverses();
-    REQUIRE(pp.alphabet() == ip.alphabet());
+    REQUIRE(pp.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(pp.rules == ip.rules);
     REQUIRE(pp.inverses() == ip.inverses());
   }
@@ -3105,14 +3105,14 @@ namespace libsemigroups {
     InversePresentation<W> ip(p);
     REQUIRE_THROWS_AS(ip.throw_if_bad_alphabet_rules_or_inverses(),
                       LibsemigroupsException);
-    REQUIRE(ip.alphabet() == p.alphabet());
+    REQUIRE(ip.alphabet_v4().letters() == p.alphabet_v4().letters());
     REQUIRE(ip.rules == ip.rules);
     REQUIRE(ip.inverses() == W({}));
 
     InversePresentation<W> ip2(std::move(p));
     REQUIRE_THROWS_AS(ip2.throw_if_bad_alphabet_rules_or_inverses(),
                       LibsemigroupsException);
-    REQUIRE(ip2.alphabet() == ip.alphabet());
+    REQUIRE(ip2.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(ip2.rules == ip.rules);
     REQUIRE(ip2.inverses() == W({}));
     REQUIRE(ip == ip2);
@@ -3157,17 +3157,18 @@ namespace libsemigroups {
     inverse_presentation_type p;
     static_assert(
         std::is_same_v<decltype(p.alphabet("aA")), inverse_presentation_type&>);
-    static_assert(std::is_same_v<decltype(p.alphabet()), std::string const&>);
+    static_assert(std::is_same_v<decltype(p.alphabet_v4().letters()),
+                                 std::string const&>);
     static_assert(std::is_same_v<decltype(p.contains_empty_word()), bool>);
 
     auto& result = p.alphabet("aA").contains_empty_word(true).inverses("Aa");
     REQUIRE(&result == &p);
-    REQUIRE(p.alphabet() == "aA");
+    REQUIRE(p.alphabet_v4().letters() == "aA");
     REQUIRE(p.inverses() == "Aa");
     REQUIRE(p.contains_empty_word());
 
     REQUIRE(&p.init() == &p);
-    REQUIRE(p.alphabet().empty());
+    REQUIRE(p.alphabet_v4().empty());
     REQUIRE(p.inverses().empty());
     REQUIRE_FALSE(p.contains_empty_word());
 
@@ -3188,7 +3189,7 @@ namespace libsemigroups {
               .alphabet_from_rules()
               .inverses({1, 0});
     REQUIRE(&other_result == &q);
-    REQUIRE(q.alphabet() == word_type({0, 1}));
+    REQUIRE(q.alphabet_v4().letters() == word_type({0, 1}));
     REQUIRE(q.inverses() == word_type({1, 0}));
     REQUIRE(q.rules == std::vector<word_type>({lhs, rhs, lhs, rhs}));
   }
@@ -3206,20 +3207,20 @@ namespace libsemigroups {
     presentation::change_alphabet(p, new_alphabet);
 
     REQUIRE(new_alphabet == "012345");
-    REQUIRE(p.alphabet() == "012345");
+    REQUIRE(p.alphabet_v4().letters() == "012345");
     REQUIRE(p.rules == std::vector<std::string>({"012", "345"}));
     REQUIRE(p.inverses() == "103254");
     REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
 
     presentation::change_alphabet(p, "abcdef"s);
 
-    REQUIRE(p.alphabet() == "abcdef");
+    REQUIRE(p.alphabet_v4().letters() == "abcdef");
     REQUIRE(p.rules == std::vector<std::string>({"abc", "def"}));
     REQUIRE(p.inverses() == "badcfe");
     REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
 
     presentation::change_alphabet(p, "abcdef"s);
-    REQUIRE(p.alphabet() == "abcdef");
+    REQUIRE(p.alphabet_v4().letters() == "abcdef");
     REQUIRE(p.rules == std::vector<std::string>({"abc", "def"}));
     REQUIRE(p.inverses() == "badcfe");
 
@@ -3227,7 +3228,7 @@ namespace libsemigroups {
                       LibsemigroupsException);
     REQUIRE_THROWS_AS(presentation::change_alphabet(p, "abcdea"s),
                       LibsemigroupsException);
-    REQUIRE(p.alphabet() == "abcdef");
+    REQUIRE(p.alphabet_v4().letters() == "abcdef");
     REQUIRE(p.rules == std::vector<std::string>({"abc", "def"}));
     REQUIRE(p.inverses() == "badcfe");
 
@@ -3239,7 +3240,7 @@ namespace libsemigroups {
         presentation::change_alphabet(q, std::move(q.rules[0])),
         "the new alphabet \"ba\" cannot be one of the rules of the "
         "presentation, but it is item 0 in the rules");
-    REQUIRE(q.alphabet() == "ab");
+    REQUIRE(q.alphabet_v4().letters() == "ab");
     REQUIRE(q.rules == std::vector<std::string>({"ba", "a"}));
     REQUIRE(q.inverses() == "ba");
 
@@ -3247,19 +3248,19 @@ namespace libsemigroups {
     new_alphabet = "xy";
     presentation::change_alphabet_no_checks(q, new_alphabet);
     REQUIRE(new_alphabet == "xy");
-    REQUIRE(q.alphabet() == "xy");
+    REQUIRE(q.alphabet_v4().letters() == "xy");
     REQUIRE(q.rules == std::vector<std::string>({"xy", "yx"}));
     REQUIRE(q.inverses() == "yx");
 
     presentation::change_alphabet_no_checks(q, "ab"s);
-    REQUIRE(q.alphabet() == "ab");
+    REQUIRE(q.alphabet_v4().letters() == "ab");
     REQUIRE(q.rules == std::vector<std::string>({"ab", "ba"}));
     REQUIRE(q.inverses() == "ba");
 
     q.inverses_no_checks("aa"s);
     REQUIRE_THROWS_AS(presentation::change_alphabet(q, "xy"s),
                       LibsemigroupsException);
-    REQUIRE(q.alphabet() == "ab");
+    REQUIRE(q.alphabet_v4().letters() == "ab");
     REQUIRE(q.rules == std::vector<std::string>({"ab", "ba"}));
     REQUIRE(q.inverses() == "aa");
   }
@@ -3424,24 +3425,24 @@ namespace libsemigroups {
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
 
     presentation::greedy_reduce_length_and_number_of_gens(p);
-    REQUIRE(p.alphabet().size() == 128);
+    REQUIRE(p.alphabet_v4().size() == 128);
 
     p.alphabet(128);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
 
     presentation::greedy_reduce_length_and_number_of_gens(p);
-    REQUIRE(p.alphabet().size() == 129);
+    REQUIRE(p.alphabet_v4().size() == 129);
 
     p.alphabet(255);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
     presentation::greedy_reduce_length_and_number_of_gens(p);
-    REQUIRE(p.alphabet().size() == 256);
+    REQUIRE(p.alphabet_v4().size() == 256);
 
     p.alphabet(256);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
     REQUIRE_THROWS_AS(presentation::greedy_reduce_length_and_number_of_gens(p),
                       LibsemigroupsException);
-    REQUIRE(p.alphabet().size() == 256);
+    REQUIRE(p.alphabet_v4().size() == 256);
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
@@ -4223,7 +4224,7 @@ End;)xxx");
 
     presentation::normalize_alphabet(p);
 
-    REQUIRE(p.alphabet() == word_type({0, 1, 2, 3}));
+    REQUIRE(p.alphabet_v4().letters() == word_type({0, 1, 2, 3}));
     REQUIRE(p.rules == std::vector<word_type>({{0, 2, 1}, {3, 0}}));
     REQUIRE(p.inverses() == word_type({1, 0, 3, 2}));
     REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
@@ -4241,7 +4242,7 @@ End;)xxx");
 
     presentation::normalize_alphabet(p);
 
-    REQUIRE(p.alphabet() == "abcd");
+    REQUIRE(p.alphabet_v4().letters() == "abcd");
     REQUIRE(p.rules == std::vector<std::string>({"acb", "da"}));
     REQUIRE(p.inverses() == "badc");
     REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
@@ -4281,12 +4282,12 @@ End;)xxx");
 
     Alphabet<std::string> const copy_alphabet("ab");
     REQUIRE(&p.alphabet(copy_alphabet) == &p);
-    REQUIRE(p.alphabet() == "ab");
+    REQUIRE(p.alphabet_v4().letters() == "ab");
     REQUIRE(copy_alphabet.letters() == "ab");
 
     Alphabet<std::string> move_alphabet("xyz");
     REQUIRE(&p.alphabet(std::move(move_alphabet)) == &p);
-    REQUIRE(p.alphabet() == "xyz");
+    REQUIRE(p.alphabet_v4().letters() == "xyz");
 
     Alphabet<std::string> invalid_alphabet("ab");
 #ifndef LIBSEMIGROUPS_DEBUG
@@ -4294,10 +4295,10 @@ End;)xxx");
     // means we can't really run this in debug mode.
     invalid_alphabet.add_letter_no_checks('a');
     REQUIRE_THROWS_AS(p.alphabet(invalid_alphabet), LibsemigroupsException);
-    REQUIRE(p.alphabet() == "xyz");
+    REQUIRE(p.alphabet_v4().letters() == "xyz");
     REQUIRE_THROWS_AS(p.alphabet(std::move(invalid_alphabet)),
                       LibsemigroupsException);
-    REQUIRE(p.alphabet() == "xyz");
+    REQUIRE(p.alphabet_v4().letters() == "xyz");
 #endif
   }
 

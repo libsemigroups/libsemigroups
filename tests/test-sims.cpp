@@ -228,7 +228,7 @@ namespace libsemigroups {
       auto                    p = sims.presentation();
       Sims1Or2                SF(sims);
       Presentation<word_type> F;
-      F.alphabet(p.alphabet());
+      F.alphabet(p.alphabet_v4().letters());
       F.contains_empty_word(p.contains_empty_word());
       std::atomic<size_t> count = 0;
       SF.presentation(F);
@@ -524,7 +524,7 @@ namespace libsemigroups {
                           "[quick][low-index][no-coverage][no-valgrind]") {
     auto p = presentation::examples::partition_monoid_HR05(3);
     REQUIRE(p.contains_empty_word());
-    REQUIRE(p.alphabet() == 0123456_w);
+    REQUIRE(p.alphabet_v4().letters() == 0123456_w);
 
     Sims1 S;
     S.presentation(p).long_rule_length(11).number_of_threads(
@@ -574,7 +574,7 @@ namespace libsemigroups {
 
     auto p = presentation::examples::full_transformation_monoid_II74(4);
 
-    REQUIRE(p.alphabet().size() == 4);
+    REQUIRE(p.alphabet_v4().size() == 4);
 
     auto w = presentation::longest_subword_reducing_length(p);
     while (!w.empty()) {
@@ -649,7 +649,7 @@ namespace libsemigroups {
     presentation::sort_rules(p);
 
     REQUIRE(presentation::length(p) == 48);
-    REQUIRE(p.alphabet().size() == 4);
+    REQUIRE(p.alphabet_v4().size() == 4);
     REQUIRE(*presentation::shortest_rule(p) == 00_w);
     REQUIRE(*(presentation::shortest_rule(p) + 1) == ""_w);
     REQUIRE(presentation::longest_rule_length(p) == 8);
@@ -822,7 +822,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "ABabccc"s, "e"s);
 
     Sims1      S;
-    v4::ToWord to_word(p.alphabet());
+    v4::ToWord to_word(p.alphabet_v4().letters());
     S.presentation(v4::to<Presentation<word_type>>(p));
     sims::add_included_pair(S, to_word("a"), to_word("A"));
     sims::add_included_pair(S, to_word("a"), to_word("b"));
@@ -902,7 +902,7 @@ namespace libsemigroups {
     /// auto p  = presentation::examples::singular_brauer_monoid_MM07(4);
     auto p = to<Presentation<word_type>>(S);
     validate(p);
-    REQUIRE(p.alphabet().size() == 10);
+    REQUIRE(p.alphabet_v4().size() == 10);
     REQUIRE(presentation::length(p) == 719);
 
     // REQUIRE(*presentation::shortest_rule(p) == 0_w);
@@ -922,7 +922,7 @@ namespace libsemigroups {
     // REQUIRE(*presentation::longest_rule(p) == "048"_w);
     // REQUIRE(*(presentation::longest_rule(p) + 1) == "028"_w);
 
-    // REQUIRE(p.alphabet().size() == 6);
+    // REQUIRE(p.alphabet_v4().size() == 6);
     // REQUIRE(presentation::length(p) == 462);
     // REQUIRE(p.rules.size() == 186);
     // REQUIRE(p.rules == std::vector<word_type>());
@@ -1066,7 +1066,7 @@ namespace libsemigroups {
                           "brauer_monoid(4) (Kudryavtseva-Mazorchuk)",
                           "[standard][sims1]") {
     auto p = presentation::examples::brauer_monoid_KM07(4);
-    REQUIRE(p.alphabet().size() == 6);
+    REQUIRE(p.alphabet_v4().size() == 6);
     REQUIRE(presentation::length(p) == 140);
     presentation::remove_duplicate_rules(p);
     REQUIRE(presentation::length(p) == 120);
@@ -1164,11 +1164,11 @@ namespace libsemigroups {
     REQUIRE(*presentation::shortest_rule(p) == 00_w);
     REQUIRE(*(presentation::shortest_rule(p) + 1) == ""_w);
 
-    REQUIRE(p.alphabet().size() == 8);
+    REQUIRE(p.alphabet_v4().size() == 8);
 
     presentation::remove_redundant_generators(p);
-    REQUIRE(p.alphabet() == 01234567_w);
-    REQUIRE(p.alphabet().size() == 8);
+    REQUIRE(p.alphabet_v4().letters() == 01234567_w);
+    REQUIRE(p.alphabet_v4().size() == 8);
     REQUIRE(presentation::length(p) == 194);
 
     REQUIRE(*presentation::longest_rule(p) == 101_w);
@@ -1510,10 +1510,11 @@ namespace libsemigroups {
     }
 
     Presentation<word_type> q;
-    q.contains_empty_word(p.contains_empty_word()).alphabet(p.alphabet());
+    q.contains_empty_word(p.contains_empty_word())
+        .alphabet(p.alphabet_v4().letters());
     q.rules.insert(q.rules.end(), p.rules.begin(), p.rules.begin() + 8);
     validate(q);
-    REQUIRE(q.alphabet() == 012345_w);
+    REQUIRE(q.alphabet_v4().letters() == 012345_w);
     REQUIRE(q.rules == std::vector({01_w, {}, 10_w, {}, 23_w, {}, 32_w, {}}));
     validate(q);
 
@@ -1701,7 +1702,7 @@ namespace libsemigroups {
                           "[standard][sims1]") {
     auto p = presentation::examples::partition_monoid_HR05(3);
     REQUIRE(p.contains_empty_word());
-    REQUIRE(p.alphabet() == 0123456_w);
+    REQUIRE(p.alphabet_v4().letters() == 0123456_w);
 
     auto d = RepOrc()
                  .presentation(p)
@@ -2126,7 +2127,7 @@ namespace libsemigroups {
     auto   q = presentation::examples::stellar_monoid(n);
     p.rules.insert(p.rules.end(), q.rules.cbegin(), q.rules.cend());
     validate(p);
-    REQUIRE(p.alphabet().size() == n);
+    REQUIRE(p.alphabet_v4().size() == n);
     presentation::reverse(p);
     Sims1 S;
     S.presentation(p).number_of_threads(std::thread::hardware_concurrency());
@@ -2194,7 +2195,8 @@ namespace libsemigroups {
     // NOTE: This presentation for the Heineken group is wrong
     presentation::add_rule(p, "yXYYxyYYxyyXYYxyyXyXYYxy"s, "x"s);
     presentation::add_rule(p, "YxyyXXYYxyxYxyyXYXyXYYxxyyXYXyXYYxyx"s, "y"s);
-    presentation::balance_no_checks(p, p.alphabet(), std::string("XxYy"));
+    presentation::balance_no_checks(
+        p, p.alphabet_v4().letters(), std::string("XxYy"));
 
     REQUIRE(p.rules
             == std::vector<std::string>({"xX",
@@ -4063,11 +4065,12 @@ namespace libsemigroups {
     for (auto A : {"a"s, "ab"s, "abc"s, "abcd"s, "abcde"s}) {
       Presentation<std::string> p;
       p.alphabet(A);
-      presentation::add_commutes_rules_no_checks(p, p.alphabet());
-      presentation::add_idempotent_rules_no_checks(p, p.alphabet());
+      presentation::add_commutes_rules_no_checks(p, p.alphabet_v4().letters());
+      presentation::add_idempotent_rules_no_checks(p,
+                                                   p.alphabet_v4().letters());
       Sims2 s(v4::to<Presentation<word_type>>(p));
 
-      size_t const n = p.alphabet().size();
+      size_t const n = p.alphabet_v4().size();
       REQUIRE(s.number_of_threads(4).number_of_congruences(std::pow(2, n))
               == results[n]);
     }
@@ -4760,7 +4763,7 @@ namespace libsemigroups {
     presentation::sort_rules(p);
 
     REQUIRE(presentation::length(p) == 32);
-    REQUIRE(p.alphabet().size() == 3);
+    REQUIRE(p.alphabet_v4().size() == 3);
     REQUIRE(*presentation::shortest_rule(p) == 00_w);
     REQUIRE(*(presentation::shortest_rule(p) + 1) == ""_w);
     REQUIRE(presentation::longest_rule_length(p) == 8);
@@ -5192,7 +5195,8 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(Sims1(p), LibsemigroupsException);
     // REQUIRE(sims.number_of_congruences(5) == 6);
     // sims::add_excluded_pair(sims, 22_w, 2_w);
-    // REQUIRE(sims.presentation().alphabet() == p.alphabet());
+    // REQUIRE(sims.presentation().alphabet_v4().letters() ==
+    // p.alphabet_v4().letters());
   }
 
   // Takes approx. 8s with 4 threads, requires a high number of thread restarts

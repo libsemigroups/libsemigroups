@@ -120,7 +120,7 @@ namespace libsemigroups::detail {
   ToddCoxeterImpl::Graph&
   ToddCoxeterImpl::Graph::init(Presentation<word_type>&& p) {
     NodeManager<node_type>::clear();
-    WordGraphWithSources<node_type>::init(1, p.alphabet().size());
+    WordGraphWithSources<node_type>::init(1, p.alphabet_v4().size());
     FelschGraph_::presentation_no_checks(std::move(p));
 
     LIBSEMIGROUPS_ASSERT(number_of_nodes() == 1);
@@ -868,7 +868,7 @@ namespace libsemigroups::detail {
                               strategy(),
                               (running_until() ? "run_until" : "run_for"));
     } else if (internal_presentation().rules.empty()
-               && !internal_presentation().alphabet().empty()
+               && !internal_presentation().alphabet_v4().empty()
                && (internal_generating_pairs().empty()
                    || kind() == congruence_kind::onesided)
                && strategy() == options::strategy::hlt
@@ -977,8 +977,8 @@ namespace libsemigroups::detail {
         && !internal_generating_pairs().empty()) {
       // TODO(1) avoid copy of presentation here, if possible
       Presentation<word_type> p = internal_presentation();
-      if (p.alphabet().size() != _word_graph.out_degree()) {
-        LIBSEMIGROUPS_ASSERT(p.alphabet().size() == 0);
+      if (p.alphabet_v4().size() != _word_graph.out_degree()) {
+        LIBSEMIGROUPS_ASSERT(p.alphabet_v4().size() == 0);
         p.alphabet(_word_graph.out_degree());
       }
       presentation::add_rules(p,

@@ -307,7 +307,7 @@ namespace libsemigroups {
     validate(alphabet);
 
     WordOutput new_letters;
-    new_letters.resize(alphabet.letters().size());
+    new_letters.resize(alphabet.size());
     std::transform(alphabet.letters().cbegin(),
                    alphabet.letters().cend(),
                    new_letters.begin(),

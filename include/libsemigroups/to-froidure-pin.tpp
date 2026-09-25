@@ -78,7 +78,7 @@ namespace libsemigroups {
 
     FroidurePin result(k);
 
-    size_t const n = k.presentation().alphabet().size();
+    size_t const n = k.presentation().alphabet_v4().size();
     for (size_t i = 0; i < n; ++i) {
       result.add_generator(detail::KE<Word>(k, i));
     }
@@ -99,7 +99,7 @@ namespace libsemigroups {
           std::is_same_v<Thing<int>, FroidurePin<int>>,
           FroidurePin<detail::KBE<
               KnuthBendix<Word, RewritingSystem, ReductionOrder>>>> {
-    size_t const n = kb.presentation().alphabet().size();
+    size_t const n = kb.presentation().alphabet_v4().size();
 
     if (n == 0) {
       LIBSEMIGROUPS_EXCEPTION("Cannot create a FroidurePin object from a "
@@ -113,7 +113,7 @@ namespace libsemigroups {
 
     FroidurePin result(kb);
     using KBE = typename decltype(result)::element_type;
-    for (auto const& a : kb.presentation().alphabet()) {
+    for (auto const& a : kb.presentation().alphabet_v4().letters()) {
       result.add_generator(KBE(kb, a));
     }
     if (kb.presentation().contains_empty_word()) {

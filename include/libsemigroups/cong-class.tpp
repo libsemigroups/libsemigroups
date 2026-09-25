@@ -383,9 +383,10 @@ namespace libsemigroups {
       // is a ToddCoxeter runner that was created from a WordGraph, which is
       // caught above in the ToddCoxeter clause.
       auto const&         p = c.presentation();
-      IsObviouslyInfinite ioi(p.alphabet().size());
-      ioi.add_rules_no_checks(p.alphabet(), p.rules.cbegin(), p.rules.cend());
-      ioi.add_rules_no_checks(p.alphabet(),
+      IsObviouslyInfinite ioi(p.alphabet_v4().size());
+      ioi.add_rules_no_checks(
+          p.alphabet_v4().letters(), p.rules.cbegin(), p.rules.cend());
+      ioi.add_rules_no_checks(p.alphabet_v4().letters(),
                               c.generating_pairs().cbegin(),
                               c.generating_pairs().cend());
       auto result = ioi.result();

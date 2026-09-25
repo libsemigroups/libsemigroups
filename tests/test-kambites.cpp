@@ -127,7 +127,7 @@ namespace libsemigroups {
 
           kb1.init(congruence_kind::twosided, p);
 
-          std::string AA = p.alphabet();
+          std::string AA = p.alphabet_v4().letters();
           std::reverse(AA.begin(), AA.end());
           p.alphabet(AA);
           kb2.init(congruence_kind::twosided, p);
@@ -444,7 +444,7 @@ namespace libsemigroups {
     REQUIRE(contains(k, "abcdfceg", "abcdfabcdf"));
 
     REQUIRE(k.number_of_classes() == POSITIVE_INFINITY);
-    REQUIRE(number_of_words(p.alphabet().size(), 0, 6) == 19'608);
+    REQUIRE(number_of_words(p.alphabet_v4().size(), 0, 6) == 19'608);
 
     auto s = to<FroidurePin>(k);
 
@@ -551,7 +551,7 @@ namespace libsemigroups {
     //   return froidure_pin::current_position(s, 7350124_w) != UNDEFINED;
     // });
 
-    // REQUIRE(s.number_of_generators() == p.alphabet().size());
+    // REQUIRE(s.number_of_generators() == p.alphabet_v4().size());
     // REQUIRE(froidure_pin::current_position(s, 7350124_w) == 1'175'302);
     // REQUIRE(froidure_pin::current_position(s, 355010123_w) == UNDEFINED);
 
@@ -2174,13 +2174,13 @@ namespace libsemigroups {
 
     Presentation<std::string> p;
     p.alphabet("abcdefg"s);
-    v4::ToWord to_word(p.alphabet());
+    v4::ToWord to_word(p.alphabet_v4().letters());
 
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
 
     Kambites kk(twosided, std::move(p));
-    REQUIRE(kk.presentation().alphabet() == "abcdefg");
+    REQUIRE(kk.presentation().alphabet_v4().letters() == "abcdefg");
     REQUIRE(kk.presentation().rules
             == std::vector<std::string>({"abcd", "aaaeaa", "ef", "dg"}));
     REQUIRE(kk.small_overlap_class() == 4);
@@ -2191,7 +2191,7 @@ namespace libsemigroups {
 
     kk.init(twosided, std::move(p));
     REQUIRE(!kk.started());
-    REQUIRE(kk.presentation().alphabet() == "abcdefg");
+    REQUIRE(kk.presentation().alphabet_v4().letters() == "abcdefg");
 
     p.alphabet("abcdefg"s);
     kambites::add_generating_pair(kk, "abababab", "aba");
@@ -2199,7 +2199,7 @@ namespace libsemigroups {
 
     kk.init();
     REQUIRE(kk.presentation().rules.empty());
-    REQUIRE(kk.presentation().alphabet().empty());
+    REQUIRE(kk.presentation().alphabet_v4().empty());
     REQUIRE(kk.generating_pairs().empty());
 
     Presentation<word_type> pp;

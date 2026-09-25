@@ -44,14 +44,14 @@
 namespace libsemigroups {
 
   namespace detail {
-    // Return the next letter in p.alphabet() with index >= index that is not in
-    // result.
+    // Return the next letter in p.alphabet_v4().letters() with index >= index
+    // that is not in result.
     template <typename Word>
     auto next_letter_not_in(Presentation<Word> const& p,
                             size_t                    index,
                             Word const&               result) {
-      return std::find_if(p.alphabet().begin() + index,
-                          p.alphabet().end(),
+      return std::find_if(p.alphabet_v4().letters().begin() + index,
+                          p.alphabet_v4().letters().end(),
                           [&result](auto letter) {
                             return std::find(
                                        result.begin(), result.end(), letter)
@@ -123,14 +123,14 @@ namespace libsemigroups {
     // biggest to smallest.
     Word result;
 
-    if (p.alphabet().size() == 0) {
+    if (p.alphabet_v4().size() == 0) {
       return result;
     }
 
-    size_t const R = p.alphabet().size() + 1;
+    size_t const R = p.alphabet_v4().size() + 1;
     size_t const C = p.rules.size();
     if (C == 0) {
-      return p.alphabet();
+      return p.alphabet_v4().letters();
     }
 
     // At depth <r> of the backtrack algorithm, the subword of rule <c> that
@@ -181,16 +181,16 @@ namespace libsemigroups {
     // occurrences of <letter> in rhs than lhs.
     bool contains_incompatible_rules = false;
 
-    while (result.size() < p.alphabet().size()) {
+    while (result.size() < p.alphabet_v4().size()) {
       // If the rules are compatible with the current partial-alphabet defined
       // by <result>, then we should define <letter> to be the first available
-      // letter in <p.alphabet()> that is not already in <result>. Otherwise,
-      // there is some rule subword for which there are more instance of
-      // <letter> in the right hand side than the left hand side. In this case,
-      // we need to set <letter> to the next unused letter and check again. If
-      // there are no possible letters, then it is not possible to extend the
-      // partial-alphabet defined by <result>, so we back-track by popping a
-      // letter from the back of <result> and continuing.
+      // letter in <p.alphabet_v4().letters()> that is not already in <result>.
+      // Otherwise, there is some rule subword for which there are more instance
+      // of <letter> in the right hand side than the left hand side. In this
+      // case, we need to set <letter> to the next unused letter and check
+      // again. If there are no possible letters, then it is not possible to
+      // extend the partial-alphabet defined by <result>, so we back-track by
+      // popping a letter from the back of <result> and continuing.
       if (!contains_incompatible_rules) {
         letter = *detail::next_letter_not_in(p, 0, result);
       } else {
@@ -198,7 +198,7 @@ namespace libsemigroups {
             p, p.index_no_checks(letter) + 1, result);
 
         // Backtrack if possible, or return if not.
-        if (it == p.alphabet().end()) {
+        if (it == p.alphabet_v4().letters().end()) {
           if (result.empty()) {
             return result;
           }
@@ -273,7 +273,7 @@ namespace libsemigroups {
       // current partial-alphabet, fill the remaining spots of the alphabet
       // arbitrarily.
       if (all_rules_oriented) {
-        for (native_letter_type const l : p.alphabet()) {
+        for (native_letter_type const l : p.alphabet_v4().letters()) {
           if (std::find(result.begin(), result.end(), l) == result.end()) {
             result.push_back(l);
           }

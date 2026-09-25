@@ -105,7 +105,7 @@ namespace libsemigroups {
     //!
     //! This function throws a LibsemigroupsException if the
     //! \ref Presentation::alphabet of \p p is not `0` to
-    //! `p.alphabet().size() - 1`.
+    //! `p.alphabet_v4().size() - 1`.
     //!
     //! The second parameter \p arg is used in the formatting of the exception
     //! message to specify which parameter the presentation \p p corresponds to
@@ -126,7 +126,8 @@ namespace libsemigroups {
     //! \brief Check if the presentation is normalized.
     //!
     //! This function returns `true` if the \ref Presentation::alphabet of
-    //! \p p is `0` to `p.alphabet().size() - 1` and `false` otherwise.
+    //! \p p is `0` to `p.alphabet_v4().size() - 1` and `false`
+    //! otherwise.
     //!
     //! \param p the presentation to check.
     //!
@@ -151,7 +152,7 @@ namespace libsemigroups {
     //! \param last iterator pointing one beyond the last rule to check.
     //!
     //! \throws LibsemigroupsException if any word contains a letter not in
-    //! `p.alphabet()`.
+    //! `p.alphabet_v4().letters()`.
     //!
     //! \complexity
     //! Worst case \f$O(mnt)\f$ where \f$m\f$ is the length of the longest
@@ -199,14 +200,14 @@ namespace libsemigroups {
     //! inverses.
     //!
     //! This function checks if the values in \p inverses are valid semigroup
-    //! inverses for `p.alphabet()`. Specifically, it checks that the \f$i\f$th
-    //! value in \p inverses is an inverse for the \f$i\f$th value in
-    //! `p.alphabet()`.
+    //! inverses for `p.alphabet_v4().letters()`. Specifically, it checks that
+    //! the \f$i\f$th value in \p inverses is an inverse for the \f$i\f$th value
+    //! in `p.alphabet_v4().letters()`.
     //!
-    //! Let \f$x_i\f$ be the \f$i\f$th letter in `p.alphabet()`, and
-    //! let \f$y_i\f$ be the \f$i\f$th letter in \p inverses. Then this function
-    //! checks that:
-    //! * `p.alphabet()` and \p inverses contain the same letters;
+    //! Let \f$x_i\f$ be the \f$i\f$th letter in `p.alphabet_v4().letters()`,
+    //! and let \f$y_i\f$ be the \f$i\f$th letter in \p inverses. Then this
+    //! function checks that:
+    //! * `p.alphabet_v4().letters()` and \p inverses contain the same letters;
     //! * \p inverses are duplicate-free;
     //! * if \f$x_i = y_j\f$, then \f$x_j = y_i\f$ and therefore that
     //! \f$(x_i^{-1})^{-1} = x_i\f$.
@@ -214,7 +215,7 @@ namespace libsemigroups {
     //! \tparam Word the type of the words in the presentation and of
     //! \p inverses.
     //! \param p the presentation.
-    //! \param inverses the proposed inverses for `p.alphabet()`.
+    //! \param inverses the proposed inverses for `p.alphabet_v4().letters()`.
     //!
     //! \throws LibsemigroupsException if any of the conditions listed above
     //! do not hold.
@@ -224,7 +225,7 @@ namespace libsemigroups {
                                Word const&               inverses) {
       p.alphabet_v4().throw_if_letter_not_in_alphabet(inverses.begin(),
                                                       inverses.end());
-      throw_if_bad_inverses(p.alphabet(), inverses);
+      throw_if_bad_inverses(p.alphabet_v4().letters(), inverses);
     }
 
     //! \brief Throws an exception if the argument \p inverses does not define
@@ -238,7 +239,7 @@ namespace libsemigroups {
     //! Let \f$x_i\f$ be the \f$i\f$th letter in \p letters, and
     //! let \f$y_i\f$ be the \f$i\f$th letter in \p inverses. Then this function
     //! checks that:
-    //! * every letter in \p letters belongs to `p.alphabet()`;
+    //! * every letter in \p letters belongs to `p.alphabet_v4().letters()`;
     //! * \p letters and \p inverses contain the same letters;
     //! * \p letters and \p inverses are duplicate-free;
     //! * if \f$x_i = y_j\f$, then \f$x_j = y_i\f$ and therefore that
@@ -320,7 +321,7 @@ namespace libsemigroups {
     //! \param rhop the right-hand side of the rule.
     //!
     //! \throws LibsemigroupsException if \p lhop or \p rhop contains any
-    //! letters not belonging to `p.alphabet()`.
+    //! letters not belonging to `p.alphabet_v4().letters()`.
     template <typename Word>
     void add_rule(Presentation<Word>& p, Word const& lhop, Word const& rhop) {
       p.add_rule(lhop.begin(), lhop.end(), rhop.begin(), rhop.end());
@@ -343,7 +344,7 @@ namespace libsemigroups {
     //! \param last iterator pointing one beyond the last rule to add.
     //!
     //! \throws LibsemigroupsException if any rule contains any letters not
-    //! belonging to `p.alphabet()`.
+    //! belonging to `p.alphabet_v4().letters()`.
     template <typename Word, typename Iterator>
     void add_rules(Presentation<Word>& p, Iterator first, Iterator last) {
       for (auto it = first; it != last; it += 2) {
@@ -413,7 +414,7 @@ namespace libsemigroups {
     //! \param q the presentation with the rules to add.
     //!
     //! \throws LibsemigroupsException if any rule contains any letters not
-    //! belonging to `p.alphabet()`.
+    //! belonging to `p.alphabet_v4().letters()`.
     template <typename Word>
     void add_rules(Presentation<Word>& p, Presentation<Word> const& q) {
       add_rules(p, q.rules.cbegin(), q.rules.cend());
@@ -451,7 +452,7 @@ namespace libsemigroups {
     //! \param e the identity element.
     //!
     //! \throws LibsemigroupsException if \p e is not a letter in
-    //! `p.alphabet()`.
+    //! `p.alphabet_v4().letters()`.
     //!
     //! \complexity
     //! Linear in the number of rules.
@@ -469,7 +470,7 @@ namespace libsemigroups {
     //! \param z the zero element.
     //!
     //! \throws LibsemigroupsException if \p z is not a letter in
-    //! `p.alphabet()`.
+    //! `p.alphabet_v4().letters()`.
     //!
     //! \complexity
     //! Linear in the number of rules.
@@ -499,7 +500,7 @@ namespace libsemigroups {
     //! * \f$e ^ {-1} = e\f$ does not hold
     //!
     //! \complexity
-    //! \f$O(n)\f$ where \f$n\f$ is `p.alphabet().size()`.
+    //! \f$O(n)\f$ where \f$n\f$ is `p.alphabet_v4().size()`.
     // TODO(v4): split into two overloads one with "e" and one without
     template <typename Word>
     void add_inverse_rules(Presentation<Word>&                             p,
@@ -893,8 +894,8 @@ namespace libsemigroups {
 
     //! \brief Change or re-order the alphabet without checking.
     //!
-    //! This function replaces `p.alphabet()` with \p new_alphabet and
-    //! re-writes the rules in \p p using the new alphabet.
+    //! This function replaces `p.alphabet_v4().letters()` with \p new_alphabet
+    //! and re-writes the rules in \p p using the new alphabet.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
@@ -925,9 +926,9 @@ namespace libsemigroups {
 
     //! \brief Change or re-order the alphabet.
     //!
-    //! This function replaces `p.alphabet()` with \p new_alphabet, where
-    //! possible, and re-writes the rules in the presentation using the new
-    //! alphabet.
+    //! This function replaces `p.alphabet_v4().letters()` with \p new_alphabet,
+    //! where possible, and re-writes the rules in the presentation using the
+    //! new alphabet.
     //!
     //! \tparam Word the type of the words in the presentation.
     //!
@@ -937,7 +938,8 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if:
     //! * \ref validate(Presentation<Word> const&) throws on the
     //!   initial presentation;
-    //! * the size of `p.alphabet()` and \p new_alphabet do not agree;
+    //! * the size of `p.alphabet_v4().letters()` and \p new_alphabet do not
+    //! agree;
     //! * \p new_alphabet contains duplicate letters; or
     //! * \p new_alphabet is passed as an rvalue and refers to an element of
     //!   `p.rules`.
@@ -1371,7 +1373,7 @@ namespace libsemigroups {
     //! \param letters the letters to make idempotent.
     //!
     //! \throws LibsemigroupsException if any letter in \p letters is not in
-    //! `p.alphabet()`.
+    //! `p.alphabet_v4().letters()`.
     template <typename Word>
     void add_idempotent_rules(Presentation<Word>& p, Word const& letters) {
       p.throw_if_empty_word_not_allowed(std::cbegin(letters),
@@ -1414,7 +1416,8 @@ namespace libsemigroups {
     //! \param letters the letters to add involution rules for.
     //!
     //! \throws LibsemigroupsException if any letter in \p letters is not in
-    //! `p.alphabet()`, or if `p.contains_empty_word()` returns `false`.
+    //! `p.alphabet_v4().letters()`, or if `p.contains_empty_word()` returns
+    //! `false`.
     template <typename Word>
     void add_involution_rules(Presentation<Word>& p, Word const& letters);
 
@@ -1450,7 +1453,7 @@ namespace libsemigroups {
     //! \param letters2 the second collection of letters to add rules for.
     //!
     //! \throws LibsemigroupsException if any letter in \p letters1 or
-    //! \p letters2 is not in `p.alphabet()`.
+    //! \p letters2 is not in `p.alphabet_v4().letters()`.
     template <typename Word>
     void add_commutes_rules(Presentation<Word>& p,
                             Word const&         letters1,
@@ -1487,7 +1490,7 @@ namespace libsemigroups {
     //! \param letters the collection of letters to add rules for.
     //!
     //! \throws LibsemigroupsException if any letter in \p letters is not in
-    //! `p.alphabet()`.
+    //! `p.alphabet_v4().letters()`.
     template <typename Word>
     void add_commutes_rules(Presentation<Word>& p, Word const& letters) {
       p.throw_if_empty_word_not_allowed(std::cbegin(letters),
@@ -1529,7 +1532,7 @@ namespace libsemigroups {
     //! \param words the collection of words to add rules for.
     //!
     //! \throws LibsemigroupsException if any letter in \p letters, or any
-    //! letter in any word in \p words, is not in `p.alphabet()`.
+    //! letter in any word in \p words, is not in `p.alphabet_v4().letters()`.
     template <typename Word>
     void add_commutes_rules(Presentation<Word>&      p,
                             Word const&              letters,
@@ -1569,15 +1572,16 @@ namespace libsemigroups {
     //! \brief Return the commutator of two words without checks.
     //!
     //! Returns the word \f$x^{-1}y^{-1}xy\f$. The letter `a` with index `i`
-    //! in \p inverses is the inverse of the letter in `p.alphabet()` with
-    //! index `i`.
+    //! in \p inverses is the inverse of the letter in
+    //! `p.alphabet_v4().letters()` with index `i`.
     //!
     //! \tparam Word the type of the words.
     //!
     //! \param p the presentation.
     //! \param x the first word in the commutator.
     //! \param y the second word in the commutator.
-    //! \param inverses the inverses of the letters in `p.alphabet()`.
+    //! \param inverses the inverses of the letters in
+    //! `p.alphabet_v4().letters()`.
     //!
     //! \returns The commutator \f$x^{-1}y^{-1}xy\f$.
     //!
@@ -1591,7 +1595,7 @@ namespace libsemigroups {
                               Word const&               x,
                               Word const&               y,
                               Word const&               inverses) {
-      return commutator_no_checks(x, y, p.alphabet(), inverses);
+      return commutator_no_checks(x, y, p.alphabet_v4().letters(), inverses);
     }
 
     //! \brief Return the commutator of two words without checks.
@@ -1650,21 +1654,22 @@ namespace libsemigroups {
     //! \brief Return the commutator of two words.
     //!
     //! Returns the word \f$x^{-1}y^{-1}xy\f$. The letter `a` with index `i`
-    //! in \p inverses is the inverse of the letter in `p.alphabet()` with
-    //! index `i`.
+    //! in \p inverses is the inverse of the letter in
+    //! `p.alphabet_v4().letters()` with index `i`.
     //!
     //! \tparam Word the type of the words.
     //!
     //! \param p the presentation.
     //! \param x the first word in the commutator.
     //! \param y the second word in the commutator.
-    //! \param inverses the inverses of the letters in `p.alphabet()`.
+    //! \param inverses the inverses of the letters in
+    //! `p.alphabet_v4().letters()`.
     //!
     //! \returns The commutator \f$x^{-1}y^{-1}xy\f$.
     //!
     //! \throws LibsemigroupsException if \p inverses are not valid inverses
-    //! for `p.alphabet()`, or if \p x or \p y contains a letter not belonging
-    //! to `p.alphabet()`.
+    //! for `p.alphabet_v4().letters()`, or if \p x or \p y contains a letter
+    //! not belonging to `p.alphabet_v4().letters()`.
     //!
     //! \sa
     //! \ref throw_if_bad_inverses and
@@ -1689,8 +1694,9 @@ namespace libsemigroups {
     //! \returns The commutator \f$x^{-1}y^{-1}xy\f$.
     //!
     //! \throws LibsemigroupsException if \p x or \p y contains a letter not
-    //! belonging to `p.alphabet()`, if \ref try_detect_group_inverses throws,
-    //! or if \p x or \p y contains a letter for which no inverse was detected.
+    //! belonging to `p.alphabet_v4().letters()`, if \ref
+    //! try_detect_group_inverses throws, or if \p x or \p y contains a letter
+    //! for which no inverse was detected.
     //!
     //! \sa
     //! \ref try_detect_group_inverses and
@@ -1741,16 +1747,17 @@ namespace libsemigroups {
     //! \brief Add a commutator rule without checks.
     //!
     //! Adds the rule \f$x^{-1}y^{-1}xy = id\f$ to \p p. The letter `a` with
-    //! index `i` in \p inverses is the inverse of the letter in `p.alphabet()`
-    //! with index `i`. If \p id is \ref UNDEFINED, then the right-hand side is
-    //! the empty word.
+    //! index `i` in \p inverses is the inverse of the letter in
+    //! `p.alphabet_v4().letters()` with index `i`. If \p id is \ref UNDEFINED,
+    //! then the right-hand side is the empty word.
     //!
     //! \tparam Word the type of the words in the presentation.
     //!
     //! \param p the presentation.
     //! \param x the first word in the commutator.
     //! \param y the second word in the commutator.
-    //! \param inverses the inverses of the letters in `p.alphabet()`.
+    //! \param inverses the inverses of the letters in
+    //! `p.alphabet_v4().letters()`.
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
     //! \exceptions
@@ -1765,7 +1772,8 @@ namespace libsemigroups {
         Word const&                                     y,
         Word const&                                     inverses,
         typename Presentation<Word>::native_letter_type id = UNDEFINED) {
-      add_commutator_rule_no_checks(p, x, y, p.alphabet(), inverses, id);
+      add_commutator_rule_no_checks(
+          p, x, y, p.alphabet_v4().letters(), inverses, id);
     }
 
     //! \brief Add a commutator rule without checks.
@@ -1814,7 +1822,8 @@ namespace libsemigroups {
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
     //! \throws LibsemigroupsException if \p alphabet, \p inverses, \p x, \p y,
-    //! or \p id contains a letter not belonging to `p.alphabet()`; if
+    //! or \p id contains a letter not belonging to `p.alphabet_v4().letters()`;
+    //! if
     //! \p alphabet contains duplicates; if \p inverses are not valid inverses
     //! for \p alphabet; or if \p x or \p y contains a letter not belonging to
     //! \p alphabet.
@@ -1835,21 +1844,22 @@ namespace libsemigroups {
     //! \brief Add a commutator rule.
     //!
     //! Adds the rule \f$x^{-1}y^{-1}xy = id\f$ to \p p. The letter `a` with
-    //! index `i` in \p inverses is the inverse of the letter in `p.alphabet()`
-    //! with index `i`. If \p id is \ref UNDEFINED, then the right-hand side is
-    //! the empty word.
+    //! index `i` in \p inverses is the inverse of the letter in
+    //! `p.alphabet_v4().letters()` with index `i`. If \p id is \ref UNDEFINED,
+    //! then the right-hand side is the empty word.
     //!
     //! \tparam Word the type of the words in the presentation.
     //!
     //! \param p the presentation.
     //! \param x the first word in the commutator.
     //! \param y the second word in the commutator.
-    //! \param inverses the inverses of the letters in `p.alphabet()`.
+    //! \param inverses the inverses of the letters in
+    //! `p.alphabet_v4().letters()`.
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
     //! \throws LibsemigroupsException if \p inverses, \p x, \p y, or \p id
-    //! contains a letter not belonging to `p.alphabet()`, or if \p inverses
-    //! are not valid inverses for `p.alphabet()`.
+    //! contains a letter not belonging to `p.alphabet_v4().letters()`, or if \p
+    //! inverses are not valid inverses for `p.alphabet_v4().letters()`.
     //!
     //! \sa
     //! \ref throw_if_bad_inverses and
@@ -1877,7 +1887,7 @@ namespace libsemigroups {
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
     //! \throws LibsemigroupsException if \p x, \p y, or \p id contains a
-    //! letter not belonging to `p.alphabet()`, if
+    //! letter not belonging to `p.alphabet_v4().letters()`, if
     //! \ref try_detect_group_inverses throws, or if \p x or \p y contains a
     //! letter for which no inverse was detected.
     //!
@@ -1927,7 +1937,7 @@ namespace libsemigroups {
     //!
     //! This function just calls
     //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
-    //! where the 2nd parameter is defined to be `p.alphabet()`.
+    //! where the 2nd parameter is defined to be `p.alphabet_v4().letters()`.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
@@ -1945,7 +1955,7 @@ namespace libsemigroups {
     //! defined by \p p after this function is called.
     template <typename Word>
     void balance_no_checks(Presentation<Word>& p, Word const& inverses) {
-      balance_no_checks(p, p.alphabet(), inverses);
+      balance_no_checks(p, p.alphabet_v4().letters(), inverses);
     }
 
     //! \brief Balance the length of the left-hand and right-hand sides.
@@ -1984,7 +1994,7 @@ namespace libsemigroups {
     //!
     //! This function just calls
     //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
-    //! where the 2nd parameter is defined to be `p.alphabet()`.
+    //! where the 2nd parameter is defined to be `p.alphabet_v4().letters()`.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
@@ -1993,16 +2003,17 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if
     //! \ref validate(Presentation<Word> const&) throws.
     //! \throws LibsemigroupsException if \ref throw_if_bad_inverses throws
-    //! when called with `p.alphabet()` and \p inverses. This function does not
-    //! check that the values in \p inverses are actually inverses for the
-    //! values in `p.alphabet()`, and balances the relations as described in
+    //! when called with `p.alphabet_v4().letters()` and \p inverses. This
+    //! function does not check that the values in \p inverses are actually
+    //! inverses for the values in `p.alphabet_v4().letters()`, and balances the
+    //! relations as described in
     //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
     //! assuming that this is the case.
     template <typename Word>
     void balance(Presentation<Word>& p, Word const& inverses) {
       // validate(p); is checked by throw_if_bad_inverses
-      throw_if_bad_inverses(p, p.alphabet(), inverses);
-      balance_no_checks(p, p.alphabet(), inverses);
+      throw_if_bad_inverses(p, p.alphabet_v4().letters(), inverses);
+      balance_no_checks(p, p.alphabet_v4().letters(), inverses);
     }
 
     //! \brief Detect inverses and balance the length of the left-hand and
@@ -2351,7 +2362,8 @@ namespace libsemigroups {
   template <typename Word>
   bool operator==(Presentation<Word> const& lhop,
                   Presentation<Word> const& rhop) {
-    return lhop.alphabet() == rhop.alphabet() && lhop.rules == rhop.rules;
+    return lhop.alphabet_v4().letters() == rhop.alphabet_v4().letters()
+           && lhop.rules == rhop.rules;
   }
 
   //! \ingroup presentations_group

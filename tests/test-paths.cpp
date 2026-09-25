@@ -458,7 +458,7 @@ namespace libsemigroups {
                             00000001_w,
                             00000001_w,
                             00000001_w}));
-    ToString to_string(kb.presentation().alphabet());
+    ToString to_string(kb.presentation().alphabet_v4().letters());
     for (size_t i = 0; i < lprime.size(); ++i) {
       REQUIRE(
           knuth_bendix::contains(kb, to_string(lprime[i]), to_string(rhs[i])));

@@ -69,13 +69,16 @@ namespace libsemigroups {
     bool is_normalized(Presentation<Word> const& p) {
       using native_letter_type =
           typename Presentation<Word>::native_letter_type;
-      auto first = std::begin(p.alphabet()), last = std::end(p.alphabet());
+      auto first = std::begin(p.alphabet_v4().letters()),
+           last  = std::end(p.alphabet_v4().letters());
       if (!std::is_sorted(first, last)) {
         return false;
       }
       auto it = std::max_element(first, last);
       return it == last
-             || *it == static_cast<native_letter_type>(p.alphabet().size() - 1);
+             || *it
+                    == static_cast<native_letter_type>(p.alphabet_v4().size()
+                                                       - 1);
     }
 
     template <typename Word>
@@ -83,23 +86,28 @@ namespace libsemigroups {
                                  std::string_view          arg) {
       using native_letter_type =
           typename Presentation<Word>::native_letter_type;
-      auto first = std::begin(p.alphabet()), last = std::end(p.alphabet());
+      auto first = std::begin(p.alphabet_v4().letters()),
+           last  = std::end(p.alphabet_v4().letters());
       if (!std::is_sorted(first, last)) {
-        LIBSEMIGROUPS_EXCEPTION("the {} argument (presentation) must have "
-                                "sorted alphabet, found {}",
-                                arg,
-                                detail::to_printable(p.alphabet()));
+        LIBSEMIGROUPS_EXCEPTION(
+            "the {} argument (presentation) must have "
+            "sorted alphabet, found {}",
+            arg,
+            detail::to_printable(p.alphabet_v4().letters()));
       }
 
       auto it = std::max_element(first, last);
 
       if (it != last
-          && *it != static_cast<native_letter_type>(p.alphabet().size() - 1)) {
-        LIBSEMIGROUPS_EXCEPTION("the {} argument (presentation) has invalid "
-                                "alphabet, expected [0, ..., {}] found {}",
-                                arg,
-                                p.alphabet().size() - 1,
-                                detail::to_printable(p.alphabet()));
+          && *it
+                 != static_cast<native_letter_type>(p.alphabet_v4().size()
+                                                    - 1)) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the {} argument (presentation) has invalid "
+            "alphabet, expected [0, ..., {}] found {}",
+            arg,
+            p.alphabet_v4().size() - 1,
+            detail::to_printable(p.alphabet_v4().letters()));
       }
     }
 
@@ -136,7 +144,7 @@ namespace libsemigroups {
     void throw_if_bad_inverses(Presentation<Word> const& p,
                                Word const&               letters,
                                Word const&               inverses) {
-      if (letters == p.alphabet()) {
+      if (letters == p.alphabet_v4().letters()) {
         throw_if_bad_inverses(p, inverses);
       } else {
         // Must check that letters is valid because it obviously is when we
@@ -155,7 +163,7 @@ namespace libsemigroups {
       using detail::group_digits;
       return fmt::format("|A| = {}, |R| = {}, "
                          "|u| + |v| \u2208 [{}, {}], \u2211(|u| + |v|) = {}\n",
-                         group_digits(p.alphabet().size()),
+                         group_digits(p.alphabet_v4().size()),
                          group_digits(p.rules.size() / 2),
                          group_digits(shortest_rule_length(p)),
                          group_digits(longest_rule_length(p)),
@@ -180,7 +188,9 @@ namespace libsemigroups {
     add_identity_rules(Presentation<Word>&                             p,
                        typename Presentation<Word>::native_letter_type id) {
       p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
-      for (auto it = p.alphabet().cbegin(); it != p.alphabet().cend(); ++it) {
+      for (auto it = p.alphabet_v4().letters().cbegin();
+           it != p.alphabet_v4().letters().cend();
+           ++it) {
         Word       lhs = {*it, id};
         Word const rhs = {*it};
         add_rule(p, lhs, rhs);
@@ -195,7 +205,9 @@ namespace libsemigroups {
     void add_zero_rules(Presentation<Word>&                             p,
                         typename Presentation<Word>::native_letter_type z) {
       p.alphabet_v4().throw_if_letter_not_in_alphabet(z);
-      for (auto it = p.alphabet().cbegin(); it != p.alphabet().cend(); ++it) {
+      for (auto it = p.alphabet_v4().letters().cbegin();
+           it != p.alphabet_v4().letters().cend();
+           ++it) {
         Word       lhs = {*it, z};
         Word const rhs = {z};
         add_rule(p, lhs, rhs);
@@ -211,7 +223,7 @@ namespace libsemigroups {
                            Word const&                                     vals,
                            typename Presentation<Word>::native_letter_type id) {
       throw_if_bad_inverses(p, vals);
-      for (size_t i = 0; i < p.alphabet().size(); ++i) {
+      for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
         if (p.letter_no_checks(i) == id && vals[i] != id) {
           LIBSEMIGROUPS_EXCEPTION(
               "invalid inverses, the identity is {}, but {} ^ -1 = {}",
@@ -222,7 +234,7 @@ namespace libsemigroups {
       }
       Word rhs = (id == UNDEFINED ? Word({}) : Word({id}));
 
-      for (size_t i = 0; i < p.alphabet().size(); ++i) {
+      for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
         Word lhs = {p.letter_no_checks(i), vals[i]};
         if (p.letter_no_checks(i) != id) {
           add_rule_no_checks(p, lhs, rhs);
@@ -517,7 +529,7 @@ namespace libsemigroups {
       }
 
       // TODO(v4) replace from here ...
-      Word A(p.alphabet().size(), 0);
+      Word A(p.alphabet_v4().size(), 0);
 
       // The below assertion exists to insure that we are not badly assigning
       // values. The subsequent pragmas exist to suppress the false-positive
@@ -530,13 +542,13 @@ namespace libsemigroups {
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic ignored "-Wstringop-overflow"
 #endif
-      for (size_t i = 0; i < p.alphabet().size(); ++i) {
+      for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
         A[i] = words::human_readable_letter<Word>(i);
       }
 #pragma GCC diagnostic pop
       p.alphabet(std::move(A));
       // TODO(v4) ... to here by something equivalent to
-      // "p._alphabet.init(p.alphabet().size())"
+      // "p._alphabet.init(p.alphabet_v4().size())"
       // which does the same thing
 #ifdef LIBSEMIGROUPS_DEBUG
       validate(p);
@@ -545,7 +557,7 @@ namespace libsemigroups {
 
     template <typename Word>
     void change_alphabet_no_checks(Presentation<Word>& p, Word&& new_alphabet) {
-      if (p.alphabet() == new_alphabet) {
+      if (p.alphabet_v4().letters() == new_alphabet) {
         return;
       }
 
@@ -567,9 +579,9 @@ namespace libsemigroups {
     void change_alphabet(Presentation<Word>& p, Word&& new_alphabet) {
       validate(p);
 
-      if (new_alphabet.size() != p.alphabet().size()) {
+      if (new_alphabet.size() != p.alphabet_v4().size()) {
         LIBSEMIGROUPS_EXCEPTION("expected an alphabet of size {}, found {}",
-                                p.alphabet().size(),
+                                p.alphabet_v4().size(),
                                 new_alphabet.size());
       }
       detail::throw_if_duplicates(
@@ -678,7 +690,7 @@ namespace libsemigroups {
         return UNDEFINED;
       }
       auto e         = first_unused_letter(p);
-      Word new_alpha = p.alphabet();
+      Word new_alpha = p.alphabet_v4().letters();
       new_alpha.insert(new_alpha.end(), e);
       p.alphabet(new_alpha);
       presentation::replace_word(p, {}, {e});
@@ -703,8 +715,8 @@ namespace libsemigroups {
         auto copy = p;
         replace_word_with_new_generator(p, w);
         w = longest_subword_reducing_length(p);
-        if (presentation::length(p) + p.alphabet().size()
-            >= presentation::length(copy) + copy.alphabet().size()) {
+        if (presentation::length(p) + p.alphabet_v4().size()
+            >= presentation::length(copy) + copy.alphabet_v4().size()) {
           std::swap(copy, p);
           break;
         }
@@ -739,7 +751,7 @@ namespace libsemigroups {
                  // same return type
                  + 1;
 
-      size_t const n = p.alphabet().size();
+      size_t const n = p.alphabet_v4().size();
 
       auto word_to_num = [&k, &n](auto first, auto last) {
         LIBSEMIGROUPS_ASSERT(static_cast<size_t>(std::distance(first, last))
@@ -786,7 +798,7 @@ namespace libsemigroups {
 
       auto const other = non_trivial_scc[(index + 1) % 2];
 
-      for (auto const& x : p.alphabet()) {
+      for (auto const& x : p.alphabet_v4().letters()) {
         if (x != other) {
           replace_subword(
               p,
@@ -1205,7 +1217,7 @@ namespace libsemigroups {
   template <typename Word>
   std::string to_human_readable_repr(Presentation<Word> const& p) {
     using detail::group_digits;
-    size_t alphabet_size = p.alphabet().size();
+    size_t alphabet_size = p.alphabet_v4().size();
     size_t n_rules       = p.rules.size() / 2;
     return fmt::format(
         "<{} presentation with {} letter{}, {} rule{}, and length {}>",
@@ -1241,9 +1253,11 @@ namespace libsemigroups {
       Result result;
       result.contains_empty_word(p.contains_empty_word());
       WordOutput new_alphabet;
-      new_alphabet.resize(p.alphabet().size());
-      std::transform(
-          p.alphabet().cbegin(), p.alphabet().cend(), new_alphabet.begin(), f);
+      new_alphabet.resize(p.alphabet_v4().size());
+      std::transform(p.alphabet_v4().letters().cbegin(),
+                     p.alphabet_v4().letters().cend(),
+                     new_alphabet.begin(),
+                     f);
       // TODO(1) use alphabet_no_checks when it is implemented
       result.alphabet(new_alphabet);
       // TODO(v4) ... to here, can't do it now without constructors/init for

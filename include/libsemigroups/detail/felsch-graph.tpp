@@ -92,7 +92,7 @@ namespace libsemigroups {
     FelschGraph<Graph, Definitions>::init(Presentation<word_type> const& p) {
       init();
       WordGraphWithSources<node_type>::init(p.contains_empty_word() ? 0 : 1,
-                                            p.alphabet().size());
+                                            p.alphabet_v4().size());
       presentation_no_checks(p);
       return *this;
     }
@@ -108,9 +108,9 @@ namespace libsemigroups {
     FelschGraph<Graph, Definitions>&
     FelschGraph<Graph, Definitions>::presentation_no_checks(
         Presentation<word_type> const& p) {
-      LIBSEMIGROUPS_ASSERT(p.alphabet().size() == out_degree());
+      LIBSEMIGROUPS_ASSERT(p.alphabet_v4().size() == out_degree());
       _presentation = p;
-      _felsch_tree.init(_presentation.alphabet().size());
+      _felsch_tree.init(_presentation.alphabet_v4().size());
       _felsch_tree_initted = false;
       return *this;
     }
@@ -240,7 +240,7 @@ namespace libsemigroups {
         }
         a = *(u_last - 1);
         LIBSEMIGROUPS_ASSERT(x < number_of_nodes());
-        LIBSEMIGROUPS_ASSERT(a < _presentation.alphabet().size());
+        LIBSEMIGROUPS_ASSERT(a < _presentation.alphabet_v4().size());
       }
       // TODO reduce code dupl
       node_type  y;
@@ -257,7 +257,7 @@ namespace libsemigroups {
         }
         b = *(v_last - 1);
         LIBSEMIGROUPS_ASSERT(y < number_of_nodes());
-        LIBSEMIGROUPS_ASSERT(b < _presentation.alphabet().size());
+        LIBSEMIGROUPS_ASSERT(b < _presentation.alphabet_v4().size());
       }
       return merge_targets_of_nodes_if_possible(
           x, a, y, b, incompat, pref_defs, reg);
@@ -506,7 +506,7 @@ namespace libsemigroups {
         }
       }
 
-      size_t const n = _presentation.alphabet().size();
+      size_t const n = _presentation.alphabet_v4().size();
       for (size_t x = 0; x < n; ++x) {
         if (felsch_tree().push_front(x)) {
           node_type e = Graph::first_source_no_checks(c, x);

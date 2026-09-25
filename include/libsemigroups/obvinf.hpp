@@ -508,26 +508,28 @@ namespace libsemigroups {
   template <typename Word>
   bool is_obviously_infinite(Presentation<Word> const& p) {
     validate(p);
-    if (p.alphabet().empty()) {
+    if (p.alphabet_v4().empty()) {
       return false;
     }
-    auto it
-        = std::max_element(std::begin(p.alphabet()), std::end(p.alphabet()));
+    auto it = std::max_element(std::begin(p.alphabet_v4().letters()),
+                               std::end(p.alphabet_v4().letters()));
 
-    if (*it != p.alphabet().size() - 1) {
+    if (*it != p.alphabet_v4().size() - 1) {
       auto copy_p = p;
       presentation::change_alphabet(
           copy_p,
           rx::seq<typename Presentation<Word>::native_letter_type>(0)
-              | rx::take(p.alphabet().size()) | rx::to_vector());
-      IsObviouslyInfinite ioi(copy_p.alphabet().size());
-      ioi.add_rules_no_checks(
-          p.alphabet(), copy_p.rules.cbegin(), copy_p.rules.cend());
+              | rx::take(p.alphabet_v4().size()) | rx::to_vector());
+      IsObviouslyInfinite ioi(copy_p.alphabet_v4().size());
+      ioi.add_rules_no_checks(p.alphabet_v4().letters(),
+                              copy_p.rules.cbegin(),
+                              copy_p.rules.cend());
       return ioi.result();
     }
 
-    IsObviouslyInfinite ioi(p.alphabet().size());
-    ioi.add_rules_no_checks(p.alphabet(), p.rules.cbegin(), p.rules.cend());
+    IsObviouslyInfinite ioi(p.alphabet_v4().size());
+    ioi.add_rules_no_checks(
+        p.alphabet_v4().letters(), p.rules.cbegin(), p.rules.cend());
     return ioi.result();
   }
 
@@ -628,9 +630,10 @@ namespace libsemigroups {
       return true;
     }
     auto const&         p = k.presentation();
-    IsObviouslyInfinite ioi(p.alphabet().size());
-    ioi.add_rules_no_checks(p.alphabet(), p.rules.cbegin(), p.rules.cend());
-    ioi.add_rules_no_checks(p.alphabet(),
+    IsObviouslyInfinite ioi(p.alphabet_v4().size());
+    ioi.add_rules_no_checks(
+        p.alphabet_v4().letters(), p.rules.cbegin(), p.rules.cend());
+    ioi.add_rules_no_checks(p.alphabet_v4().letters(),
                             k.internal_generating_pairs().cbegin(),
                             k.internal_generating_pairs().cend());
     if (ioi.result()) {
@@ -666,13 +669,14 @@ namespace libsemigroups {
       return !word_graph::is_acyclic(kb.gilman_graph());
     }
     auto const& p = kb.internal_presentation();
-    if (p.alphabet().empty()) {
+    if (p.alphabet_v4().empty()) {
       return false;
     }
     // TODO I think the following may only be valid if kb is two-sided
-    IsObviouslyInfinite ioi(p.alphabet().size());
-    ioi.add_rules_no_checks(p.alphabet(), p.rules.cbegin(), p.rules.cend());
-    ioi.add_rules_no_checks(p.alphabet(),
+    IsObviouslyInfinite ioi(p.alphabet_v4().size());
+    ioi.add_rules_no_checks(
+        p.alphabet_v4().letters(), p.rules.cbegin(), p.rules.cend());
+    ioi.add_rules_no_checks(p.alphabet_v4().letters(),
                             kb.internal_generating_pairs().cbegin(),
                             kb.internal_generating_pairs().cend());
     return ioi.result();

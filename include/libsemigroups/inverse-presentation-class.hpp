@@ -124,7 +124,7 @@ namespace libsemigroups {
     using Presentation<Word>::contains_empty_word;
 
     //! \copydoc Presentation<Word>::alphabet() const
-    [[nodiscard]] word_type const& alphabet() const noexcept {
+    [[deprecated]] [[nodiscard]] word_type const& alphabet() const noexcept {
       return Presentation<Word>::alphabet();
     }
 

@@ -27,8 +27,7 @@ namespace libsemigroups {
 
     template <typename Word,
               typename RewritingSystem,
-              template <typename, bool>
-              typename ReductionOrder>
+              template <typename, bool> typename ReductionOrder>
     std::vector<std::vector<Word>> non_trivial_classes(
         KnuthBendix<Word, RewritingSystem, ReductionOrder>& kb1,
         KnuthBendix<Word, RewritingSystem, ReductionOrder>& kb2) {
@@ -43,14 +42,14 @@ namespace libsemigroups {
             "the 1st argument defines an infinite semigroup, and the 2nd "
             "argument defines a finite semigroup, so there is at least one "
             "infinite non-trivial class!");
-      } else if (kb1.presentation().alphabet()
-                 != kb2.presentation().alphabet()) {
+      } else if (kb1.presentation().alphabet_v4().letters()
+                 != kb2.presentation().alphabet_v4().letters()) {
         // It might be possible to handle this case too,
         // but doesn't seem worth it at present
         LIBSEMIGROUPS_EXCEPTION("the arguments must have presentations with "
                                 "the same alphabets, found {} and {}",
-                                kb1.presentation().alphabet(),
-                                kb2.presentation().alphabet());
+                                kb1.presentation().alphabet_v4().letters(),
+                                kb2.presentation().alphabet_v4().letters());
       }
 
       // We construct the WordGraph `wg` obtained by subtracting all of the
@@ -255,7 +254,7 @@ namespace libsemigroups {
 
       validate(p);
       Presentation<Word> q;
-      q.alphabet(p.alphabet());
+      q.alphabet(p.alphabet_v4().letters());
       q.contains_empty_word(p.contains_empty_word());
       KnuthBendix<Word> kb;
 
@@ -275,8 +274,7 @@ namespace libsemigroups {
 
     template <typename Word,
               typename RewritingSystem,
-              template <typename, bool>
-              typename ReductionOrder>
+              template <typename, bool> typename ReductionOrder>
     void
     by_overlap_length(KnuthBendix<Word, RewritingSystem, ReductionOrder>& kb) {
       size_t prev_max_overlap = kb.max_overlap();
@@ -318,7 +316,7 @@ namespace libsemigroups {
 
     //   // TODO(1) validate lhs and rhs
     //   KnuthBendixImpl         kb(twosided, p);
-    //   std::string         lphbt = p.alphabet();
+    //   std::string         lphbt = p.alphabet_v4().letters();
     //   std::vector<size_t> perm(lphbt.size(), 0);
     //   std::iota(perm.begin(), perm.end(), 0);
 
@@ -381,6 +379,5 @@ namespace libsemigroups {
         return result;
       }
     }  // namespace detail
-
   }  // namespace knuth_bendix
 }  // namespace libsemigroups

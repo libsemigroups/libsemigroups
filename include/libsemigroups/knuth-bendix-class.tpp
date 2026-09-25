@@ -78,8 +78,8 @@ namespace libsemigroups {
     using string_type = typename KnuthBendixImpl_::native_word_type;
 
     if constexpr (std::is_signed_v<char>) {
-      // if std::is_signed_v<char>, and p.alphabet().size() > 128, then in the
-      // next lines if <x> is the 129th letter in the alphabet, then
+      // if std::is_signed_v<char>, and p.alphabet_v4().size() > 128,
+      // then in the next lines if <x> is the 129th letter in the alphabet, then
       // p.index_no_checks(x) == size_type 128, and (int)(char)128 == -128, so
       // the alphabet of the return presentation will be of the form [0, ... ,
       // 127, -128 ...], which is never normalised, and so can't be used in
@@ -88,11 +88,11 @@ namespace libsemigroups {
       // alphabet] as we currently do) and then instead of using a letter "a" in
       // the alphabet when accessing (for example) the trie, we use "a + 128" so
       // that the values are always in [0, ..., size of alphabet].
-      if (p.alphabet().size() > 128) {
+      if (p.alphabet_v4().size() > 128) {
         LIBSEMIGROUPS_EXCEPTION(
             "expected the 2nd argument (presentation) to have alphabet of size "
             "at most 128, but found {}",
-            p.alphabet().size());
+            p.alphabet_v4().size());
       }
     }
     KnuthBendixImpl_::init(
@@ -132,7 +132,7 @@ namespace libsemigroups {
       // It is necessary to represent the "extra" letter in the alphabet here
       // because o/w the output of (for example) active_rules inexplicably
       // includes an extra letter.
-      auto const& alpha = presentation().alphabet();
+      auto const& alpha = presentation().alphabet_v4().letters();
       LIBSEMIGROUPS_ASSERT(!alpha.empty());  // If alpha.empty(), then
                                              // alpha.back() etc below BOOM!
       auto it = std::find_if(first, last, [&alpha](auto val) {
@@ -148,7 +148,8 @@ namespace libsemigroups {
             "invalid letter {}, valid letters are {} (for 1-sided "
             "congruences KnuthBendix requires an additional letter in "
             "the alphabet of its presentation, in this case {}, which "
-            "belongs to presentation().alphabet() but cannot belong to the "
+            "belongs to presentation().alphabet_v4().letters() but cannot "
+            "belong to the "
             "input for any of its member functions)",
             detail::to_printable(*it),
             detail::to_printable(alpha_to_print),
@@ -201,7 +202,7 @@ namespace libsemigroups {
       size_t max_alphabet
           = std::numeric_limits<std::string::value_type>::max()
             - std::numeric_limits<std::string::value_type>::min() + 1;
-      if (_presentation.alphabet().size() == max_alphabet) {
+      if (_presentation.alphabet_v4().size() == max_alphabet) {
         LIBSEMIGROUPS_EXCEPTION(
             "it is not possible to add generating pairs to a 1-sided "
             "KnuthBendix instance over a presentation with {} generators, "

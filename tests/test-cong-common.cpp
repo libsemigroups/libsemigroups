@@ -288,8 +288,9 @@ namespace libsemigroups {
     REQUIRE(!fp.finished());
     REQUIRE(fp.current_size() == 8'205);
 
-    REQUIRE((froidure_pin::current_normal_forms(fp) | ToString(p.alphabet())
-             | rx::take(100) | rx::to_vector())
+    REQUIRE((froidure_pin::current_normal_forms(fp)
+             | ToString(p.alphabet_v4().letters()) | rx::take(100)
+             | rx::to_vector())
             == std::vector<std::string>(  // codespell:begin-ignore
                 {"a",   "b",   "c",   "d",   "e",   "f",   "g",   "aa",  "ab",
                  "ac",  "ad",  "ae",  "af",  "ag",  "ba",  "bb",  "bc",  "bd",

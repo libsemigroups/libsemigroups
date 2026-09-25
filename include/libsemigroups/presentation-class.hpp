@@ -170,7 +170,8 @@ namespace libsemigroups {
     //! \complexity
     //! Constant.
     // TODO(v4) replace with the function below
-    [[nodiscard]] native_word_type const& alphabet() const noexcept {
+    [[deprecated]] [[nodiscard]] native_word_type const&
+    alphabet() const noexcept {
       return _alphabet.letters();
     }
 

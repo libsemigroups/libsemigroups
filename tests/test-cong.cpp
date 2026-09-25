@@ -579,7 +579,7 @@ namespace libsemigroups {
     REQUIRE((kb.active_rules() | rx::to_vector() | rx::count()) == 0);
 
     REQUIRE(!kb.presentation().contains_empty_word());
-    REQUIRE(kb.presentation().alphabet() == "ab");
+    REQUIRE(kb.presentation().alphabet_v4().letters() == "ab");
     REQUIRE(kb.presentation().rules.empty());
     REQUIRE(kb.generating_pairs()
             == std::vector<std::string>({"aa", "a", "ab", "a", "ba", "a"}));
@@ -921,7 +921,7 @@ namespace libsemigroups {
     v4::WordRange<std::string> w;
     w.order(LenLexCmp(Alphabet("abcdefg"s))).first("a").last("aaaa");
     REQUIRE(w.count() == 399);
-    // REQUIRE(cong.get<Kambites<word_type>>()->presentation().alphabet()
+    // REQUIRE(cong.get<Kambites<word_type>>()->presentation().alphabet_v4().letters()
     //         == word_type({0, 1, 2, 3, 4, 5, 6}));
     REQUIRE(non_trivial_classes(cong, w)
             == std::vector<std::vector<std::string>>({{"dg", "ef"},
@@ -1029,7 +1029,7 @@ namespace libsemigroups {
     // results.
     auto p = presentation::examples::abacus_jones_monoid(6, 3);
     Presentation<word_type> f;
-    f.alphabet(p.alphabet().size()).contains_empty_word(true);
+    f.alphabet(p.alphabet_v4().size()).contains_empty_word(true);
 
     Congruence c(twosided, f);
     for (auto it = p.rules.begin(); it != p.rules.end(); it += 2) {

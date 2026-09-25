@@ -31,7 +31,7 @@ namespace libsemigroups {
       using NodeManagedGraph_::init;
 
       Graph& init(Presentation<word_type> const& p) {
-        NodeManagedGraph_::init(1, p.alphabet().size());
+        NodeManagedGraph_::init(1, p.alphabet_v4().size());
         return *this;
       }
 
@@ -248,7 +248,7 @@ namespace libsemigroups {
 
     template <typename PresentationType>
     void StephenImpl<PresentationType>::throw_if_not_ready() const {
-      if (internal_presentation().alphabet().empty()) {
+      if (internal_presentation().alphabet_v4().empty()) {
         LIBSEMIGROUPS_EXCEPTION(
             "the presentation must be defined using init() before "
             "calling this function");
@@ -261,7 +261,7 @@ namespace libsemigroups {
     template <typename PresentationType>
     void StephenImpl<PresentationType>::throw_if_presentation_empty(
         presentation_type const& p) const {
-      if (p.alphabet().empty()) {
+      if (p.alphabet_v4().empty()) {
         LIBSEMIGROUPS_EXCEPTION("the presentation must not have 0 generators");
       }
     }
@@ -482,5 +482,5 @@ namespace libsemigroups {
                == last;
       }
     }  // namespace stephen
-  }    // namespace detail
+  }  // namespace detail
 }  // namespace libsemigroups

@@ -36,7 +36,7 @@ namespace libsemigroups {
   Stephen<PresentationType>&
   Stephen<PresentationType>::init(PresentationType&& p) {
     // Throw this here because o/w "to" fails below
-    if (p.alphabet().empty()) {
+    if (p.alphabet_v4().empty()) {
       LIBSEMIGROUPS_EXCEPTION("the presentation must not have 0 generators");
     }
     if constexpr (!std::is_same_v<typename PresentationType::native_word_type,
@@ -157,7 +157,7 @@ namespace libsemigroups {
 
       throw_if_duplicates(
           alphabet.begin(), alphabet.end(), "letter in alphabet");
-      // Check that alphabet contains only letters in p.alphabet()
+      // Check that alphabet contains only letters in p.alphabet_v4().letters()
       auto invalid_it = std::find_if_not(
           alphabet.cbegin(), alphabet.cend(), [&p](auto letter) {
             return p.alphabet_v4().contains(letter);
@@ -167,15 +167,15 @@ namespace libsemigroups {
             "the alphabet {} contains invalid letters, expected values in {} "
             "but found {} in position {}",
             to_printable(alphabet),
-            to_printable(p.alphabet()),
+            to_printable(p.alphabet_v4().letters()),
             *invalid_it,
             std::distance(alphabet.cbegin(), invalid_it));
       }
 
       {
         // Check that we can render generators as single characters properly.
-        // It's okay if there are letters in p.alphabet() that can't be
-        // rendered, as long as all of the letters in "alphabet" are
+        // It's okay if there are letters in p.alphabet_v4().letters() that
+        // can't be rendered, as long as all of the letters in "alphabet" are
         // renderable.
         auto it = std::find_if_not(
             alphabet.begin(), alphabet.end(), [](auto letter) {
@@ -283,7 +283,8 @@ namespace libsemigroups {
   namespace stephen {
     template <typename Word>
     Dot dot(Stephen<Presentation<Word>>& s, size_t radius) {
-      return detail::stephen_dot(s, s.presentation().alphabet(), radius, false);
+      return detail::stephen_dot(
+          s, s.presentation().alphabet_v4().letters(), radius, false);
     }
 
     template <typename Word>

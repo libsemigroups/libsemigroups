@@ -199,8 +199,10 @@ namespace libsemigroups {
           return w_as_str;
         };
 
-        std::string sep = "";
-        for (auto it = p.alphabet().cbegin(); it != p.alphabet().cend(); ++it) {
+        std::string sep   = "";
+        auto        first = p.alphabet_v4().letters().cbegin();
+        auto        last  = p.alphabet_v4().letters().cend();
+        for (auto it = first; it != last; ++it) {
           result += fmt::format("{}\"{}\"", sep, func(*it));
           sep = ", ";
         }
@@ -244,22 +246,23 @@ namespace libsemigroups {
     }
 
     std::string to_ace_string(Presentation<std::string> const& p) {
-      p.alphabet_v4().throw_if_duplicate_letters();
+      validate(p.alphabet_v4());
       if (std::any_of(
-              p.alphabet().cbegin(),
-              p.alphabet().cend(),
+              p.alphabet_v4().letters().cbegin(),
+              p.alphabet_v4().letters().cend(),
               [](auto const& letter) { return !std::islower(letter); })) {
         LIBSEMIGROUPS_EXCEPTION("expected alphabet to consist only of "
                                 "lowercase letters, found \"{}\"!",
-                                p.alphabet());
+                                p.alphabet_v4().letters());
       }
 
       // TODO if any of the letters in the alphabet are capitals, then
       // try_detect_inverses and work from there
       std::string result;
-      result += fmt::format(
-          "Group: {};\n",
-          fmt::join(p.alphabet().begin(), p.alphabet().end(), ", "));
+      result += fmt::format("Group: {};\n",
+                            fmt::join(p.alphabet_v4().letters().begin(),
+                                      p.alphabet_v4().letters().end(),
+                                      ", "));
       result += "wo: 4g; # workspace size, adjust as necessary\n";
       result += "Rel: ";
       auto sep = "";

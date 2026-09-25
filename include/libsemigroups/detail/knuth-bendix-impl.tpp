@@ -204,7 +204,7 @@ namespace libsemigroups {
 
       int const modifier
           = (internal_presentation().contains_empty_word() ? 0 : -1);
-      if (internal_presentation().alphabet().empty()) {
+      if (internal_presentation().alphabet_v4().empty()) {
         return 1 + modifier;
       } else {
         uint64_t result = v4::paths::count(gilman_graph(), 0);
@@ -282,7 +282,7 @@ namespace libsemigroups {
 
       report_default("KnuthBendix: |A| = {}, |R| = {}, "
                      "|u| + |v| \u2208 [{}, {}], \u2211(|u| + |v|) = {}\n",
-                     internal_presentation().alphabet().size(),
+                     internal_presentation().alphabet_v4().size(),
                      group_digits(_rewriting_system.number_of_rules()),
                      group_digits(min),
                      group_digits(max),
@@ -420,13 +420,13 @@ namespace libsemigroups {
 
       if (kind() == congruence_kind::onesided && !pairs.empty()) {
         LIBSEMIGROUPS_ASSERT(
-            p.alphabet().size()
+            p.alphabet_v4().size()
             < std::numeric_limits<typename native_word_type::value_type>::max()
                   - std::numeric_limits<
                       typename native_word_type::value_type>::min());
-        p.alphabet(p.alphabet()
+        p.alphabet(p.alphabet_v4().letters()
                    + static_cast<typename native_word_type::value_type>(
-                       p.alphabet().size()));
+                       p.alphabet_v4().size()));
         _rewriting_system.increase_alphabet_size_by(1);
       }
 
@@ -678,7 +678,7 @@ namespace libsemigroups {
     auto KnuthBendixImpl<RewritingSystem>::gilman_graph()
         -> std::enable_if_t<has_trie<RewritingSystem>, SFINAE> {
       if (_gilman_graph.number_of_nodes() == 0
-          && !internal_presentation().alphabet().empty()) {
+          && !internal_presentation().alphabet_v4().empty()) {
         // TODO(1) should implement a SettingsGuard as in ToddCoxeterImpl
         // reset the settings so that we really run!
         max_rules(POSITIVE_INFINITY);
@@ -698,8 +698,8 @@ namespace libsemigroups {
             = (kind() != congruence_kind::twosided
                && !internal_generating_pairs().empty());
         size_t const out_degree = (onesided_presentation)
-                                      ? p.alphabet().size() - 1
-                                      : p.alphabet().size();
+                                      ? p.alphabet_v4().size() - 1
+                                      : p.alphabet_v4().size();
 
         std::vector<index_type> old_nodes(num_nodes, UNDEFINED);
         std::unordered_map<index_type, index_type> new_nodes;
@@ -710,7 +710,7 @@ namespace libsemigroups {
         // Make sure the Gilman-graph starts from the node represented by the
         // octo if the presentation is one-sided.
         if (onesided_presentation) {
-          letter_type const octo = p.index(p.alphabet().back());
+          letter_type const octo = p.index(p.alphabet_v4().letters().back());
           index_type const  src  = trie.traverse_no_checks(0, octo);
           old_nodes[0]           = src;
           new_nodes.emplace(src, 0);
@@ -765,7 +765,7 @@ namespace libsemigroups {
     auto KnuthBendixImpl<RewritingSystem>::gilman_graph()
         -> std::enable_if_t<!has_trie<RewritingSystem>, SFINAE> {
       if (_gilman_graph.number_of_nodes() == 0
-          && !internal_presentation().alphabet().empty()) {
+          && !internal_presentation().alphabet_v4().empty()) {
         // TODO(1) should implement a SettingsGuard as in ToddCoxeterImpl
         // reset the settings so that we really run!
         max_rules(POSITIVE_INFINITY);
@@ -788,10 +788,10 @@ namespace libsemigroups {
 
         _gilman_graph.add_nodes(prefixes.size());
         _gilman_graph.add_to_out_degree(
-            internal_presentation().alphabet().size());
+            internal_presentation().alphabet_v4().size());
 
         for (auto& p : prefixes) {
-          for (auto i : internal_presentation().alphabet()) {
+          for (auto i : internal_presentation().alphabet_v4().letters()) {
             auto s  = p.first + native_word_type({i});
             auto it = prefixes.find(s);
             if (it != prefixes.end()) {
@@ -815,7 +815,7 @@ namespace libsemigroups {
         if (kind() != congruence_kind::twosided
             && !internal_generating_pairs().empty()) {
           auto const& p    = internal_presentation();
-          auto        octo = p.index(p.alphabet().back());
+          auto        octo = p.index(p.alphabet_v4().letters().back());
           auto        src  = _gilman_graph.target_no_checks(0, octo);
           LIBSEMIGROUPS_ASSERT(src != UNDEFINED);
           _gilman_graph.remove_label_no_checks(octo);
@@ -887,7 +887,7 @@ namespace libsemigroups {
     void KnuthBendixImpl<RewritingSystem>::add_octo(native_word_type& w) const {
       if (kind() != congruence_kind::twosided
           && !internal_generating_pairs().empty()) {
-        w = internal_presentation().alphabet().back() + w;
+        w = internal_presentation().alphabet_v4().letters().back() + w;
       }
     }
 
@@ -895,8 +895,9 @@ namespace libsemigroups {
     void KnuthBendixImpl<RewritingSystem>::rm_octo(native_word_type& w) const {
       if (kind() != congruence_kind::twosided
           && !internal_generating_pairs().empty()) {
-        LIBSEMIGROUPS_ASSERT(w.front()
-                             == internal_presentation().alphabet().back());
+        LIBSEMIGROUPS_ASSERT(
+            w.front()
+            == internal_presentation().alphabet_v4().letters().back());
         w.erase(w.begin());
       }
     }
@@ -910,7 +911,7 @@ namespace libsemigroups {
     void KnuthBendixImpl<RewritingSystem>::init_from_internal_presentation() {
       auto const& p = _presentation;
 
-      _rewriting_system.increase_alphabet_size_by(p.alphabet().size());
+      _rewriting_system.increase_alphabet_size_by(p.alphabet_v4().size());
 
       auto const first = p.rules.cbegin();
       auto const last  = p.rules.cend();

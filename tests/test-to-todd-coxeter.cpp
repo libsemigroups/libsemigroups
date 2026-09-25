@@ -91,7 +91,7 @@ namespace libsemigroups {
     auto tc = to<ToddCoxeter<std::string>>(twosided, S, S.right_cayley_graph());
     REQUIRE(tc.current_word_graph().number_of_nodes() == 89);
 
-    ToString to_string(tc.presentation().alphabet());
+    ToString to_string(tc.presentation().alphabet_v4().letters());
     todd_coxeter::add_generating_pair(tc,
                                       to_string(froidure_pin::factorisation(
                                           S, make<Transf>({3, 4, 4, 4, 4}))),

@@ -2359,7 +2359,7 @@ namespace libsemigroups {
       Presentation<word_type> p;
       p.alphabet(2 * n - 2);
       p.contains_empty_word(true);
-      auto s = p.alphabet();
+      auto s = p.alphabet_v4().letters();
       // add inverse rules
       for (size_t i = 0; i < n - 1; ++i) {
         presentation::add_rule(p,

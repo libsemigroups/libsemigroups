@@ -375,7 +375,7 @@ namespace libsemigroups {
 
     auto p = to<Presentation<std::string>>(S);
     REQUIRE(!p.contains_empty_word());
-    REQUIRE(p.alphabet() == "ab");
+    REQUIRE(p.alphabet_v4().letters() == "ab");
 
     presentation::reverse(p);
     REQUIRE(!p.contains_empty_word());
@@ -447,8 +447,8 @@ namespace libsemigroups {
 
     kb.run();
 
-    REQUIRE(kb.internal_presentation().alphabet().size()
-            == kb.presentation().alphabet().size());
+    REQUIRE(kb.internal_presentation().alphabet_v4().size()
+            == kb.presentation().alphabet_v4().size());
 
     auto copy = kb.gilman_graph();
     REQUIRE(copy.out_degree() == 2);
@@ -484,7 +484,7 @@ namespace libsemigroups {
     REQUIRE(std::all_of(
         nf1.begin(), nf1.end(), [&kb](auto& w) { return reduce(kb, w) == w; }));
 
-    auto to_string = ToString(kb.presentation().alphabet());
+    auto to_string = ToString(kb.presentation().alphabet_v4().letters());
     auto nf        = froidure_pin::normal_forms(S) | to_string | take(S.size());
 
     REQUIRE(reduce(kb, "aaaaba") == "aba");

@@ -1614,7 +1614,7 @@ namespace libsemigroups {
     auto n = 4;
     auto p = presentation::examples::chinese_monoid(n);
     p.contains_empty_word(true);
-    presentation::add_idempotent_rules_no_checks(p, p.alphabet());
+    presentation::add_idempotent_rules_no_checks(p, p.alphabet_v4().letters());
 
     KnuthBendix<std::string, TestType> kb(twosided,
                                           v4::to<Presentation<std::string>>(p));
@@ -1633,8 +1633,8 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     Presentation<std::string> p;
     p.alphabet(256);
-    for (auto a : p.alphabet()) {
-      for (auto b : p.alphabet()) {
+    for (auto a : p.alphabet_v4().letters()) {
+      for (auto b : p.alphabet_v4().letters()) {
         presentation::add_rule_no_checks(
             p, std::string(1, a) + std::string(1, b), std::string(1, a));
       }

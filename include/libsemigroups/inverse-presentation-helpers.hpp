@@ -166,7 +166,7 @@ namespace libsemigroups {
   template <typename Word>
   bool operator==(InversePresentation<Word> const& lhop,
                   InversePresentation<Word> const& rhop) {
-    return lhop.alphabet() == rhop.alphabet() && lhop.rules == rhop.rules
+    return lhop.alphabet_v4() == rhop.alphabet_v4() && lhop.rules == rhop.rules
            && lhop.inverses() == rhop.inverses();
   }
 

@@ -207,7 +207,7 @@ namespace libsemigroups {
     Presentation<std::string> p;
     p.alphabet(2);
 
-    REQUIRE(p.alphabet() == "ab");
+    REQUIRE(p.alphabet_v4().letters() == "ab");
 
     KnuthBendix<std::string, TestType> kb(twosided, p);
     REQUIRE(!knuth_bendix::contains(kb, "a", "b"));

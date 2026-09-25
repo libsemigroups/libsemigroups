@@ -339,7 +339,7 @@ namespace libsemigroups {
     Presentation<word_type> p;
     for (size_t n = min_n; n <= max_n; ++n) {
       p = order_preserving_monoid_AR00(n);
-      REQUIRE(p.alphabet().size() == 2 * n - 2);
+      REQUIRE(p.alphabet_v4().size() == 2 * n - 2);
       REQUIRE(p.rules.size() == 2 * n * n);
     }
   }
@@ -483,28 +483,28 @@ namespace libsemigroups {
     }
     for (size_t n = min_n; n < max_n; ++n) {
       p = symmetric_group_Bur12(n);
-      REQUIRE(p.alphabet().size() == n - 1);
+      REQUIRE(p.alphabet_v4().size() == n - 1);
       REQUIRE(p.rules.size() == 2 * (n * n * n - 5 * n * n + 9 * n - 5));
       tc = ToddCoxeter(congruence_kind::twosided, p);
       REQUIRE(tc.number_of_classes() == factorial[n]);
     }
     for (size_t n = min_n; n < max_n; ++n) {
       p = symmetric_group_Car56(n);
-      REQUIRE(p.alphabet().size() == n - 1);
+      REQUIRE(p.alphabet_v4().size() == n - 1);
       REQUIRE(p.rules.size() == 2 * (n - 1) * (n - 1));
       tc = ToddCoxeter(congruence_kind::twosided, p);
       REQUIRE(tc.number_of_classes() == factorial[n]);
     }
     for (size_t n = min_n; n < max_n; ++n) {
       p = symmetric_group_Moo97_a(n);
-      REQUIRE(p.alphabet().size() == n - 1);
+      REQUIRE(p.alphabet_v4().size() == n - 1);
       REQUIRE(p.rules.size() == n * (n - 1));
       tc = ToddCoxeter(congruence_kind::twosided, p);
       REQUIRE(tc.number_of_classes() == factorial[n]);
     }
     for (size_t n = min_n; n < max_n; ++n) {
       p = symmetric_group_Moo97_b(n);
-      REQUIRE(p.alphabet().size() == 2);
+      REQUIRE(p.alphabet_v4().size() == 2);
       if (n < 4) {
         REQUIRE(p.rules.size() == 2 * 4);
       } else {
@@ -723,7 +723,7 @@ namespace libsemigroups {
                           "[pres-examples][quick][no-valgrind]") {
     for (size_t n = 3; n < 10; ++n) {
       auto p = cyclic_inverse_monoid_Fer22_a(n);
-      REQUIRE(p.alphabet().size() == (n + 1));
+      REQUIRE(p.alphabet_v4().size() == (n + 1));
       REQUIRE(p.rules.size() == (n * n + 3 * n + 4));
       if (n == 3) {
         presentation::sort_each_rule(p);
@@ -746,7 +746,7 @@ namespace libsemigroups {
                           "[pres-examples][quick][no-valgrind]") {
     for (size_t n = 3; n < 10; ++n) {
       auto p = cyclic_inverse_monoid_Fer22_b(n);
-      REQUIRE(p.alphabet().size() == 2);
+      REQUIRE(p.alphabet_v4().size() == 2);
       REQUIRE(p.rules.size() == (n * n - n + 6));
       ToddCoxeter tc(congruence_kind::twosided, p);
       REQUIRE(tc.number_of_classes() == n * std::pow(2, n) - n + 1);
@@ -1159,7 +1159,7 @@ namespace libsemigroups {
                           "[pres-examples][quick]") {
     auto p = double_catalan_monoid(1);
     validate(p);
-    REQUIRE(p.alphabet().empty());
+    REQUIRE(p.alphabet_v4().empty());
     REQUIRE(p.rules.empty());
 
     ToddCoxeter tc(congruence_kind::twosided, p);
@@ -1167,7 +1167,7 @@ namespace libsemigroups {
 
     p = double_catalan_monoid(2);
     validate(p);
-    REQUIRE(p.alphabet().size() == 1);
+    REQUIRE(p.alphabet_v4().size() == 1);
     REQUIRE(p.rules.size() == 2);
 
     tc.init(congruence_kind::twosided, p);
@@ -1175,7 +1175,7 @@ namespace libsemigroups {
 
     p = double_catalan_monoid(3);
     validate(p);
-    REQUIRE(p.alphabet().size() == 2);
+    REQUIRE(p.alphabet_v4().size() == 2);
     REQUIRE(p.rules.size() == 6);
 
     tc.init(congruence_kind::twosided, p);
@@ -1183,7 +1183,7 @@ namespace libsemigroups {
 
     p = double_catalan_monoid(4);
     validate(p);
-    REQUIRE(p.alphabet().size() == 3);
+    REQUIRE(p.alphabet_v4().size() == 3);
     REQUIRE(p.rules.size() == 14);
     tc.init(congruence_kind::twosided, p);
 
@@ -1191,7 +1191,7 @@ namespace libsemigroups {
 
     p = double_catalan_monoid(5);
     validate(p);
-    REQUIRE(p.alphabet().size() == 4);
+    REQUIRE(p.alphabet_v4().size() == 4);
     REQUIRE(p.rules.size() / 2 == 3 * 5 - 6 + 3);
     tc.init(congruence_kind::twosided, p);
 
@@ -1212,7 +1212,7 @@ namespace libsemigroups {
                           "[pres-examples][quick]") {
     auto p = catalan_monoid(4);
     validate(p);
-    REQUIRE(p.alphabet().size() == 3);
+    REQUIRE(p.alphabet_v4().size() == 3);
     REQUIRE(p.rules.size() == 16);
 
     ToddCoxeter tc(congruence_kind::twosided, p);
@@ -1226,7 +1226,7 @@ namespace libsemigroups {
     auto p = catalan_monoid(10);
     validate(p);
 
-    REQUIRE(p.alphabet().size() == 9);
+    REQUIRE(p.alphabet_v4().size() == 9);
     REQUIRE(p.rules.size() / 2 == 3 * 10 - 5 + 4 * 7);
 
     ToddCoxeter tc(congruence_kind::twosided, p);
@@ -1239,7 +1239,7 @@ namespace libsemigroups {
                           "[pres-examples][quick]") {
     REQUIRE_THROWS_AS(shifted_plactic_monoid_Ser09(0), LibsemigroupsException);
     auto p = shifted_plactic_monoid_Ser09(1);
-    REQUIRE(p.alphabet().size() == 1);
+    REQUIRE(p.alphabet_v4().size() == 1);
     REQUIRE(p.rules.empty());
   }
 
@@ -1253,7 +1253,7 @@ namespace libsemigroups {
     auto p = okada_monoid(1);
     validate(p);
     REQUIRE(p.contains_empty_word());
-    REQUIRE(p.alphabet().empty());
+    REQUIRE(p.alphabet_v4().empty());
     REQUIRE(p.rules.empty());
 
     size_t expected_size = 1;
@@ -1264,7 +1264,7 @@ namespace libsemigroups {
       validate(p);
       REQUIRE(p == okada_monoid_HS26(n));
       REQUIRE(p.contains_empty_word());
-      REQUIRE(p.alphabet().size() == n - 1);
+      REQUIRE(p.alphabet_v4().size() == n - 1);
       ToddCoxeter tc(congruence_kind::twosided, p);
       REQUIRE(tc.number_of_classes() == expected_size);
     }

@@ -32,7 +32,7 @@ namespace libsemigroups {
       std::unordered_set<typename InversePresentation<Word>::letter_type> _seen;
 
       Word result;
-      for (auto a : p.alphabet()) {
+      for (auto a : p.alphabet_v4().letters()) {
         if (_seen.emplace(a).second) {
           _seen.emplace(p.inverse(a));
           result.push_back(a);
@@ -74,7 +74,7 @@ namespace libsemigroups {
     void change_alphabet_no_checks(InversePresentation<Word>& p,
                                    Word&&                     new_alphabet) {
       LIBSEMIGROUPS_ASSERT(new_alphabet.size() == p.alphabet_v4().size());
-      if (p.alphabet() == new_alphabet) {
+      if (p.alphabet_v4().letters() == new_alphabet) {
         return;
       }
 
@@ -94,9 +94,9 @@ namespace libsemigroups {
     void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet) {
       p.throw_if_bad_alphabet_rules_or_inverses();
 
-      if (new_alphabet.size() != p.alphabet().size()) {
+      if (new_alphabet.size() != p.alphabet_v4().size()) {
         LIBSEMIGROUPS_EXCEPTION("expected an alphabet of size {}, found {}",
-                                p.alphabet().size(),
+                                p.alphabet_v4().size(),
                                 new_alphabet.size());
       }
       detail::throw_if_duplicates(
@@ -165,8 +165,8 @@ namespace libsemigroups {
       presentation::normalize_alphabet(
           static_cast<Presentation<Word>&>(result));  // calls validate(p)
 
-      result.alphabet(2 * result.alphabet().size());
-      auto invs = result.alphabet();
+      result.alphabet(2 * result.alphabet_v4().size());
+      auto invs = result.alphabet_v4().letters();
 
       // The below pragma exists to suppress the false-positive warnings
       // produced by g++ 13.2.0

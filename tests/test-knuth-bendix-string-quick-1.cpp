@@ -194,7 +194,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, "010101"s, ""s);
 
     KnuthBendix<std::string, TestType> kb(twosided, p);
-    REQUIRE(kb.presentation().alphabet() == "01");
+    REQUIRE(kb.presentation().alphabet_v4().letters() == "01");
     REQUIRE(!kb.rewriting_system().confluent());
     kb.run();
     REQUIRE(kb.rewriting_system().number_of_rules() == 4);

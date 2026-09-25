@@ -417,7 +417,7 @@ namespace libsemigroups {
       report_default("{}: |A| = {}, |R| = {}, "
                      "|u| + |v| \u2208 [{}, {}], \u2211(|u| + |v|) = {}\n",
                      report_prefix(),
-                     presentation().alphabet().size(),
+                     presentation().alphabet_v4().size(),
                      presentation().rules.size() / 2,
                      shortest_short,
                      longest_short,
@@ -536,7 +536,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "the argument (number of classes) must be non-zero");
       } else if (presentation().rules.empty()
-                 && presentation().alphabet().empty()) {
+                 && presentation().alphabet_v4().empty()) {
         LIBSEMIGROUPS_EXCEPTION("the presentation() must be defined before "
                                 "calling this function");
       }
@@ -1157,7 +1157,7 @@ namespace libsemigroups {
     // TODO(2) could be slightly less space allocated here
     size_t const m = SimsBase::IteratorBase::maximum_number_of_classes();
     Presentation<word_type> const& p = this->_felsch_graph.presentation();
-    _2_sided_include->resize(2 * m * p.alphabet().size());
+    _2_sided_include->resize(2 * m * p.alphabet_v4().size());
     _2_sided_words.assign(n + 1, word_type());
     // +1 to the number of 2-sided words because if we the defining
     // presentation is a semigroup presentation, then we will use 1 more slot
@@ -1557,7 +1557,7 @@ namespace libsemigroups {
   // Once we add the citw stuff
   SimsRefinerIdeals& SimsRefinerIdeals::init(Presentation<word_type> const& p) {
     validate(p);
-    if (p.alphabet().empty()) {
+    if (p.alphabet_v4().empty()) {
       LIBSEMIGROUPS_EXCEPTION(
           "the argument (a presentation) must not have 0 generators");
     }

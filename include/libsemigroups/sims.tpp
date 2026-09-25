@@ -67,7 +67,7 @@ namespace libsemigroups {
   template <typename Subclass>
   Subclass&
   SimsSettings<Subclass>::presentation(Presentation<word_type> const& p) {
-    if (p.alphabet().empty()) {
+    if (p.alphabet_v4().empty()) {
       LIBSEMIGROUPS_EXCEPTION(
           "the argument (a presentation) must not have 0 generators");
     }
@@ -102,7 +102,7 @@ namespace libsemigroups {
     template <typename Node>
     bool is_right_congruence(Presentation<word_type> const& p,
                              WordGraph<Node> const&         wg) {
-      if (p.alphabet().size() != wg.out_degree()) {
+      if (p.alphabet_v4().size() != wg.out_degree()) {
         return false;
       }
       auto const N     = wg.number_of_active_nodes();
