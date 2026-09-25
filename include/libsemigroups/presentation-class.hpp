@@ -20,6 +20,8 @@
 // * finish deprecating pass through functionality of Alphabet
 // * remove/deprecate Iterator1/2 if possible
 // * add deprecation notices to the doc
+// * split presentation.cpp
+// * split the test file
 
 #ifndef LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
 #define LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
@@ -548,6 +550,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref add_rule
+    // TODO deprecate, replace with single Iterator type
     template <typename Iterator1, typename Iterator2>
     Presentation& add_rule_no_checks(Iterator1 lhs_begin,
                                      Iterator1 lhs_end,
@@ -572,6 +575,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref add_rule_no_checks
+    // TODO deprecate, replace with single Iterator type
     template <typename Iterator1, typename Iterator2>
     Presentation& add_rule(Iterator1 lhs_begin,
                            Iterator1 lhs_end,
@@ -594,9 +598,7 @@ namespace libsemigroups {
     //!
     //! \exceptions
     //! \no_libsemigroups_except
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn "add_letter_no_checks"
-    Presentation& add_generator_no_checks(native_letter_type x) {
+    [[deprecated]] Presentation& add_generator_no_checks(native_letter_type x) {
       _alphabet.add_letter_no_checks(x);
       return *this;
     }

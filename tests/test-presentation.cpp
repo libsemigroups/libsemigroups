@@ -3179,16 +3179,14 @@ namespace libsemigroups {
     word_type lhs = {0, 0};
     word_type rhs = {1};
     auto&     other_result
-        = q.alphabet(word_type({0, 1}))
-              .add_generator(2)
-              .remove_generator(2)
-              .add_generator_no_checks(2)
-              .remove_generator_no_checks(2)
-              .add_rule_no_checks(
-                  lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
-              .add_rule(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
-              .alphabet_from_rules()
-              .inverses({1, 0});
+        = q.alphabet(word_type({0, 1})).add_generator(2).remove_generator(2);
+
+    other_result.alphabet_v4().add_letter_no_checks(2);
+    other_result.remove_generator_no_checks(2)
+        .add_rule_no_checks(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
+        .add_rule(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
+        .alphabet_from_rules()
+        .inverses({1, 0});
     REQUIRE(&other_result == &q);
     REQUIRE(q.alphabet_v4().letters() == word_type({0, 1}));
     REQUIRE(q.inverses() == word_type({1, 0}));
