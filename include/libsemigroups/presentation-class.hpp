@@ -313,10 +313,7 @@ namespace libsemigroups {
     //! This function does not verify that the rules in the presentation (if
     //! any) consist of letters belonging to the alphabet.
     //!
-    //! \sa
-    //! * \ref throw_if_alphabet_has_duplicates
-    //! * \ref throw_if_bad_rules
-    //! * \ref validate(Presentation<Word> const&)
+    //! \sa \ref validate(Presentation<Word> const&)
     // TODO(v4) remove in favour of direct call to equivalent Alphabet mem fn
     Presentation& alphabet(size_type n);
 
@@ -335,9 +332,7 @@ namespace libsemigroups {
     //! This function does not verify that the rules in the presentation (if
     //! any) consist of letters belonging to the alphabet.
     //!
-    //! \sa
-    //! * \ref throw_if_bad_rules
-    //! * \ref validate(Presentation<Word> const&)
+    //! \sa \ref validate(Presentation<Word> const&)
     Presentation& alphabet(native_word_type const& lphbt);
 
     //! \brief Set the alphabet from rvalue reference.
@@ -355,9 +350,7 @@ namespace libsemigroups {
     //! This function does not verify that the rules in the presentation (if
     //! any) consist of letters belonging to the alphabet.
     //!
-    //! \sa
-    //! * \ref throw_if_bad_rules
-    //! * \ref validate(Presentation<Word> const&)
+    //! \sa \ref validate(Presentation<Word> const&)
     Presentation& alphabet(native_word_type&& lphbt);
 
     //! \brief Set the alphabet from string_view.
@@ -417,9 +410,7 @@ namespace libsemigroups {
     //! At most \f$O(mn)\f$ where \f$m\f$ is the number of rules, and \f$n\f$ is
     //! the length of the longest rule.
     //!
-    //! \sa
-    //! * \ref throw_if_bad_rules
-    //! * \ref validate(Presentation<Word> const&)
+    //! \sa \ref validate(Presentation<Word> const&)
     Presentation& alphabet_from_rules();
 
     //! \brief Return a letter in the alphabet by index.
@@ -756,16 +747,14 @@ namespace libsemigroups {
     //! Worst case \f$O(mnt)\f$ where \f$m\f$ is the length of the longest
     //! word, \f$n\f$ is the size of the alphabet and \f$t\f$ is the number of
     //! rules.
-    // TODO deprecate
-    void throw_if_bad_rules() const;
+    [[deprecated]] void throw_if_bad_rules() const;
 
     //! \brief Check if the alphabet and rules are valid.
     //!
     //! Check if the alphabet and rules are valid.
     //!
     //! \throws LibsemigroupsException if
-    //! `alphabet_v4().throw_if_duplicate_letters()` or \ref throw_if_bad_rules
-    //! throws.
+    //! \ref validate(Presentation<Word> const&) throws.
     //!
     //! \complexity
     //! Worst case \f$O(mnp)\f$ where \f$m\f$ is the length of length of the

@@ -157,17 +157,11 @@ namespace libsemigroups {
     //! Worst case \f$O(mnt)\f$ where \f$m\f$ is the length of the longest
     //! word, \f$n\f$ is the size of the \p p 's alphabet and \f$t\f$ is the
     //! distance between \p first and \p last.
-    // TODO deprecate
     template <typename Word, typename Iterator>
     void throw_if_bad_rules(Presentation<Word> const& p,
                             Iterator                  first,
                             Iterator                  last) {
-      // TODO(0) check if there are an odd number of rules
-      for (auto it = first; it != last; ++it) {
-        p.throw_if_empty_word_not_allowed(it->cbegin(), it->cend());
-        p.alphabet_v4().throw_if_letter_not_in_alphabet(it->cbegin(),
-                                                        it->cend());
-      }
+      detail::throw_if_bad_rules(p, first, last);
     }
 
     //! \brief Throws an exception if \p inverses fails the inverse consistency

@@ -116,6 +116,7 @@ namespace libsemigroups {
     }
   }
 
+  // TODO(v4) deprecated
   template <typename Word>
   template <typename Iterator1, typename Iterator2>
   void
@@ -125,6 +126,7 @@ namespace libsemigroups {
     _alphabet.throw_if_letter_not_in_alphabet(first, last);
   }
 
+  // TODO(v4) deprecated
   template <typename Word>
   void Presentation<Word>::throw_if_bad_rules() const {
     detail::throw_if_odd_number_of_rules(rules.cbegin(), rules.cend());

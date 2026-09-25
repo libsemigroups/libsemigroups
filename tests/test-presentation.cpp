@@ -249,19 +249,6 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "009",
-                                   "throw_if_bad_rules throws",
-                                   "[quick][presentation]",
-                                   word_type,
-                                   StaticVector,
-                                   std::string) {
-    using W = TestType;
-    Presentation<W> p;
-    p.rules.emplace_back();
-    REQUIRE_THROWS_AS(p.throw_if_bad_rules(), LibsemigroupsException);
-  }
-
-  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "010",
                                    "helpers add_rule(s)",
                                    "[quick][presentation]",

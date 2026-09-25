@@ -296,7 +296,7 @@ namespace libsemigroups {
       presentation::add_rule_no_checks(ip, W1({0, 1, 2}), W1({}));
       ip.inverses_no_checks({2, 1, 0});
     }
-    ivalidate(p);
+    validate(ip);
 
     auto iq = v4::to<InversePresentation<W2>>(ip);
     REQUIRE(iq.contains_empty_word());
@@ -323,7 +323,7 @@ namespace libsemigroups {
       REQUIRE(ip.rules == std::vector<W1>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
       REQUIRE(ip.inverses() == W1({2, 1, 0}));
     }
-    ivalidate(p);
+    validate(ip);
 
     // Check two conversions gets you back to where you
     // started
