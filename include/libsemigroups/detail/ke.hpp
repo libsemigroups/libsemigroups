@@ -67,7 +67,9 @@ namespace libsemigroups {
       //     : _value(kambites::reduce_no_checks(k, std::move(w))) {}
 
       KE(Kambites<Word>& k, letter_type a)
-          : KE(k, value_type({k.presentation().letter_no_checks(a)})) {}
+          : KE(k,
+               value_type(
+                   {k.presentation().alphabet_v4().letter_no_checks(a)})) {}
 
       bool operator==(KE const& that) const {
         return that._value == this->_value;

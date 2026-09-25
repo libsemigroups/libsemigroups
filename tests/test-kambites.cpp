@@ -555,8 +555,8 @@ namespace libsemigroups {
     // REQUIRE(froidure_pin::current_position(s, 7350124_w) == 1'175'302);
     // REQUIRE(froidure_pin::current_position(s, 355010123_w) == UNDEFINED);
 
-    REQUIRE(p.letter_no_checks(0) == 'a');
-    REQUIRE(k.presentation().letter_no_checks(0) == 'a');
+    REQUIRE(p.alphabet_v4().letter_no_checks(0) == 'a');
+    REQUIRE(k.presentation().alphabet_v4().letter_no_checks(0) == 'a');
 
     REQUIRE(s[0].value() == "a");
 

@@ -71,7 +71,7 @@ namespace libsemigroups {
         word_type const& w = Paths_::get();
         _current.clear();
         for (auto c : w) {
-          _current.push_back(_presentation->letter_no_checks(c));
+          _current.push_back(_presentation->alphabet_v4().letter_no_checks(c));
         }
         return _current;
       }

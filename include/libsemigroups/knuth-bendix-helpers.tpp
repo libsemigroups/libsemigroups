@@ -206,13 +206,14 @@ namespace libsemigroups {
              })
              | rx::transform([&kb2](word_type const& path) {
                  Word result(path.size(), 0);
-                 std::transform(path.cbegin(),
-                                path.cend(),
-                                result.begin(),
-                                [&kb2](auto index) {
-                                  return kb2.presentation().letter_no_checks(
-                                      index);
-                                });
+                 std::transform(
+                     path.cbegin(),
+                     path.cend(),
+                     result.begin(),
+                     [&kb2](auto index) {
+                       return kb2.presentation().alphabet_v4().letter_no_checks(
+                           index);
+                     });
                  return result;
                }));
       // TODO(1) if Word == word_type, then we could avoid allocating Word

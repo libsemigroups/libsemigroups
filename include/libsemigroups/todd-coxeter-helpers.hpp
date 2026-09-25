@@ -474,7 +474,8 @@ namespace libsemigroups {
              | rx::transform([&tc](auto const& w) {
                  Word ww;
                  for (auto index : w) {
-                   ww.push_back(tc.presentation().letter_no_checks(index));
+                   ww.push_back(
+                       tc.presentation().alphabet_v4().letter_no_checks(index));
                  }
                  return ww;
                });
@@ -519,7 +520,8 @@ namespace libsemigroups {
              | rx::transform([&tc](auto const& w) {
                  Word ww;
                  for (auto index : w) {
-                   ww.push_back(tc.presentation().letter_no_checks(index));
+                   ww.push_back(
+                       tc.presentation().alphabet_v4().letter_no_checks(index));
                  }
                  return ww;
                });

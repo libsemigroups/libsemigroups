@@ -680,7 +680,8 @@ namespace libsemigroups {
         return result | rx::transform([&s](auto const& w) {
                  word_type ww;
                  for (auto& letter : w) {
-                   ww.push_back(s.presentation().letter_no_checks(letter));
+                   ww.push_back(
+                       s.presentation().alphabet_v4().letter_no_checks(letter));
                  }
                  return ww;
                });
@@ -725,7 +726,8 @@ namespace libsemigroups {
         return result | rx::transform([&s](auto const& w) {
                  word_type ww;
                  for (auto& letter : w) {
-                   ww.push_back(s.presentation().letter_no_checks(letter));
+                   ww.push_back(
+                       s.presentation().alphabet_v4().letter_no_checks(letter));
                  }
                  return ww;
                });

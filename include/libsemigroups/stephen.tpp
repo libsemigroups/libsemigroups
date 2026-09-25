@@ -232,7 +232,7 @@ namespace libsemigroups {
         } else {
           for (auto it = label.begin(); it != label.end(); ++it) {
             // At this point label consists of indices, not letters!
-            auto const letter = p.letter_no_checks(*it);
+            auto const letter = p.alphabet_v4().letter_no_checks(*it);
             if constexpr (is_specialization_of_v<PresentationType,
                                                  InversePresentation>) {
               if (use_inverse_literals

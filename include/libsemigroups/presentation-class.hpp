@@ -169,40 +169,9 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant.
-    // TODO(v4) replace with the function below
     [[deprecated]] [[nodiscard]] native_word_type const&
     alphabet() const noexcept {
       return _alphabet.letters();
-    }
-
-    //! \brief Set the alphabet without checking the rules.
-    //!
-    //! Replaces the alphabet by \p new_alphabet without checking whether the
-    //! rules are words over the new alphabet. The rules are not re-written.
-    //!
-    //! \param new_alphabet the replacement alphabet.
-    //!
-    //! \returns A reference to \c *this.
-    //!
-    //! \throws LibsemigroupsException if \p new_alphabet contains duplicate
-    //! letters.
-    //!
-    //! \warning
-    //! If \p new_alphabet is passed as an rvalue, it must not refer to an
-    //! element of `rules`; such a rule would be left in a moved-from state.
-    //!
-    //! \sa
-    //! * \ref presentation::change_alphabet
-    //! * \ref validate(Presentation<Word> const&)
-    Presentation& alphabet_no_checks(native_word_type const& new_alphabet) {
-      _alphabet.init(new_alphabet);
-      return *this;
-    }
-
-    //! \copydoc alphabet_no_checks(native_word_type const&)
-    Presentation& alphabet_no_checks(native_word_type&& new_alphabet) {
-      _alphabet.init(std::move(new_alphabet));
-      return *this;
     }
 
     //! \brief Set the alphabet without checking its validity.
@@ -218,7 +187,7 @@ namespace libsemigroups {
     //! \sa
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
-    Presentation const& alphabet_no_checks(Alphabet<Word>&& new_alphabet) {
+    Presentation& alphabet_no_checks(Alphabet<Word>&& new_alphabet) {
       _alphabet = std::move(new_alphabet);
       return *this;
     }
@@ -261,7 +230,7 @@ namespace libsemigroups {
     //! \sa
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
-    Presentation const& alphabet_no_checks(Alphabet<Word> const& new_alphabet) {
+    Presentation& alphabet_no_checks(Alphabet<Word> const& new_alphabet) {
       _alphabet = new_alphabet;
       return *this;
     }
@@ -286,7 +255,7 @@ namespace libsemigroups {
     //! \sa
     //! * \ref alphabet_no_checks(Alphabet<Word> const&)
     //! * \ref validate(Presentation<Word> const&)
-    Presentation const& alphabet(Alphabet<Word> const& new_alphabet) {
+    Presentation& alphabet(Alphabet<Word> const& new_alphabet) {
       validate(new_alphabet);
       return alphabet_no_checks(new_alphabet);
     }
@@ -294,6 +263,12 @@ namespace libsemigroups {
 #ifndef LIBSEMIGROUPS_PARSED_BY_DOXYGEN
     [[nodiscard]] Alphabet<native_word_type> const&
     alphabet_v4() const noexcept {
+      return _alphabet;
+    }
+
+    // We provide non-const access also, so that we can do things like
+    // add_generator etc.
+    [[nodiscard]] Alphabet<native_word_type>& alphabet_v4() noexcept {
       return _alphabet;
     }
 #endif
@@ -318,6 +293,38 @@ namespace libsemigroups {
     // TODO(v4) remove in favour of direct call to equivalent Alphabet mem fn
     Presentation& alphabet(size_type n);
 
+    //! \brief Set the alphabet without checking the rules.
+    //!
+    //! Replaces the alphabet by \p new_alphabet without checking whether the
+    //! rules are words over the new alphabet. The rules are not re-written.
+    //!
+    //! \param new_alphabet the replacement alphabet.
+    //!
+    //! \returns A reference to \c *this.
+    //!
+    //! \throws LibsemigroupsException if \p new_alphabet contains duplicate
+    //! letters.
+    //!
+    //! \warning
+    //! If \p new_alphabet is passed as an rvalue, it must not refer to an
+    //! element of `rules`; such a rule would be left in a moved-from state.
+    //!
+    //! \sa
+    //! * \ref presentation::change_alphabet
+    //! * \ref validate(Presentation<Word> const&)
+    // TODO(v4) remove?
+    Presentation& alphabet_no_checks(native_word_type const& new_alphabet) {
+      _alphabet.init(new_alphabet);
+      return *this;
+    }
+
+    //! \copydoc alphabet_no_checks(native_word_type const&)
+    // TODO(v4) remove?
+    Presentation& alphabet_no_checks(native_word_type&& new_alphabet) {
+      _alphabet.init(std::move(new_alphabet));
+      return *this;
+    }
+
     //! \brief Set the alphabet by const reference.
     //!
     //! Sets the alphabet to be the letters in \p lphbt.
@@ -334,6 +341,7 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
+    // TODO(v4) remove?
     Presentation& alphabet(native_word_type const& lphbt);
 
     //! \brief Set the alphabet from rvalue reference.
@@ -352,6 +360,7 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
+    // TODO(v4) remove?
     Presentation& alphabet(native_word_type&& lphbt);
 
     //! \brief Set the alphabet from string_view.
@@ -427,9 +436,8 @@ namespace libsemigroups {
     //!
     //! \warning
     //! This function performs no bound checks on the argument \p i.
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn of the same name
-    [[nodiscard]] native_letter_type letter_no_checks(size_type i) const {
+    [[deprecated]] [[nodiscard]] native_letter_type
+    letter_no_checks(size_type i) const {
       return _alphabet.letter_no_checks(i);
     }
 

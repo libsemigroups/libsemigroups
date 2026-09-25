@@ -258,7 +258,9 @@ namespace libsemigroups {
              auto pair
                  = std::make_pair(Word(rule.first.begin(), rule.first.end()),
                                   Word(rule.second.begin(), rule.second.end()));
-             auto convert = [&p](auto& val) { val = p.letter_no_checks(val); };
+             auto convert = [&p](auto& val) {
+               val = p.alphabet_v4().letter_no_checks(val);
+             };
              std::for_each(pair.first.begin(), pair.first.end(), convert);
              std::for_each(pair.second.begin(), pair.second.end(), convert);
              return pair;
@@ -276,9 +278,10 @@ namespace libsemigroups {
     auto const&       p = presentation();
     for (auto& label : base_result) {
       result.emplace_back(label.begin(), label.end());
-      std::for_each(result.back().begin(),
-                    result.back().end(),
-                    [&p](auto& val) { val = p.letter_no_checks(val); });
+      std::for_each(
+          result.back().begin(), result.back().end(), [&p](auto& val) {
+            val = p.alphabet_v4().letter_no_checks(val);
+          });
     }
     return result;
   }

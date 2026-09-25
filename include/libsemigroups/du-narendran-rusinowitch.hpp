@@ -175,7 +175,7 @@ namespace libsemigroups {
       }
     }
 
-    native_letter_type letter = p.letter_no_checks(0);
+    native_letter_type letter = p.alphabet_v4().letter_no_checks(0);
 
     // If true, then there exists some rule lhs -> rhs where there are more
     // occurrences of <letter> in rhs than lhs.

@@ -146,9 +146,9 @@ namespace libsemigroups {
     Presentation<W> p;
     p.alphabet(W({0, 1, 2}));
     REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2}));
-    REQUIRE(p.letter_no_checks(0) == 0);
-    REQUIRE(p.letter_no_checks(1) == 1);
-    REQUIRE(p.letter_no_checks(2) == 2);
+    REQUIRE(p.alphabet_v4().letter_no_checks(0) == 0);
+    REQUIRE(p.alphabet_v4().letter_no_checks(1) == 1);
+    REQUIRE(p.alphabet_v4().letter_no_checks(2) == 2);
     p.alphabet(4);
     if constexpr (std::is_same_v<W, std::string>) {
       REQUIRE(p.alphabet_v4().letters() == "abcd");
@@ -186,9 +186,9 @@ namespace libsemigroups {
     Presentation<std::string> p;
     p.alphabet("abc"s);
     REQUIRE(p.alphabet_v4().letters() == "abc");
-    REQUIRE(p.letter_no_checks(0) == 'a');
-    REQUIRE(p.letter_no_checks(1) == 'b');
-    REQUIRE(p.letter_no_checks(2) == 'c');
+    REQUIRE(p.alphabet_v4().letter_no_checks(0) == 'a');
+    REQUIRE(p.alphabet_v4().letter_no_checks(1) == 'b');
+    REQUIRE(p.alphabet_v4().letter_no_checks(2) == 'c');
     p.alphabet(4);
     REQUIRE(p.alphabet_v4().size() == 4);
     validate(p);
@@ -733,9 +733,9 @@ namespace libsemigroups {
                 {"bb", "a", "bcb", "a", "abcb", "a", "bbcb", "a"}));
     REQUIRE(p.alphabet_v4().letters() == "abc");
     presentation::normalize_alphabet(p);
-    REQUIRE(p.letter_no_checks(0) == human_readable_letter(0));
-    REQUIRE(p.letter_no_checks(1) == human_readable_letter(1));
-    REQUIRE(p.letter_no_checks(2) == human_readable_letter(2));
+    REQUIRE(p.alphabet_v4().letter_no_checks(0) == human_readable_letter(0));
+    REQUIRE(p.alphabet_v4().letter_no_checks(1) == human_readable_letter(1));
+    REQUIRE(p.alphabet_v4().letter_no_checks(2) == human_readable_letter(2));
     validate(p);
 
     presentation::add_rule_no_checks(p, "abcb"s, "ecb"s);

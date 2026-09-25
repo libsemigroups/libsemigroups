@@ -224,19 +224,19 @@ namespace libsemigroups {
                            typename Presentation<Word>::native_letter_type id) {
       throw_if_bad_inverses(p, vals);
       for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
-        if (p.letter_no_checks(i) == id && vals[i] != id) {
+        if (p.alphabet_v4().letter_no_checks(i) == id && vals[i] != id) {
           LIBSEMIGROUPS_EXCEPTION(
               "invalid inverses, the identity is {}, but {} ^ -1 = {}",
-              detail::to_printable(p.letter_no_checks(i)),
-              detail::to_printable(p.letter_no_checks(i)),
+              detail::to_printable(p.alphabet_v4().letter_no_checks(i)),
+              detail::to_printable(p.alphabet_v4().letter_no_checks(i)),
               detail::to_printable(vals[i]));
         }
       }
       Word rhs = (id == UNDEFINED ? Word({}) : Word({id}));
 
       for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
-        Word lhs = {p.letter_no_checks(i), vals[i]};
-        if (p.letter_no_checks(i) != id) {
+        Word lhs = {p.alphabet_v4().letter_no_checks(i), vals[i]};
+        if (p.alphabet_v4().letter_no_checks(i) != id) {
           add_rule_no_checks(p, lhs, rhs);
         }
       }
