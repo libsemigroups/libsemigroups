@@ -325,8 +325,8 @@ namespace libsemigroups {
     }
 
     //! \copydoc alphabet_no_checks(native_word_type const&)
-    // TODO(v4) remove?
-    Presentation& alphabet_no_checks(native_word_type&& new_alphabet) {
+    [[deprecated]] Presentation&
+    alphabet_no_checks(native_word_type&& new_alphabet) {
       _alphabet.init(std::move(new_alphabet));
       return *this;
     }
@@ -549,7 +549,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref add_rule
-    // TODO deprecate, replace with single Iterator type
+    // TODO deprecate, replace with single Iterator type?
     template <typename Iterator1, typename Iterator2>
     Presentation& add_rule_no_checks(Iterator1 lhs_begin,
                                      Iterator1 lhs_end,
@@ -574,7 +574,7 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref add_rule_no_checks
-    // TODO deprecate, replace with single Iterator type
+    // TODO deprecate, replace with single Iterator type?
     template <typename Iterator1, typename Iterator2>
     Presentation& add_rule(Iterator1 lhs_begin,
                            Iterator1 lhs_end,
