@@ -1716,7 +1716,7 @@ namespace libsemigroups {
 
     Presentation<std::string> q;
     std::string               alphabet = "ab";
-    REQUIRE(&q.alphabet_no_checks(alphabet) == &q);
+    REQUIRE(&q.alphabet_v4().init(alphabet) == &q.alphabet_v4());
     REQUIRE(alphabet == "ab");
     q.rules = {"ab"s, "ba"s};
 

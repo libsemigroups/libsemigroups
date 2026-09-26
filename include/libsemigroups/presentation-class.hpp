@@ -318,8 +318,8 @@ namespace libsemigroups {
     //! \sa
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
-    // TODO(v4) remove?
-    Presentation& alphabet_no_checks(native_word_type const& new_alphabet) {
+    [[deprecated]] Presentation&
+    alphabet_no_checks(native_word_type const& new_alphabet) {
       _alphabet.init(new_alphabet);
       return *this;
     }
