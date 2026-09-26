@@ -152,7 +152,7 @@ namespace libsemigroups {
       _ticker_running = false;
 
       _word_graph = wg;
-      _word_graph.presentation().alphabet(wg.out_degree());
+      _word_graph.presentation().alphabet_v4().init(wg.out_degree());
       copy_settings_into_graph();
       // FIXME(1) setting the setting in the next line, and adding a Felsch
       // runner to the word graph version of Congruence leads to an incorrect

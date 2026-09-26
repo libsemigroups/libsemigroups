@@ -2059,7 +2059,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Kambites", "041", "example 1", "[quick][kambites]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
 
@@ -2073,7 +2073,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Kambites", "042", "example 2", "[quick][kambites]") {
     Presentation<word_type> p;
-    p.alphabet(7);
+    p.alphabet_v4().init(7);
     presentation::add_rule(p, 0123_w, 000400_w);
     presentation::add_rule(p, 45_w, 36_w);
 
@@ -2113,7 +2113,7 @@ namespace libsemigroups {
                           "code coverage",
                           "[quick][kambites][no-valgrind]") {
     Presentation<word_type> p;
-    p.alphabet(4);
+    p.alphabet_v4().init(4);
     presentation::add_rule(
         p, 01011011101111_w, 011111011111101111111011111111_w);
     presentation::add_rule(
@@ -2203,7 +2203,7 @@ namespace libsemigroups {
     REQUIRE(kk.generating_pairs().empty());
 
     Presentation<word_type> pp;
-    pp.alphabet(7);
+    pp.alphabet_v4().init(7);
     presentation::add_rule(pp, to_word("abcd"), to_word("aaaeaa"));
     presentation::add_rule(pp, to_word("ef"), to_word("dg"));
 
@@ -2246,7 +2246,7 @@ namespace libsemigroups {
                           "[quick][kambites]") {
     {
       Presentation<word_type> p;
-      p.contains_empty_word(true).alphabet(2);
+      p.contains_empty_word(true).alphabet_v4().init(2);
       presentation::add_rule(p, 01_w, {});
 
       REQUIRE(is_obviously_infinite(p));

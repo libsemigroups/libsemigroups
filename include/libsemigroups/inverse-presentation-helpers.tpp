@@ -168,7 +168,7 @@ namespace libsemigroups {
       presentation::normalize_alphabet(
           static_cast<Presentation<Word>&>(result));  // calls validate(p)
 
-      result.alphabet(2 * result.alphabet_v4().size());
+      result.alphabet_v4().init(2 * result.alphabet_v4().size());
       auto invs = result.alphabet_v4().letters();
 
       // The below pragma exists to suppress the false-positive warnings

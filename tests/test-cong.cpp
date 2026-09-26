@@ -75,7 +75,7 @@ namespace libsemigroups {
                           "left congruence from presentation",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     presentation::reverse(p);
@@ -99,7 +99,7 @@ namespace libsemigroups {
                           "2-sided congruence from presentation",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     // REQUIRE(!is_obviously_infinite(p));
@@ -122,7 +122,7 @@ namespace libsemigroups {
                           "2-sided congruence from presentation",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
     presentation::add_rule(p, 01_w, 10_w);
     presentation::add_rule(p, 02_w, 22_w);
     presentation::add_rule(p, 02_w, 0_w);
@@ -146,7 +146,7 @@ namespace libsemigroups {
                           "2-sided congruence from presentation",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
     presentation::add_rule(p, 01_w, 10_w);
     presentation::add_rule(p, 02_w, 22_w);
     presentation::add_rule(p, 02_w, 0_w);
@@ -176,7 +176,7 @@ namespace libsemigroups {
                           "infinite 2-sided congruence from presentation",
                           "[quick][cong][no-valgrind]") {
     Presentation<word_type> p;
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
     presentation::add_rule(p, 01_w, 10_w);
     presentation::add_rule(p, 02_w, 20_w);
     presentation::add_rule(p, 00_w, 0_w);
@@ -220,7 +220,7 @@ namespace libsemigroups {
                           "[quick][cong][no-valgrind]") {
     Presentation<word_type> p;
     p.contains_empty_word(true);
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 01_w, {});
 
     Congruence cong(twosided, p);
@@ -235,7 +235,7 @@ namespace libsemigroups {
                           "non-trivial 2-sided congruence on bicyclic monoid",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.contains_empty_word(true).alphabet(2);
+    p.contains_empty_word(true).alphabet_v4().init(2);
     presentation::add_rule(p, 01_w, {});
 
     REQUIRE(is_obviously_infinite(p));
@@ -276,7 +276,7 @@ namespace libsemigroups {
                           "2-sided congruence on free abelian monoid",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
     presentation::add_rule(p, 12_w, 21_w);
     presentation::add_identity_rules(p, 0);
 
@@ -311,7 +311,7 @@ namespace libsemigroups {
                           "infinite fp semigroup from GAP library",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
     presentation::add_rule(p, 00_w, 00_w);
     presentation::add_rule(p, 01_w, 10_w);
     presentation::add_rule(p, 02_w, 20_w);
@@ -352,7 +352,7 @@ namespace libsemigroups {
     using words::pow;
 
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 01_w, 10_w);
     presentation::add_rule(p, 000_w, 00_w);
 
@@ -401,7 +401,7 @@ namespace libsemigroups {
                           "non-trivial classes",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 100_w, 10_w);
     presentation::add_rule(p, 10111_w, 10_w);
@@ -445,7 +445,7 @@ namespace libsemigroups {
                           "redundant generating pairs",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(1);
+    p.alphabet_v4().init(1);
 
     Congruence cong(twosided, p);
     congruence::add_generating_pair(cong, 00_w, 00_w);
@@ -470,7 +470,7 @@ namespace libsemigroups {
                           "[quick][cong]") {
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       Congruence cong(twosided, p);
       congruence::add_generating_pair(cong, 22_w, 2_w);
@@ -479,7 +479,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       presentation::add_rule(p, 00_w, 0_w);
       Congruence cong(twosided, p);
@@ -488,7 +488,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       presentation::add_rule(p, 00_w, 0_w);
       Congruence cong(twosided, p);
@@ -497,7 +497,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       Congruence cong(onesided, p);
       congruence::add_generating_pair(cong, 22_w, 2_w);
@@ -505,7 +505,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       presentation::add_rule(p, 00_w, 0_w);
       Congruence cong(onesided, p);
@@ -514,7 +514,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       presentation::add_rule(p, 00_w, 0_w);
       Congruence cong(onesided, p);
@@ -523,7 +523,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       presentation::reverse(p);
       Congruence cong(onesided, p);
@@ -532,7 +532,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       presentation::add_rule(p, 00_w, 0_w);
       presentation::reverse(p);
@@ -542,7 +542,7 @@ namespace libsemigroups {
     }
     {
       Presentation<word_type> p;
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       presentation::add_rule(p, 01_w, 0_w);
       presentation::add_rule(p, 00_w, 0_w);
       presentation::reverse(p);
@@ -834,7 +834,7 @@ namespace libsemigroups {
                           "2-sided cong. on infinite f.p. semigroup",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
 
     Congruence cong(twosided, p);
     congruence::add_generating_pair(cong, 1_w, 2_w);
@@ -852,7 +852,7 @@ namespace libsemigroups {
                           "const_contains",
                           "[quick][cong][no-valgrind]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     Congruence cong(twosided, p);
     congruence::add_generating_pair(cong, 000_w, 0_w);
     congruence::add_generating_pair(cong, 1111_w, 1_w);
@@ -874,7 +874,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Congruence", "036", "no winner", "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
 
     for (auto const& knd : {onesided, twosided}) {
       Congruence cong(knd, p);
@@ -999,7 +999,7 @@ namespace libsemigroups {
                           "possible bug",
                           "[quick][cong]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 00_w, 0_w);
     presentation::add_rule(p, 11_w, 1_w);
     presentation::add_rule(p, 01_w, 10_w);
@@ -1029,7 +1029,8 @@ namespace libsemigroups {
     // results.
     auto p = presentation::examples::abacus_jones_monoid(6, 3);
     Presentation<word_type> f;
-    f.alphabet(p.alphabet_v4().size()).contains_empty_word(true);
+    f.alphabet_v4().init(p.alphabet_v4().size());
+    f.contains_empty_word(true);
 
     Congruence c(twosided, f);
     for (auto it = p.rules.begin(); it != p.rules.end(); it += 2) {

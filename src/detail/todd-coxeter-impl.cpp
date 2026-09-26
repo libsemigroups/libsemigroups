@@ -979,7 +979,7 @@ namespace libsemigroups::detail {
       Presentation<word_type> p = internal_presentation();
       if (p.alphabet_v4().size() != _word_graph.out_degree()) {
         LIBSEMIGROUPS_ASSERT(p.alphabet_v4().size() == 0);
-        p.alphabet(_word_graph.out_degree());
+        p.alphabet_v4().init(_word_graph.out_degree());
       }
       presentation::add_rules(p,
                               internal_generating_pairs().cbegin(),

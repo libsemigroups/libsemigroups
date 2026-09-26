@@ -149,7 +149,7 @@ namespace libsemigroups {
     REQUIRE(p.alphabet_v4().letter_no_checks(0) == 0);
     REQUIRE(p.alphabet_v4().letter_no_checks(1) == 1);
     REQUIRE(p.alphabet_v4().letter_no_checks(2) == 2);
-    p.alphabet(4);
+    p.alphabet_v4().init(4);
     if constexpr (std::is_same_v<W, std::string>) {
       REQUIRE(p.alphabet_v4().letters() == "abcd");
     } else {
@@ -189,7 +189,7 @@ namespace libsemigroups {
     REQUIRE(p.alphabet_v4().letter_no_checks(0) == 'a');
     REQUIRE(p.alphabet_v4().letter_no_checks(1) == 'b');
     REQUIRE(p.alphabet_v4().letter_no_checks(2) == 'c');
-    p.alphabet(4);
+    p.alphabet_v4().init(4);
     REQUIRE(p.alphabet_v4().size() == 4);
     validate(p);
     REQUIRE_THROWS_AS(p.alphabet("abb"s), LibsemigroupsException);
@@ -881,7 +881,8 @@ namespace libsemigroups {
                           "helpers balance (3 args, word_type)",
                           "[quick][presentation]") {
     Presentation<word_type> p;
-    p.alphabet(2).contains_empty_word(true);
+    p.alphabet_v4().init(2);
+    p.contains_empty_word(true);
     presentation::add_rule(p, 00000000_w, ""_w);
     presentation::balance(p, 0_w, 0_w);
     REQUIRE(p.rules == std::vector<word_type>({0000_w, 0000_w}));
@@ -1643,7 +1644,7 @@ namespace libsemigroups {
                           "replace_subword with empty word",
                           "[quick][presentation]") {
     Presentation<std::string> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     p.contains_empty_word(true);
     presentation::add_rule_no_checks(p, std::string({'a', 'a', 'a'}), ""s);
     validate(p);
@@ -1656,7 +1657,7 @@ namespace libsemigroups {
                           "clear",
                           "[quick][presentation]") {
     Presentation<std::string> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     p.contains_empty_word(true);
     presentation::add_rule_no_checks(p, std::string({'a', 'a', 'a'}), ""s);
     validate(p);
@@ -1819,10 +1820,10 @@ namespace libsemigroups {
       REQUIRE(set.insert(human_readable_letter(i)).second);
     }
     REQUIRE_THROWS_AS(human_readable_letter(256), LibsemigroupsException);
-    p.alphabet(256);
+    p.alphabet_v4().init(256);
     REQUIRE_THROWS_AS(presentation::first_unused_letter(p),
                       LibsemigroupsException);
-    REQUIRE_THROWS_AS(p.alphabet(257), LibsemigroupsException);
+    REQUIRE_THROWS_AS(p.alphabet_v4().init(257), LibsemigroupsException);
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -2649,7 +2650,8 @@ namespace libsemigroups {
       Presentation<std::string> p;
       p.alphabet(std::string({0, 1}));
       REQUIRE_EXCEPTION_MSG(
-          p.alphabet(257), "expected a value in the range [0, 257), found 257");
+          p.alphabet_v4().init(257),
+          "expected a value in the range [0, 257), found 257");
       REQUIRE_EXCEPTION_MSG(
           p.alphabet("aba"s),
           "invalid alphabet \"aba\", duplicate letter 'a' found in position "
@@ -2662,7 +2664,7 @@ namespace libsemigroups {
           presentation::add_inverse_rules(p, {0, 0}),
           "duplicate inverse, found (char with value) 0 in position 1, first "
           "occurrence in position 0");
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       REQUIRE_EXCEPTION_MSG(
           presentation::add_inverse_rules(p, {'b', 'c', 'a'}),
           "invalid inverses, 'a' ^ -1 = 'b' but 'b' ^ -1 = 'c'");
@@ -2685,13 +2687,13 @@ namespace libsemigroups {
     //   Presentation<std::basic_string<uint8_t>>
     //   p; p.alphabet({97, 98});
     //   REQUIRE_EXCEPTION_MSG(
-    //       p.alphabet_v4().throw_if_letter_not_in_alphabet(99),
+    //       p.alphabet_v4().throw_if_letter_not_in_alphabet_v4().init(99),
     //                         "invalid letter
     //                         99, valid
     //                         letters are [97,
     //                         98]");
     //   REQUIRE_EXCEPTION_MSG(
-    //       p.alphabet_v4().throw_if_letter_not_in_alphabet(147),
+    //       p.alphabet_v4().throw_if_letter_not_in_alphabet_v4().init(147),
     //                         "invalid letter
     //                         147, valid
     //                         letters are [97,
@@ -2704,7 +2706,7 @@ namespace libsemigroups {
     //                         letters are [0,
     //                         1]");
     //   REQUIRE_EXCEPTION_MSG(
-    //       p.alphabet(257), "expected a value
+    //       p.alphabet_v4().init(257), "expected a value
     //       in the range [0, 257), found
     //       257");
     //   REQUIRE_EXCEPTION_MSG(p.alphabet({0,
@@ -2725,7 +2727,7 @@ namespace libsemigroups {
     //                         inverses, the
     //                         letter 0 is
     //                         duplicated!");
-    //   p.alphabet(3);
+    //   p.alphabet_v4().init(3);
     //   REQUIRE_EXCEPTION_MSG(presentation::add_inverse_rules(p,
     //   {1, 2, 0}),
     //                         "invalid
@@ -2754,10 +2756,11 @@ namespace libsemigroups {
 
     {
       Presentation<std::vector<uint8_t>> p;
-      p.alphabet(2);
+      p.alphabet_v4().init(2);
       p.contains_empty_word(true);
       REQUIRE_EXCEPTION_MSG(
-          p.alphabet(257), "expected a value in the range [0, 257), found 257");
+          p.alphabet_v4().init(257),
+          "expected a value in the range [0, 257), found 257");
       REQUIRE(p.alphabet_v4().size() == 2);
       REQUIRE_EXCEPTION_MSG(std::ignore = p.alphabet_v4().letter(3),
                             "expected a value in [0, 2), found 3");
@@ -2769,7 +2772,7 @@ namespace libsemigroups {
           presentation::add_inverse_rules(p, {0, 0}),
           "duplicate inverse, found 0 in position 1, first occurrence in "
           "position 0");
-      p.alphabet(3);
+      p.alphabet_v4().init(3);
       REQUIRE_EXCEPTION_MSG(presentation::add_inverse_rules(p, {1, 2, 0}),
                             "invalid inverses, 0 ^ -1 = 1 but 1 ^ -1 = 2");
     }
@@ -2850,7 +2853,7 @@ namespace libsemigroups {
     using words::human_readable_letter;
 
     Presentation<W> p;
-    p.alphabet(10);
+    p.alphabet_v4().init(10);
     p.remove_generator_no_checks(human_readable_letter<W>(4));
     p.remove_generator(human_readable_letter<W>(7));
     p.remove_generator_no_checks(human_readable_letter<W>(9));
@@ -2978,7 +2981,7 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     Presentation<std::string> p;
 
-    p.alphabet(50);
+    p.alphabet_v4().init(50);
     std::string var_name("my_var");
     REQUIRE_NOTHROW(presentation::to_gap_string(p, var_name));
 
@@ -3017,7 +3020,7 @@ namespace libsemigroups {
                           "to_gap_string",
                           "[quick][presentation]") {
     Presentation<word_type> p;
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
     std::string var_name("my_var");
 
     presentation::add_rule(p, 0101_w, 012_w);
@@ -3270,7 +3273,7 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
-    p.alphabet(4);
+    p.alphabet_v4().init(4);
     presentation::add_rule(p, 1212_w, 0_w);
     presentation::add_rule(p, 1213121312131213_w, 0_w);
 
@@ -3306,7 +3309,7 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
-    p.alphabet(4);
+    p.alphabet_v4().init(4);
     presentation::add_rule(p, 00_w, 10_w);
     presentation::add_rule(p, 01_w, 20_w);
     presentation::add_rule(p, 02_w, 30_w);
@@ -3323,7 +3326,8 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
-    p.alphabet(5).contains_empty_word(true);
+    p.alphabet_v4().init(5);
+    p.contains_empty_word(true);
     presentation::add_rule(p, 00_w, 10_w);
     presentation::add_rule(p, 01_w, 20_w);
     presentation::add_rule(p, 02_w, 30_w);
@@ -3341,7 +3345,8 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
-    p.alphabet(6).contains_empty_word(true);
+    p.alphabet_v4().init(6);
+    p.contains_empty_word(true);
     presentation::add_rule(p, 00_w, 10_w);
     presentation::add_rule(p, 01_w, 20_w);
     presentation::add_rule(p, 02_w, 30_w);
@@ -3420,24 +3425,24 @@ namespace libsemigroups {
     Presentation<std::string> p;
     // Want to go over the number 127, in case char's are signed, to check that
     // this works properly.
-    p.alphabet(127);
+    p.alphabet_v4().init(127);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
 
     presentation::greedy_reduce_length_and_number_of_gens(p);
     REQUIRE(p.alphabet_v4().size() == 128);
 
-    p.alphabet(128);
+    p.alphabet_v4().init(128);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
 
     presentation::greedy_reduce_length_and_number_of_gens(p);
     REQUIRE(p.alphabet_v4().size() == 129);
 
-    p.alphabet(255);
+    p.alphabet_v4().init(255);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
     presentation::greedy_reduce_length_and_number_of_gens(p);
     REQUIRE(p.alphabet_v4().size() == 256);
 
-    p.alphabet(256);
+    p.alphabet_v4().init(256);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
     REQUIRE_THROWS_AS(presentation::greedy_reduce_length_and_number_of_gens(p),
                       LibsemigroupsException);
@@ -3654,7 +3659,8 @@ namespace libsemigroups {
                           "index_rule (word_type)",
                           "[quick][presentation]") {
     Presentation<word_type> p;
-    p.alphabet(3).contains_empty_word(true);
+    p.alphabet_v4().init(3);
+    p.contains_empty_word(true);
     p.rules = {000_w, ""_w, 10_w, ""_w, 10_w, 01_w};
 
     REQUIRE(presentation::index_rule(p, 10_w, 01_w) == 4);
@@ -4161,7 +4167,7 @@ End;)xxx");
                           "to_ace_string word_type",
                           "[quick][presentation]") {
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     p.contains_empty_word(true);
 
     presentation::add_rule(p, "00"_w, ""_w);

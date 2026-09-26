@@ -577,7 +577,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     auto                    rg = ReportGuard(true);
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     p.contains_empty_word(true);
 
     v4::WordRange wr;
@@ -604,7 +604,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     auto                    rg = ReportGuard(true);
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     p.contains_empty_word(true);
 
     v4::WordRange wr;

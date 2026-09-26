@@ -192,7 +192,7 @@ namespace libsemigroups {
         2_w + froidure_pin::factorisation(S, make<Transf<>>({3, 4, 4, 4, 4})),
         2_w + froidure_pin::factorisation(S, make<Transf<>>({3, 1, 3, 3, 3})));
 
-    p.alphabet(3);
+    p.alphabet_v4().init(3);
 
     KnuthBendix<word_type, TestType> kb2(twosided, p);
 

@@ -30,7 +30,7 @@ namespace libsemigroups {
           "or right_cayley_graph of the 2nd argument (FroidurePin)!")
     }
     Presentation<Word> p;
-    p.alphabet(fpb.number_of_generators());
+    p.alphabet_v4().init(fpb.number_of_generators());
     Congruence<Word> cong(knd, std::move(p));
 
     // TODO(1) if necessary make a runner that tries to fpb.run(), then get
@@ -66,7 +66,7 @@ namespace libsemigroups {
       Result> {
     using Word = typename Result::native_word_type;
     Presentation<Word> p;
-    p.alphabet(wg.out_degree());
+    p.alphabet_v4().init(wg.out_degree());
     Congruence<Word> cong(knd, std::move(p));
 
     cong.add_runner(std::make_shared<ToddCoxeter<Word>>(knd, wg));

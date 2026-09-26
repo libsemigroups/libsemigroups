@@ -29,7 +29,7 @@ namespace libsemigroups {
     using WordOutput = typename Result::native_word_type;
 
     Result p;
-    p.alphabet(fp.number_of_generators());
+    p.alphabet_v4().init(fp.number_of_generators());
     WordOutput lhs, rhs;
     auto       f = [](auto val) {
       return words::human_readable_letter<WordOutput>(val);
@@ -66,8 +66,8 @@ namespace libsemigroups {
     using WordOut                      = typename Result::native_word_type;
     Presentation<WordIn> const& p_orig = kb.presentation();
     Presentation<WordIn>        p;
-    p.alphabet(p_orig.alphabet_v4().letters())
-        .contains_empty_word(p_orig.contains_empty_word());
+    p.alphabet_v4().init(p_orig.alphabet_v4().letters());
+    p.contains_empty_word(p_orig.contains_empty_word());
 
     for (auto const& rule : kb.active_rules()) {
       presentation::add_rule(p, rule.first, rule.second);

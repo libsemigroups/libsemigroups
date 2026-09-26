@@ -75,7 +75,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using namespace literals;
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_idempotent_rules_no_checks(p, 01_w);
     using words::operator+;
     v4::WordRange words;

@@ -88,7 +88,7 @@ namespace libsemigroups {
     // Kambites doesn't work in this example
 
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 0101_w, 00_w);
@@ -121,7 +121,7 @@ namespace libsemigroups {
     REQUIRE(!cong.started());
 
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 0101_w, 00_w);
@@ -147,7 +147,7 @@ namespace libsemigroups {
     // So far cong is not-defined, and hence not finite or infinite
 
     Presentation<word_type> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
 
     cong.init(twosided, p);
 
@@ -259,7 +259,7 @@ namespace libsemigroups {
                                    KnuthBendix<word_type>,
                                    Kambites<word_type>) {
     Presentation<word_type> p;
-    p.alphabet(4);
+    p.alphabet_v4().init(4);
 
     TestType cong(twosided, p);
 

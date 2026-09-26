@@ -297,8 +297,7 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
-    // TODO(v4) remove in favour of direct call to equivalent Alphabet mem fn
-    Presentation& alphabet(size_type n);
+    [[deprecated]] Presentation& alphabet(size_type n);
 
     //! \brief Set the alphabet without checking the rules.
     //!

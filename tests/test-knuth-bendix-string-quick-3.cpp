@@ -205,7 +205,7 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
     Presentation<std::string> p;
-    p.alphabet(2);
+    p.alphabet_v4().init(2);
 
     REQUIRE(p.alphabet_v4().letters() == "ab");
 
