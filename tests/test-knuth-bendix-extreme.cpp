@@ -107,8 +107,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDyYfFgG"s);
+    Presentation p("aAbBcCdDyYfFgG"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "AaBbCcDdYyFfGg"s);
@@ -153,9 +152,8 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
+    Presentation p("abB"s);
     p.contains_empty_word(true);
-    p.alphabet("abB"s);
 
     presentation::add_inverse_rules(p, "aBb"s);
     presentation::add_rule(p, "BB"s, "bb"s);
@@ -207,9 +205,8 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
+    Presentation p("aAbBcC"s);
     p.contains_empty_word(true);
-    p.alphabet("aAbBcC"s);
     presentation::add_inverse_rules(p, "AaBbCc"s);
     presentation::add_rule(p, "bbABaBcbCCAbaBBccBCbccBCb"s, ""s);
     presentation::add_rule(p, "ccBCbCacAABcbCCaaCAcaaCAc"s, ""s);
@@ -238,9 +235,8 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
+    Presentation p("aAbB"s);
     p.contains_empty_word(true);
-    p.alphabet("aAbB"s);
     presentation::add_inverse_rules(p, "AaBb"s);
     presentation::add_rule(p, "bababbababbabbababbab"s, "a"s);
     presentation::add_rule(p, "abbabbababbaba"s, "b"s);
@@ -273,10 +269,9 @@ namespace libsemigroups {
                                    "Example 6.6 in Sims",
                                    "[extreme][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(true);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
-    p.alphabet("abc"s);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bc"s, ""s);
@@ -308,9 +303,8 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/f27monoid",
                                    "[extreme][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.alphabet("abcdyfg"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("abcdyfg"s);
 
     presentation::add_rule(p, "ab"s, "c"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -350,9 +344,8 @@ namespace libsemigroups {
                                    "kbmag/f27monoid",
                                    "[extreme][knuth-bendix][kbmag]",
                                    RevRPOTrie) {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("abcdefg"s);
     presentation::add_rule_no_checks(p, "ab"s, "c"s);
     presentation::add_rule_no_checks(p, "bc"s, "d"s);
     presentation::add_rule_no_checks(p, "cd"s, "e"s);
@@ -384,10 +377,9 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/l32ext",
                                    "[extreme][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(true);
+    Presentation p("abB"s);
     p.contains_empty_word(true);
-    p.alphabet("abB"s);
 
     presentation::add_inverse_rules(p, "aBb"s);
 
@@ -427,10 +419,9 @@ namespace libsemigroups {
                                    "example with undecidable word problem",
                                    "[knuth-bendix][extreme]",
                                    REWRITING_SYSTEM_TYPES) {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(true);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
-    p.alphabet("ab"s);
     presentation::add_rule(p, "abaabb"s, "bbaaba"s);
     presentation::add_rule(p, "aababba"s, "bbaaaba"s);
     presentation::add_rule(p, "abaaabb"s, "abbabaa"s);
@@ -454,10 +445,9 @@ namespace libsemigroups {
                                    "process millions of pending rules",
                                    "[knuth-bendix][extreme]",
                                    REWRITING_SYSTEM_TYPES) {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(true);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
-    p.alphabet("abAB"s);
 
     v4::WordRange<std::string> rules;
     rules.order(LenLexCmp(p.alphabet_v4()))
@@ -510,8 +500,7 @@ namespace libsemigroups {
                                    RevRPOTrie) {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("fFyYdDcCbBaA"s);
+    Presentation p("fFyYdDcCbBaA"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "FfYyDdCcBbAa"s);
     presentation::add_rule(p, "BAba"s, "c"s);

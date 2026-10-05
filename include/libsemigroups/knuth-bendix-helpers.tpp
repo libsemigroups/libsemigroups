@@ -27,7 +27,8 @@ namespace libsemigroups {
 
     template <typename Word,
               typename RewritingSystem,
-              template <typename, bool> typename ReductionOrder>
+              template <typename, bool>
+              typename ReductionOrder>
     std::vector<std::vector<Word>> non_trivial_classes(
         KnuthBendix<Word, RewritingSystem, ReductionOrder>& kb1,
         KnuthBendix<Word, RewritingSystem, ReductionOrder>& kb2) {
@@ -254,8 +255,7 @@ namespace libsemigroups {
       constexpr static congruence_kind twosided = congruence_kind::twosided;
 
       validate(p);
-      Presentation<Word> q;
-      q.alphabet(p.alphabet_v4().letters());
+      Presentation q(p.alphabet_v4());
       q.contains_empty_word(p.contains_empty_word());
       KnuthBendix<Word> kb;
 
@@ -275,7 +275,8 @@ namespace libsemigroups {
 
     template <typename Word,
               typename RewritingSystem,
-              template <typename, bool> typename ReductionOrder>
+              template <typename, bool>
+              typename ReductionOrder>
     void
     by_overlap_length(KnuthBendix<Word, RewritingSystem, ReductionOrder>& kb) {
       size_t prev_max_overlap = kb.max_overlap();
@@ -380,5 +381,5 @@ namespace libsemigroups {
         return result;
       }
     }  // namespace detail
-  }  // namespace knuth_bendix
+  }    // namespace knuth_bendix
 }  // namespace libsemigroups

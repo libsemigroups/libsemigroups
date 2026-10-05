@@ -30,8 +30,7 @@ namespace libsemigroups {
                           "000",
                           "Simple test 1",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
     p.rules              = {"dbcbace", "cbbaec", "bcbad", "badbc"};
     std::string alphabet = du_narendran_rusinowitch(p);
 
@@ -45,8 +44,7 @@ namespace libsemigroups {
                           "001",
                           "Simple test 2",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.rules = {"a", "cc", "d", "bcc", "bccb", "c", "cccb", "bccc"};
 
     std::string alphabet = du_narendran_rusinowitch(p);
@@ -61,8 +59,7 @@ namespace libsemigroups {
                           "002",
                           "Simple test 3",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBc"s);
+    Presentation p("aAbBc"s);
     p.contains_empty_word(true);
     p.rules = {"AA", "bc",     "bB",  "",     "Bb", "",    "Abc", "bcA",
                "a",  "cbA",    "AB",  "bbAb", "cc", "BB",  "cbb", "bbc",
@@ -80,8 +77,7 @@ namespace libsemigroups {
                           "003",
                           "Simple test 4",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
     p.rules = {"bbba",
                "d",
@@ -194,8 +190,7 @@ namespace libsemigroups {
                           "004",
                           "Simple test 5",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
     p.rules = {
         "c", "bdad", "ab", "d", "ddad", "a", "adad", "ddaa", "aad", "ddddaa"};
@@ -212,8 +207,7 @@ namespace libsemigroups {
                           "005",
                           "Simple test 6",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
     // codespell:begin-ignore
     p.rules
@@ -233,8 +227,7 @@ namespace libsemigroups {
                           "006",
                           "Simple test 7",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
     p.rules              = {"ac",       "a",
                             "dc",       "d",
@@ -297,8 +290,7 @@ namespace libsemigroups {
                           "007",
                           "Simple test 8",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
     p.rules = {"ddabd",
                "dddab",
@@ -395,8 +387,7 @@ namespace libsemigroups {
                           "008",
                           "Simple test 9",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
     p.rules = {"ddabd",
                "dddab",
@@ -515,8 +506,7 @@ namespace libsemigroups {
                           "009",
                           "Empty rules + alphabet",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet(""s);
+    Presentation p(""s);
     p.contains_empty_word(true);
     REQUIRE(du_narendran_rusinowitch(p) == "");
   }
@@ -525,8 +515,7 @@ namespace libsemigroups {
                           "010",
                           "Empty rules",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
     REQUIRE(du_narendran_rusinowitch(p) == "abcd");
   }
@@ -535,8 +524,7 @@ namespace libsemigroups {
                           "011",
                           "Unused letters",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefghij"s);
+    Presentation p("abcdefghij"s);
     p.contains_empty_word(true);
     p.rules = {"j", ""};
     REQUIRE(du_narendran_rusinowitch(p) == "jihgfedcba");
@@ -546,8 +534,7 @@ namespace libsemigroups {
                           "012",
                           "Cyclic rules",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     p.rules = {"a", "b", "b", "c", "c", "d", "d", "a"};
     REQUIRE(du_narendran_rusinowitch(p) == "");
   }
@@ -556,8 +543,7 @@ namespace libsemigroups {
                           "013",
                           "Common suffixes",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     p.rules = {"abac", "acac", "acac", "abac"};
     REQUIRE(du_narendran_rusinowitch(p) == "");
   }
@@ -566,8 +552,7 @@ namespace libsemigroups {
                           "014",
                           "Equal rules",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     p.rules = {"abac", "abac"};
     REQUIRE(du_narendran_rusinowitch(p) == "cba");
   }
@@ -576,8 +561,7 @@ namespace libsemigroups {
                           "015",
                           "Common suffix and prefix",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     // p.rules = {"aaaaaababaaaaaa", "a"};
     // REQUIRE(du_narendran_rusinowitch(p) == "cba");
     p.rules = {"a", "aaaaaababaaaaaa"};
@@ -588,8 +572,7 @@ namespace libsemigroups {
                           "016",
                           "Overlapping common suffix and prefix",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet(std::string("ab"));
+    Presentation<std::string> p("ab"s);
     p.rules = {"abba", "aba"};
     REQUIRE(du_narendran_rusinowitch(p) == "ba");
     p.rules = {"aba", "abba"};

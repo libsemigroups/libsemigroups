@@ -305,8 +305,7 @@ namespace libsemigroups {
                           "020",
                           "from presentation",
                           "[quick][integer-alphabet]") {
-    Presentation<word_type> p;
-    p.alphabet(02_w);
+    Presentation p(02_w);
     REQUIRE(is_obviously_infinite(p));
   }
 

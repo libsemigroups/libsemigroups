@@ -303,8 +303,7 @@ namespace libsemigroups {
                           "[todd-coxeter][quick]") {
     using namespace rx;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 0101_w, 00_w);
@@ -349,8 +348,7 @@ namespace libsemigroups {
                           "001",
                           "small 2-sided congruence x 2",
                           "[no-valgrind][todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     ToddCoxeter tc(twosided, p);
@@ -450,8 +448,7 @@ namespace libsemigroups {
                           "[todd-coxeter][extreme]") {
     auto rg = ReportGuard(true);
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation p(0123_w);
     presentation::add_rule(p, 00_w, 0_w);
     presentation::add_rule(p, 10_w, 1_w);
     presentation::add_rule(p, 01_w, 1_w);
@@ -584,8 +581,7 @@ namespace libsemigroups {
                           "004",
                           "non-trivial two-sided from relations",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(3);
+    Presentation p(012_w);
     presentation::add_rule(p, 01_w, 10_w);
     presentation::add_rule(p, 02_w, 22_w);
     presentation::add_rule(p, 02_w, 0_w);
@@ -615,8 +611,7 @@ namespace libsemigroups {
                           "005",
                           "small onesided cong. on free semigroup",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
 
@@ -639,8 +634,7 @@ namespace libsemigroups {
                           "006",
                           "left cong. on free semigroup",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     presentation::reverse(p);
@@ -675,8 +669,7 @@ namespace libsemigroups {
                           "007",
                           "for small fp semigroup",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     ToddCoxeter tc(twosided, p);
@@ -911,8 +904,7 @@ namespace libsemigroups {
                           "011",
                           "finite fp-semigroup, dihedral group of order 6 ",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(5);
+    Presentation p(01234_w);
     presentation::add_identity_rules(p, 0);
     presentation::add_inverse_rules(p, 02143_w, 0);
 
@@ -949,8 +941,7 @@ namespace libsemigroups {
                           "012",
                           "finite fp-semigroup, size 16",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation p(0123_w);
     presentation::add_rule(p, 3_w, 2_w);
     presentation::add_rule(p, 03_w, 02_w);
     presentation::add_rule(p, 11_w, 1_w);
@@ -1066,8 +1057,7 @@ namespace libsemigroups {
                           "014",
                           "test lookahead",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 100_w, 10_w);
     presentation::add_rule(p, 10111_w, 10_w);
@@ -1106,9 +1096,8 @@ namespace libsemigroups {
                           "015",
                           "2-sided cong. on free semigroup",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(1);
-    ToddCoxeter tc(twosided, p);
+    Presentation p(0_w);
+    ToddCoxeter  tc(twosided, p);
 
     section_hlt(tc);
     section_felsch(tc);
@@ -1125,9 +1114,8 @@ namespace libsemigroups {
                           "016",
                           "calling run when obviously infinite",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(5);
-    ToddCoxeter tc(twosided, p);
+    Presentation p(01234_w);
+    ToddCoxeter  tc(twosided, p);
 
     section_hlt(tc);
     section_felsch(tc);
@@ -1143,8 +1131,7 @@ namespace libsemigroups {
                           "017",
                           "stellar_monoid S3",
                           "[todd-coxeter][quick][hivert]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation p(0123_w);
     presentation::add_rule(p, 33_w, 3_w);
     presentation::add_rule(p, 03_w, 0_w);
     presentation::add_rule(p, 30_w, 0_w);
@@ -1229,8 +1216,7 @@ namespace libsemigroups {
                           "019",
                           "exceptions",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
 
@@ -1277,8 +1263,7 @@ namespace libsemigroups {
                           "020",
                           "obviously infinite",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(3);
+    Presentation p(012_w);
     presentation::add_rule_no_checks(p, 000_w, 0_w);
     for (auto knd : {onesided, twosided}) {
       ToddCoxeter tc(knd, p);
@@ -1425,8 +1410,7 @@ namespace libsemigroups {
                           "025",
                           "congruence of ToddCoxeter",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     presentation::reverse(p);
@@ -1535,8 +1519,7 @@ namespace libsemigroups {
                           "028",
                           "copy constructor",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     presentation::add_rule(p, 0_w, 1_w);
     presentation::add_rule(p, 00_w, 0_w);
 
@@ -1626,8 +1609,7 @@ namespace libsemigroups {
                           "031",
                           "some finite classes",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(1);
+    Presentation p(0_w);
 
     ToddCoxeter tc(twosided, p);
     REQUIRE(tc.number_of_classes() == POSITIVE_INFINITY);
@@ -5047,8 +5029,8 @@ namespace libsemigroups {
                           "123",
                           "initialisation from ToddCoxeter",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
+
     p.contains_empty_word(true);
 
     ToddCoxeter tc(twosided, p);
@@ -5123,8 +5105,7 @@ namespace libsemigroups {
                           "125",
                           "refuse to run if free and using HLT",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
 
     ToddCoxeter tc(congruence_kind::twosided, p);
     tc.strategy(options::strategy::hlt);
@@ -5186,8 +5167,8 @@ namespace libsemigroups {
                           "126",
                           "reduce_no_run_no_checks on unstarted",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
+
     p.contains_empty_word(true);
 
     presentation::add_rule(p, 000_w, 0_w);
@@ -5324,8 +5305,8 @@ namespace libsemigroups {
                           "132",
                           "ToddCoxeter::init check that spanning tree is reset",
                           "[quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
+
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     ToddCoxeter tc(twosided, p);
@@ -5339,8 +5320,8 @@ namespace libsemigroups {
                           "133",
                           "non-core strategies run_for/run_until exceptions",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
+
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     ToddCoxeter tc(twosided, p);
@@ -5456,9 +5437,9 @@ namespace libsemigroups {
                           "136",
                           "spanning tree queried during HLT enumeration",
                           "[todd-coxeter][quick]") {
-    auto                    rg = ReportGuard(false);
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    auto         rg = ReportGuard(false);
+    Presentation p(01_w);
+
     presentation::add_rule(p, 00_w, 0_w);
     presentation::add_rule(p, 01_w, 1_w);
     presentation::add_rule(p, 11_w, 10_w);
@@ -5485,9 +5466,9 @@ namespace libsemigroups {
       "137",
       "lookahead invalidates cached paths without new nodes",
       "[todd-coxeter][quick]") {
-    auto                    rg = ReportGuard(false);
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    auto         rg = ReportGuard(false);
+    Presentation p(01_w);
+
     presentation::add_rule(p, 000_w, 1_w);
     WordGraph<uint32_t> initial(4, 2);
     initial.target(0, 0, 1);
@@ -5523,9 +5504,9 @@ namespace libsemigroups {
                           "138",
                           "unchanged graph preserves cached tree and order",
                           "[todd-coxeter][quick]") {
-    auto                    rg = ReportGuard(false);
-    Presentation<word_type> p;
-    p.alphabet_v4().init(1);
+    auto         rg = ReportGuard(false);
+    Presentation p(0_w);
+
     presentation::add_rule(p, 00_w, 0_w);
     WordGraph<uint32_t> initial(2, 1);
     initial.target(0, 0, 1);
@@ -5564,9 +5545,9 @@ namespace libsemigroups {
                           "139",
                           "merge invalidates caches with unchanged edge count",
                           "[todd-coxeter][quick]") {
-    auto                    rg = ReportGuard(false);
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    auto         rg = ReportGuard(false);
+    Presentation p(01_w);
+
     presentation::add_rule(p, 0_w, 1_w);
     presentation::add_rule(p, 00_w, 0_w);
     presentation::add_rule(p, 11_w, 1_w);
@@ -5609,9 +5590,8 @@ namespace libsemigroups {
                           "140",
                           "explicit lookaheads inherit and restore settings",
                           "[todd-coxeter][quick]") {
-    auto                    rg = ReportGuard(false);
-    Presentation<word_type> p;
-    p.alphabet(2);
+    auto         rg = ReportGuard(false);
+    Presentation p(01_w);
     presentation::add_rule(p, 000_w, 1_w);
     presentation::add_rule(p, 111_w, 11_w);
     WordGraph<uint32_t> initial(4, 2);
@@ -5699,8 +5679,8 @@ namespace libsemigroups {
     using Definition = std::pair<TC::node_type, TC::label_type>;
     std::unique_ptr<TC> transferred;
     {
-      Presentation<word_type> p;
-      p.alphabet(2);
+      Presentation p(01_w);
+
       TC original(onesided, p);
       todd_coxeter::add_generating_pair(original, 0_w, 1_w);
       todd_coxeter::add_generating_pair(original, 00_w, 0_w);
@@ -5775,8 +5755,7 @@ namespace libsemigroups {
     using TC = ToddCoxeter<word_type>;
     std::unique_ptr<TC> transferred;
     {
-      Presentation<word_type> p;
-      p.alphabet(1);
+      Presentation p(0_w);
       p.contains_empty_word(true);
       presentation::add_rule(p, word_type(7, 0), word_type());
       TC original(twosided, p);
@@ -5817,7 +5796,7 @@ namespace libsemigroups {
       REQUIRE(transferred->def_max() == 3);
       REQUIRE(transferred->strategy() == options::strategy::felsch);
       REQUIRE(transferred->presentation().rules == p.rules);
-      REQUIRE(transferred->presentation().alphabet() == p.alphabet());
+      REQUIRE(transferred->presentation().alphabet_v4() == p.alphabet_v4());
       REQUIRE(WordGraph(transferred->current_word_graph()) == graph);
     }
     REQUIRE(transferred->number_of_classes() == 7);

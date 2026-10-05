@@ -152,8 +152,7 @@ namespace libsemigroups {
         p.throw_if_empty_word_not_allowed(letters.begin(), letters.end());
         p.alphabet_v4().throw_if_letter_not_in_alphabet(letters.begin(),
                                                         letters.end());
-        Presentation<Word> q;
-        q.alphabet(letters);
+        Presentation q(letters);
         throw_if_bad_inverses(q, inverses);
       }
     }
@@ -529,28 +528,7 @@ namespace libsemigroups {
         });
       }
 
-      // TODO(v4) replace from here ...
-      Word A(p.alphabet_v4().size(), 0);
-
-      // The below assertion exists to insure that we are not badly assigning
-      // values. The subsequent pragmas exist to suppress the false-positive
-      // warnings produced by g++ 13.2.0
-      static_assert(
-          std::is_same_v<typename Word::value_type,
-                         decltype(words::human_readable_letter<Word>(0))>);
-
-#pragma GCC diagnostic push
-#if defined(__GNUC__) && !defined(__clang__)
-#pragma GCC diagnostic ignored "-Wstringop-overflow"
-#endif
-      for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
-        A[i] = words::human_readable_letter<Word>(i);
-      }
-#pragma GCC diagnostic pop
-      p.alphabet(std::move(A));
-      // TODO(v4) ... to here by something equivalent to
-      // "p._alphabet.init(p.alphabet_v4().size())"
-      // which does the same thing
+      p.alphabet_v4().init(p.alphabet_v4().size());
 #ifdef LIBSEMIGROUPS_DEBUG
       validate(p);
 #endif
@@ -690,10 +668,8 @@ namespace libsemigroups {
       if (!p.contains_empty_word()) {
         return UNDEFINED;
       }
-      auto e         = first_unused_letter(p);
-      Word new_alpha = p.alphabet_v4().letters();
-      new_alpha.insert(new_alpha.end(), e);
-      p.alphabet(new_alpha);
+      auto e = first_unused_letter(p);
+      p.alphabet_v4().add_letter_no_checks(e);
       presentation::replace_word(p, {}, {e});
       presentation::add_identity_rules(p, e);
       p.contains_empty_word(false);
@@ -1248,21 +1224,15 @@ namespace libsemigroups {
       // Must call validate(p) otherwise f(val) may
       // segfault if val is not in the alphabet
       validate(p);
-      // TODO(v4) use Alphabet object here instead of duplicating the code
-      // from
-      // ...
-      Result result;
-      result.contains_empty_word(p.contains_empty_word());
       WordOutput new_alphabet;
       new_alphabet.resize(p.alphabet_v4().size());
       std::transform(p.alphabet_v4().letters().cbegin(),
                      p.alphabet_v4().letters().cend(),
                      new_alphabet.begin(),
                      f);
-      // TODO(1) use alphabet_no_checks when it is implemented
-      result.alphabet(new_alphabet);
-      // TODO(v4) ... to here, can't do it now without constructors/init for
-      // Presentations from Alphabet objects
+      Result result(std::move(new_alphabet));
+      result.contains_empty_word(p.contains_empty_word());
+
       WordOutput rel;
       for (auto it = p.rules.cbegin(); it != p.rules.cend(); ++it) {
         rel.resize(it->size());

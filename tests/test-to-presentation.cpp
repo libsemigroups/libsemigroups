@@ -228,8 +228,8 @@ namespace libsemigroups {
                           "017",
                           "from present. and alphabet",
                           "[quick][to_presentation]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
+    ;
     p.contains_empty_word(false);
     presentation::add_rule_no_checks(p, 012_w, 01_w);
     presentation::add_rule_no_checks(p, 012_w, ""_w);
@@ -255,8 +255,8 @@ namespace libsemigroups {
       "018",
       "use human readable alphabet for v4::to<Presentation>",
       "[quick][presentation]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
+    ;
     p.contains_empty_word(true);
     presentation::add_rule(p, 01_w, ""_w);
 
@@ -384,8 +384,7 @@ namespace libsemigroups {
                           "021",
                           "from KnuthBendix<std::string>",
                           "[quick][to_presentation]") {
-    Presentation<std::string> p;
-    p.alphabet("hijkl"s);
+    Presentation p("hijkl"s);
     presentation::add_rule(p, "hi"s, "j"s);
     presentation::add_rule(p, "ij"s, "k"s);
     presentation::add_rule(p, "jk"s, "l"s);
@@ -418,8 +417,7 @@ namespace libsemigroups {
                           "[quick][to_presentation]") {
     using literals::operator""_w;
 
-    Presentation<word_type> p;
-    p.alphabet("56789"_w);
+    Presentation p("56789"_w);
     presentation::add_rule(p, "56"_w, "7"_w);
     presentation::add_rule(p, "67"_w, "8"_w);
     presentation::add_rule(p, "78"_w, "9"_w);
@@ -451,8 +449,7 @@ namespace libsemigroups {
                           "[quick][to_presentation]") {
     using literals::operator""_w;
 
-    Presentation<std::string> p;
-    p.alphabet("hijkl"s);
+    Presentation p("hijkl"s);
     presentation::add_rule(p, "hi"s, "j"s);
     presentation::add_rule(p, "ij"s, "k"s);
     presentation::add_rule(p, "jk"s, "l"s);
@@ -486,8 +483,7 @@ namespace libsemigroups {
                           "[quick][to_presentation]") {
     using literals::operator""_w;
 
-    Presentation<word_type> p;
-    p.alphabet("56789"_w);
+    Presentation p("56789"_w);
     presentation::add_rule(p, "56"_w, "7"_w);
     presentation::add_rule(p, "67"_w, "8"_w);
     presentation::add_rule(p, "78"_w, "9"_w);
@@ -520,9 +516,8 @@ namespace libsemigroups {
                           "025",
                           "from Kambites<Word>",
                           "[quick][to_presentation]") {
-    using literals::        operator""_w;
-    Presentation<word_type> p;
-    p.alphabet("56789"_w);
+    using literals::operator""_w;
+    Presentation    p("56789"_w);
     presentation::add_rule(p, "56"_w, "7"_w);
     presentation::add_rule(p, "67"_w, "8"_w);
     presentation::add_rule(p, "78"_w, "9"_w);
@@ -535,8 +530,7 @@ namespace libsemigroups {
             == std::vector<std::string>(
                 {"ab", "c", "bc", "d", "cd", "e", "de", "a", "ea", "b"}));
 
-    Presentation<std::string> p_str;
-    p_str.alphabet("abc"s);
+    Presentation p_str("abc"s);
     presentation::add_rule(p_str, "aa"s, "b"s);
     presentation::add_rule(p_str, "bb"s, "c"s);
     presentation::add_rule(p_str, "cc"s, "a"s);
@@ -554,8 +548,7 @@ namespace libsemigroups {
                           "[quick][to_presentation]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation          p("abcd"s);
     Kambites<std::string> k(congruence_kind::twosided, p);
     kambites::add_generating_pair(k, "ab", "cd");
 
@@ -564,7 +557,7 @@ namespace libsemigroups {
     REQUIRE(&stored == &k.presentation());
     REQUIRE(&stored != &p);
     REQUIRE(stored.rules.empty());
-    REQUIRE(before.alphabet() == 0123_w);
+    REQUIRE(before.alphabet_v4().letters() == 0123_w);
     REQUIRE(before.rules.empty());
     REQUIRE(!k.started());
 
@@ -574,7 +567,7 @@ namespace libsemigroups {
     REQUIRE(p.rules.empty());
     REQUIRE(before.rules.empty());
     REQUIRE(stored.rules == std::vector<std::string>({"ab", "cd"}));
-    REQUIRE(after.alphabet() == 0123_w);
+    REQUIRE(after.alphabet_v4().letters() == 0123_w);
     REQUIRE(after.rules == std::vector<word_type>({01_w, 23_w}));
   }
 
@@ -582,9 +575,8 @@ namespace libsemigroups {
                           "026",
                           "from ToddCoxeter<Word>",
                           "[quick][to_presentation]") {
-    using literals::        operator""_w;
-    Presentation<word_type> p;
-    p.alphabet("56789"_w);
+    using literals::operator""_w;
+    Presentation    p("56789"_w);
     presentation::add_rule(p, "56"_w, "7"_w);
     presentation::add_rule(p, "67"_w, "8"_w);
     presentation::add_rule(p, "78"_w, "9"_w);
@@ -597,8 +589,7 @@ namespace libsemigroups {
             == std::vector<std::string>(
                 {"ab", "c", "bc", "d", "cd", "e", "de", "a", "ea", "b"}));
 
-    Presentation<std::string> p_str;
-    p_str.alphabet("abc"s);
+    Presentation p_str("abc"s);
     presentation::add_rule(p_str, "aa"s, "b"s);
     presentation::add_rule(p_str, "bb"s, "c"s);
     presentation::add_rule(p_str, "cc"s, "a"s);
@@ -613,9 +604,8 @@ namespace libsemigroups {
                           "027",
                           "from Stephen<Presentation<Word>>",
                           "[quick][to_presentation]") {
-    using literals::        operator""_w;
-    Presentation<word_type> p;
-    p.alphabet("56789"_w);
+    using literals::operator""_w;
+    Presentation    p("56789"_w);
     presentation::add_rule(p, "56"_w, "7"_w);
     presentation::add_rule(p, "67"_w, "8"_w);
     presentation::add_rule(p, "78"_w, "9"_w);
@@ -636,8 +626,7 @@ namespace libsemigroups {
     using literals::operator""_w;
 
     // Test 1: Congruence<word_type> -> Presentation<word_type> (same type)
-    Presentation<word_type> p;
-    p.alphabet("56789"_w);
+    Presentation p("56789"_w);
     presentation::add_rule(p, "56"_w, "7"_w);
     presentation::add_rule(p, "67"_w, "8"_w);
     presentation::add_rule(p, "78"_w, "9"_w);
@@ -663,8 +652,7 @@ namespace libsemigroups {
                           "from Congruence<std::string> (twosided)",
                           "[quick][to_presentation]") {
     // Test 1: Congruence<std::string> -> Presentation<std::string> (same type)
-    Presentation<std::string> p_str;
-    p_str.alphabet("abc"s);
+    Presentation p_str("abc"s);
     presentation::add_rule(p_str, "aa"s, "b"s);
     presentation::add_rule(p_str, "bb"s, "c"s);
     presentation::add_rule(p_str, "cc"s, "a"s);
@@ -690,8 +678,8 @@ namespace libsemigroups {
                           "[quick][to_presentation]") {
     using literals::operator""_w;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
+    ;
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     presentation::reverse(p);
@@ -714,8 +702,7 @@ namespace libsemigroups {
                           "[quick][to_presentation]") {
     using literals::operator""_w;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation p(01_w);
     p.contains_empty_word(true);
     presentation::add_rule(p, 01_w, ""_w);
 

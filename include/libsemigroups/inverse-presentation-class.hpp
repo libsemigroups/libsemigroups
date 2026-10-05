@@ -134,6 +134,14 @@ namespace libsemigroups {
       return *this;
     }
 
+    // TODO doc
+    InversePresentation(Word const& alphabet)
+        : InversePresentation(Alphabet(alphabet)) {}
+
+    // TODO doc
+    InversePresentation(Word&& alphabet)
+        : InversePresentation(Alphabet(std::move(alphabet))) {}
+
     //! \copydoc Presentation<Word>::alphabet(word_type const&)
     InversePresentation& alphabet(word_type const& lphbt) {
       Presentation<Word>::alphabet(lphbt);

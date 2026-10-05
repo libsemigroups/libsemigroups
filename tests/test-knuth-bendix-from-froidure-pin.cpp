@@ -379,7 +379,7 @@ namespace libsemigroups {
 
     presentation::reverse(p);
     REQUIRE(!p.contains_empty_word());
-    p.alphabet("abc"s);
+    p.alphabet_v4().init("abc"s);
     KnuthBendix<std::string, TestType> kb(twosided, p);
     ToString                           to_string;
 

@@ -113,8 +113,7 @@ namespace libsemigroups {
                                    "[quick][stephen]",
                                    word_type,
                                    std::string) {
-    Presentation<TestType> p;
-    p.alphabet(TestType({0, 1}));
+    Presentation p(TestType({0, 1}));
     presentation::add_rule(p, TestType({0}), TestType({0, 1}));
     Stephen s(p);
     for (auto i = 0; i < 2; ++i) {
@@ -160,8 +159,7 @@ namespace libsemigroups {
                                    "[quick][stephen]",
                                    word_type,
                                    std::string) {
-    Presentation<TestType> p;
-    p.alphabet(TestType({0, 1}));
+    Presentation p(TestType({0, 1}));
     presentation::add_rule(p, TestType({0, 0, 0}), TestType({0}));
     presentation::add_rule(p, TestType({1, 1, 1}), TestType({1}));
     presentation::add_rule(p, TestType({0, 1, 0, 1}), TestType({0, 0}));
@@ -327,9 +325,8 @@ namespace libsemigroups {
                           "003",
                           "step_hen 002 (word_type)",
                           "[quick][stephen]") {
-    v4::ToWord              to_word("ab");
-    Presentation<word_type> p;
-    p.alphabet(to_word("ab"));
+    v4::ToWord   to_word("ab");
+    Presentation p(to_word("ab"));
     presentation::add_rule(p, to_word("aaa"), to_word("a"));
     presentation::add_rule(p, to_word("bbb"), to_word("b"));
     presentation::add_rule(p, to_word("abab"), to_word("aa"));
@@ -357,8 +354,7 @@ namespace libsemigroups {
                           "055",
                           "step_hen 002 (std::string)",
                           "[quick][stephen]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "bbb"s, "b"s);
     presentation::add_rule(p, "abab"s, "aa"s);
@@ -386,9 +382,8 @@ namespace libsemigroups {
                           "004",
                           "step_hen 003 (word_type)",
                           "[quick][stephen]") {
-    v4::ToWord              to_word("abcdefg");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcdefg"));
+    v4::ToWord   to_word("abcdefg");
+    Presentation p(to_word("abcdefg"));
     presentation::add_rule(p, to_word("aaaeaa"), to_word("abcd"));
     presentation::add_rule(p, to_word("ef"), to_word("dg"));
 
@@ -462,8 +457,7 @@ namespace libsemigroups {
                           "056",
                           "step_hen 003 (std::string)",
                           "[quick][stephen]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "aaaeaa"s, "abcd"s);
     presentation::add_rule(p, "ef"s, "dg"s);
 
@@ -521,9 +515,8 @@ namespace libsemigroups {
                           "005",
                           "from step_hen 004 (word_type)",
                           "[quick][stephen]") {
-    v4::ToWord              to_word("abc");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abc"));
+    v4::ToWord   to_word("abc");
+    Presentation p(to_word("abc"));
     presentation::add_rule(p, to_word("ab"), to_word("ba"));
     presentation::add_rule(p, to_word("ac"), to_word("cc"));
     presentation::add_rule(p, to_word("ac"), to_word("a"));
@@ -556,8 +549,7 @@ namespace libsemigroups {
                           "057",
                           "from step_hen 004 (std::string)",
                           "[quick][stephen]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "ab"s, "ba"s);
     presentation::add_rule(p, "ac"s, "cc"s);
     presentation::add_rule(p, "ac"s, "a"s);
@@ -590,9 +582,8 @@ namespace libsemigroups {
                           "006",
                           "from step_hen 005 (word_type)",
                           "[quick][stephen]") {
-    v4::ToWord              to_word("abcd");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcd"));
+    v4::ToWord   to_word("abcd");
+    Presentation p(to_word("abcd"));
     presentation::add_rule(p, to_word("bb"), to_word("c"));
     presentation::add_rule(p, to_word("caca"), to_word("abab"));
     presentation::add_rule(p, to_word("bc"), to_word("d"));
@@ -616,8 +607,7 @@ namespace libsemigroups {
                           "058",
                           "from step_hen 005 (std::string)",
                           "[quick][stephen]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "bb"s, "c"s);
     presentation::add_rule(p, "caca"s, "abab"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -652,9 +642,8 @@ namespace libsemigroups {
       "008",
       "C(4) monoid normal form (test_case_knuth_bendix_055)",
       "[stephen][quick]") {
-    v4::ToWord              to_word("abcdefg");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcdefg"));
+    v4::ToWord   to_word("abcdefg");
+    Presentation p(to_word("abcdefg"));
     presentation::add_rule(p, to_word("abcd"), to_word("ce"));
     presentation::add_rule(p, to_word("df"), to_word("dg"));
 
@@ -716,8 +705,7 @@ namespace libsemigroups {
       "009",
       "test_case_gap_smalloverlap_85 (non-normal word_type)",
       "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(201_w);
+    Presentation p(201_w);
     REQUIRE(p.alphabet_v4().letters() == 201_w);
 
     presentation::add_rule(p, 0012_w, 0210_w);
@@ -749,8 +737,7 @@ namespace libsemigroups {
       "054",
       "test_case_gap_smalloverlap_85 (non-normal word_type)",
       "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(271_w);
+    Presentation p(271_w);
     REQUIRE(p.alphabet_v4().letters() == 271_w);
 
     presentation::add_rule(p, 7712_w, 7217_w);
@@ -779,8 +766,7 @@ namespace libsemigroups {
                           "053",
                           "test_case_gap_smalloverlap_85 (std::string)",
                           "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("cab"s);
+    Presentation p("cab"s);
     presentation::add_rule(p, "aabc"s, "acba"s);
 
     Stephen S(p);
@@ -803,11 +789,10 @@ namespace libsemigroups {
                           "010",
                           "code coverage",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcdefg");
-    Presentation<word_type> p;
+    v4::ToWord   to_word("abcdefg");
+    Presentation p(to_word("abcdefg"));
     // TODO(2): Once we have make<Stephen> check that this error is thrown
     // REQUIRE_THROWS_AS(Stephen(p), LibsemigroupsException);
-    p.alphabet(to_word("abcdefg"));
 
     Stephen S(p);
     auto    w = to_word("abbbddbcbcbc");
@@ -859,8 +844,7 @@ namespace libsemigroups {
                           "060",
                           "facade and impl code coverage",
                           "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(01_w);
+    Presentation p(01_w);
     presentation::add_rule(p, 01_w, 10_w);
 
     Stephen S(p);
@@ -955,8 +939,7 @@ namespace libsemigroups {
       "011",
       "C(4) monoid normal form (test_case_gap_smalloverlap_49)",
       "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s);
+    Presentation p("abcdefgh"s);
 
     presentation::add_rule(p, "abcd"s, "ce"s);
     presentation::add_rule(p, "df"s, "hd"s);
@@ -977,9 +960,8 @@ namespace libsemigroups {
       "012",
       "C(4) monoid normal form (test_case_gap_smalloverlap_63)",
       "[stephen][quick]") {
-    v4::ToWord              to_word("abcdefgh");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcdefgh"));
+    v4::ToWord   to_word("abcdefgh");
+    Presentation p(to_word("abcdefgh"));
 
     presentation::add_rule(p, to_word("afh"), to_word("bgh"));
     presentation::add_rule(p, to_word("hc"), to_word("d"));
@@ -993,8 +975,7 @@ namespace libsemigroups {
       "013",
       "C(4) monoid equal to (test_case_gap_smalloverlap_70)",
       "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefghij"s);
+    Presentation p("abcdefghij"s);
 
     presentation::add_rule(p, "afh"s, "bgh"s);
     presentation::add_rule(p, "hc"s, "de"s);
@@ -1008,9 +989,8 @@ namespace libsemigroups {
                           "014",
                           "C(4) monoid normal form (test_case_ex_3_13_14)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcd");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcd"));
+    v4::ToWord   to_word("abcd");
+    Presentation p(to_word("abcd"));
     presentation::add_rule(p, to_word("abbba"), to_word("cdc"));
     check_words_accepted(
         p, to_word("cdcdcabbbabbbabbcd"), to_word("abbbadcabbbabbbabbcd"));
@@ -1026,9 +1006,8 @@ namespace libsemigroups {
                           "015",
                           "C(4) monoid normal form (test_case_ex_3_15)",
                           "[stephen][quick]") {
-    v4::ToWord                to_word("abcd");
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    v4::ToWord   to_word("abcd");
+    Presentation p("abcd"s);
     presentation::add_rule(p, "aabc"s, "acba"s);
     std::string original = "cbacbaabcaabcacbacba";
     std::string expected = "cbaabcabcaabcaabcabc";
@@ -1048,9 +1027,8 @@ namespace libsemigroups {
                           "016",
                           "C(4) monoid normal form (test_case_ex_3_16)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcd");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcd"));
+    v4::ToWord   to_word("abcd");
+    Presentation p(to_word("abcd"));
     presentation::add_rule(p, to_word("abcd"), to_word("acca"));
     word_type original = to_word("bbcabcdaccaccabcddd");
     word_type expected = to_word("bbcabcdabcdbcdbcddd");
@@ -1066,8 +1044,7 @@ namespace libsemigroups {
                           "017",
                           "C(4) monoid normal form (test_case_mt_3)",
                           "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "accca"s);
 
     check_words_accepted(p, "bbcabcdaccaccabcddd"s, "bbcabcdaccaccabcddd"s);
@@ -1078,9 +1055,8 @@ namespace libsemigroups {
                           "018",
                           "C(4) monoid normal form (test_case_mt_5)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abc");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abc"));
+    v4::ToWord   to_word("abc");
+    Presentation p(to_word("abc"));
     presentation::add_rule(p, to_word("ac"), to_word("cbbbbc"));
 
     check_words_accepted(p, to_word("acbbbbc"), to_word("aac"));
@@ -1091,8 +1067,7 @@ namespace libsemigroups {
                           "019",
                           "C(4) monoid normal form (test_case_mt_6)",
                           "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "ccab"s, "cbac"s);
 
     check_words_accepted(p, "bacbaccabccabcbacbac"s, "bacbacbaccbaccbacbac"s);
@@ -1105,9 +1080,8 @@ namespace libsemigroups {
                           "020",
                           "C(4) monoid normal form (test_case_mt_10)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcdefghij");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcdefghij"));
+    v4::ToWord   to_word("abcdefghij");
+    Presentation p(to_word("abcdefghij"));
     presentation::add_rule(p, to_word("afh"), to_word("bgh"));
     presentation::add_rule(p, to_word("hc"), to_word("de"));
     presentation::add_rule(p, to_word("ei"), to_word("j"));
@@ -1120,8 +1094,7 @@ namespace libsemigroups {
                           "021",
                           "C(4) monoid normal form (test_case_mt_13)",
                           "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "dcba"s);
 
     check_words_accepted(p, "dcbdcba"s, "abcdbcd"s);
@@ -1132,9 +1105,8 @@ namespace libsemigroups {
                           "022",
                           "C(4) monoid normal form (test_case_mt_14)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcd");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcd"));
+    v4::ToWord   to_word("abcd");
+    Presentation p(to_word("abcd"));
     presentation::add_rule(p, to_word("abca"), to_word("dcbd"));
 
     check_words_accepted(p, to_word("dcbabca"), to_word("abcacbd"));
@@ -1145,8 +1117,7 @@ namespace libsemigroups {
                           "023",
                           "C(4) monoid normal form (test_case_mt_15)",
                           "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "dcba"s);
     presentation::add_rule(p, "adda"s, "dbbd"s);
 
@@ -1158,9 +1129,8 @@ namespace libsemigroups {
                           "024",
                           "C(4) monoid normal form (test_case_mt_16)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcdefg");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcdefg"));
+    v4::ToWord   to_word("abcdefg");
+    Presentation p(to_word("abcdefg"));
     presentation::add_rule(p, to_word("abcd"), to_word("acca"));
     presentation::add_rule(p, to_word("gf"), to_word("ge"));
 
@@ -1172,8 +1142,7 @@ namespace libsemigroups {
                           "025",
                           "C(4) monoid normal form (test_case_mt_17)",
                           "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(
         p, "ababbabbbabbbb"s, "abbbbbabbbbbbabbbbbbbabbbbbbbb"s);
     presentation::add_rule(
@@ -1189,9 +1158,8 @@ namespace libsemigroups {
                           "026",
                           "C(4) monoid normal form (test_case_weak_1)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcd");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcd"));
+    v4::ToWord   to_word("abcd");
+    Presentation p(to_word("abcd"));
     presentation::add_rule(p, to_word("acba"), to_word("aabc"));
     presentation::add_rule(p, to_word("acba"), to_word("dbbbd"));
 
@@ -1209,8 +1177,7 @@ namespace libsemigroups {
                           "027",
                           "C(4) monoid normal form (test_case_weak_2)",
                           "[stephen][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "acba"s, "aabc"s);
     presentation::add_rule(p, "acba"s, "adbd"s);
     check_equal_to(p, "acbacba"s, "aabcabc"s);
@@ -1223,9 +1190,8 @@ namespace libsemigroups {
                           "028",
                           "C(4) monoid normal form (test_case_weak_3)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcde");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcde"));
+    v4::ToWord   to_word("abcde");
+    Presentation p(to_word("abcde"));
     presentation::add_rule(p, to_word("bceac"), to_word("aeebbc"));
     presentation::add_rule(p, to_word("aeebbc"), to_word("dabcd"));
     check_words_accepted(p, to_word("bceacdabcd"), to_word("aeebbcaeebbc"));
@@ -1236,9 +1202,7 @@ namespace libsemigroups {
                           "029",
                           "C(4) monoid normal form (test_case_weak_4)",
                           "[stephen][quick]") {
-    v4::ToWord                to_word("abcd");
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "acba"s, "aabc"s);
     presentation::add_rule(p, "acba"s, "dbbd"s);
     check_words_accepted(p, "bbacbcaaabcbbd"s, "bbacbcaaabcbbd"s);
@@ -1250,9 +1214,8 @@ namespace libsemigroups {
                           "030",
                           "C(4) monoid normal form (test_case_weak_5)",
                           "[stephen][quick]") {
-    v4::ToWord              to_word("abcd");
-    Presentation<word_type> p;
-    p.alphabet(to_word("abcd"));
+    v4::ToWord   to_word("abcd");
+    Presentation p(to_word("abcd"));
     presentation::add_rule(p, to_word("acba"), to_word("aabc"));
     presentation::add_rule(p, to_word("acba"), to_word("adbd"));
     check_words_accepted(p, to_word("acbacba"), to_word("aabcabc"));
@@ -1281,8 +1244,7 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(stephen::words_accepted(S), LibsemigroupsException);
     REQUIRE_THROWS_AS(stephen::left_factors(S), LibsemigroupsException);
 
-    Presentation<word_type> p;
-    p.alphabet(01_w);
+    Presentation p(01_w);
     presentation::add_rule(p, 01_w, 10_w);
     S.init(p);
 
@@ -1313,10 +1275,7 @@ namespace libsemigroups {
                           "step_hen test_schutzenbergergraph 001 "
                           "(string)",
                           "[stephen][quick]") {
-    v4::ToWord to_word("abcABC");
-
-    InversePresentation<std::string> p;
-    p.alphabet("abcABC"s);
+    InversePresentation p("abcABC"s);
     p.inverses_no_checks("ABCabc");
 
     auto S = Stephen(std::move(p));
@@ -1340,9 +1299,8 @@ namespace libsemigroups {
                           "(inverse) "
                           "step_hen test_schutzenbergergraph 001",
                           "[stephen][quick]") {
-    v4::ToWord                     to_word("abcABC");
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("abcABC"));
+    v4::ToWord          to_word("abcABC");
+    InversePresentation p(to_word("abcABC"));
     p.inverses_no_checks(to_word("ABCabc"));
 
     Stephen S(p);
@@ -1367,9 +1325,8 @@ namespace libsemigroups {
                           "(inverse) "
                           "step_hen test_schutzenbergergraph 002",
                           "[stephen][quick]") {
-    v4::ToWord                       to_word("abcABC");
-    InversePresentation<std::string> p;
-    p.alphabet("abcABC"s);
+    v4::ToWord          to_word("abcABC");
+    InversePresentation p("abcABC"s);
     p.inverses_no_checks("ABCabc");
 
     auto S = Stephen(p);
@@ -1389,9 +1346,8 @@ namespace libsemigroups {
                           "(inverse) "
                           "step_hen test_schutzenbergergraph 003",
                           "[stephen][quick]") {
-    v4::ToWord                     to_word("xyXY");
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("xyXY"));
+    v4::ToWord          to_word("xyXY");
+    InversePresentation p(to_word("xyXY"));
     p.inverses_no_checks(to_word("XYxy"));
 
     auto S = Stephen(p);
@@ -1408,9 +1364,8 @@ namespace libsemigroups {
                           "(inverse) "
                           "step_hen test_schutzenbergergraph 004",
                           "[stephen][quick]") {
-    v4::ToWord                       to_word("xyXY");
-    InversePresentation<std::string> p;
-    p.alphabet("xyXY"s);
+    v4::ToWord          to_word("xyXY");
+    InversePresentation p("xyXY"s);
     p.inverses_no_checks("XYxy");
     presentation::add_rule(p, "xyXxyX"s, "xyX"s);
 
@@ -1446,9 +1401,8 @@ namespace libsemigroups {
                           "(inverse) "
                           "step_hen test_schutzenbergergraph 005",
                           "[stephen][quick]") {
-    v4::ToWord                     to_word("xyXY");
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("xyXY"));
+    v4::ToWord          to_word("xyXY");
+    InversePresentation p(to_word("xyXY"));
     p.inverses_no_checks(to_word("XYxy"));
     presentation::add_rule(p, to_word("xyXxyX"), to_word("xyX"));
     presentation::add_rule(p, to_word("xyxy"), to_word("xy"));
@@ -1466,9 +1420,8 @@ namespace libsemigroups {
                           "(inverse) "
                           "step_hen test_schutzenbergergraph 006",
                           "[stephen][quick]") {
-    v4::ToWord                       to_word("abcABC");
-    InversePresentation<std::string> p;
-    p.alphabet("abcABC"s);
+    v4::ToWord          to_word("abcABC");
+    InversePresentation p("abcABC"s);
     p.inverses_no_checks("ABCabc");
     presentation::add_rule(p, "ac"s, "ca"s);
     presentation::add_rule(p, "ab"s, "ba"s);
@@ -1493,10 +1446,9 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Stephen", "039", "corner case", "[stephen][quick]") {
     v4::ToWord to_word("x");
 
-    Presentation<word_type> p;
+    Presentation p(to_word("x"));
     p.contains_empty_word(true);
 
-    p.alphabet(to_word("x"));
     presentation::add_rule(p, to_word("xxxx"), to_word("xx"));
 
     Stephen S(p);
@@ -1526,9 +1478,8 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Stephen", "041", "shared_ptr", "[stephen][quick]") {
-    v4::ToWord                     to_word("abcABC");
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("abcABC"));
+    v4::ToWord          to_word("abcABC");
+    InversePresentation p(to_word("abcABC"));
     p.inverses_no_checks(to_word("ABCabc"));
     presentation::add_rule(p, to_word("ac"), to_word("ca"));
     presentation::add_rule(p, to_word("ab"), to_word("ba"));
@@ -1611,11 +1562,10 @@ namespace libsemigroups {
                           "043",
                           "inverse presentation",
                           "[stephen][extreme]") {
-    using words::                  operator+;
-    ReportGuard                    rg(false);
-    v4::ToWord                     to_word("abcABC");
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("abcABC"));
+    using words::       operator+;
+    ReportGuard         rg(false);
+    v4::ToWord          to_word("abcABC");
+    InversePresentation p(to_word("abcABC"));
     p.inverses_no_checks(to_word("ABCabc"));
     presentation::add_rule(p, to_word("ac"), to_word("ca"));
     presentation::add_rule(p, to_word("ab"), to_word("ba"));
@@ -1734,8 +1684,7 @@ namespace libsemigroups {
     using words::pow;
     v4::ToWord to_word("abcABC");
 
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("abcABC"));
+    InversePresentation p(to_word("abcABC"));
     p.inverses_no_checks(to_word("ABCabc"));
 
     auto S = Stephen(p);
@@ -1779,8 +1728,7 @@ namespace libsemigroups {
     stephen::set_word(T, to_word("CcBAabaACBbA"));
     S *= T;
 
-    InversePresentation<word_type> q;
-    q.alphabet(to_word("abcABC"));
+    InversePresentation q(to_word("abcABC"));
     q.inverses_no_checks(to_word("ABCabc"));
     presentation::add_rule(q, to_word("ab"), to_word("ba"));
     T.init(q);
@@ -1794,10 +1742,9 @@ namespace libsemigroups {
                           "048",
                           "bicyclic monoid",
                           "[stephen][fail]") {
-    ReportGuard                    rg(true);
-    v4::ToWord                     to_word("aA");
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("aA"));
+    ReportGuard         rg(true);
+    v4::ToWord          to_word("aA");
+    InversePresentation p(to_word("aA"));
     p.inverses_no_checks(to_word("Aa"));
     p.contains_empty_word(true);
     presentation::add_rule(p, to_word("aA"), to_word(""));
@@ -1827,8 +1774,7 @@ namespace libsemigroups {
                           "050",
                           "to_human_readable_repr",
                           "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(01_w);
+    Presentation p(01_w);
     p.contains_empty_word(true);
     presentation::add_rule(p, 000_w, 11_w);
     presentation::add_rule(p, 001_w, 10_w);
@@ -1881,8 +1827,7 @@ namespace libsemigroups {
                            to_human_readable_repr(stephen.presentation())));
 
     v4::ToWord                     to_word("abcABC");
-    InversePresentation<word_type> pi;
-    pi.alphabet(to_word("abcABC"));
+    InversePresentation<word_type> pi(to_word("abcABC"));
     pi.inverses_no_checks(to_word("ABCabc"));
     presentation::add_rule(pi, to_word("ac"), to_word("ca"));
     presentation::add_rule(pi, to_word("ab"), to_word("ba"));
@@ -1920,9 +1865,8 @@ namespace libsemigroups {
                           "051",
                           "shared_ptr memory check",
                           "[stephen][standard]") {
-    v4::ToWord                     to_word("abcABC");
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("abcABC"));
+    v4::ToWord          to_word("abcABC");
+    InversePresentation p(to_word("abcABC"));
     p.inverses_no_checks(to_word("ABCabc"));
     presentation::add_rule(p, to_word("a"), to_word("b"));
     for (size_t i = 0; i < 2 << 14; ++i) {
@@ -1982,8 +1926,7 @@ namespace libsemigroups {
     using words::pow;
     v4::ToWord to_word("abcABC");
 
-    InversePresentation<word_type> p;
-    p.alphabet(to_word("abcABC"));
+    InversePresentation p(to_word("abcABC"));
     REQUIRE(p.alphabet_v4().letters() == "012345"_w);
     p.inverses_no_checks(to_word("ABCabc"));
 
@@ -2019,8 +1962,7 @@ namespace libsemigroups {
                           "[stephen][quick]") {
     using words::pow;
 
-    InversePresentation<std::string> p;
-    p.alphabet("abcABC"s);
+    InversePresentation p("abcABC"s);
     p.inverses_no_checks("ABCabc");
 
     auto S  = Stephen(p);
@@ -2051,13 +1993,12 @@ namespace libsemigroups {
                           "061",
                           "exceptions x1",
                           "[stephen][quick]") {
-    InversePresentation<std::string> p;
-    p.alphabet("aA"s);
-    p.inverses("Aa");
+    InversePresentation p("aA"s);
+    p.inverses("Aa"s);
     Stephen S(p);
 
-    p.alphabet("bB"s);
-    p.inverses("Bb");
+    p.alphabet_v4().init("bB"s);
+    p.inverses("Bb"s);
     Stephen T(p);
 
     REQUIRE_EXCEPTION_MSG(std::ignore = (S == T),
@@ -2083,11 +2024,10 @@ namespace libsemigroups {
                           "[stephen][quick]") {
     using std::literals::operator""s;
 
-    InversePresentation<std::string> p;
-    p.alphabet(
-        "AabBCc");  // TODO(later) can't chain with .inverses because
-                    // p.alphabet_v4().letters() returns Presentation const&)
-    p.inverses("aABbcC");
+    InversePresentation<std::string> p("AabBCc"s);
+    // TODO(later) can't chain with .inverses because TODO?
+    // p.alphabet_v4().letters() returns Presentation const&)
+    p.inverses("aABbcC"s);
     p.contains_empty_word(true);
     p.rules = {"acb", "", "aCb", ""};
 
@@ -2165,9 +2105,8 @@ namespace libsemigroups {
                           "[stephen][quick]") {
     using std::literals::operator""s;
 
-    InversePresentation<word_type> p;
-    //         "AabBCc"
-    p.alphabet("102345"_w);
+    //                    "AabBCc"
+    InversePresentation p("102345"_w);
     p.inverses("013254"_w);
     p.contains_empty_word(true);
     p.rules = {"052"_w, ""_w, "042"_w, ""_w};
@@ -2245,9 +2184,8 @@ namespace libsemigroups {
                           "065",
                           "dot exceptions",
                           "[stephen][quick]") {
-    InversePresentation<word_type> p;
-    p.alphabet({0, 10, 1});
-    p.inverses({0, 10, 1});
+    InversePresentation p(word_type({0, 10, 1}));
+    p.inverses(word_type({0, 10, 1}));
     Stephen s(p);
     stephen::set_word(s, 0_w).run();
     REQUIRE_EXCEPTION_MSG(
@@ -2256,7 +2194,7 @@ namespace libsemigroups {
         "ambiguously, expected a printable char or a value <= 9 but found 10 "
         "in position 1");
 
-    p.alphabet({12, 1});
+    p.alphabet_v4().init({12, 1});
     p.inverses({12, 1});
     Stephen t(p);
     stephen::set_word(t, 1_w).run();
@@ -2271,9 +2209,8 @@ namespace libsemigroups {
                           "066",
                           "dot optional alphabet exceptions",
                           "[stephen][quick]") {
-    InversePresentation<word_type> p;
-    p.alphabet({0, 1, 2});
-    p.inverses({0, 1, 2});
+    InversePresentation p(word_type({0, 1, 2}));
+    p.inverses(word_type({0, 1, 2}));
     Stephen s(p);
     stephen::set_word(s, 0_w).run();
     REQUIRE_EXCEPTION_MSG(
@@ -2281,9 +2218,8 @@ namespace libsemigroups {
         "the alphabet [0, 3, 1] contains invalid letters, expected values in "
         "[0, 1, 2] but found 3 in position 1");
 
-    InversePresentation<std::string> q;
-    q.alphabet("aA");
-    q.inverses("Aa");
+    InversePresentation q("aA"s);
+    q.inverses("Aa"s);
     Stephen t(q);
     stephen::set_word(t, "a"s).run();
     REQUIRE_EXCEPTION_MSG(
@@ -2296,9 +2232,8 @@ namespace libsemigroups {
                           "067",
                           "dot - duplicate optional alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation<std::string> p;
-    p.alphabet("aA");
-    p.inverses("Aa");
+    InversePresentation p("aA"s);
+    p.inverses("Aa"s);
     Stephen s(p);
     stephen::set_word(s, "a"s).run();
 
@@ -2312,9 +2247,8 @@ namespace libsemigroups {
                           "068",
                           "dot - duplicate optional alphabet (word_type)",
                           "[stephen][quick]") {
-    InversePresentation<word_type> p;
-    p.alphabet({0, 1});
-    p.inverses({1, 0});
+    InversePresentation p(01_w);
+    p.inverses(10_w);
     Stephen s(p);
     stephen::set_word(s, 0_w).run();
 
@@ -2328,8 +2262,7 @@ namespace libsemigroups {
                           "069",
                           "dot - non-printable alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation<std::string> p;
-    p.alphabet({1, 0, 2, 3, 4, 5});
+    InversePresentation<std::string> p({1, 0, 2, 3, 4, 5});
     p.inverses({0, 1, 3, 2, 5, 4});
     p.contains_empty_word(true);
     p.rules = {{0, 5, 2}, {}, {0, 4, 2}, {}};
@@ -2377,9 +2310,8 @@ namespace libsemigroups {
                           "070",
                           "dot - mixed non-/printable alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation<std::string> p;
-    p.alphabet({1, 97, 2, 3, 4, 5});
-    p.inverses({97, 1, 3, 2, 5, 4});
+    InversePresentation p(std::string({1, 97, 2, 3, 4, 5}));
+    p.inverses(std::string({97, 1, 3, 2, 5, 4}));
     p.contains_empty_word(true);
     p.rules = {{97, 5, 2}, {}, {97, 4, 2}, {}};
 
@@ -2426,9 +2358,8 @@ namespace libsemigroups {
                           "071",
                           "dot - non-printable alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation<std::string> p;
-    p.alphabet({1, 127, 2, 3, 4, 5});
-    p.inverses({127, 1, 3, 2, 5, 4});
+    InversePresentation p(std::string({1, 127, 2, 3, 4, 5}));
+    p.inverses(std::string({127, 1, 3, 2, 5, 4}));
     p.contains_empty_word(true);
     p.rules = {{127, 5, 2}, {}, {127, 4, 2}, {}};
     Stephen s(p);
@@ -2479,9 +2410,8 @@ namespace libsemigroups {
                           "072",
                           "dot - too many colors",
                           "[stephen][quick]") {
-    std::string const                alphabet = "abcdefghijklmnopqrstuvwxy";
-    InversePresentation<std::string> p;
-    p.alphabet(alphabet);
+    std::string const   alphabet = "abcdefghijklmnopqrstuvwxy";
+    InversePresentation p(alphabet);
     p.inverses(alphabet);
     Stephen s(p);
     stephen::set_word(s, "a"s).run();
@@ -2496,9 +2426,8 @@ namespace libsemigroups {
                           "073",
                           "dot - Presentation overloads",
                           "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(0_w);
-    Stephen s(p);
+    Presentation p(0_w);
+    Stephen      s(p);
     stephen::set_word(s, 0_w).run();
 
     std::string const expected = R"vogon(digraph {
@@ -2519,8 +2448,7 @@ namespace libsemigroups {
                           "074",
                           "a self-inverse loop counts as one edge",
                           "[stephen][quick]") {
-    InversePresentation<word_type> p;
-    p.alphabet(0_w);
+    InversePresentation p(0_w);
     p.inverses(0_w);
     p.contains_empty_word(true);
     p.rules = {0_w, {}};
@@ -2537,9 +2465,8 @@ namespace libsemigroups {
                           "075",
                           "setting a new word resets the active-edge count",
                           "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(0_w);
-    Stephen s(p);
+    Presentation p(0_w);
+    Stephen      s(p);
     stephen::set_word(s, 00_w);
 
     auto const& graph = static_cast<detail::NodeManagedGraph<uint32_t> const&>(
@@ -2555,9 +2482,8 @@ namespace libsemigroups {
                           "076",
                           "appending counts the copied edges",
                           "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(0_w);
-    Stephen left(p), right(p);
+    Presentation p(0_w);
+    Stephen      left(p), right(p);
     stephen::set_word(left, 0_w);
     stephen::set_word(right, 0_w);
     left *= right;
@@ -2572,8 +2498,7 @@ namespace libsemigroups {
                           "077",
                           "append uses the node count after running",
                           "[stephen][quick]") {
-    Presentation<word_type> p;
-    p.alphabet(0_w);
+    Presentation p(0_w);
     p.rules = {00_w, 0_w};
     Stephen left(p), right(p);
     stephen::set_word(left, 00_w);

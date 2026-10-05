@@ -194,7 +194,8 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant.
-    [[deprecated]] [[nodiscard]] native_word_type const&
+    [[deprecated("Use alphabet_v4().letter() "
+                 "instead!")]] [[nodiscard]] native_word_type const&
     alphabet() const noexcept {
       return _alphabet.letters();
     }
@@ -213,6 +214,8 @@ namespace libsemigroups {
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
     Presentation& alphabet_no_checks(Alphabet<Word>&& new_alphabet) {
+      // TODO what if new_alphabet is the same as _alphabet? same in lots of
+      // places presumably
       _alphabet = std::move(new_alphabet);
       return *this;
     }
@@ -365,8 +368,8 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
-    // TODO(v4) remove?
-    Presentation& alphabet(native_word_type const& lphbt);
+    [[deprecated("Use alphabet_v4().init() instead!")]] Presentation&
+    alphabet(native_word_type const& lphbt);
 
     //! \brief Set the alphabet from rvalue reference.
     //!
@@ -384,8 +387,8 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
-    // TODO(v4) remove?
-    Presentation& alphabet(native_word_type&& lphbt);
+    [[deprecated("Use alphabet_v4().init() instead!")]] Presentation&
+    alphabet(native_word_type&& lphbt);
 
     //! \brief Set the alphabet from string_view.
     //!
@@ -615,7 +618,9 @@ namespace libsemigroups {
     //!
     //! \exceptions
     //! \no_libsemigroups_except
-    [[deprecated]] Presentation& add_generator_no_checks(native_letter_type x) {
+    [[deprecated(
+        "Use alphabet_v4().add_letter_no_checks() instead!")]] Presentation&
+    add_generator_no_checks(native_letter_type x) {
       _alphabet.add_letter_no_checks(x);
       return *this;
     }

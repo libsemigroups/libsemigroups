@@ -274,8 +274,7 @@ namespace libsemigroups {
                                    "to<FroidurePin>",
                                    "[quick]",
                                    Kambites<>) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
 
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
@@ -314,9 +313,8 @@ namespace libsemigroups {
                                    ToddCoxeter<std::string>) {
     // Congruence<std::string>) {
 
-    Presentation<std::string> p;
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
-    p.alphabet("Bab"s);
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bB"s, ""s);
     presentation::add_rule_no_checks(p, "bbb"s, ""s);
@@ -336,9 +334,8 @@ namespace libsemigroups {
     using knuth_bendix::normal_forms;
     using todd_coxeter::normal_forms;
 
-    Presentation<std::string> p;
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
-    p.alphabet("Bab"s);
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bB"s, ""s);
     presentation::add_rule_no_checks(p, "bbb"s, ""s);
@@ -350,7 +347,7 @@ namespace libsemigroups {
     REQUIRE(to<FroidurePin>(cong)->size() == 12);
 
     p.init();
-    p.alphabet("abcdefg"s);
+    p.alphabet_v4().init("abcdefg"s);
     p.contains_empty_word(false);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
@@ -372,9 +369,8 @@ namespace libsemigroups {
     using knuth_bendix::normal_forms;
     using todd_coxeter::normal_forms;
 
-    Presentation<std::string> p;
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
-    p.alphabet("Bab"s);
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bB"s, ""s);
     presentation::add_rule_no_checks(p, "bbb"s, ""s);
@@ -406,9 +402,8 @@ namespace libsemigroups {
     using knuth_bendix::normal_forms;
     using todd_coxeter::normal_forms;
 
-    Presentation<std::string> p;
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
-    p.alphabet("Bab"s);
 
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bB"s, ""s);

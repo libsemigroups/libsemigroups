@@ -291,8 +291,7 @@ namespace libsemigroups {
                           "011",
                           "example where TC works but KB doesn't",
                           "[quick][cong]") {
-    Presentation<std::string> p;
-    p.alphabet("abBe"s);
+    Presentation p("abBe"s);
     presentation::add_identity_rules(p, 'e');
     presentation::add_rule(p, "aa"s, "e"s);
     presentation::add_rule(p, "BB"s, "b"s);
@@ -372,8 +371,7 @@ namespace libsemigroups {
                           "015",
                           "trivial cong. on an fp semigroup",
                           "[quick][cong][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "ab"s, "ba"s);
     presentation::add_rule(p, "a"s, "b"s);
     presentation::reverse(p);
@@ -456,9 +454,8 @@ namespace libsemigroups {
                           "020",
                           "2-sided cong. on free semigroup",
                           "[quick][cong]") {
-    Presentation<std::string> p;
-    p.alphabet("a"s);
-    Congruence cong(twosided, p);
+    Presentation p("a"s);
+    Congruence   cong(twosided, p);
     cong.run();
     REQUIRE(congruence::contains(cong, "aa", "aa"));
     REQUIRE(!congruence::contains(cong, "aa", "a"));
@@ -566,8 +563,7 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Congruence", "026", "contains", "[quick][cong]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     REQUIRE(!p.contains_empty_word());
     Congruence cong(twosided, p);
     congruence::add_generating_pair(cong, "aa", "a");
@@ -806,8 +802,7 @@ namespace libsemigroups {
                           "033",
                           "left cong. on an f.p. semigroup",
                           "[quick][cong]") {
-    Presentation<std::string> p;
-    p.alphabet("abe"s);
+    Presentation p("abe"s);
     presentation::add_identity_rules(p, 'e');
     presentation::add_rule(p, "abb"s, "bb"s);
     presentation::add_rule(p, "bbb"s, "bb"s);
@@ -904,8 +899,7 @@ namespace libsemigroups {
                           "037",
                           "congruence over smalloverlap",
                           "[quick][cong][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     Congruence cong(twosided, p);
     congruence::add_generating_pair(cong, "ef", "dg");
@@ -945,8 +939,7 @@ namespace libsemigroups {
                           "038",
                           "python problem example",
                           "[quick][cong]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
 
     presentation::add_rule(p, "abab"s, "aaaaaaa"s);
     presentation::add_rule(p, "ba"s, "ababbb"s);
@@ -969,8 +962,7 @@ namespace libsemigroups {
                           "039",
                           "to_human_readable_repr",
                           "[quick][cong]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     Congruence cong(twosided, p);
     congruence::add_generating_pair(cong, "ef", "dg");
@@ -986,8 +978,7 @@ namespace libsemigroups {
                           "040",
                           "obviously infinite",
                           "[quick][cong]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "bab"s, "ba"s);
     Congruence c(twosided, p);
     REQUIRE(c.report_prefix() == "Congruence");

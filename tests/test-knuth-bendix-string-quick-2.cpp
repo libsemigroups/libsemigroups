@@ -69,8 +69,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/f25monoid",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
 
     presentation::add_rule(p, "ab"s, "c"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -144,8 +143,7 @@ namespace libsemigroups {
                                    LenLexSet,
                                    LenLexTrie,
                                    RevRPOSet) {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s);
+    Presentation p("aAbBcC"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "AaBbCc"s);
 
@@ -183,8 +181,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/torus",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aAcCbBdD"s);
+    Presentation p("aAcCbBdD"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "AaCcBbDd"s);
     presentation::add_rule(p, "ABab"s, "DCdc"s);
@@ -263,9 +260,8 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/3a6",
                                    "[quick][knuth-bendix][kbmag][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
-    p.alphabet("abAB"s);
 
     presentation::add_inverse_rules(p, "ABab"s);
 
@@ -324,8 +320,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/f2",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s);
+    Presentation p("aAbB"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "AaBb"s);
 
@@ -366,8 +361,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/s16",
                                    "[quick][knuth-bendix][kbmag][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefghijklmno"s);
+    Presentation p("abcdefghijklmno"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "abcdefghijklmno"s);
@@ -638,8 +632,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/a4monoid",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abB"s);
+    Presentation p("abB"s);
 
     presentation::add_rule(p, "bb"s, "B"s);
     presentation::add_rule(p, "BaB"s, "aba"s);
@@ -686,8 +679,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/degen3",
                                    "[quick][knuth-bendix][kbmag][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s);
+    Presentation p("aAbB"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "abb"s, ""s);
@@ -717,8 +709,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/ab1",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aA"s);
+    Presentation p("aA"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "Aa"s);
 
@@ -738,8 +729,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/degen2",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aA"s);
+    Presentation p("aA"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "a"s, ""s);
 
@@ -763,8 +753,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/f25",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDyY"s);
+    Presentation p("aAbBcCdDyY"s);
 
     presentation::add_rule(p, "ab"s, "c"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -838,8 +827,7 @@ namespace libsemigroups {
                                    LenLexTrie,
                                    RPOSet,
                                    RPOTrie) {
-    Presentation<std::string> p;
-    p.alphabet("aAbBc"s);
+    Presentation p("aAbBc"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "AaBbc"s);
@@ -905,8 +893,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/c2",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("a"s);
+    Presentation p("a"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aa"s, ""s);
 
@@ -930,9 +917,8 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/cosets",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
+    Presentation p("HaAbB"s);
     p.contains_empty_word(true);
-    p.alphabet("HaAbB"s);
 
     presentation::add_rule(p, "aaa"s, ""s);
     presentation::add_rule(p, "bbbb"s, ""s);
@@ -1011,8 +997,7 @@ namespace libsemigroups {
                                    "Ex. 5.1 in Sims (KnuthBendix 09 again)",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s);
+    Presentation p("aAbB"s);
     p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
@@ -1034,8 +1019,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/nilp2",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("cCbBaA"s);
+    Presentation p("cCbBaA"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "CcBbAa"s);
@@ -1055,9 +1039,8 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix][no-valgrind]",
                                    LenLexSet,
                                    LenLexTrie) {
-    Presentation<std::string> p;
+    Presentation p("abc"s);
     p.contains_empty_word(true);
-    p.alphabet("abc"s);
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bc"s, ""s);
     presentation::add_rule(p, "bbb"s, ""s);
@@ -1101,8 +1084,7 @@ namespace libsemigroups {
                                    "[no-valgrind][quick][knuth-bendix]",
                                    LenLexSet,
                                    LenLexTrie) {
-    Presentation<std::string> p;
-    p.alphabet("aAbBc"s);
+    Presentation p("aAbBc"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "AaBbc"s);
@@ -1177,8 +1159,7 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix]",
                                    LenLexTrie,
                                    LenLexSet) {
-    Presentation<std::string> p;
-    p.alphabet("Bab"s);
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -1219,9 +1200,8 @@ namespace libsemigroups {
                                    "Sims - Ex. 5.4 - alt. overlap policy",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
-    p.alphabet("Bab"s);
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "bbb"s, ""s);
@@ -1254,8 +1234,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     std::ostringstream os;
 
-    Presentation<std::string> p;
-    p.alphabet("Bab"s);
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -1264,7 +1243,7 @@ namespace libsemigroups {
 
     KnuthBendix<std::string, TestType> kb1(twosided, p);
     os << kb1;  // Does not do anything visible
-    p.alphabet("cbaB"s);
+    p.alphabet_v4().init("cbaB"s);
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "bbb"s, ""s);
@@ -1278,9 +1257,8 @@ namespace libsemigroups {
                                    "max_overlap",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
-    p.alphabet("Bab"s);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -1297,8 +1275,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/d22",
                                    "[quick][knuth-bendix][fpsemi][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("ABCDYFabcdyf"s);
+    Presentation p("ABCDYFabcdyf"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "abcdyfABCDYF"s);
@@ -1344,8 +1321,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/d22",
                                    "[quick][knuth-bendix][fpsemi][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDyYfF"s);
+    Presentation p("aAbBcCdDyYfF"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "AaBbCcDdYyFf"s);
@@ -1370,8 +1346,7 @@ namespace libsemigroups {
                                    "small example",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "bbbb"s, "b"s);
     presentation::add_rule(p, "ababababab"s, "aa"s);
@@ -1393,8 +1368,7 @@ namespace libsemigroups {
     KnuthBendix<std::string, TestType> kb2(kb1);
     REQUIRE(kb1.number_of_classes() == 0);
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     KnuthBendix<std::string, TestType> kb3(twosided, p);
     REQUIRE(kb3.presentation().rules.size() / 2 == 1);
@@ -1408,8 +1382,7 @@ namespace libsemigroups {
                                    "[quick]",
                                    LenLexSet,
                                    LenLexTrie) {
-    Presentation<std::string> p;
-    p.alphabet("BCA"s);
+    Presentation p("BCA"s);
     presentation::add_rule(p, "AABC"s, "ACBA"s);
 
     KnuthBendix<std::string, TestType> kb(twosided, p);
@@ -1438,8 +1411,7 @@ namespace libsemigroups {
                                    "kbmag/standalone/kb_data/s9",
                                    "[quick][knuth-bendix][kbmag]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s);
+    Presentation p("abcdefgh"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "abcdefgh"s);
@@ -1488,8 +1460,7 @@ namespace libsemigroups {
                                    "C(4) monoid",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
     presentation::add_rule(p, "bceac"s, "aeebbc"s);
     presentation::add_rule(p, "aeebbc"s, "dabcd"s);
 
@@ -1503,9 +1474,8 @@ namespace libsemigroups {
                                    "1-relation hard case x 2",
                                    "[quick][knuth-bendix][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
-    p.alphabet("abcd"s);
     // codespell:begin-ignore
     presentation::add_rule(p, "aa"s, "a"s);
     presentation::add_rule(p, "ad"s, "d"s);
@@ -1572,9 +1542,8 @@ namespace libsemigroups {
                                    "search for a monoid that might not exist",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
+    Presentation p("abcde"s);
     p.contains_empty_word(true);
-    p.alphabet("abcde"s);
     presentation::add_rule(p, "aa"s, "a"s);
     presentation::add_rule(p, "ad"s, "d"s);
     presentation::add_rule(p, "bb"s, "b"s);

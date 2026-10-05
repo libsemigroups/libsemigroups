@@ -190,8 +190,7 @@ namespace libsemigroups {
                           "024",
                           "from KnuthBendix",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s);
+    Presentation p("abB"s);
     presentation::add_rule_no_checks(p, "bb"s, "B"s);
     presentation::add_rule_no_checks(p, "BaB"s, "aba"s);
     presentation::add_rule_no_checks(p, "a"s, "b"s);

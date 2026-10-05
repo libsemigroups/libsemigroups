@@ -87,8 +87,7 @@ namespace libsemigroups {
                           "000",
                           "simple test 0",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "baa"s, "c"s);
     presentation::add_rule(p, "aba"s, "cc"s);
 
@@ -167,13 +166,11 @@ namespace libsemigroups {
                           "001",
                           "simple test 1",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "a"s, "b"s);
     KnuthBendixIterator kbb(p, 100, 10);
 
-    Presentation<std::string> expected;
-    expected.alphabet("ab"s);
+    Presentation expected("ab"s);
     expected.rules = {"a", "b"};
 
     REQUIRE(*kbb == expected);
@@ -187,8 +184,7 @@ namespace libsemigroups {
                           "002",
                           "constructors",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "a"s, "b"s);
 
     KnuthBendixIterator kbb(p, 100, 10);
@@ -201,9 +197,9 @@ namespace libsemigroups {
     REQUIRE(moved == kbb);
     REQUIRE(*moved == *kbb);
 
-    p.alphabet("abc"s);
+    p.alphabet_v4().init("abc"s);
     presentation::add_rule(p, "b"s, "c"s);
-    REQUIRE(kbb->alphabet() == "ab");
+    REQUIRE(kbb->alphabet_v4().letters() == "ab");
     REQUIRE(kbb->rules == std::vector<std::string>{"a", "b"});
   }
 
@@ -211,8 +207,7 @@ namespace libsemigroups {
                           "003",
                           "accessors and comparison",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "a"s, "b"s);
 
     KnuthBendixIterator kbb_1(p, 100, 10);
@@ -220,7 +215,7 @@ namespace libsemigroups {
 
     auto const& presentation = *kbb_1;
     REQUIRE(kbb_1.operator->() == &presentation);
-    REQUIRE(kbb_1->alphabet() == "ab");
+    REQUIRE(kbb_1->alphabet_v4().letters() == "ab");
     REQUIRE(kbb_1->rules == std::vector<std::string>{"a", "b"});
 
     REQUIRE(kbb_1 == kbb_2);
@@ -242,8 +237,7 @@ namespace libsemigroups {
                           "004",
                           "confluence",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "baa"s, "c"s);
     presentation::add_rule(p, "aba"s, "cc"s);
 
@@ -276,8 +270,7 @@ namespace libsemigroups {
     lhss.order(LenLexCmp(Alphabet("ab"s))).first(first_word).last(last_word);
     v4::WordRange<std::string> rhss;
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
 
     KnuthBendixIterator       kbb;
@@ -305,8 +298,7 @@ namespace libsemigroups {
                           "006",
                           "confluence x2",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "ab"s, "d"s);
     presentation::add_rule(p, "bc"s, "d"s);
 
@@ -332,9 +324,8 @@ namespace libsemigroups {
                           "007",
                           "empty words",
                           "[quick]") {
-    Presentation<std::string> p;
+    Presentation p("a"s);
     p.contains_empty_word(true);
-    p.alphabet("a"s);
     presentation::add_rule(p, "a"s, ""s);
 
     KnuthBendixIterator       kbb(p, 100, 20);
@@ -359,8 +350,7 @@ namespace libsemigroups {
 
     // runtime checks
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "baa"s, "c"s);
     presentation::add_rule(p, "aba"s, "cc"s);
 

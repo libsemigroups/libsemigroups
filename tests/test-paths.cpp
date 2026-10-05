@@ -370,8 +370,7 @@ namespace libsemigroups {
     using word_graph::follow_path;
     using namespace rx;
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaaaa"s, "aa"s);
     presentation::add_rule(p, "bb"s, "b"s);
     presentation::add_rule(p, "ab"s, "b"s);

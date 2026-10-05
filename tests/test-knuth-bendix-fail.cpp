@@ -75,10 +75,9 @@ namespace libsemigroups {
                                    "Ceitin's undecidable word problem example",
                                    "[fail][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(true);
+    Presentation p("abcde"s);
     p.contains_empty_word(true);
-    p.alphabet("abcde"s);
     presentation::add_rule(p, "ac"s, "ca"s);
     presentation::add_rule(p, "ad"s, "da"s);
     presentation::add_rule(p, "bc"s, "cb"s);
@@ -101,9 +100,8 @@ namespace libsemigroups {
     std::string lphbt = "hHgGfFyYdDcCbBaA";
     std::string invrs = "HhGgFfYyDdCcBbAa";
 
-    Presentation<std::string> p;
+    Presentation p(lphbt);
     p.contains_empty_word(true);
-    p.alphabet(lphbt);
 
     presentation::add_inverse_rules(p, invrs);
 
@@ -188,9 +186,8 @@ namespace libsemigroups {
         if (get_set().insert(tmp).second) {
           bool try_again = false;
           {
-            Presentation<std::string> p;
+            Presentation p("ab"s);
             p.contains_empty_word(true);
-            p.alphabet("ab"s);
             presentation::add_rule(p, lhs, rhs);
             KnuthBendix<std::string, TestType> k(twosided, p);
             k.run_for(std::chrono::milliseconds(10));
@@ -201,9 +198,8 @@ namespace libsemigroups {
             }
           }
           if (try_again) {
-            Presentation<std::string> p;
+            Presentation p("ba"s);
             p.contains_empty_word(true);
-            p.alphabet("ba"s);
             presentation::add_rule(p, lhs, rhs);
             KnuthBendix<std::string, TestType> k(twosided, p);
             k.run_for(std::chrono::milliseconds(10));

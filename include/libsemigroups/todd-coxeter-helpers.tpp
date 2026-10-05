@@ -63,8 +63,7 @@ namespace libsemigroups {
       constexpr static congruence_kind twosided = congruence_kind::twosided;
 
       validate(p);
-      Presentation<Word> q;
-      q.alphabet(p.alphabet_v4().letters());
+      Presentation q(p.alphabet_v4());
       q.contains_empty_word(p.contains_empty_word());
       ToddCoxeter<Word> tc;
 

@@ -328,7 +328,7 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(grammic_monoid_LXZ26(0), LibsemigroupsException);
 
     auto p = grammic_monoid(1);
-    REQUIRE(p.alphabet() == 0_w);
+    REQUIRE(p.alphabet_v4().letters() == 0_w);
     REQUIRE(p.rules.empty());
     REQUIRE(p.contains_empty_word());
     REQUIRE(grammic_monoid(2) == plactic_monoid(2));
@@ -336,7 +336,7 @@ namespace libsemigroups {
     for (size_t n = 1; n <= 6; ++n) {
       p = grammic_monoid(n);
       REQUIRE(p == grammic_monoid_LXZ26(n));
-      REQUIRE(p.alphabet().size() == n);
+      REQUIRE(p.alphabet_v4().letters().size() == n);
       REQUIRE(p.contains_empty_word());
       REQUIRE_NOTHROW(validate(p));
     }
@@ -389,7 +389,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Example",
                           "113",
-                          "Full Domain Partition Monoid error cases",
+                          "full domain partition monoid error cases",
                           "[quick][presentation-examples]") {
     REQUIRE_THROWS_AS(full_domain_partition_monoid(0), LibsemigroupsException);
     REQUIRE_THROWS_AS(full_domain_partition_monoid_CEF26(0),
@@ -401,13 +401,13 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Example",
                           "114",
-                          "Full Domain Partition Monoid n=4",
+                          "full domain partition monoid n=4",
                           "[quick][presentation-examples]") {
     auto p = full_domain_partition_monoid(4);
-    REQUIRE(p.alphabet().size() == 5);
+    REQUIRE(p.alphabet_v4().size() == 5);
     REQUIRE(p.rules.size() == 22 * 2);
     REQUIRE(p.contains_empty_word());
-    REQUIRE_NOTHROW(p.throw_if_bad_alphabet_or_rules());
+    REQUIRE_NOTHROW(validate(p));
     // check size of monoid
     KnuthBendix kb(congruence_kind::twosided, p);
     REQUIRE(kb.number_of_classes() == 855);
@@ -415,13 +415,13 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Example",
                           "115",
-                          "Full Domain Partition Monoid n=5",
+                          "full domain partition monoid n=5",
                           "[extreme][presentation-examples]") {
     auto q = full_domain_partition_monoid(5);
-    REQUIRE(q.alphabet().size() == 6);
+    REQUIRE(q.alphabet_v4().size() == 6);
     REQUIRE(q.rules.size() == 28 * 2);
     REQUIRE(q.contains_empty_word());
-    REQUIRE_NOTHROW(q.throw_if_bad_alphabet_or_rules());
+    REQUIRE_NOTHROW(validate(q));
     // check size of monoid
     KnuthBendix kb(congruence_kind::twosided, q);
     REQUIRE(kb.number_of_classes() == 19921);

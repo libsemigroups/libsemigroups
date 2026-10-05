@@ -1033,7 +1033,7 @@ namespace libsemigroups {
       }
 
       Presentation<word_type> p;
-      p.alphabet(n + 1);
+      p.alphabet_v4().init(n + 1);
       p.contains_empty_word(true);
 
       size_t t_index = n - 1;

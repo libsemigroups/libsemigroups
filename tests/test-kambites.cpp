@@ -102,11 +102,10 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "the minimum and maximum values must be at least 2 apart");
       }
-      auto                      rg              = ReportGuard(false);
-      uint64_t                  total_c4        = 0;
-      uint64_t                  total_confluent = 0;
-      Presentation<std::string> p;
-      p.alphabet(A);
+      auto         rg              = ReportGuard(false);
+      uint64_t     total_c4        = 0;
+      uint64_t     total_confluent = 0;
+      Presentation p(A);
 
       Kambites<std::string>    k;
       KnuthBendix<std::string> kb1, kb2;
@@ -127,9 +126,7 @@ namespace libsemigroups {
 
           kb1.init(congruence_kind::twosided, p);
 
-          std::string AA = p.alphabet_v4().letters();
-          std::reverse(AA.begin(), AA.end());
-          p.alphabet(AA);
+          std::reverse(p.alphabet_v4().begin(), p.alphabet_v4().end());
           kb2.init(congruence_kind::twosided, p);
 
           kb1.run_for(std::chrono::milliseconds(1));
@@ -154,8 +151,7 @@ namespace libsemigroups {
                                    "MT test 4",
                                    "[quick][kambites][no-valgrind]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
 
@@ -196,8 +192,7 @@ namespace libsemigroups {
                                    "number_of_pieces",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCe"s);
+    Presentation p("aAbBcCe"s);
     presentation::add_rule(p, "aaa"s, "e"s);
     presentation::add_rule(p, "bbb"s, "e"s);
     presentation::add_rule(p, "ccc"s, "e"s);
@@ -263,8 +258,7 @@ namespace libsemigroups {
         rhs += "a" + std::string(b, 'b');
       }
 
-      Presentation<std::string> p;
-      p.alphabet("ab"s);
+      Presentation p("ab"s);
       presentation::add_rule(p, lhs, rhs);
 
       Kambites<TestType> k(twosided, p);
@@ -281,8 +275,7 @@ namespace libsemigroups {
                                    "[quick][kambites]",
                                    STRING_TYPES) {
     {
-      Presentation<std::string> p;
-      p.alphabet("abcdefghi"s);
+      Presentation p("abcdefghi"s);
       presentation::add_rule(
           p,
           "eiehiegiggfaigcdfdfdgiidcebacgfaf"s,
@@ -305,8 +298,7 @@ namespace libsemigroups {
       REQUIRE(n * n == 64'516);
     }
     {
-      Presentation<std::string> p;
-      p.alphabet("abcdefghi"s);
+      Presentation p("abcdefghi"s);
       presentation::add_rule(
           p,
           "feffgccdgcfbeagiifheabecdfbgebfcibeifibccahaafabeihfgfieade"
@@ -334,8 +326,7 @@ namespace libsemigroups {
       REQUIRE(n * n == 106'929);
     }
     {
-      Presentation<std::string> p;
-      p.alphabet("abcdefghi"s);
+      Presentation p("abcdefghi"s);
       presentation::add_rule(
           p,
           "adichhbhibfchbfbbibaidfibifgagcgdedfeeibhggdbchfdaefbefcbaa"
@@ -360,8 +351,7 @@ namespace libsemigroups {
       REQUIRE(n * n == 108'900);
     }
     {
-      Presentation<std::string> p;
-      p.alphabet("abcdefghi"s);
+      Presentation p("abcdefghi"s);
       presentation::add_rule(
           p,
           "ibddgdgddiabcahbidbedffeddciiabahbbiacbfehdfccacbhgafbgcdg"s,
@@ -386,8 +376,7 @@ namespace libsemigroups {
       REQUIRE(n * n == 70'225);
     }
     {
-      Presentation<std::string> p;
-      p.alphabet("abcdefghi"s);
+      Presentation p("abcdefghi"s);
       presentation::add_rule(
           p,
           "fibehffegdeggaddgfdaeaiacbhbgbbccceaibfcabbiedhecggbbdgihddd"s,
@@ -422,8 +411,7 @@ namespace libsemigroups {
                                    "KnuthBendix 055",
                                    "[quick][kambites][no-valgrind]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "ce"s);
     presentation::add_rule(p, "df"s, "dg"s);
 
@@ -474,8 +462,7 @@ namespace libsemigroups {
                                    "smalloverlap/gap/test.gi:85",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("cab"s);
+    Presentation p("cab"s);
     presentation::add_rule(p, "aabc"s, "acba"s);
 
     Kambites<TestType> k(twosided, p);
@@ -503,9 +490,8 @@ namespace libsemigroups {
                           "free semigroup",
                           "[quick][kambites]") {
     {
-      Presentation<std::string> p;
-      p.alphabet("cab"s);
-      Kambites k(twosided, p);
+      Presentation p("cab"s);
+      Kambites     k(twosided, p);
       REQUIRE(k.small_overlap_class() == POSITIVE_INFINITY);
     }
     {
@@ -522,8 +508,7 @@ namespace libsemigroups {
                                    "smalloverlap/gap/test.gi:49",
                                    "[quick][kambites][no-valgrind]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s);
+    Presentation p("abcdefgh"s);
     presentation::add_rule(p, "abcd"s, "ce"s);
     presentation::add_rule(p, "df"s, "hd"s);
 
@@ -586,8 +571,7 @@ namespace libsemigroups {
                                    "smalloverlap/gap/test.gi:63",
                                    "[quick][kambites][no-valgrind]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s);
+    Presentation p("abcdefgh"s);
 
     presentation::add_rule(p, "afh"s, "bgh"s);
     presentation::add_rule(p, "hc"s, "d"s);
@@ -615,8 +599,7 @@ namespace libsemigroups {
     // The following permits a more complex test of case (6), which also
     // involves using the case (2) code to change the prefix being looked
     // for:
-    Presentation<std::string> p;
-    p.alphabet("abcdefghij"s);
+    Presentation p("abcdefghij"s);
     presentation::add_rule(p, "afh"s, "bgh"s);
     presentation::add_rule(p, "hc"s, "de"s);
     presentation::add_rule(p, "ei"s, "j"s);
@@ -643,8 +626,7 @@ namespace libsemigroups {
     // A slightly more complicated presentation for testing case (6), in
     // which the max piece suffixes of the first two relation words no
     // longer agree (since fh and gh are now pieces).
-    Presentation<std::string> p;
-    p.alphabet("abcdefghijkl"s);
+    Presentation p("abcdefghijkl"s);
 
     presentation::add_rule(p, "afh"s, "bgh"s);
     presentation::add_rule(p, "hc"s, "de"s);
@@ -695,8 +677,7 @@ namespace libsemigroups {
     // A slightly more complicated presentation for testing case (6), in
     // which the max piece suffixes of the first two relation words no
     // longer agree (since fh and gh are now pieces).
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
     presentation::add_rule(p, "cadeca"s, "baedba"s);
 
     Kambites<TestType> k(twosided, p);
@@ -709,8 +690,7 @@ namespace libsemigroups {
                                    "[quick][kambites]",
                                    STRING_TYPES) {
     // Example 3.13 + 3.14
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abbba"s, "cdc"s);
 
     Kambites<TestType> k(twosided, p);
@@ -730,8 +710,7 @@ namespace libsemigroups {
                                    "[quick][kambites]",
                                    STRING_TYPES) {
     // Example 3.15
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "aabc"s, "acba"s);
 
     Kambites<TestType> k(twosided, p);
@@ -756,8 +735,7 @@ namespace libsemigroups {
                                    "normal_form (Example 3.16) x1",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "acca"s);
 
     Kambites<TestType> k(twosided, p);
@@ -776,8 +754,7 @@ namespace libsemigroups {
                                    "normal_form (Example 3.16) x2",
                                    "[quick][kambites][no-valgrind]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "acca"s);
 
     Kambites<TestType> k(twosided, p);
@@ -814,8 +791,7 @@ namespace libsemigroups {
                                    "small presentation",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "a"s, "bb"s);
 
@@ -838,8 +814,7 @@ namespace libsemigroups {
                                    "non-smalloverlap",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
     presentation::add_rule(p, "a"s, "b"s);
@@ -861,8 +836,7 @@ namespace libsemigroups {
                                    "MT test 3",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "accca"s);
     Kambites<TestType> k(twosided, p);
 
@@ -902,8 +876,7 @@ namespace libsemigroups {
                                    "MT test 5",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "ac"s, "cbbbbc"s);
     Kambites<TestType> k(twosided, p);
 
@@ -918,8 +891,7 @@ namespace libsemigroups {
                                    "MT test 6",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "ccab"s, "cbac"s);
     Kambites<TestType> k(twosided, p);
     REQUIRE(k.small_overlap_class() == 4);
@@ -936,8 +908,7 @@ namespace libsemigroups {
                                    "MT test 10",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefghij"s);
+    Presentation p("abcdefghij"s);
     presentation::add_rule(p, "afh"s, "bgh"s);
     presentation::add_rule(p, "hc"s, "de"s);
     presentation::add_rule(p, "ei"s, "j"s);
@@ -953,8 +924,7 @@ namespace libsemigroups {
                                    "MT test 13",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "dcba"s);
     Kambites<TestType> k(twosided, p);
     REQUIRE(k.small_overlap_class() == 4);
@@ -968,8 +938,7 @@ namespace libsemigroups {
                                    "MT test 14",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abca"s, "dcbd"s);
     Kambites<TestType> k(twosided, p);
     REQUIRE(k.small_overlap_class() == 4);
@@ -983,8 +952,7 @@ namespace libsemigroups {
                                    "MT test 15",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "abcd"s, "dcba"s);
     presentation::add_rule(p, "adda"s, "dbbd"s);
 
@@ -1000,8 +968,7 @@ namespace libsemigroups {
                                    "MT test 16",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "acca"s);
     presentation::add_rule(p, "gf"s, "ge"s);
     Kambites<TestType> k(twosided, p);
@@ -1016,8 +983,7 @@ namespace libsemigroups {
                                    "MT test 17",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(
         p, "ababbabbbabbbb"s, "abbbbbabbbbbbabbbbbbbabbbbbbbb"s);
     presentation::add_rule(
@@ -1037,8 +1003,7 @@ namespace libsemigroups {
                                    "weak C(4) not strong x 1",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "acba"s, "aabc"s);
     presentation::add_rule(p, "acba"s, "dbbbd"s);
     Kambites<TestType> k(twosided, p);
@@ -1066,8 +1031,7 @@ namespace libsemigroups {
                                    "weak C(4) not strong x 2",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "acba"s, "aabc"s);
     presentation::add_rule(p, "acba"s, "adbd"s);
 
@@ -1090,8 +1054,7 @@ namespace libsemigroups {
                                    "weak C(4) not strong x 3",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
     presentation::add_rule(p, "bceac"s, "aeebbc"s);
     presentation::add_rule(p, "aeebbc"s, "dabcd"s);
     Kambites<TestType> k(twosided, p);
@@ -1112,8 +1075,7 @@ namespace libsemigroups {
                                    "weak C(4) not strong x 4",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "acba"s, "aabc"s);
     presentation::add_rule(p, "acba"s, "dbbd"s);
 
@@ -1133,8 +1095,7 @@ namespace libsemigroups {
                                    "weak C(4) not strong x 5",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
     presentation::add_rule(p, "abcd"s, "aaeaaa"s);
 
     Kambites<TestType> k(twosided, p);
@@ -1146,8 +1107,7 @@ namespace libsemigroups {
                                    "weak C(4) not strong x 6",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "acba"s, "aabc"s);
     presentation::add_rule(p, "acba"s, "adbd"s);
     Kambites<TestType> k(twosided, p);
@@ -1160,8 +1120,7 @@ namespace libsemigroups {
                                    "Konovalov example",
                                    "[quick][kambites]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abAB"s);
+    Presentation p("abAB"s);
     presentation::add_rule(p, "Abba"s, "BB"s);
     presentation::add_rule(p, "Baab"s, "AA"s);
 
@@ -1174,8 +1133,7 @@ namespace libsemigroups {
                                    "long words",
                                    "[quick][kambites][no-valgrind]",
                                    STRING_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
     presentation::add_rule(p, "bceac"s, "aeebbc"s);
     presentation::add_rule(p, "aeebbc"s, "dabcd"s);
 
@@ -1208,8 +1166,7 @@ namespace libsemigroups {
     uint64_t total_c4 = 0;
     uint64_t total    = 0;
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation       p("ab"s);
     Kambites<TestType> k;
 
     for (auto const& lhs : x) {
@@ -1303,8 +1260,7 @@ namespace libsemigroups {
     // There was a bug in MultiView::append, that caused this
     // test to fail, so we keep this test to check that the bug in
     // MultiView::append is resolved.
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaabbab"s, "bbbaaba"s);
 
     Kambites<> k(twosided, p);
@@ -2172,9 +2128,8 @@ namespace libsemigroups {
     l.init();
     REQUIRE(l.small_overlap_class() == POSITIVE_INFINITY);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
-    v4::ToWord to_word(p.alphabet_v4().letters());
+    Presentation p("abcdefg"s);
+    v4::ToWord   to_word(p.alphabet_v4().letters());
 
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
@@ -2185,7 +2140,7 @@ namespace libsemigroups {
             == std::vector<std::string>({"abcd", "aaaeaa", "ef", "dg"}));
     REQUIRE(kk.small_overlap_class() == 4);
 
-    p.alphabet("abcdefg"s);
+    p.alphabet_v4().init("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
 
@@ -2193,7 +2148,7 @@ namespace libsemigroups {
     REQUIRE(!kk.started());
     REQUIRE(kk.presentation().alphabet_v4().letters() == "abcdefg");
 
-    p.alphabet("abcdefg"s);
+    p.alphabet_v4().init("abcdefg"s);
     kambites::add_generating_pair(kk, "abababab", "aba");
     REQUIRE(kk.small_overlap_class() == 1);
 
@@ -2223,8 +2178,7 @@ namespace libsemigroups {
                           "046",
                           "to_human_readable_repr",
                           "[quick][kambites]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "ce"s);
     presentation::add_rule(p, "df"s, "dg"s);
 
@@ -2258,7 +2212,7 @@ namespace libsemigroups {
     }
     {
       Presentation<std::string> p;
-      p.contains_empty_word(true).alphabet("ab"s);
+      p.contains_empty_word(true).alphabet_v4().init("ab"s);
       presentation::add_rule(p, "ab"s, ""s);
 
       REQUIRE(is_obviously_infinite(p));

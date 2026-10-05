@@ -77,7 +77,7 @@ namespace libsemigroups {
     Presentation<word_type> p;
     p.alphabet_v4().init(2);
     presentation::add_idempotent_rules_no_checks(p, 01_w);
-    using words::operator+;
+    using words:: operator+;
     v4::WordRange words;
     words.order(LenLexCmp(Alphabet<word_type>(2)))
         .first({})
@@ -120,9 +120,9 @@ namespace libsemigroups {
                                    "[standard][knuth-bendix]",
                                    RevRPOTrie,
                                    LenLexTrie) {
-    Presentation<std::string> p;
+    Presentation p("abc"s);
     p.contains_empty_word(true);
-    p.alphabet("abc"s);
+    ;
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bc"s, ""s);
@@ -155,9 +155,9 @@ namespace libsemigroups {
                                    "[standard][knuth-bendix][kbmag]",
                                    LenLexSet,
                                    LenLexTrie) {
-    Presentation<std::string> p;
+    Presentation p("aAbBcC"s);
     p.contains_empty_word(true);
-    p.alphabet("aAbBcC"s);
+    ;
 
     presentation::add_inverse_rules(p, "AaBbCc"s);
 
@@ -193,9 +193,8 @@ namespace libsemigroups {
                                    "[standard][knuth-bendix][kbmag]",
                                    LenLexTrie,
                                    RevRPOTrie) {
-    Presentation<std::string> p;
+    Presentation p("abcdefgh"s);
     p.contains_empty_word(true);
-    p.alphabet("abcdefgh"s);
 
     presentation::add_inverse_rules(p, "abcdefgh"s);
     presentation::add_rule(p, "bab"s, "aba"s);

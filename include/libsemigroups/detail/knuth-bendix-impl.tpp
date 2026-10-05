@@ -424,9 +424,10 @@ namespace libsemigroups {
             < std::numeric_limits<typename native_word_type::value_type>::max()
                   - std::numeric_limits<
                       typename native_word_type::value_type>::min());
-        p.alphabet(p.alphabet_v4().letters()
-                   + static_cast<typename native_word_type::value_type>(
-                       p.alphabet_v4().size()));
+        p.alphabet_v4().init(
+            p.alphabet_v4().letters()
+            + static_cast<typename native_word_type::value_type>(
+                p.alphabet_v4().size()));
         _rewriting_system.increase_alphabet_size_by(1);
       }
 

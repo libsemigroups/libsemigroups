@@ -81,8 +81,7 @@ namespace libsemigroups {
                                    "confluent fp semigroup 1 (infinite)",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     p.rules = {"ab", "ba", "ac", "ca",  "aa", "a",  "ac", "a",  "ca", "a", "bb",
                "bb", "bc", "cb", "bbb", "b",  "bc", "b",  "cb", "b",  "a", "b"};
 
@@ -109,8 +108,7 @@ namespace libsemigroups {
                                    "confluent fp semigroup 2 (infinite)",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule_no_checks(p, "ac"s, "ca"s);
     presentation::add_rule_no_checks(p, "aa"s, "a"s);
     presentation::add_rule_no_checks(p, "ac"s, "a"s);
@@ -139,8 +137,7 @@ namespace libsemigroups {
                                    "confluent fp semigroup 3 (infinite)",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("012"s);
+    Presentation p("012"s);
     presentation::add_rule_no_checks(p, "01"s, "10"s);
     presentation::add_rule_no_checks(p, "02"s, "20"s);
     presentation::add_rule_no_checks(p, "00"s, "0"s);
@@ -186,9 +183,9 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
+    Presentation p("01"s);
     p.contains_empty_word(true);
-    p.alphabet("01"s);
+    ;
     presentation::add_rule_no_checks(p, "000"s, ""s);
     presentation::add_rule_no_checks(p, "111"s, ""s);
     presentation::add_rule_no_checks(p, "010101"s, ""s);
@@ -243,9 +240,9 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
-    p.alphabet("abcd"s);
+    ;
     presentation::add_rule_no_checks(p, "ab"s, ""s);
     presentation::add_rule_no_checks(p, "ba"s, ""s);
     presentation::add_rule_no_checks(p, "cd"s, ""s);
@@ -284,9 +281,9 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
+    Presentation p("aAbB"s);
     p.contains_empty_word(true);
-    p.alphabet("aAbB"s);
+    ;
     presentation::add_inverse_rules(p, "AaBb"s);
     presentation::add_rule_no_checks(p, "ba"s, "ab"s);
 
@@ -322,9 +319,9 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
+    Presentation p("ab"s);
     p.contains_empty_word(true);
-    p.alphabet("ab"s);
+    ;
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bbb"s, ""s);
     presentation::add_rule_no_checks(p, "ababab"s, ""s);
@@ -370,9 +367,9 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
+    Presentation p("Bab"s);
     p.contains_empty_word(true);
-    p.alphabet("Bab"s);
+    ;
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bB"s, ""s);
     presentation::add_rule_no_checks(p, "bbb"s, ""s);
@@ -414,8 +411,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
 
     presentation::add_rule_no_checks(p, "aa"s, ""s);
@@ -460,8 +456,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
-    p.alphabet("012"s);
+    Presentation p("012"s);
 
     presentation::add_rule_no_checks(p, "000"s, "2"s);
     presentation::add_rule_no_checks(p, "111"s, "2"s);
@@ -511,8 +506,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
-    p.alphabet("abAB"s);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
 
     presentation::add_rule_no_checks(p, "aaaaaaa"s, ""s);
@@ -563,8 +557,7 @@ namespace libsemigroups {
                                    "[knuth-bendix][quick]",
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
-    Presentation<std::string> p;
-    p.alphabet("abcde"s);
+    Presentation p("abcde"s);
 
     presentation::add_rule_no_checks(p, "ab"s, "c"s);
     presentation::add_rule_no_checks(p, "bc"s, "d"s);
@@ -600,8 +593,7 @@ namespace libsemigroups {
                                    "Reinis example 1",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
 
     presentation::add_rule_no_checks(p, "a"s, "abb"s);
     presentation::add_rule_no_checks(p, "b"s, "baa"s);
@@ -625,8 +617,7 @@ namespace libsemigroups {
                                    "redundant_rule (std::string)",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "a"s, "abb"s);
     presentation::add_rule(p, "b"s, "baa"s);
     presentation::add_rule(p, "c"s, "abbabababaaababababab"s);
@@ -648,18 +639,18 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p1;
+    Presentation p1("abcd"s);
     p1.contains_empty_word(true);
-    p1.alphabet("abcd"s);
+    ;
     presentation::add_rule_no_checks(p1, "ab"s, ""s);
     presentation::add_rule_no_checks(p1, "ba"s, ""s);
     presentation::add_rule_no_checks(p1, "cd"s, ""s);
     presentation::add_rule_no_checks(p1, "dc"s, ""s);
     presentation::add_rule_no_checks(p1, "ca"s, "ac"s);
 
-    Presentation<std::string> p2;
+    Presentation p2("01"s);
     p2.contains_empty_word(true);
-    p2.alphabet("01"s);
+    ;
     presentation::add_rule_no_checks(p2, "000"s, ""s);
     presentation::add_rule_no_checks(p2, "111"s, ""s);
     presentation::add_rule_no_checks(p2, "010101"s, ""s);
@@ -740,9 +731,9 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using literals::operator""_w;
 
-    Presentation<std::string> p;
+    Presentation p("abc"s);
     p.contains_empty_word(true);
-    p.alphabet("abc"s);
+    ;
 
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bc"s, ""s);
@@ -812,8 +803,7 @@ namespace libsemigroups {
                                    RevRPOTrie) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule_no_checks(p, "ab"s, "ba"s);
     presentation::add_rule_no_checks(p, "ac"s, "ca"s);
     presentation::add_rule_no_checks(p, "aa"s, "a"s);
@@ -926,8 +916,7 @@ namespace libsemigroups {
 
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule_no_checks(p, "ab"s, "ba"s);
     presentation::add_rule_no_checks(p, "ac"s, "ca"s);
     presentation::add_rule_no_checks(p, "aa"s, "a"s);
@@ -957,8 +946,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule_no_checks(p, "ab"s, "ba"s);
     presentation::add_rule_no_checks(p, "ac"s, "ca"s);
     presentation::add_rule_no_checks(p, "aa"s, "a"s);
@@ -1055,8 +1043,8 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix][kbmag][recursive]",
                                    RevRPOTrie,
                                    RevRPOSet) {
-    Presentation<std::string> p;
-    p.alphabet("hHgGfFyYdDcCbBaA"s).contains_empty_word(true);
+    Presentation p("hHgGfFyYdDcCbBaA"s);
+    p.contains_empty_word(true);
 
     // presentation::add_inverse_rules(p, "HhGgFfYyDdCcBbAa");
     presentation::add_rule(p, "BAba"s, "c"s);
@@ -1104,9 +1092,8 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix][kbmag][recursive]",
                                    RevRPOTrie,
                                    RevRPOSet) {
-    Presentation<std::string> p;
-
-    p.contains_empty_word(true).alphabet("aAbB"s);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "AaBb"s);
     presentation::add_rule(p, "Baab"s, "aaa"s);
 
@@ -1135,8 +1122,8 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix][kbmag][recursive]",
                                    RevRPOTrie,
                                    RevRPOSet) {
-    Presentation<std::string> p;
-    p.alphabet("eEdDcCbBaA"s).contains_empty_word(true);
+    Presentation p("eEdDcCbBaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "EeDdCcBbAa"s);
     presentation::add_rule(p, "BAba"s, "c"s);
@@ -1191,8 +1178,8 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix][kbmag][recursive]",
                                    RevRPOTrie,
                                    RevRPOSet) {
-    Presentation<std::string> p;
-    p.alphabet("cCbBaA"s).contains_empty_word(true);
+    Presentation p("cCbBaA"s);
+    p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "CcBbAa"s);
     presentation::add_rule_no_checks(p, "ba"s, "abc"s);
     presentation::add_rule_no_checks(p, "ca"s, "ac"s);
@@ -1214,8 +1201,8 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix][kbmag]",
                                    LenLexSet,
                                    LenLexTrie) {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     SECTION("order #1") {
       presentation::add_rule(p, "bbac"s, ""s);
@@ -1252,8 +1239,7 @@ namespace libsemigroups {
     size_t const n = 2;
     size_t const q = 11;
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, pow("a", std::pow(5, n)), "a"s);
     presentation::add_rule(p, "aba"s, "b"s);
     presentation::add_rule(p, "ab"s, pow("b", q) + "a");
@@ -1347,9 +1333,8 @@ namespace libsemigroups {
                                    "[quick][knuth-bendix]",
                                    LenLexSet,
                                    LenLexTrie) {
-    Presentation<std::string> p;
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
-    p.alphabet("abAB"s);
     presentation::add_rule(p, "Abba"s, "BB"s);
     presentation::add_rule(p, "Baab"s, "AA"s);
 
