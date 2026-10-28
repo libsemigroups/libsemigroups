@@ -274,6 +274,42 @@ namespace libsemigroups {
       return _letters.empty();
     }
 
+    // TODO doc
+    // TODO noexcept correct?
+    [[nodiscard]] auto begin() const noexcept {
+      return _letters.begin();
+    }
+
+    // TODO doc
+    // TODO noexcept correct?
+    [[nodiscard]] auto begin() noexcept {
+      return _letters.begin();
+    }
+
+    // TODO doc
+    // TODO noexcept correct?
+    [[nodiscard]] auto cbegin() const noexcept {
+      return _letters.cbegin();
+    }
+
+    // TODO doc
+    // TODO noexcept correct?
+    [[nodiscard]] auto end() const noexcept {
+      return _letters.end();
+    }
+
+    // TODO doc
+    // TODO noexcept correct?
+    [[nodiscard]] auto end() noexcept {
+      return _letters.end();
+    }
+
+    // TODO doc
+    // TODO noexcept correct?
+    [[nodiscard]] auto cend() const noexcept {
+      return _letters.cend();
+    }
+
     // TODO begin, end?
 
     ////////////////////////////////////////////////////////////////////////
