@@ -26,8 +26,10 @@
 #include <cstring>        // for strlen
 #include <numeric>        // for iota
 #include <random>         // for std::mt19937
+#include <stack>          // for stack
 #include <unordered_map>  // for unordered_map, operator==
 #include <utility>        // for move
+#include <vector>         // for vector
 
 #include "libsemigroups/config.hpp"        // for LIBSEMIGROUPS_DEBUG
 #include "libsemigroups/presentation.hpp"  // for index
@@ -419,22 +421,6 @@ namespace libsemigroups {
       int p;  // period
     };
 
-    // // define sentinel as lexicographically smallest symbol (used in
-    // component-wise tests) std::vector<int> build_sa(std::string const& word)
-    // {
-    //   int n = word.size();
-    //   if (n == 0) return {0}; // empty string base case
-    //   std::vector<int> s(n + 1, 0);
-    //   std::vector<int> sa(n + 1, 0);
-
-    //   for (int i = 0; i < n; i++) {
-    //     s[i] = static_cast<unsigned char>(word[i]) + 1;
-    //   }
-    //   s[n] = 0; // sentinel $
-    //   sa_is(s, sa, 257);
-    //   return sa;
-    // }
-
     std::vector<int> build_isa(std::vector<int> const& pos) {
       int              n = pos.size();
       std::vector<int> isa(n);
@@ -575,37 +561,34 @@ namespace libsemigroups {
       return runs;
     }
 
-    /**
-     * We choose a policy that outputs a "semi-minimal" expression with repeated
-     * units expressed in form (x)^e. The two exceptions to true minimality are
-     * as follows:
-     *    - We don't consider cycle shifts. This would require a more complex
-     * run selection algorithm. The Bannai maximum runs algorithm produces runs
-     * that may include partial cycles at the start or end. We define a policy
-     * that simply fixes the cycle start at the first index of the run (in
-     * "max_runs" function). This potentially misses more ideal run boundaries.
-     *    - We deliver the factored form instead of by-character optimisation
-     * (ex. x^2 rather than xx, (ef)^2 rather than efef) This can be easily
-     * changed by adjustment to the compression factor function. This translates
-     * to minimality of original string characters rather than total output
-     * characters, with respect to first exception.
-     *
-     * This is executed as a dp-style algorithm maximising compression with
-     *    compression factor (cf) = length - period
-     *
-     * We accept only alpha characters, else exception.
-     * Inverses (uppercase characters) are currently considered
-     * lexicographically smaller by way of ASCII mapping. White space characters
-     * not accepted. Single character repeats are output without parentheses
-     * (ex. x^2 rather than (x)^2)
-     *
-     * Run discovery pipeline can theoretically run in O(n). For praticality,
-     * lcp query link uses sparse table RMQ, which has O(nlogn) setup. Run
-     * selection/compression process is O(nlogn) for highly periodic strings,
-     * based on looping over the period length of all runs. Average case is
-     * O(n). This is a more memory-heavy implementation. The sparse table itself
-     * uses O(nlogn) space.
-     */
+    // We choose a policy that outputs a "semi-minimal" expression with repeated
+    // units expressed in form (x)^e. The two exceptions to true minimality are
+    // as follows:
+    //    - We don't consider cycle shifts. This would require a more complex
+    // run selection algorithm. The Bannai maximum runs algorithm produces runs
+    // that may include partial cycles at the start or end. We define a policy
+    // that simply fixes the cycle start at the first index of the run (in
+    // "max_runs" function). This potentially misses more ideal run boundaries.
+    //    - We deliver the factored form instead of by-character optimisation
+    // (ex. x^2 rather than xx, (ef)^2 rather than efef) This can be easily
+    // changed by adjustment to the compression factor function. This translates
+    // to minimality of original string characters rather than total output
+    // characters, with respect to first exception.
+
+    // This is executed as a dp-style algorithm maximising compression with
+    //    compression factor (cf) = length - period
+    // We accept only alpha characters, else exception.
+    // Inverses (uppercase characters) are currently considered
+    // lexicographically smaller by way of ASCII mapping. White space characters
+    // not accepted. Single character repeats are output without parentheses
+    // (ex. x^2 rather than (x)^2)
+  
+    // Run discovery pipeline can theoretically run in O(n). For praticality,
+    // lcp query link uses sparse table RMQ, which has O(nlogn) setup. Run
+    // selection/compression process is O(nlogn) for highly periodic strings,
+    // based on looping over the period length of all runs. Average case is
+    // O(n). This is a more memory-heavy implementation. The sparse table itself
+    // uses O(nlogn) space.
     std::string to_expression(std::string const& w) {
       // input format validation
       std::string word;
@@ -664,15 +647,13 @@ namespace libsemigroups {
       all_runs.insert(all_runs.end(), runs2.begin(), runs2.end());
       std::sort(all_runs.begin(),
                 all_runs.end(),
-                [](const Run& a, const Run& b) { return a.p < b.p; });
+                [](Run const& a, Run const& b) { return a.p < b.p; });
       std::vector<int>              run_savings(all_runs.size(), 0);
       std::vector<std::vector<int>> nested_list(all_runs.size());
 
-      // bucket by run start and end index: stores index into all_runs array
-      std::vector<std::vector<int>> runs_by_start(n);
+      // bucket by run end index: stores index into all_runs array
       std::vector<std::vector<int>> runs_by_end(n);
       for (int i = 0; i < static_cast<int>(all_runs.size()); i++) {
-        runs_by_start[all_runs[i].i].push_back(i);
         runs_by_end[all_runs[i].j].push_back(i);
       }
 
@@ -684,29 +665,26 @@ namespace libsemigroups {
       // 1D DP per period, maximising compression factor based on nested periods
       for (int r = 0; r < static_cast<int>(all_runs.size()); r++) {
         Run const&                       run = all_runs[r];
-        std::vector<std::pair<int, int>> p_dp(run.p, {0, -1});
+        std::vector<std::pair<int, int>> p_dp(run.p, {0, -1});  // (total savings, run start index)
 
-        for (int i = run.i; i < run.i + run.p; i++) {
-          int const offset = i - run.i;
+        for (int end = run.i; end < run.i + run.p; end++) {
+          int const offset = end - run.i;
           if (offset > 0) {
-            p_dp[offset] = p_dp[offset - 1];  // carry over previous index
+            p_dp[offset] = p_dp[offset - 1];  // base case: carry over previous index
           }
           // loop through runs that start at an index inside larger period
-          for (int nested_i : runs_by_start[i]) {
+          for (int nested_i : runs_by_end[end]) {
             Run const& nested = all_runs[nested_i];
+            // break early if not valid, contained run
+            if (nested.i < run.i || nested.p >= run.p) {
+              continue;
+            }
 
-            // check that nested run candidate is fully contained in larger
-            // period
-            if (nested.p < run.p && nested.j < run.i + run.p) {
-              int prev      = (offset > 0) ? p_dp[offset - 1].first : 0;
-              int candidate = run_savings[nested_i];
-              if (offset == 0 || p_dp[offset - 1].second < 0
-                  || all_runs[p_dp[offset - 1].second].j < nested.j) {
-                candidate += prev;
-              }
-              if (candidate >= p_dp[offset].first) {
-                p_dp[offset] = {candidate, nested_i};
-              }
+            int start = nested.i - run.i; 
+            int prev = (start > 0) ? p_dp[start - 1].first : 0;
+            int candidate = prev + run_savings[nested_i];
+            if (candidate >= p_dp[offset].first) {
+              p_dp[offset] = {candidate, nested_i};
             }
           }
         }
@@ -725,7 +703,7 @@ namespace libsemigroups {
           }
         }
 
-        curr = 0;
+        curr = run.i;
         while (curr < run.i + run.p) {
           if (!p_selected.empty() && curr == all_runs[p_selected.top()].i) {
             int child_i = p_selected.top();

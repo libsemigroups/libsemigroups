@@ -1091,6 +1091,7 @@ namespace libsemigroups {
     REQUIRE("aaaaabaaaaab"_c == "(a^5b)^2");
     REQUIRE("abababcabababc"_c == "((ab)^3c)^2");
     REQUIRE("cabbaabbaccabbaabbac"_c == "(c(ab^2a)^2c)^2");
+    REQUIRE("aababaabab"_c == "(a(ab)^2)^2");
 
     // fibonacci (represents upperbound for repeat/run occurrence)
     // "(abaababaabaab)^2abaaba": no nested & cf includes exponentiation symbol
