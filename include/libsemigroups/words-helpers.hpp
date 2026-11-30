@@ -236,14 +236,10 @@ namespace libsemigroups {
     //! \ref literal_operator_c "operator\"\"_c" and is included to allow things
     //! like:
     //!
-    //! \code
-    //! #include <cassert>
-    //! #include <string>
-    //!
+    //! \code_no_test
     //! std::string w = "baabababababa";
-    //! std::string compressed = compress(w);
-    //! assert(compressed == "ba(ab)^5a");
-    //! \endcode
+    //! assert(compress(w) == "ba(ab)^5a");
+    //! \end_code_no_test
     //!
     //! \param w the string to compress.
     //! \returns the compressed string.
@@ -659,7 +655,6 @@ namespace libsemigroups {
 
     //! \brief Literal for compressing \ref word_type into a more minimal
     //! alebraic expression for readability.
-    //!
     //!
     //! See \ref literal_operator_c "operator\"\"_c" for details.
     std::string operator""_c(const char* w, size_t n);

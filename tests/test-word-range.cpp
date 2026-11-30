@@ -20,6 +20,7 @@
 #include <cstddef>    // for size_t
 #include <iterator>   // for distance
 #include <utility>    // for swap
+#include <vector>     // for vector
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
