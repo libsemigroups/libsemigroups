@@ -22,7 +22,7 @@
 #include "libsemigroups/words-helpers.hpp"
 
 #include <cctype>         // for isalpha, isdigit, isspace
-#include <cmath>          // for pow
+#include <cmath>          // for pow, log2
 #include <cstring>        // for strlen
 #include <numeric>        // for iota
 #include <random>         // for std::mt19937
@@ -247,65 +247,101 @@ namespace libsemigroups {
       return result;
     }
 
-    // helpers for string compress
-    // bucket helper (suffix array construction)
-    void get_bound(std::vector<int> const& s,
-                   std::vector<int>&       b,
-                   int                     k,
-                   bool                    tail) {
-      int n = s.size();
-      fill(b.begin(), b.end(), 0);
-      for (int i = 0; i < n; i++)
-        b[s[i]]++;
-      for (int i = 0, sum = 0; i <= k; i++) {
-        sum += b[i];
-        b[i] = tail ? sum : sum - b[i];
-      }
-    }
+    ////////////////////////////////////////////////////////////////////////
+    // Suffix Array and Bidirectional Suffix Array Classes
+    ////////////////////////////////////////////////////////////////////////
 
-    // implied S = 0, L = 1 as defined in sa_is (suffix array construction)
-    void induced_sort(std::vector<int> const&  s,
-                      std::vector<int>&        sa,
-                      std::vector<bool> const& t,
-                      int                      k) {
-      int              n = s.size();
-      std::vector<int> b(k + 1, 0);
+    class SuffixArray {
+      public:
+        explicit SuffixArray(std::string const& w);
 
-      // l-type, insert at head
-      get_bound(s, b, k, false);
-      for (int i = 0; i < n; i++) {
-        int prev = sa[i] - 1;
-        if (prev >= 0 && t[prev] == 1) {
-          sa[b[s[prev]]++] = prev;
+        std::vector<int> const& get_sa() const { return sa_; }
+        std::vector<int> const& get_isa() const { return isa_; }
+        int size() const { return static_cast<int>(sa_.size()); } 
+        
+        int lcp(int x, int z) const;
+
+      private:
+        std::vector<int> sa_;
+        std::vector<int> isa_;
+        std::vector<int> height_;
+        std::vector<int> sparse_table_; 
+        
+        void build_sa(std::vector<int> const& mapped, int k);
+        void build_isa();
+        void build_height(std::vector<int> const& mapped);
+        void build_sparse_table();
+
+        int rmq(int l, int r) const;
+    };
+
+    class BidirectionalSuffixArray {
+      public:
+        explicit BidirectionalSuffixArray(std::string const& w)
+            : fwd_(w), rev_(std::string(w.rbegin(), w.rend())) {}
+
+        int lcp(int x, int z) const { return fwd_.lcp(x, z); }
+
+        int lcs(int x, int z) const {
+          int const n = (fwd_.size());
+          return rev_.lcp(n - 1 - x, n - 1 - z);
         }
-      }
 
-      // s-type, insert at tail
-      get_bound(s, b, k, true);
-      for (int i = n - 1; i >= 0; i--) {
-        int prev = sa[i] - 1;
-        if (prev >= 0 && t[prev] == 0) {
-          sa[--b[s[prev]]] = prev;
-        }
-      }
-    }
+        SuffixArray const& get_fwd() const { return fwd_; }
+        SuffixArray const& get_rev() const { return rev_; }
+
+      private:
+        SuffixArray fwd_;
+        SuffixArray rev_;
+      };
 
     // SA-IS construction
     // decided higher memory overhead for indexing as opposed to pointer
     // manipulation
-    void sa_is(std::vector<int> const& s, std::vector<int>& sa, size_t k) {
-      int               n      = s.size();
-      const bool        S_TYPE = 0;
-      const bool        L_TYPE = 1;
-      std::vector<bool> t(n, S_TYPE);
-      std::vector<int>  lms;
+    void sa_is(std::vector<int> const& mapped, std::vector<int>& sa, int k) {
+      int const n = static_cast<int>(mapped.size());
+      constexpr bool        S_TYPE = false;
+      constexpr bool        L_TYPE = true;
+      std::vector<bool> t(n, S_TYPE);   // S_TYPE/L_TYPE labeled array
+      std::vector<int>  lms;            // lms characters
+      std::vector<int>  b(k + 1, 0);    // buckets
+
+      auto get_bound = [&](bool tail) {
+        std::fill(b.begin(), b.end(), 0);
+        for (int i = 0; i < n; i++) {
+          b[mapped[i]]++;
+        }
+        for (int i = 0, sum = 0; i <= k; i++) {
+          sum += b[i];
+          b[i] = tail ? sum : sum - b[i];
+        }
+      };
+
+      auto induced_sort = [&]() {
+        // l-type, insert at head
+        get_bound(false);
+        for (int i = 0; i < n; i++) {
+          int prev = sa[i] - 1;
+          if (prev >= 0 && t[prev] == 1) {
+            sa[b[mapped[prev]]++] = prev;
+          }
+        }
+        // s-type, insert at tail
+        get_bound(true);
+        for (int i = n - 1; i >= 0; i--) {
+          int prev = sa[i] - 1;
+          if (prev >= 0 && t[prev] == 0) {
+            sa[--b[mapped[prev]]] = prev;
+          }
+        }
+      };
 
       // classify characters and find LMS characters
       t[n - 1] = S_TYPE;  // sentinel is immediately S_TYPE
       for (int i = n - 2; i >= 0; i--) {
-        if (s[i] < s[i + 1])
+        if (mapped[i] < mapped[i + 1])
           t[i] = S_TYPE;
-        else if (s[i] > s[i + 1])
+        else if (mapped[i] > mapped[i + 1])
           t[i] = L_TYPE;
         else
           t[i] = t[i + 1];
@@ -317,14 +353,13 @@ namespace libsemigroups {
       }
 
       // first pass: add LMS to end of buckets
-      fill(sa.begin(), sa.end(), -1);
-      std::vector<int> b(k + 1, 0);
-      get_bound(s, b, k, true);
+      std::fill(sa.begin(), sa.end(), -1);
+      get_bound(true);
       for (int i = 0; i < static_cast<int>(lms.size()); i++) {
         int lms_i         = lms[i];
-        sa[--b[s[lms_i]]] = lms_i;
+        sa[--b[mapped[lms_i]]] = lms_i;
       }
-      induced_sort(s, sa, t, k);
+      induced_sort();
 
       // assign lexicographical ranks to produce a reduced array
       int              rank = 0;
@@ -340,7 +375,7 @@ namespace libsemigroups {
           } else {
             int step = 0;
             while (true) {
-              if (s[curr + step] == s[prev + step]
+              if (mapped[curr + step] == mapped[prev + step]
                   && t[curr + step] == t[prev + step]) {
                 step++;
               } else {
@@ -378,150 +413,145 @@ namespace libsemigroups {
       }
 
       // substitute into final sa array
-      fill(sa.begin(), sa.end(), -1);
-      get_bound(s, b, k, true);
-      for (int i = r_sa.size() - 1; i >= 0; i--) {
+      std::fill(sa.begin(), sa.end(), -1);
+      get_bound(true);
+      for (int i = static_cast<int>(r_sa.size() - 1); i >= 0; i--) {
         int lms_i         = lms[r_sa[i]];
-        sa[--b[s[lms_i]]] = lms_i;
+        sa[--b[mapped[lms_i]]] = lms_i;
       }
-      induced_sort(s, sa, t, k);
+      induced_sort();
+    }
+
+    SuffixArray::SuffixArray(std::string const& w) : sa_(w.empty() ? 0 : w.size() + 1) {
+      if (w.empty()) return;
+      
+      int const n = static_cast<int>(w.size());
+      std::vector<int> mapped(n + 1);
+      for (int i = 0; i < n; ++i) {
+          mapped[i] = static_cast<unsigned char>(w[i]) + 1;
+      }
+      mapped[n] = 0; // sentinel
+
+      build_sa(mapped, 257);
+      build_isa();
+      build_height(mapped);
+      build_sparse_table();
+    }
+
+    void SuffixArray::build_sa(std::vector<int> const& mapped, int k) {
+      sa_is(mapped, sa_, k);
+      sa_.erase(sa_.begin()); // drop sentinel
+    }
+
+    void SuffixArray::build_isa() {
+      int const n = size();
+      isa_.resize(n);
+      for (int i = 0; i < n; i++) {
+        isa_[sa_[i]] = i;
+      }
+    }
+
+    // defined in kasai 2001, stores length of longest common prefix between
+    // ADJACENT suffixes in sorted suffix array
+    void SuffixArray::build_height(std::vector<int> const& mapped) {
+      int const n = size();
+      height_.assign(n, 0);
+
+      int h = 0;
+      // iterate in order of appearance in original string
+      for (int i = 0; i < n; i++) {
+        if (isa_[i] > 0) {
+          int k = sa_[isa_[i] - 1];  // look at the left adjacent leaf
+          while ((i + h) < n && (k + h) < n && mapped[i + h] == mapped[k + h]) {
+            h++;
+          }
+          height_[isa_[i]] = h;
+          if (h > 0)
+            h--;
+        }
+      }
     }
 
     // O(nlogn) flat sparse table from height array
-    std::vector<int> build_sparse_table(std::vector<int> const& arr) {
-      int              n      = arr.size();
-      int              levels = log2(n) + 1;
-      std::vector<int> st(n * levels);
+    void SuffixArray::build_sparse_table() {
+      int const n      = size();
+      if (n == 0) { return; }
+
+      int const levels = static_cast<int>(std::log2(n)) + 1;
+      sparse_table_.resize(n * levels);
 
       // layer 0
       for (int i = 0; i < n; i++) {
-        st[i] = arr[i];
+        sparse_table_[i] = height_[i];
       }
 
       for (int k = 1; k < levels; k++) {
         for (int j = 0; j + (1 << k) <= n; j++) {
-          int l         = st[(k - 1) * n + j];
-          int r         = st[(k - 1) * n + j
+          int l         = sparse_table_[(k - 1) * n + j];
+          int r         = sparse_table_[(k - 1) * n + j
                      + (1 << (k - 1))];  // jump forward 2^(k - 1) steps
-          st[k * n + j] = std::min(l, r);
+          sparse_table_[k * n + j] = std::min(l, r);
         }
       }
-      return st;
     }
 
     // O(1) queries, assume l < r
-    int rmq(std::vector<int> const& st, int n, int l, int r) {
-      int k = log2(r - l + 1);
-      return std::min(st[k * n + l], st[k * n + r - (1 << k) + 1]);
+    int SuffixArray::rmq(int l, int r) const {
+      int const n = size(); 
+      int const k = static_cast<int>(std::log2(r - l + 1));
+      return std::min(sparse_table_[k * n + l], sparse_table_[k * n + r - (1 << k) + 1]);
     }
 
+    // returns length of lcp
+    int SuffixArray::lcp(int x, int z) const {
+      if (x == z) { return size() - x; }
+      int rank_x = isa_[x];
+      int rank_z = isa_[z];
+      if (rank_x > rank_z) {
+        std::swap(rank_x, rank_z);
+      }
+      return rmq(rank_x + 1, rank_z);
+    }
+
+    ////////////////////////////////////////////////////////////////////////
+    // Lyndon Array & Maximal Runs
+    ////////////////////////////////////////////////////////////////////////
     struct Run {
       int i;  // start index
       int j;  // end index
       int p;  // period
     };
-
-    std::vector<int> build_isa(std::vector<int> const& pos) {
-      int              n = pos.size();
-      std::vector<int> isa(n);
-      for (int i = 0; i < n; i++) {
-        isa[pos[i]] = i;
-      }
-      return isa;
-    }
-
-    // defined in kasai 2001, stores length of longest common prefix between
-    // ADJACENT suffixes in sorted suffix array
-    std::vector<int> get_height(std::vector<int> const& a,
-                                std::vector<int> const& pos,
-                                std::vector<int> const& rank) {
-      int              n = a.size();
-      std::vector<int> height(n, 0);
-
-      int h = 0;
-      // iterate in order of appearance in original string
-      for (int i = 0; i < n; i++) {
-        if (rank[i] > 0) {
-          int k = pos[rank[i] - 1];  // look at the left adjacent leaf
-          while ((i + h) < n && (k + h) < n && a[i + h] == a[k + h]) {
-            h++;
-          }
-          height[rank[i]] = h;
-          if (h > 0)
-            h = h - 1;
-        }
-      }
-      return height;
-    }
-
-    // returns length of lcp: tentative implementation O(n^2)
-    int
-    lcp(std::vector<int> const& isa, std::vector<int> const& st, int x, int z) {
-      int rank_x = isa[x];
-      int rank_z = isa[z];
-      if (rank_x > rank_z)
-        std::swap(rank_x, rank_z);
-      return rmq(st, isa.size(), rank_x + 1, rank_z);
-    }
-
-    int lcs(std::vector<int> const& rev_isa,
-            std::vector<int> const& rev_st,
-            int                     x,
-            int                     z) {
-      return lcp(
-          rev_isa, rev_st, rev_isa.size() - x - 2, rev_isa.size() - z - 2);
-    }
-
-    // helper for build_lyndon_arr invoking lcp
-    bool is_lex_smaller(std::vector<int> const& w,
-                        std::vector<int> const& isa,
-                        std::vector<int> const& st,
-                        int                     i,
-                        int                     j,
-                        int                     i_v,
-                        int                     j_v,
-                        bool                    reverse) {
-      int len_w = w.size();
-      int len   = j - i + 1;
-      int len_v = j_v - i_v + 1;
-
-      int lcp_len = lcp(isa, st, i, i_v);
-
-      // avoid sentinel inclusion (issue specific to reverse lyndon array
-      // construction)
-      if (i + lcp_len >= len_w - 1 || i_v + lcp_len >= len_w - 1) {
-        return len < len_v;
-      }
-      if (lcp_len < len && lcp_len < len_v) {
-        if (reverse)
-          return w[i + lcp_len] > w[i_v + lcp_len];  // reversed lexicographical
-                                                     // ordering comparison
-        return w[i + lcp_len]
-               < w[i_v + lcp_len];  // compare first different character,
-                                    // sentinel = 0 guarantees no equivalence
-      }
-      return len < len_v;  // shorter string is lexicographically smaller
-    }
-
+    
     // outputs lyndon array with longest lyndon word at each index (storing end
-    // index j at i)
-    std::vector<int> build_lyndon_arr(std::vector<int> const& w,
-                                      std::vector<int> const& isa,
-                                      std::vector<int> const& st,
-                                      bool                    reverse) {
-      int                             n = w.size();
+    // index j at i) : size is n (omitting sentinel)
+    std::vector<int> build_lyndon_arr(std::string const& w, SuffixArray const& fwd, bool rev) {
+      int const n = static_cast<int>(w.size());
       std::vector<int>                ly_arr(n);
       std::stack<std::pair<int, int>> S;
 
-      ly_arr[n - 1] = n - 1;
-      S.push({n - 1, n - 1});  // push sentinel
+      auto is_lex_smaller = [&](int i, int j, int i_v, int j_v) {
+        int const len   = j - i + 1;
+        int const len_v = j_v - i_v + 1;
+        int const lcp_len = fwd.lcp(i, i_v);
 
-      for (int i = n - 2; i >= 0; i--) {
+        if (i + lcp_len >= n || i_v + lcp_len >= n) {
+          return len < len_v;
+        }
+        if (lcp_len < len && lcp_len < len_v) {
+          if (rev) {
+            return static_cast<unsigned char>(w[i + lcp_len]) > static_cast<unsigned char>(w[i_v + lcp_len]);
+          }
+          return static_cast<unsigned char>(w[i + lcp_len]) < static_cast<unsigned char>(w[i_v + lcp_len]);  // compare first different character
+        }
+        return len < len_v;  // shorter string is lexicographically smaller
+      };
+
+      for (int i = n - 1; i >= 0; i--) {
         int j = i;
         while (!S.empty()) {
           int i_v = S.top().first;
           int j_v = S.top().second;
-          if (!is_lex_smaller(w, isa, st, i, j, i_v, j_v, reverse))
+          if (!is_lex_smaller(i, j, i_v, j_v))
             break;  // fails merge
           j = j_v;  // merge string uv using previously established lyndon word
                     // at right (top of stack)
@@ -533,31 +563,35 @@ namespace libsemigroups {
       return ly_arr;
     }
 
-    std::vector<Run> max_runs(std::vector<int> const& isa,
-                              std::vector<int> const& st,
-                              std::vector<int> const& rev_isa,
-                              std::vector<int> const& rev_st,
-                              std::vector<int>&       ly_arr) {
+    std::vector<Run> max_runs(std::string const& w, BidirectionalSuffixArray const& bsa) {
+      int const n = static_cast<int>(w.size());
       std::vector<Run> runs;
-      int              n = isa.size();
+      SuffixArray const& fwd = bsa.get_fwd();
 
-      for (int i = 0; i < n - 1; i++) {
-        int j = ly_arr[i];
-        int p = j - i + 1;
-        int i_prime;
-        int j_prime;
+      for (bool order : {false, true}) {
+        std::vector<int> ly_arr     = build_lyndon_arr(w, fwd, order);
 
-        i_prime = (i > 0) ? i - lcs(rev_isa, rev_st, i - 1, j)
-                          : i;  // candidate left extension
-        j_prime = (j < n - 1) ? j + lcp(isa, st, i, j + 1)
-                              : j;  // candidate right extension
-        if ((j_prime - i_prime + 1) >= 2 * p && i_prime <= i
-            && i <= i_prime + p) {
-          runs.push_back({i_prime,
-                          (j_prime - i_prime + 1) / p * p + i_prime - 1,
-                          p});  // fix cycle start at first index
+        for (int i = 0; i < n; i++) {
+          int const j = ly_arr[i];
+          int const p = j - i + 1;
+          int const i_prime = (i > 0) ? i - bsa.lcs(i - 1, j) : i;  // candidate left extension
+          int const j_prime = (j < n - 1) ? j + bsa.lcp(i, j + 1) : j;  // candidate right extension
+
+          if ((j_prime - i_prime + 1) >= 2 * p && i_prime <= i
+              && i <= i_prime + p) {
+            // fix cycle start at first index
+            runs.push_back({i_prime, (j_prime - i_prime + 1) / p * p + i_prime - 1, p});  
+          }
         }
       }
+      std::sort(runs.begin(), runs.end(), [](Run const& a, Run const& b) {
+        return std::tie(a.p, a.i, a.j) < std::tie(b.p, b.i, b.j);
+      });
+      auto last = std::unique(runs.begin(), runs.end(), [](Run const& a, Run const& b) {
+        return a.p == b.p && a.i == b.i && a.j == b.j;
+      });
+      runs.erase(last, runs.end());
+
       return runs;
     }
 
@@ -589,72 +623,19 @@ namespace libsemigroups {
     // based on looping over the period length of all runs. Average case is
     // O(n). This is a more memory-heavy implementation. The sparse table itself
     // uses O(nlogn) space.
-    std::string to_expression(std::string const& w) {
-      // input format validation
-      std::string word;
-      word.reserve(w.size());
-      for (unsigned char c : w) {
-        if (std::isspace(c))
-          continue;
-        if (!std::isalpha(c)) {
-          LIBSEMIGROUPS_EXCEPTION(
-              "expects string argument with alphabet \"a-zA-Z\", "
-              "all other symbols invalid");
-        }
-        word.push_back(c);
-      }
-      if (word == "")
-        return "";
-      int n = word.size();
+    std::string select_runs(std::string const& w, std::vector<Run> const& runs) {
+      // runs must be sorted by ascending period length
+      assert(std::is_sorted(runs.begin(), runs.end(),
+                      [](Run const& a, Run const& b) { return a.p < b.p; }));
 
-      // map string to ASCII value, append sentinel, and build forward suffix
-      // array alphabet size is 256 + 1 (sentinel)
-      std::vector<int> mapped_w(n + 1, 0);
-      std::vector<int> sa(n + 1, 0);
-      std::vector<int> height(n + 1, 0);
-      std::vector<int> st;
-      for (int i = 0; i < n; i++) {
-        mapped_w[i] = static_cast<unsigned char>(word[i]) + 1;
-      }
-      mapped_w[n] = 0;  // sentinel $
-      sa_is(mapped_w, sa, 257);
-      std::vector<int> isa = build_isa(sa);
-      height               = get_height(mapped_w, sa, isa);
-      st                   = build_sparse_table(height);
-
-      // construct same structures for the reverse string
-      std::vector<int> rev_mw(n + 1, 0);
-      std::vector<int> rev_sa(n + 1, 0);
-      std::vector<int> rev_height(n + 1, 0);
-      std::vector<int> rev_st;
-      for (int i = 0; i < n; i++) {
-        rev_mw[n - i - 1] = mapped_w[i];
-      }
-      rev_mw[n] = 0;
-      sa_is(rev_mw, rev_sa, 257);
-      std::vector<int> rev_isa = build_isa(rev_sa);
-      rev_height               = get_height(rev_mw, rev_sa, rev_isa);
-      rev_st                   = build_sparse_table(rev_height);
-
-      std::vector<int> ly_arr     = build_lyndon_arr(mapped_w, isa, st, false);
-      std::vector<int> rev_ly_arr = build_lyndon_arr(mapped_w, isa, st, true);
-
-      std::vector<Run> runs1 = max_runs(isa, st, rev_isa, rev_st, ly_arr);
-      std::vector<Run> runs2 = max_runs(isa, st, rev_isa, rev_st, rev_ly_arr);
-
-      // combine runs vectors and sort by period length
-      std::vector<Run> all_runs = runs1;
-      all_runs.insert(all_runs.end(), runs2.begin(), runs2.end());
-      std::sort(all_runs.begin(),
-                all_runs.end(),
-                [](Run const& a, Run const& b) { return a.p < b.p; });
-      std::vector<int>              run_savings(all_runs.size(), 0);
-      std::vector<std::vector<int>> nested_list(all_runs.size());
+      int const n = static_cast<int>(w.size());
+      std::vector<int>              run_savings(runs.size(), 0);
+      std::vector<std::vector<int>> nested_list(runs.size());
 
       // bucket by run end index: stores index into all_runs array
       std::vector<std::vector<int>> runs_by_end(n);
-      for (int i = 0; i < static_cast<int>(all_runs.size()); i++) {
-        runs_by_end[all_runs[i].j].push_back(i);
+      for (int i = 0; i < static_cast<int>(runs.size()); i++) {
+        runs_by_end[runs[i].j].push_back(i);
       }
 
       // compression factor function
@@ -663,8 +644,8 @@ namespace libsemigroups {
       };  // omitting exponentiation syntax overhead
 
       // 1D DP per period, maximising compression factor based on nested periods
-      for (int r = 0; r < static_cast<int>(all_runs.size()); r++) {
-        Run const&                       run = all_runs[r];
+      for (int r = 0; r < static_cast<int>(runs.size()); r++) {
+        Run const&                       run = runs[r];
         std::vector<std::pair<int, int>> p_dp(run.p, {0, -1});  // (total savings, run start index)
 
         for (int end = run.i; end < run.i + run.p; end++) {
@@ -674,15 +655,15 @@ namespace libsemigroups {
           }
           // loop through runs that start at an index inside larger period
           for (int nested_i : runs_by_end[end]) {
-            Run const& nested = all_runs[nested_i];
+            Run const& nested = runs[nested_i];
             // break early if not valid, contained run
             if (nested.i < run.i || nested.p >= run.p) {
               continue;
             }
 
-            int start = nested.i - run.i; 
-            int prev = (start > 0) ? p_dp[start - 1].first : 0;
-            int candidate = prev + run_savings[nested_i];
+            int const start = nested.i - run.i; 
+            int const prev = (start > 0) ? p_dp[start - 1].first : 0;
+            int const candidate = prev + run_savings[nested_i];
             if (candidate >= p_dp[offset].first) {
               p_dp[offset] = {candidate, nested_i};
             }
@@ -695,7 +676,7 @@ namespace libsemigroups {
         while (curr >= run.i) {
           int const offset = curr - run.i;
           if (p_dp[offset].second >= 0) {
-            Run const& nested = all_runs[p_dp[offset].second];
+            Run const& nested = runs[p_dp[offset].second];
             p_selected.push(p_dp[offset].second);
             curr = nested.i - 1;
           } else {
@@ -705,11 +686,11 @@ namespace libsemigroups {
 
         curr = run.i;
         while (curr < run.i + run.p) {
-          if (!p_selected.empty() && curr == all_runs[p_selected.top()].i) {
+          if (!p_selected.empty() && curr == runs[p_selected.top()].i) {
             int child_i = p_selected.top();
             p_selected.pop();
             nested_list[r].push_back(child_i);
-            curr = all_runs[child_i].j + 1;
+            curr = runs[child_i].j + 1;
           } else {
             curr++;
           }
@@ -723,13 +704,9 @@ namespace libsemigroups {
         if (i > 0)
           dp[i] = dp[i - 1];
         for (int r : runs_by_end[i]) {
-          Run const& run       = all_runs[r];
+          Run const& run       = runs[r];
           int        prev      = (run.i > 0) ? dp[run.i - 1].first : 0;
-          int        candidate = run_savings[r];
-          if (run.i == 0 || dp[run.i - 1].second < 0
-              || all_runs[dp[run.i - 1].second].j < run.i) {
-            candidate += prev;
-          }
+          int        candidate = prev + run_savings[r];
           if (candidate >= dp[i].first) {
             dp[i] = {candidate, r};
           }
@@ -741,7 +718,7 @@ namespace libsemigroups {
       int             p = n - 1;
       while (p >= 0) {
         if (dp[p].second >= 0) {
-          Run const& r = all_runs[dp[p].second];
+          Run const& r = runs[dp[p].second];
           selected.push(dp[p].second);
           p = r.i - 1;
         } else {
@@ -751,45 +728,45 @@ namespace libsemigroups {
 
       // recursive lambda for final string reconstruction with nested runs
       auto render_run = [&](auto& self, int run_i) -> void {
-        Run const&              r        = all_runs[run_i];
+        Run const&              r        = runs[run_i];
         std::vector<int> const& children = nested_list[run_i];
 
         if (r.p > 1)
           result += "(";
 
         int curr       = r.i;
-        int end_period = r.i + r.p;
+        int const end_period = r.i + r.p;
         int child_i    = 0;
 
         while (curr < end_period) {
           if (child_i < static_cast<int>(children.size())
-              && curr == all_runs[children[child_i]].i) {
-            int child_run_i = children[child_i];
+              && curr == runs[children[child_i]].i) {
+            int const child_run_i = children[child_i];
             self(self, child_run_i);  // recursively render nested (child) run
 
-            curr = all_runs[child_run_i].j + 1;
+            curr = runs[child_run_i].j + 1;
             child_i++;
           } else {
-            result += word[curr];
+            result += w[curr];
             curr++;
           }
         }
 
         if (r.p > 1)
           result += ")";
-        int exponent = (r.j - r.i + 1) / r.p;
+        int const exponent = (r.j - r.i + 1) / r.p;
         result += "^" + std::to_string(exponent);
       };
 
       p = 0;
       while (p < n) {
-        if (!selected.empty() && p == all_runs[selected.top()].i) {
+        if (!selected.empty() && p == runs[selected.top()].i) {
           int top_run_i = selected.top();
           selected.pop();
           render_run(render_run, top_run_i);
-          p = all_runs[top_run_i].j + 1;
+          p = runs[top_run_i].j + 1;
         } else {
-          result += word[p];
+          result += w[p];
           p++;
         }
       }
@@ -905,7 +882,26 @@ namespace libsemigroups {
     }
 
     std::string compress(std::string const& w) {
-      return literals::operator""_c(w.c_str(), w.size());
+      std::string word;
+      word.reserve(w.size());
+      for (unsigned char c : w) {
+        if (std::isspace(c)) {
+          continue;
+        }
+        if (!std::isalpha(c)) {
+          LIBSEMIGROUPS_EXCEPTION(
+              "expects string argument with alphabet \"a-zA-Z\", "
+              "all other symbols invalid");
+        }
+        word.push_back(c);
+      }
+      if (word.empty()) {
+        return "";
+      }
+
+      BidirectionalSuffixArray bsa(word);
+      std::vector<Run> runs = max_runs(word, bsa);
+      return select_runs(word, runs);
     }
 
     word_type operator+(word_type const& u, word_type const& w) {
@@ -1013,7 +1009,7 @@ namespace libsemigroups {
     }
 
     std::string operator""_c(char const* w, size_t n) {
-      return to_expression(std::string(w, n));
+      return words::compress(std::string(w, n));
     }
 
     std::string operator""_c(char const* w) {
