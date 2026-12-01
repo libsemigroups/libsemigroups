@@ -296,7 +296,7 @@ namespace libsemigroups {
       // It is necessary to represent the "extra" letter in the alphabet here
       // because o/w the output of (for example) active_rules inexplicably
       // includes an extra letter.
-      _presentation.add_generator();
+      alphabet::add_letter(_presentation.alphabet_v4());
       _extra_letter_added = true;
     }
     KnuthBendixImpl_::run_impl();

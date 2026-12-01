@@ -2794,13 +2794,13 @@ namespace libsemigroups {
     {
       Presentation<std::string> p;
       p.alphabet_v4().init("ab"s);
-      p.add_generator();
+      alphabet::add_letter(p.alphabet_v4());
       REQUIRE(p.alphabet_v4().letters() == "abc");
     }
     {
       Presentation<std::string> p;
       p.alphabet_v4().init("ac"s);
-      p.add_generator();
+      alphabet::add_letter(p.alphabet_v4());
       REQUIRE(p.alphabet_v4().letters() == "acb");
     }
     {
@@ -2818,18 +2818,19 @@ namespace libsemigroups {
     }
   }
 
+  // TODO This test looks like it could be moved entirely to Alphabet
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "056",
                           "add_generator (word_type)",
                           "[quick][presentation]") {
     {
       Presentation p(01_w);
-      p.add_generator();
+      alphabet::add_letter(p.alphabet_v4());
       REQUIRE(p.alphabet_v4().letters() == 012_w);
     }
     {
       Presentation p(02_w);
-      p.add_generator();
+      alphabet::add_letter(p.alphabet_v4());
       REQUIRE(p.alphabet_v4().letters() == 021_w);
     }
     {
@@ -3179,8 +3180,9 @@ namespace libsemigroups {
     REQUIRE_FALSE(p.contains_empty_word());
 
     InversePresentation<word_type> q;
-    static_assert(std::is_same_v<decltype(q.add_generator()),
-                                 InversePresentation<word_type>::letter_type>);
+    static_assert(
+        std::is_same_v<decltype(alphabet::add_letter(q.alphabet_v4())),
+                       InversePresentation<word_type>::letter_type>);
     word_type lhs = {0, 0};
     word_type rhs = {1};
 

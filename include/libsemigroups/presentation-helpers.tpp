@@ -429,7 +429,8 @@ namespace libsemigroups {
     replace_word_with_new_generator(Presentation<Word>& p,
                                     Iterator            first,
                                     Iterator            last) {
-      auto x = p.add_generator();
+      auto x = alphabet::add_letter(p.alphabet_v4());
+      // TODO use iterators pointing into alphabet_v4().letters() instead of &x
       replace_subword(p, first, last, &x, &x + 1);
       p.add_rule_no_checks(&x, &x + 1, first, last);
       return x;
