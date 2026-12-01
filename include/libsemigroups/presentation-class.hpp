@@ -18,7 +18,6 @@
 
 // TODO:
 // * finish deprecating pass through functionality of Alphabet
-// * remove/deprecate Iterator1/2 if possible
 // * add deprecation notices to the doc
 // * split presentation.cpp
 // * split the test file
@@ -570,7 +569,8 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref add_rule
-    // TODO deprecate, replace with single Iterator type?
+    // Not currently possible to remove Iterator1/2 and replace with a single
+    // template type.
     template <typename Iterator1, typename Iterator2>
     Presentation& add_rule_no_checks(Iterator1 lhs_begin,
                                      Iterator1 lhs_end,
@@ -587,6 +587,18 @@ namespace libsemigroups {
     //! letters in \ref alphabet, this function performs the same as
     //! `add_rule_no_checks(lhs_begin, lhs_end, rhs_begin, rhs_end)`.
     //!
+    //! \tparam Iterator the type of the arguments.
+    //! \param lhs_begin iterator pointing at the first letter of the left-hand
+    //! side of the rule being added.
+    //! \param lhs_end iterator pointing one beyond the last letter of the
+    //! left-hand side of the rule being added.
+    //! \param lhs_begin iterator pointing at the first letter of the right-hand
+    //! side of the rule being added.
+    //! \param rhs_end iterator pointing one beyond the last letter of the
+    //! right-hand side of the rule being added.
+    //!
+    //! \returns A reference to `*this`.
+    //!
     //! \throws LibsemigroupsException if any letter does not belong to the
     //! alphabet.
     //! \throws LibsemigroupsException if \ref contains_empty_word returns
@@ -595,12 +607,23 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref add_rule_no_checks
-    // TODO deprecate, replace with single Iterator type?
+    template <typename Iterator>
+    Presentation& add_rule(Iterator lhs_begin,
+                           Iterator lhs_end,
+                           Iterator rhs_begin,
+                           Iterator rhs_end) {
+      throw_if_empty_word_not_allowed(lhs_begin, lhs_end);
+      _alphabet.throw_if_letter_not_in_alphabet(lhs_begin, lhs_end);
+      throw_if_empty_word_not_allowed(rhs_begin, rhs_end);
+      _alphabet.throw_if_letter_not_in_alphabet(rhs_begin, rhs_end);
+      return add_rule_no_checks(lhs_begin, lhs_end, rhs_begin, rhs_end);
+    }
+
     template <typename Iterator1, typename Iterator2>
-    Presentation& add_rule(Iterator1 lhs_begin,
-                           Iterator1 lhs_end,
-                           Iterator2 rhs_begin,
-                           Iterator2 rhs_end) {
+    [[deprecated]] Presentation& add_rule(Iterator1 lhs_begin,
+                                          Iterator1 lhs_end,
+                                          Iterator2 rhs_begin,
+                                          Iterator2 rhs_end) {
       throw_if_empty_word_not_allowed(lhs_begin, lhs_end);
       _alphabet.throw_if_letter_not_in_alphabet(lhs_begin, lhs_end);
       throw_if_empty_word_not_allowed(rhs_begin, rhs_end);
@@ -750,8 +773,8 @@ namespace libsemigroups {
     //! Check if the range [\p first, \p last) is empty when
     //! \ref contains_empty_word returns \c false.
     //!
-    //! \tparam Iterator1 the type of the first argument (an iterator).
-    //! \tparam Iterator2 the type of the second argument (an iterator).
+    //! \tparam Iterator the type of the arguments (iterators).
+    //!
     //! \param first iterator pointing at the first letter to check.
     //! \param last iterator pointing one beyond the last letter to check.
     //!
