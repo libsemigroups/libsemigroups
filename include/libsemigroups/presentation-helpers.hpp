@@ -1694,9 +1694,9 @@ namespace libsemigroups {
     //! \returns The commutator \f$x^{-1}y^{-1}xy\f$.
     //!
     //! \throws LibsemigroupsException if \p x or \p y contains a letter not
-    //! belonging to `p.alphabet_v4().letters()`, if \ref
-    //! try_detect_group_inverses throws, or if \p x or \p y contains a letter
-    //! for which no inverse was detected.
+    //! belonging to `p.alphabet_v4().letters()`, if
+    //! \ref try_detect_group_inverses throws, or if \p x or \p y contains a
+    //! letter for which no inverse was detected.
     //!
     //! \sa
     //! \ref try_detect_group_inverses and
@@ -1858,8 +1858,8 @@ namespace libsemigroups {
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
     //! \throws LibsemigroupsException if \p inverses, \p x, \p y, or \p id
-    //! contains a letter not belonging to `p.alphabet_v4().letters()`, or if \p
-    //! inverses are not valid inverses for `p.alphabet_v4().letters()`.
+    //! contains a letter not belonging to `p.alphabet_v4().letters()`, or if
+    //! \p inverses are not valid inverses for `p.alphabet_v4().letters()`.
     //!
     //! \sa
     //! \ref throw_if_bad_inverses and

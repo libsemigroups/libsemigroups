@@ -17,7 +17,6 @@
 //
 
 // TODO:
-// * add deprecation notices to the doc
 // * split presentation.cpp
 // * split the test file
 
@@ -192,6 +191,8 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant.
+    //!
+    //! \deprecated_warning{function} Use \ref alphabet_v4() instead.
     [[deprecated("Use alphabet_v4().letter() "
                  "instead!")]] [[nodiscard]] native_word_type const&
     alphabet() const noexcept {
@@ -316,6 +317,8 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
+    //!
+    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
     [[deprecated("Use alphabet_v4().init(n) instead!")]] Presentation&
     alphabet(size_type n);
 
@@ -338,6 +341,8 @@ namespace libsemigroups {
     //! \sa
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
+    //!
+    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
     [[deprecated("Use alphabet_v4().init(new_alphabet) instead")]] Presentation&
     alphabet_no_checks(native_word_type const& new_alphabet) {
       _alphabet.init(new_alphabet);
@@ -367,6 +372,8 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
+    //!
+    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
     [[deprecated("Use alphabet_v4().init() instead!")]] Presentation&
     alphabet(native_word_type const& lphbt);
 
@@ -386,6 +393,8 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
+    //!
+    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
     [[deprecated("Use alphabet_v4().init() instead!")]] Presentation&
     alphabet(native_word_type&& lphbt);
 
@@ -465,6 +474,9 @@ namespace libsemigroups {
     //!
     //! \warning
     //! This function performs no bound checks on the argument \p i.
+    //!
+    //! \deprecated_warning{function} Use alphabet_v4().letter_no_checks(i)
+    //! instead.
     [[deprecated("Use alphabet_v4().letter_no_checks(i) "
                  "instead")]] [[nodiscard]] native_letter_type
     letter_no_checks(size_type i) const {
@@ -481,6 +493,8 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref letter_no_checks
+    //!
+    //! \deprecated_warning{function} Use alphabet_v4().letter(i) instead.
     [[deprecated("Use alphabet_v4().letter(i) "
                  "instead")]] [[nodiscard]] native_letter_type
     letter(size_type i) const {
@@ -503,6 +517,9 @@ namespace libsemigroups {
     //!
     //! \warning This function does not verify that its argument belongs to the
     //! alphabet.
+    //!
+    //! \deprecated_warning{function} Use alphabet_v4().index_no_checks(val)
+    //! instead.
     [[deprecated("Use alphabet_v4().index_no_checks(val) "
                  "instead!")]] [[nodiscard]] size_type
     index_no_checks(native_letter_type val) const {
@@ -519,6 +536,8 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref index_no_checks
+    //!
+    //! \deprecated_warning{function} Use `alphabet_v4().index(val)` instead.
     [[deprecated(
         "Use alphabet_v4().index(val) instead!")]] [[nodiscard]] size_type
     index(native_letter_type val) const {
@@ -538,7 +557,9 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant on average, worst case linear in the size of the alphabet.
-    //!]
+    //!
+    //! \deprecated_warning{function} Use `alphabet_v4().contains(val)`
+    //! instead.
     [[deprecated(
         "Use alphabet_v4().contains(val) instead!")]] [[nodiscard]] bool
     in_alphabet(native_letter_type val) const {
@@ -599,11 +620,12 @@ namespace libsemigroups {
     //! `add_rule_no_checks(lhs_begin, lhs_end, rhs_begin, rhs_end)`.
     //!
     //! \tparam Iterator the type of the arguments.
+    //!
     //! \param lhs_begin iterator pointing at the first letter of the left-hand
     //! side of the rule being added.
     //! \param lhs_end iterator pointing one beyond the last letter of the
     //! left-hand side of the rule being added.
-    //! \param lhs_begin iterator pointing at the first letter of the right-hand
+    //! \param rhs_begin iterator pointing at the first letter of the right-hand
     //! side of the rule being added.
     //! \param rhs_end iterator pointing one beyond the last letter of the
     //! right-hand side of the rule being added.
@@ -654,6 +676,9 @@ namespace libsemigroups {
     //!
     //! \exceptions
     //! \no_libsemigroups_except
+    //!
+    //! \deprecated_warning{function} Use
+    //! `alphabet_v4().add_letter_no_checks(val)` instead.
     [[deprecated(
         "Use alphabet_v4().add_letter_no_checks() instead!")]] Presentation&
     add_generator_no_checks(native_letter_type x) {
@@ -670,6 +695,9 @@ namespace libsemigroups {
     //! \returns A reference to \c *this.
     //!
     //! \throws LibsemigroupsException if \p x is in `p.alphabet()`.
+    //!
+    //! \deprecated_warning{function} Use `alphabet_v4().add_letter(val)`
+    //! instead.
     [[deprecated("Use alphabet_v4().add_letter() instead!")]] Presentation&
     add_generator(native_letter_type x) {
       _alphabet.add_letter(x);
@@ -685,6 +713,9 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if the alphabet is of the maximum
     //! possible size supported by `native_letter_type`.
+    //!
+    //! \deprecated_warning{function} Use `alphabet_v4().add_letter()`
+    //! instead.
     [[deprecated(
         "Use alphabet::add_letter(alphabet_v4()) instead!")]] native_letter_type
     add_generator() {
@@ -709,6 +740,9 @@ namespace libsemigroups {
     //! \warning This function does no checks on its arguments whatsoever. In
     //! particular, if the letter \p x is not a generator, then bad things will
     //! happen.
+    //!
+    //! \deprecated_warning{function} Use
+    //! `alphabet_v4().remove_letter_no_checks(x)` instead.
     [[deprecated(
         "Use alphabet_v4().remove_letter_no_checks() instead!")]] Presentation&
     remove_generator_no_checks(native_letter_type x) {
@@ -729,6 +763,9 @@ namespace libsemigroups {
     //! \complexity
     //! Average case: linear in the length of the alphabet, worst case:
     //! quadratic in the length of the alphabet.
+    //!
+    //! \deprecated_warning{function} Use `alphabet_v4().remove_letter(x)`
+    //! instead.
     [[deprecated("Use alphabet_v4().remove_letter() instead!")]] Presentation&
     remove_generator(native_letter_type x) {
       _alphabet.remove_letter(x);
@@ -813,6 +850,8 @@ namespace libsemigroups {
     //! Worst case \f$O(mnt)\f$ where \f$m\f$ is the length of the longest
     //! word, \f$n\f$ is the size of the alphabet and \f$t\f$ is the number of
     //! rules.
+    //!
+    //! \deprecated_warning{function} Use `validate(*this)` instead.
     [[deprecated("Use validate(*this) instead!")]] void
     throw_if_bad_rules() const;
 
@@ -827,7 +866,9 @@ namespace libsemigroups {
     //! Worst case \f$O(mnp)\f$ where \f$m\f$ is the length of length of the
     //! word, \f$n\f$ is the size of the alphabet and \f$p\f$ is the number of
     //! rules.
-    [[deprecated("Use \"validate\" instead")]] void
+    //!
+    //! \deprecated_warning{function} Use `validate(*this)` instead.
+    [[deprecated("Use validate(*this) instead")]] void
     throw_if_bad_alphabet_or_rules() const {
       _alphabet.throw_if_duplicate_letters();
       throw_if_bad_rules();
