@@ -716,9 +716,8 @@ namespace libsemigroups {
     //! \complexity
     //! Average case: linear in the length of the alphabet, worst case:
     //! quadratic in the length of the alphabet.
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn "add_letter_no_checks"
-    Presentation& remove_generator(native_letter_type x) {
+    [[deprecated("Use alphabet_v4().remove_letter() instead!")]] Presentation&
+    remove_generator(native_letter_type x) {
       _alphabet.remove_letter(x);
       return *this;
     }

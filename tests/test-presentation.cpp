@@ -2846,6 +2846,7 @@ namespace libsemigroups {
     }
   }
 
+  // TODO this looks like an Alphabet only test now
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "057",
                                    "remove_generator",
@@ -2857,10 +2858,11 @@ namespace libsemigroups {
     using words::human_readable_letter;
 
     Presentation<W> p;
-    p.alphabet_v4().init(10);
-    p.alphabet_v4().remove_letter_no_checks(human_readable_letter<W>(4));
-    p.remove_generator(human_readable_letter<W>(7));
-    p.alphabet_v4().remove_letter_no_checks(human_readable_letter<W>(9));
+    p.alphabet_v4()
+        .init(10)
+        .remove_letter_no_checks(human_readable_letter<W>(4))
+        .remove_letter(human_readable_letter<W>(7))
+        .remove_letter_no_checks(human_readable_letter<W>(9));
     if constexpr (std::is_same_v<W, std::string>) {
       REQUIRE(p.alphabet_v4().letters() == "abcdfgi");
     } else {
@@ -2887,8 +2889,9 @@ namespace libsemigroups {
     REQUIRE(p.alphabet_v4().letter(5) == human_readable_letter<W>(6));
     REQUIRE(p.alphabet_v4().letter(6) == human_readable_letter<W>(8));
 
-    REQUIRE_THROWS_AS(p.remove_generator(human_readable_letter<W>(11)),
-                      LibsemigroupsException);
+    REQUIRE_THROWS_AS(
+        p.alphabet_v4().remove_letter(human_readable_letter<W>(11)),
+        LibsemigroupsException);
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
