@@ -17,7 +17,6 @@
 //
 
 // TODO:
-// * finish deprecating pass through functionality of Alphabet
 // * add deprecation notices to the doc
 // * split presentation.cpp
 // * split the test file
@@ -317,7 +316,8 @@ namespace libsemigroups {
     //! any) consist of letters belonging to the alphabet.
     //!
     //! \sa \ref validate(Presentation<Word> const&)
-    [[deprecated]] Presentation& alphabet(size_type n);
+    [[deprecated("Use alphabet_v4().init(n) instead!")]] Presentation&
+    alphabet(size_type n);
 
     //! \brief Set the alphabet without checking the rules.
     //!
@@ -338,14 +338,14 @@ namespace libsemigroups {
     //! \sa
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
-    [[deprecated]] Presentation&
+    [[deprecated("Use alphabet_v4().init(new_alphabet) instead")]] Presentation&
     alphabet_no_checks(native_word_type const& new_alphabet) {
       _alphabet.init(new_alphabet);
       return *this;
     }
 
     //! \copydoc alphabet_no_checks(native_word_type const&)
-    [[deprecated]] Presentation&
+    [[deprecated("Use alphabet_v4().init(new_alphabet) instead")]] Presentation&
     alphabet_no_checks(native_word_type&& new_alphabet) {
       _alphabet.init(std::move(new_alphabet));
       return *this;
@@ -398,7 +398,8 @@ namespace libsemigroups {
     //!
     //! \deprecated_warning{function}
     template <typename Return = Presentation&>
-    [[deprecated]] auto alphabet(std::string_view lphbt)
+    [[deprecated("There's no alternative, use a std::string instead!")]] auto
+    alphabet(std::string_view lphbt)
         -> std::enable_if_t<std::is_same_v<std::string, native_word_type>,
                             Return&> {
       return alphabet(std::string(lphbt));
@@ -413,7 +414,8 @@ namespace libsemigroups {
     //!
     //! \deprecated_warning{function}
     template <typename Return = Presentation&>
-    [[deprecated]] auto alphabet(char const* lphbt)
+    [[deprecated("There's no alternative, use a std::string instead!")]] auto
+    alphabet(char const* lphbt)
         -> std::enable_if_t<std::is_same_v<std::string, native_word_type>,
                             Return> {
       return alphabet(std::string(lphbt));
@@ -427,7 +429,8 @@ namespace libsemigroups {
     //! \deprecated_warning{function}
     // There's some weirdness with {0} being interpreted as a string_view, which
     // means that the next overload is required
-    [[deprecated]] Presentation&
+    [[deprecated("There's no alternative, use a native_word_type "
+                 "instead!")]] Presentation&
     alphabet(std::initializer_list<typename native_word_type::value_type> const&
                  lphbt) {
       return alphabet(native_word_type(lphbt));
@@ -462,7 +465,8 @@ namespace libsemigroups {
     //!
     //! \warning
     //! This function performs no bound checks on the argument \p i.
-    [[deprecated]] [[nodiscard]] native_letter_type
+    [[deprecated("Use alphabet_v4().letter_no_checks(i) "
+                 "instead")]] [[nodiscard]] native_letter_type
     letter_no_checks(size_type i) const {
       return _alphabet.letter_no_checks(i);
     }
@@ -477,7 +481,9 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref letter_no_checks
-    [[deprecated]] [[nodiscard]] native_letter_type letter(size_type i) const {
+    [[deprecated("Use alphabet_v4().letter(i) "
+                 "instead")]] [[nodiscard]] native_letter_type
+    letter(size_type i) const {
       return _alphabet.letter(i);
     }
 
@@ -497,7 +503,8 @@ namespace libsemigroups {
     //!
     //! \warning This function does not verify that its argument belongs to the
     //! alphabet.
-    [[deprecated]] [[nodiscard]] size_type
+    [[deprecated("Use alphabet_v4().index_no_checks(val) "
+                 "instead!")]] [[nodiscard]] size_type
     index_no_checks(native_letter_type val) const {
       return _alphabet.index_no_checks(val);
     }
@@ -512,7 +519,9 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref index_no_checks
-    [[deprecated]] [[nodiscard]] size_type index(native_letter_type val) const {
+    [[deprecated(
+        "Use alphabet_v4().index(val) instead!")]] [[nodiscard]] size_type
+    index(native_letter_type val) const {
       return _alphabet.index(val);
     }
 
@@ -529,7 +538,9 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant on average, worst case linear in the size of the alphabet.
-    [[deprecated]] [[nodiscard]] bool
+    //!]
+    [[deprecated(
+        "Use alphabet_v4().contains(val) instead!")]] [[nodiscard]] bool
     in_alphabet(native_letter_type val) const {
       return _alphabet.contains(val);
     }
@@ -620,10 +631,12 @@ namespace libsemigroups {
     }
 
     template <typename Iterator1, typename Iterator2>
-    [[deprecated]] Presentation& add_rule(Iterator1 lhs_begin,
-                                          Iterator1 lhs_end,
-                                          Iterator2 rhs_begin,
-                                          Iterator2 rhs_end) {
+    [[deprecated("Use the version with a single template parameter Iterator "
+                 "instead!")]] Presentation&
+    add_rule(Iterator1 lhs_begin,
+             Iterator1 lhs_end,
+             Iterator2 rhs_begin,
+             Iterator2 rhs_end) {
       throw_if_empty_word_not_allowed(lhs_begin, lhs_end);
       _alphabet.throw_if_letter_not_in_alphabet(lhs_begin, lhs_end);
       throw_if_empty_word_not_allowed(rhs_begin, rhs_end);
@@ -800,7 +813,8 @@ namespace libsemigroups {
     //! Worst case \f$O(mnt)\f$ where \f$m\f$ is the length of the longest
     //! word, \f$n\f$ is the size of the alphabet and \f$t\f$ is the number of
     //! rules.
-    [[deprecated]] void throw_if_bad_rules() const;
+    [[deprecated("Use validate(*this) instead!")]] void
+    throw_if_bad_rules() const;
 
     //! \brief Check if the alphabet and rules are valid.
     //!
@@ -839,8 +853,10 @@ namespace libsemigroups {
     //! \ref throw_if_empty_word_not_allowed and
     //! `alphabet_v4().throw_if_letter_not_in_alphabet(first, last)` instead.
     template <typename Iterator1, typename Iterator2>
-    [[deprecated]] void throw_if_letter_not_in_alphabet(Iterator1 first,
-                                                        Iterator2 last) const;
+    [[deprecated(
+        "Use throw_if_empty_word_not_allowed(first, last) and "
+        "p.alphabet_v4().throw_if_letter_not_in_alphabet() instead!)")]] void
+    throw_if_letter_not_in_alphabet(Iterator1 first, Iterator2 last) const;
 
     //! \brief Check if the alphabet is valid.
     //!
@@ -854,7 +870,9 @@ namespace libsemigroups {
     //!
     //! \deprecated_warning{function} Use
     //! `alphabet_v4().throw_if_duplicate_letters()` instead.
-    [[deprecated]] void throw_if_alphabet_has_duplicates() const {
+    [[deprecated(
+        "Use alphabet_v4().throw_if_duplicate_letters() instead!")]] void
+    throw_if_alphabet_has_duplicates() const {
       _alphabet.throw_if_duplicate_letters();
     }
     //! \brief Check if a letter belongs to the alphabet or not.
@@ -870,7 +888,8 @@ namespace libsemigroups {
     //!
     //! \deprecated_warning{function} Use
     //! `alphabet_v4().throw_if_letter_not_in_alphabet(c)` instead.
-    [[deprecated]] void
+    [[deprecated(
+        "Use alphabet_v4().throw_if_letter_not_in_alphabet(c) instead!")]] void
     throw_if_letter_not_in_alphabet(native_letter_type c) const {
       _alphabet.throw_if_letter_not_in_alphabet(c);
     }
