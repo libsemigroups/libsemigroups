@@ -2784,6 +2784,7 @@ namespace libsemigroups {
     }
   }
 
+  // TODO This test looks like it could be moved entirely to Alphabet
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "055",
                           "add_generator (std::string)",
@@ -2805,13 +2806,13 @@ namespace libsemigroups {
     {
       Presentation<std::string> p;
       p.alphabet_v4().init("ac"s);
-      p.add_generator('b');
+      p.alphabet_v4().add_letter('b');
       REQUIRE(p.alphabet_v4().letters() == "acb");
     }
     {
       Presentation<std::string> p;
       p.alphabet_v4().init("ac"s);
-      REQUIRE_EXCEPTION_MSG(p.add_generator('c'),
+      REQUIRE_EXCEPTION_MSG(p.alphabet_v4().add_letter('c'),
                             "the argument 'c' already belongs to the alphabet "
                             "\"ac\", expected an unused letter");
     }
@@ -2833,12 +2834,12 @@ namespace libsemigroups {
     }
     {
       Presentation p(02_w);
-      p.add_generator(1);
+      p.alphabet_v4().add_letter(1);
       REQUIRE(p.alphabet_v4().letters() == 021_w);
     }
     {
       Presentation p(02_w);
-      REQUIRE_EXCEPTION_MSG(p.add_generator(2),
+      REQUIRE_EXCEPTION_MSG(p.alphabet_v4().add_letter(2),
                             "the argument 2 already belongs to the alphabet "
                             "[0, 2], expected an unused letter");
     }
@@ -3159,13 +3160,11 @@ namespace libsemigroups {
                           "067",
                           "fluent modifiers",
                           "[quick][presentation]") {
-    using inverse_presentation_type = InversePresentation<std::string>;
-    inverse_presentation_type p;
+    InversePresentation p("aA"s);
+
     static_assert(std::is_same_v<decltype(p.alphabet_v4().letters()),
                                  std::string const&>);
     static_assert(std::is_same_v<decltype(p.contains_empty_word()), bool>);
-
-    p.alphabet_v4().init("aA");
 
     auto& result = p.contains_empty_word(true).inverses("Aa");
 
@@ -3187,17 +3186,16 @@ namespace libsemigroups {
 
     q.alphabet_v4().init(word_type({0, 1}));
 
-    auto& other_result = q.add_generator(2).remove_generator(2);
+    q.alphabet_v4().add_letter(2).remove_letter(2);
 
-    other_result.alphabet_v4().add_letter_no_checks(2);
-    other_result.remove_generator_no_checks(2)
+    q.alphabet_v4().add_letter_no_checks(2);
+    q.remove_generator_no_checks(2)
         .add_rule_no_checks(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
         .add_rule(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
         .alphabet_from_rules()
-        .inverses({1, 0});
-    REQUIRE(&other_result == &q);
-    REQUIRE(q.alphabet_v4().letters() == word_type({0, 1}));
-    REQUIRE(q.inverses() == word_type({1, 0}));
+        .inverses(10_w);
+    REQUIRE(q.alphabet_v4().letters() == 01_w);
+    REQUIRE(q.inverses() == 10_w);
     REQUIRE(q.rules == std::vector<word_type>({lhs, rhs, lhs, rhs}));
   }
 

@@ -657,9 +657,8 @@ namespace libsemigroups {
     //! \returns A reference to \c *this.
     //!
     //! \throws LibsemigroupsException if \p x is in `p.alphabet()`.
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn "add_letter_no_checks"
-    Presentation& add_generator(native_letter_type x) {
+    [[deprecated("Use alphabet_v4().add_letter() instead")]] Presentation&
+    add_generator(native_letter_type x) {
       _alphabet.add_letter(x);
       return *this;
     }
