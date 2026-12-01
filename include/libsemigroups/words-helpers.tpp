@@ -59,10 +59,12 @@ namespace libsemigroups {
           }
 
           // intercept identity element "1", substitute empty
-          if (left == "1")
+          if (left == "1") {
             left = "";
-          if (right == "1")
+          }
+          if (right == "1") {
             right = "";
+          }
 
           // bridge to template
           Word left_word;
@@ -91,7 +93,10 @@ namespace libsemigroups {
           equal_sign      = std::string::npos;
           whitespace_only = true;
         } else if (p == w.size()) {
-          break;  // at end and mismatched brackets: break early
+          // at end and mismatched brackets
+          LIBSEMIGROUPS_EXCEPTION("Relation starting at string position {} "
+                                  "includes mismatched brackets",
+                                  start);
         } else if (w[p] == '(') {
           bracket_depth++;
           whitespace_only = false;
@@ -115,9 +120,6 @@ namespace libsemigroups {
           whitespace_only = false;
         }
         p++;
-      }
-      if (bracket_depth != 0) {
-        LIBSEMIGROUPS_EXCEPTION("Final relation is missing closing bracket");
       }
       return rules;
     }

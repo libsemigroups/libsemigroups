@@ -236,8 +236,8 @@ namespace libsemigroups {
     //! This function parses a string of relations equations and expands them
     //! into a vector of words. Equation LHS are at even indices and equation
     //! RHS are at odd indices. Parsing expects brackets around conjugation
-    //! expressions. This can be applied to a presentation using \ref
-    //! Presentation::add_rule().
+    //! expressions. A parsed rule set "rules" can be applied to a presentation
+    //! "p" by assignment: p.rules = rules.
     //!
     //! \param w the string to parse.
     //! \returns rules as a vector of words.

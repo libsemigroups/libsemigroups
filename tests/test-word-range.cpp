@@ -1067,9 +1067,14 @@ namespace libsemigroups {
             == std::vector<std::string>{"a", "b", "b", "b"});
     REQUIRE(words::parse_relations("a = a,")
             == std::vector<std::string>{"a", "a"});
+    REQUIRE(words::parse_relations("1=1") == std::vector<std::string>{"", ""});
+
+    // throws "missing '='" exception (not bracket matching exception)
+    REQUIRE_THROWS_AS(words::parse_relations("()"), LibsemigroupsException);
 
     // test bracket parsing behavior intended to solve case of comma
     // delimiter/conjugator double definition
+    REQUIRE_THROWS_AS(words::parse_relations("("), LibsemigroupsException);
     REQUIRE_THROWS_AS(words::parse_relations(")("), LibsemigroupsException);
     REQUIRE_THROWS_AS(words::parse_relations("(b)(=b,a=a"),
                       LibsemigroupsException);
@@ -1088,17 +1093,17 @@ namespace libsemigroups {
 
     // test compatibility with Presentation::add_rule()
     auto                      rules = words::parse_relations("(ab)^10=1,ba=b");
-    Presentation<std::string> pres;
+    Presentation<std::string> p;
     for (size_t i = 0; i < rules.size() - 1; i += 2) {
-      pres.add_rule_no_checks(rules[i].begin(),
-                              rules[i].end(),
-                              rules[i + 1].begin(),
-                              rules[i + 1].end());
+      p.add_rule_no_checks(rules[i].begin(),
+                           rules[i].end(),
+                           rules[i + 1].begin(),
+                           rules[i + 1].end());
     }
-    pres.alphabet_from_rules();
-    pres.throw_if_bad_alphabet_or_rules();
+    p.alphabet_from_rules();
+    p.throw_if_bad_alphabet_or_rules();
     REQUIRE(
-        pres.rules
+        p.rules
         == std::vector<std::string>({"abababababababababab", "", "ba", "b"}));
 
     // test non-string template types
