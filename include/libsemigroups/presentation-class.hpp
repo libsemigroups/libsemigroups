@@ -696,9 +696,9 @@ namespace libsemigroups {
     //! \warning This function does no checks on its arguments whatsoever. In
     //! particular, if the letter \p x is not a generator, then bad things will
     //! happen.
-    // TODO(v4) remove in favour of direct call to Presentation::alphabet()
-    // mem fn "add_letter_no_checks"
-    Presentation& remove_generator_no_checks(native_letter_type x) {
+    [[deprecated(
+        "Use alphabet_v4().remove_letter_no_checks() instead!")]] Presentation&
+    remove_generator_no_checks(native_letter_type x) {
       _alphabet.remove_letter_no_checks(x);
       return *this;
     }

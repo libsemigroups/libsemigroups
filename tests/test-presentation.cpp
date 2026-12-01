@@ -2858,9 +2858,9 @@ namespace libsemigroups {
 
     Presentation<W> p;
     p.alphabet_v4().init(10);
-    p.remove_generator_no_checks(human_readable_letter<W>(4));
+    p.alphabet_v4().remove_letter_no_checks(human_readable_letter<W>(4));
     p.remove_generator(human_readable_letter<W>(7));
-    p.remove_generator_no_checks(human_readable_letter<W>(9));
+    p.alphabet_v4().remove_letter_no_checks(human_readable_letter<W>(9));
     if constexpr (std::is_same_v<W, std::string>) {
       REQUIRE(p.alphabet_v4().letters() == "abcdfgi");
     } else {
@@ -3187,12 +3187,10 @@ namespace libsemigroups {
     word_type rhs = {1};
 
     q.alphabet_v4().init(word_type({0, 1}));
-
     q.alphabet_v4().add_letter(2).remove_letter(2);
+    q.alphabet_v4().add_letter_no_checks(2).remove_letter_no_checks(2);
 
-    q.alphabet_v4().add_letter_no_checks(2);
-    q.remove_generator_no_checks(2)
-        .add_rule_no_checks(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
+    q.add_rule_no_checks(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
         .add_rule(lhs.cbegin(), lhs.cend(), rhs.cbegin(), rhs.cend())
         .alphabet_from_rules()
         .inverses(10_w);

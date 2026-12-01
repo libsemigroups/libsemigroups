@@ -643,14 +643,14 @@ namespace libsemigroups {
             std::swap(lhs, rhs);
           }
           replace_subword(p, lhs, rhs);
-          p.remove_generator_no_checks(lhs[0]);
+          p.alphabet_v4().remove_letter_no_checks(lhs[0]);
         } else if (rhs.size() == 1
                    && std::none_of(
                        lhs.cbegin(), lhs.cend(), [&rhs](letter_type_ const& a) {
                          return a == rhs[0];
                        })) {
           replace_subword(p, rhs, lhs);
-          p.remove_generator_no_checks(rhs[0]);
+          p.alphabet_v4().remove_letter_no_checks(rhs[0]);
         }
       }
       remove_trivial_rules(p);
