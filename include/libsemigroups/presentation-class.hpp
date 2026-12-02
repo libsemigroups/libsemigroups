@@ -156,23 +156,39 @@ namespace libsemigroups {
     //! Default move assignment operator.
     Presentation& operator=(Presentation&&);
 
-    // TODO doc
+    //! \brief Construct from an alphabet.
+    //!
+    //! This function constructs a Presentation object from an \ref Alphabet.
+    //!
+    //! \param alphabet the alphabet
+    //!
+    //! \warning This function does no checks on its argument whatsoever. In
+    //! particular, it does not check whether or not \p alphabet is itself
+    //! valid.
     explicit Presentation(Alphabet<native_word_type> const& alphabet)
         : Presentation() {
       alphabet_no_checks(alphabet);
     }
 
-    // TODO doc
+    //! \copydoc Presentation(Alphabet<native_word_type> const&)
     explicit Presentation(Alphabet<native_word_type>&& alphabet)
         : Presentation() {
       alphabet_no_checks(std::move(alphabet));
     }
 
-    // TODO doc
+    //! \brief Construct from an alphabet.
+    //!
+    //! This function constructs a Presentation object from a
+    //! \ref native_word_type. The argument \p alphabet is used to construct an
+    //! Alphabet object, and then constructs a Presentation from that.
+    //!
+    //! \param alphabet the alphabet.
+    //!
+    //! \warning This function does no checks on its argument whatsoever.
     explicit Presentation(native_word_type const& alphabet)
         : Presentation(Alphabet(alphabet)) {}
 
-    // TODO doc
+    //! \copydoc Presentation(native_word_type const&)
     explicit Presentation(native_word_type&& alphabet)
         : Presentation(Alphabet(std::move(alphabet))) {}
 
@@ -936,7 +952,24 @@ namespace libsemigroups {
     }
   };  // class Presentation
 
-  // TODO doc
+  //! \ingroup presentations_group
+  //!
+  //! \brief Check if a Presentation is valid.
+  //!
+  //! This function checks whether if the Presentation object \p p is valid,
+  //! meaning that the alphabet is valid, there are an even number of rules in
+  //! `p.rules`, and no rule contains a letter that doesn't belong to the
+  //! alphabet.
+  //!
+  //! \tparam Word the type of the words in \p p.
+  //!
+  //! \param p the presentation to validate.
+  //!
+  //! \throws LibsemigroupsException if:
+  //! * `validate(p.alphabet_v4())` throws;
+  //! * `p.rules.size()` is odd;
+  //! * any rule in `p.rules` contains a letter not in `p.alphabet_v4()`; or
+  //! * any rule is empty and `p.contains_empty_word()` is \c false.
   template <typename Word>
   void validate(Presentation<Word> const& p);
 
