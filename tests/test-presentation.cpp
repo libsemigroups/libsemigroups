@@ -26,7 +26,7 @@
 #include <initializer_list>  // for initializer_list
 #include <iterator>          // for distance
 #include <string>            // for basic_string, operator==
-#include <tuple>             // for _Swallow_assign, ignore
+#include <tuple>             // for ignore
 #include <type_traits>       // for is_same, is_unsigned_v
 #include <unordered_map>     // for operator==, operator!=
 #include <unordered_set>     // for unordered_set
@@ -83,8 +83,7 @@ namespace libsemigroups {
                           "001",
                           "strings",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE_THROWS_AS(p.alphabet_v4().init("aa"s), LibsemigroupsException);
     REQUIRE(p.alphabet_v4().letters() == "abc");
@@ -107,8 +106,7 @@ namespace libsemigroups {
                                    StaticVector) {
     using W = TestType;
 
-    Presentation<W> p;
-    p.alphabet_v4().init(W({0, 1, 2}));
+    Presentation p(W({0, 1, 2}));
     presentation::add_rule_no_checks(p, W({0, 0, 0}), W({0}));
     REQUIRE(p.rules.size() == 2);
     presentation::add_rule(p, W({0, 0, 0}), W({0}));
@@ -142,8 +140,8 @@ namespace libsemigroups {
                                    std::string,
                                    StaticVector) {
     using W = TestType;
-    Presentation<W> p;
-    p.alphabet_v4().init(W({0, 1, 2}));
+
+    Presentation p(W({0, 1, 2}));
     REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2}));
     REQUIRE(p.alphabet_v4().letter_no_checks(0) == 0);
     REQUIRE(p.alphabet_v4().letter_no_checks(1) == 1);
@@ -183,8 +181,7 @@ namespace libsemigroups {
                           "006",
                           "alphabet + letters x 2 - std::string",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE(p.alphabet_v4().letter_no_checks(0) == 'a');
     REQUIRE(p.alphabet_v4().letter_no_checks(1) == 'b');
@@ -308,18 +305,17 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, "ab"s, "ba"s);
     presentation::add_rule_no_checks(p, "ac"s, "ab"s);
     REQUIRE(p.rules
-            == std::vector<std::string>({"abcb",
-                                         "aa",
-                                         "eb",
-                                         "af",
-                                         "eb",
-                                         "abbbbbbbbb",
-                                         "ab",
-                                         "ba",
-                                         "ac",
-                                         "ab"}));
-    REQUIRE(q.rules
-            == std::vector<std::string>({"eb", "af", "eb", "abbbbbbbbb"}));
+            == std::vector({"abcb"s,
+                            "aa"s,
+                            "eb"s,
+                            "af"s,
+                            "eb"s,
+                            "abbbbbbbbb"s,
+                            "ab"s,
+                            "ba"s,
+                            "ac"s,
+                            "ab"s}));
+    REQUIRE(q.rules == std::vector({"eb"s, "af"s, "eb"s, "abbbbbbbbb"s}));
     REQUIRE_THROWS_AS(validate(p), LibsemigroupsException);
     REQUIRE_THROWS_AS(validate(q), LibsemigroupsException);
     p.alphabet_from_rules();
@@ -327,20 +323,20 @@ namespace libsemigroups {
     presentation::add_rule(p, "bbb"s, "baa"s);
     presentation::add_rule(p, "b"s, "bb"s);
     REQUIRE(p.rules
-            == std::vector<std::string>({"abcb",
-                                         "aa",
-                                         "eb",
-                                         "af",
-                                         "eb",
-                                         "abbbbbbbbb",
-                                         "ab",
-                                         "ba",
-                                         "ac",
-                                         "ab",
-                                         "bbb",
-                                         "baa",
-                                         "b",
-                                         "bb"}));
+            == std::vector({"abcb"s,
+                            "aa"s,
+                            "eb"s,
+                            "af"s,
+                            "eb"s,
+                            "abbbbbbbbb"s,
+                            "ab"s,
+                            "ba"s,
+                            "ac"s,
+                            "ab"s,
+                            "bbb"s,
+                            "baa"s,
+                            "b"s,
+                            "bb"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
@@ -410,18 +406,18 @@ namespace libsemigroups {
     p.alphabet_from_rules();
     presentation::add_identity_rules(p, 'a');
     REQUIRE(p.rules
-            == std::vector<std::string>({"abcb",
-                                         "aa",
-                                         "aa",
-                                         "a",
-                                         "ba",
-                                         "b",
-                                         "ab",
-                                         "b",
-                                         "ca",
-                                         "c",
-                                         "ac",
-                                         "c"}));
+            == std::vector({"abcb"s,
+                            "aa"s,
+                            "aa"s,
+                            "a"s,
+                            "ba"s,
+                            "b"s,
+                            "ab"s,
+                            "b"s,
+                            "ca"s,
+                            "c"s,
+                            "ac"s,
+                            "c"s}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -435,22 +431,22 @@ namespace libsemigroups {
     p.alphabet_v4().init("abc0"s);
     presentation::add_zero_rules(p, '0');
     REQUIRE(p.rules
-            == std::vector<std::string>({"abcb",
-                                         "aa",
-                                         "a0",
-                                         "0",
-                                         "0a",
-                                         "0",
-                                         "b0",
-                                         "0",
-                                         "0b",
-                                         "0",
-                                         "c0",
-                                         "0",
-                                         "0c",
-                                         "0",
-                                         "00",
-                                         "0"}));
+            == std::vector({"abcb"s,
+                            "aa"s,
+                            "a0"s,
+                            "0"s,
+                            "0a"s,
+                            "0"s,
+                            "b0"s,
+                            "0"s,
+                            "0b"s,
+                            "0"s,
+                            "c0"s,
+                            "0"s,
+                            "0c"s,
+                            "0"s,
+                            "00"s,
+                            "0"s}));
   }
 
   // TODO(1) Can't do this until operator+ works with StaticVector
@@ -626,10 +622,9 @@ namespace libsemigroups {
                           "helpers add_inverse_rules "
                           "(std::string)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
+    Presentation p("aAbBcCe"s);
     p.contains_empty_word(false);
 
-    p.alphabet_v4().init("aAbBcCe"s);
     presentation::add_identity_rules(p, 'e');
 
     presentation::add_inverse_rules(p, "AaBbCce"s, 'e');
@@ -637,26 +632,29 @@ namespace libsemigroups {
     presentation::add_rule(p, "acbbACb"s, "e"s);
     presentation::add_rule(p, "ABabccc"s, "e"s);
 
-    REQUIRE(
-        p.rules
-        == std::vector<std::string>(
-            {"ae", "a",  "ea",    "a",  "Ae",      "A",  "eA",      "A",  "be",
-             "b",  "eb", "b",     "Be", "B",       "eB", "B",       "ce", "c",
-             "ec", "c",  "Ce",    "C",  "eC",      "C",  "ee",      "e",  "aA",
-             "e",  "Aa", "e",     "bB", "e",       "Bb", "e",       "cC", "e",
-             "Cc", "e",  "aaCac", "e",  "acbbACb", "e",  "ABabccc", "e"}));
+    REQUIRE(p.rules
+            == std::vector({"ae"s,      "a"s, "ea"s,    "a"s, "Ae"s,      "A"s,
+                            "eA"s,      "A"s, "be"s,    "b"s, "eb"s,      "b"s,
+                            "Be"s,      "B"s, "eB"s,    "B"s, "ce"s,      "c"s,
+                            "ec"s,      "c"s, "Ce"s,    "C"s, "eC"s,      "C"s,
+                            "ee"s,      "e"s, "aA"s,    "e"s, "Aa"s,      "e"s,
+                            "bB"s,      "e"s, "Bb"s,    "e"s, "cC"s,      "e"s,
+                            "Cc"s,      "e"s, "aaCac"s, "e"s, "acbbACb"s, "e"s,
+                            "ABabccc"s, "e"s}));
     REQUIRE(!presentation::are_rules_sorted(p));
     REQUIRE(!presentation::are_rules_sorted(p, LexCmp()));
     presentation::sort_each_rule(p, LexCmp());
     presentation::sort_rules(p, LexCmp());
     REQUIRE(presentation::are_rules_sorted(p, LexCmp()));
     REQUIRE(p.rules
-            == std::vector<std::string>(
-                {"Ae", "A",  "Be", "B",  "Ce",    "C", "ae",      "a",  "be",
-                 "b",  "ce", "c",  "eA", "A",     "e", "ABabccc", "e",  "Aa",
-                 "eB", "B",  "e",  "Bb", "eC",    "C", "e",       "Cc", "e",
-                 "aA", "ea", "a",  "e",  "aaCac", "e", "acbbACb", "e",  "bB",
-                 "eb", "b",  "e",  "cC", "ec",    "c", "ee",      "e"}));
+            == std::vector({"Ae"s, "A"s,     "Be"s, "B"s,       "Ce"s, "C"s,
+                            "ae"s, "a"s,     "be"s, "b"s,       "ce"s, "c"s,
+                            "eA"s, "A"s,     "e"s,  "ABabccc"s, "e"s,  "Aa"s,
+                            "eB"s, "B"s,     "e"s,  "Bb"s,      "eC"s, "C"s,
+                            "e"s,  "Cc"s,    "e"s,  "aA"s,      "ea"s, "a"s,
+                            "e"s,  "aaCac"s, "e"s,  "acbbACb"s, "e"s,  "bB"s,
+                            "eb"s, "b"s,     "e"s,  "cC"s,      "ec"s, "c"s,
+                            "ee"s, "e"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
@@ -729,8 +727,8 @@ namespace libsemigroups {
     presentation::sort_each_rule(p);
     presentation::sort_rules(p);
     REQUIRE(p.rules
-            == std::vector<std::string>(
-                {"bb", "a", "bcb", "a", "abcb", "a", "bbcb", "a"}));
+            == std::vector(
+                {"bb"s, "a"s, "bcb"s, "a"s, "abcb"s, "a"s, "bbcb"s, "a"s}));
     REQUIRE(p.alphabet_v4().letters() == "abc");
     presentation::normalize_alphabet(p);
     REQUIRE(p.alphabet_v4().letter_no_checks(0) == human_readable_letter(0));
@@ -867,10 +865,10 @@ namespace libsemigroups {
     // Can't do this until StaticVector has .front or . end
     using W = TestType;
 
-    Presentation<W> p;
-    p.contains_empty_word(true).alphabet_v4().init(W({0}));
+    Presentation p(W({0}));
+    p.contains_empty_word(true).
 
-    presentation::add_rule(p, W({0, 0, 0, 0, 0, 0, 0, 0}), W({}));
+        presentation::add_rule(p, W({0, 0, 0, 0, 0, 0, 0, 0}), W({}));
     REQUIRE(p.rules == std::vector<W>({{0, 0, 0, 0, 0, 0, 0, 0}, {}}));
     presentation::balance_no_checks(p, W({0}));
     REQUIRE(p.rules == std::vector<W>({{0, 0, 0, 0}, {0, 0, 0, 0}}));
@@ -905,8 +903,7 @@ namespace libsemigroups {
                           "085",
                           "helpers balance (3 args, std::string)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init(std::string({0, 1}));
+    Presentation p(std::string({0, 1}));
     p.contains_empty_word(true);
     presentation::add_rule(
         p, std::string({0, 0, 0, 0, 0, 0, 0, 0}), std::string({}));
@@ -929,24 +926,23 @@ namespace libsemigroups {
     p.contains_empty_word(true);
     p.rules = {"aaaaaaaaa", "b"};
     presentation::balance(p, "ab"s, "ba"s);
-    REQUIRE(p.rules == std::vector<std::string>({"aaaaa", "bbbbb"}));
+    REQUIRE(p.rules == std::vector({"aaaaa"s, "bbbbb"s}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "087",
                           "helpers balance (2 args, std::string)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
 
     p.rules = {"aaaaaaaaa", "b"};
     presentation::balance_no_checks(p, "ba"s);
-    REQUIRE(p.rules == std::vector<std::string>({"aaaaa", "bbbbb"}));
+    REQUIRE(p.rules == std::vector({"aaaaa"s, "bbbbb"s}));
 
     p.rules = {"aaaaaaaaa", "b"};
     presentation::balance_no_checks(p, "ab"s);
-    REQUIRE(p.rules == std::vector<std::string>({"aaaaa", "baaaa"}));
+    REQUIRE(p.rules == std::vector({"aaaaa"s, "baaaa"s}));
 
     p.alphabet_v4().init(std::string({0, 1}));
     p.contains_empty_word(true);
@@ -972,8 +968,7 @@ namespace libsemigroups {
                           "088",
                           "helpers balance (1 arg)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
 
     p.rules = {"ab",
@@ -991,18 +986,18 @@ namespace libsemigroups {
 
     presentation::balance(p);
     REQUIRE(p.rules
-            == std::vector<std::string>({"ab",
-                                         "",
-                                         "ba",
-                                         "",
-                                         "aaaaaaa",
-                                         "bbbbbb",
-                                         "bbbb",
-                                         "aaaa",
-                                         "cccccccccccc",
-                                         "cccccc",
-                                         "bccccccaaaacccc",
-                                         "aaaaaaabbbbbbb"}));
+            == std::vector({"ab"s,
+                            ""s,
+                            "ba"s,
+                            ""s,
+                            "aaaaaaa"s,
+                            "bbbbbb"s,
+                            "bbbb"s,
+                            "aaaa"s,
+                            "cccccccccccc"s,
+                            "cccccc"s,
+                            "bccccccaaaacccc"s,
+                            "aaaaaaabbbbbbb"s}));
 
     p.rules = {"",
                "ab",
@@ -1018,18 +1013,18 @@ namespace libsemigroups {
                ""};
     presentation::balance(p);
     REQUIRE(p.rules
-            == std::vector<std::string>({"ab",
-                                         "",
-                                         "aaaaaaa",
-                                         "bbbbbb",
-                                         "bbbb",
-                                         "aaaa",
-                                         "ba",
-                                         "",
-                                         "cccccccccccc",
-                                         "cccccc",
-                                         "bccccccaaaacccc",
-                                         "aaaaaaabbbbbbb"}));
+            == std::vector({"ab"s,
+                            ""s,
+                            "aaaaaaa"s,
+                            "bbbbbb"s,
+                            "bbbb"s,
+                            "aaaa"s,
+                            "ba"s,
+                            ""s,
+                            "cccccccccccc"s,
+                            "cccccc"s,
+                            "bccccccaaaacccc"s,
+                            "aaaaaaabbbbbbb"s}));
     p.rules = {"", "aa", "ba", ""};
     // ba = 1 doesn't count because we are missing ab=1 also
     REQUIRE_NOTHROW(presentation::balance(p));
@@ -1077,19 +1072,19 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, "abcabd"s, ""s);
     presentation::balance_no_checks(p, "abc"s, "efg"s);
     REQUIRE(p.rules
-            == std::vector<std::string>(  // codespell:begin-ignore
-                {"aaaa",
-                 "aaaa",
-                 "aaaaa",
-                 "aaaa",
-                 "c",
-                 "a",
-                 "aabbaac",
-                 "aaaaaaa",
-                 "dddcc",
-                 "baaaa",
-                 "abd",
-                 "gfe"}));  // codespell:end-ignore
+            == std::vector(  // codespell:begin-ignore
+                {"aaaa"s,
+                 "aaaa"s,
+                 "aaaaa"s,
+                 "aaaa"s,
+                 "c"s,
+                 "a"s,
+                 "aabbaac"s,
+                 "aaaaaaa"s,
+                 "dddcc"s,
+                 "baaaa"s,
+                 "abd"s,
+                 "gfe"s}));  // codespell:end-ignore
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
@@ -1394,7 +1389,7 @@ namespace libsemigroups {
     Presentation<std::string> p;
     presentation::add_rule_no_checks(p, "abababab"s, "bbaabb"s);
     presentation::replace_subword(p, "ab"s, "c"s);
-    REQUIRE(p.rules == std::vector<std::string>({"cccc", "bbacb"}));
+    REQUIRE(p.rules == std::vector({"cccc"s, "bbacb"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
@@ -1571,8 +1566,7 @@ namespace libsemigroups {
                           "036",
                           "helpers remove_redundant_generators",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcdefghi"s);
+    Presentation p("abcdefghi"s);
     presentation::add_rule(p, "d"s, "ffg"s);
     presentation::add_rule(p, "bcbc"s, "cc"s);
     presentation::add_rule(p, "bbb"s, "d"s);
@@ -1584,9 +1578,10 @@ namespace libsemigroups {
     presentation::remove_redundant_generators(p);
 
     REQUIRE(p.alphabet_v4().letters() == "abcfgi");
-    REQUIRE(p.rules
-            == std::vector<std::string>(
-                {"bcbc", "cc", "bbb", "ffg", "iii", "gg", "ffg", "iii"}));
+    REQUIRE(
+        p.rules
+        == std::vector(
+            {"bcbc"s, "cc"s, "bbb"s, "ffg"s, "iii"s, "gg"s, "ffg"s, "iii"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
@@ -1651,7 +1646,7 @@ namespace libsemigroups {
     Presentation<std::string> p;
     p.alphabet_v4().init(2);
     p.contains_empty_word(true);
-    presentation::add_rule_no_checks(p, std::string({'a', 'a', 'a'}), ""s);
+    presentation::add_rule_no_checks(p, "aaa"s, ""s);
     validate(p);
     REQUIRE_THROWS_AS(presentation::replace_subword(p, {}, {'c'}),
                       LibsemigroupsException);
@@ -1664,7 +1659,7 @@ namespace libsemigroups {
     Presentation<std::string> p;
     p.alphabet_v4().init(2);
     p.contains_empty_word(true);
-    presentation::add_rule_no_checks(p, std::string({'a', 'a', 'a'}), ""s);
+    presentation::add_rule_no_checks(p, "aaa"s, ""s);
     validate(p);
     p.init();
     REQUIRE(p.alphabet_v4().empty());
@@ -1675,12 +1670,11 @@ namespace libsemigroups {
                           "041",
                           "change_alphabet",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "ba"s, "abaaabaa"s);
     presentation::replace_word_with_new_generator(p, "ba"s);
     presentation::change_alphabet(p, "abc"s);
-    REQUIRE(p.rules == std::vector<std::string>({"c", "acaaca", "c", "ba"}));
+    REQUIRE(p.rules == std::vector({"c"s, "acaaca"s, "c"s, "ba"s}));
     REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE_NOTHROW(validate(p));
     // Alphabet wrong size
@@ -1689,17 +1683,17 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(presentation::change_alphabet(p, "aab"s),
                       LibsemigroupsException);
     REQUIRE(p.alphabet_v4().letters() == "abc");
-    REQUIRE(p.rules == std::vector<std::string>({"c", "acaaca", "c", "ba"}));
+    REQUIRE(p.rules == std::vector({"c"s, "acaaca"s, "c"s, "ba"s}));
     presentation::change_alphabet(p, "bac"s);
-    REQUIRE(p.rules == std::vector<std::string>({"c", "bcbbcb", "c", "ab"}));
+    REQUIRE(p.rules == std::vector({"c"s, "bcbbcb"s, "c"s, "ab"s}));
     REQUIRE(p.alphabet_v4().letters() == "bac");
 
     presentation::change_alphabet(p, "xyz"s);
-    REQUIRE(p.rules == std::vector<std::string>({"z", "xzxxzx", "z", "yx"}));
+    REQUIRE(p.rules == std::vector({"z"s, "xzxxzx"s, "z"s, "yx"s}));
     REQUIRE(p.alphabet_v4().letters() == "xyz");
 
     presentation::change_alphabet(p, "xyt"s);
-    REQUIRE(p.rules == std::vector<std::string>({"t", "xtxxtx", "t", "yx"}));
+    REQUIRE(p.rules == std::vector({"t"s, "xtxxtx"s, "t"s, "yx"s}));
     REQUIRE(p.alphabet_v4().letters() == "xyt");
 
     p.alphabet_v4().init("ab"s);
@@ -1709,7 +1703,7 @@ namespace libsemigroups {
         "the new alphabet \"ba\" cannot be one of the rules of the "
         "presentation, but it is item 0 in the rules");
     REQUIRE(p.alphabet_v4().letters() == "ab");
-    REQUIRE(p.rules == std::vector<std::string>({"ba", "a"}));
+    REQUIRE(p.rules == std::vector({"ba"s, "a"s}));
 
     p.rules = {"a"s, "ba"s};
     REQUIRE_EXCEPTION_MSG(
@@ -1717,7 +1711,7 @@ namespace libsemigroups {
         "the new alphabet \"ba\" cannot be one of the rules of the "
         "presentation, but it is item 1 in the rules");
     REQUIRE(p.alphabet_v4().letters() == "ab");
-    REQUIRE(p.rules == std::vector<std::string>({"a", "ba"}));
+    REQUIRE(p.rules == std::vector({"a"s, "ba"s}));
 
     Presentation<std::string> q;
     std::string               alphabet = "ab";
@@ -1729,21 +1723,21 @@ namespace libsemigroups {
     presentation::change_alphabet_no_checks(q, new_alphabet);
     REQUIRE(new_alphabet == "xy");
     REQUIRE(q.alphabet_v4().letters() == "xy");
-    REQUIRE(q.rules == std::vector<std::string>({"xy", "yx"}));
+    REQUIRE(q.rules == std::vector({"xy"s, "yx"s}));
 
     presentation::change_alphabet_no_checks(q, "ab"s);
     REQUIRE(q.alphabet_v4().letters() == "ab");
-    REQUIRE(q.rules == std::vector<std::string>({"ab", "ba"}));
+    REQUIRE(q.rules == std::vector({"ab"s, "ba"s}));
 
     new_alphabet = "yx";
     presentation::change_alphabet(q, new_alphabet);
     REQUIRE(new_alphabet == "yx");
     REQUIRE(q.alphabet_v4().letters() == "yx");
-    REQUIRE(q.rules == std::vector<std::string>({"yx", "xy"}));
+    REQUIRE(q.rules == std::vector({"yx"s, "xy"s}));
 
     presentation::change_alphabet(q, "yx"s);
     REQUIRE(q.alphabet_v4().letters() == "yx");
-    REQUIRE(q.rules == std::vector<std::string>({"yx", "xy"}));
+    REQUIRE(q.rules == std::vector({"yx"s, "xy"s}));
 
     REQUIRE(&q.alphabet_v4().init("ab"s) == &q.alphabet_v4());
     REQUIRE(q.alphabet_v4().letters() == "ab");
@@ -1751,12 +1745,11 @@ namespace libsemigroups {
     // REQUIRE_THROWS_AS(q.alphabet_v4().init("aa"s), LibsemigroupsException);
     REQUIRE(q.alphabet_v4().letters() == "ab");
 
-    Presentation<std::string> r;
-    r.alphabet_v4().init("ab"s);
+    Presentation r("ab"s);
     r.rules = {"ba"s, "a"s};
     presentation::change_alphabet(r, r.rules[0]);
     REQUIRE(r.alphabet_v4().letters() == "ba");
-    REQUIRE(r.rules == std::vector<std::string>({"ab", "b"}));
+    REQUIRE(r.rules == std::vector({"ab"s, "b"s}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -1783,12 +1776,10 @@ namespace libsemigroups {
                           "043",
                           "normalize_alphabet",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("axy"s);
+    Presentation p("axy"s);
     presentation::normalize_alphabet(p);
     REQUIRE(p.alphabet_v4().letters() == "abc");
-    Presentation<word_type> q;
-    q.alphabet_v4().init(word_type({0, 10, 12}));
+    Presentation q(word_type({0, 10, 12}));
     presentation::normalize_alphabet(q);
     REQUIRE(q.alphabet_v4().letters() == word_type({0, 1, 2}));
   }
@@ -1798,8 +1789,7 @@ namespace libsemigroups {
                           "first_unused_letter/letter",
                           "[quick][presentation]") {
     using words::human_readable_letter;
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
 
     presentation::add_rule(p, "baabaa"s, "ababa"s);
     REQUIRE(presentation::first_unused_letter(p) == 'c');
@@ -1836,15 +1826,14 @@ namespace libsemigroups {
                           "045",
                           "longest_subword_reducing_length issue",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("a"s);
+    Presentation p("a"s);
     presentation::add_rule(p, "aaaaaaaaaaaaaaaaaaa"s, "a"s);
     REQUIRE(presentation::longest_subword_reducing_length(p) == "aaaaaa");
     presentation::replace_word_with_new_generator(p, "aaaaaa"s);
     REQUIRE(presentation::longest_subword_reducing_length(p) == "");
-    REQUIRE(p.rules == std::vector<std::string>({"bbba", "a", "b", "aaaaaa"}));
+    REQUIRE(p.rules == std::vector({"bbba"s, "a"s, "b"s, "aaaaaa"s}));
     REQUIRE(presentation::length(p) == 12);
-    p.rules = std::vector<std::string>({"bba", "a", "b", "aaaaaaaa"});
+    p.rules = std::vector({"bba"s, "a"s, "b"s, "aaaaaaaa"s});
     REQUIRE(presentation::length(p) == 13);
 
     p.alphabet_v4().init("ab"s);
@@ -1861,25 +1850,30 @@ namespace libsemigroups {
     REQUIRE(w == "bbbb");
     presentation::replace_word_with_new_generator(p, w);
     REQUIRE(presentation::length(p) == 33);
-    REQUIRE(
-        p.rules
-        == std::vector<std::string>(
-            {"aaaaaaaaaaaaaaaa", "a", "cccc", "b", "abb", "baa", "c", "bbbb"}));
+    REQUIRE(p.rules
+            == std::vector({"aaaaaaaaaaaaaaaa"s,
+                            "a"s,
+                            "cccc"s,
+                            "b"s,
+                            "abb"s,
+                            "baa"s,
+                            "c"s,
+                            "bbbb"s}));
     w = presentation::longest_subword_reducing_length(p);
     REQUIRE(w == "aaaa");
     presentation::replace_word_with_new_generator(p, w);
     REQUIRE(presentation::length(p) == 26);
     REQUIRE(p.rules
-            == std::vector<std::string>({"dddd",
-                                         "a",
-                                         "cccc",
-                                         "b",
-                                         "abb",
-                                         "baa",
-                                         "c",
-                                         "bbbb",
-                                         "d",
-                                         "aaaa"}));
+            == std::vector({"dddd"s,
+                            "a"s,
+                            "cccc"s,
+                            "b"s,
+                            "abb"s,
+                            "baa"s,
+                            "c"s,
+                            "bbbb"s,
+                            "d"s,
+                            "aaaa"s}));
     w = presentation::longest_subword_reducing_length(p);
     REQUIRE(w == "");
   }
@@ -1940,8 +1934,7 @@ namespace libsemigroups {
                           "047",
                           "greedy_reduce_length",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.rules.clear();
     presentation::add_rule(p, "aaaaaaaaaaaaaaaa"s, "a"s);
     presentation::add_rule(p, "bbbbbbbbbbbbbbbb"s, "b"s);
@@ -1950,16 +1943,16 @@ namespace libsemigroups {
     presentation::greedy_reduce_length(p);
     REQUIRE(presentation::length(p) == 26);
     REQUIRE(p.rules
-            == std::vector<std::string>({"dddd",
-                                         "a",
-                                         "cccc",
-                                         "b",
-                                         "abb",
-                                         "baa",
-                                         "c",
-                                         "bbbb",
-                                         "d",
-                                         "aaaa"}));
+            == std::vector({"dddd"s,
+                            "a"s,
+                            "cccc"s,
+                            "b"s,
+                            "abb"s,
+                            "baa"s,
+                            "c"s,
+                            "bbbb"s,
+                            "d"s,
+                            "aaaa"s}));
     REQUIRE(presentation::longest_subword_reducing_length(p) == "");
   }
 
@@ -1967,8 +1960,7 @@ namespace libsemigroups {
                           "048",
                           "greedy_reduce_length_and_number_of_gens",
                           "[quick][presentation]") {
-    Presentation<std::string> p1;
-    p1.alphabet_v4().init("ab"s);
+    Presentation p1("ab"s);
     p1.rules.clear();
     presentation::add_rule(p1, "aaaaaa"s, "a"s);
     presentation::add_rule(p1, "bbbbbb"s, "b"s);
@@ -1989,8 +1981,7 @@ namespace libsemigroups {
     REQUIRE(presentation::longest_subword_reducing_length(q1) == "");
     REQUIRE(p1 != q1);
 
-    Presentation<std::string> p2;
-    p2.alphabet_v4().init("ab"s);
+    Presentation p2("ab"s);
     presentation::add_rule(p2, "aaaaaaaaaaaaaaaa"s, "a"s);
     presentation::add_rule(p2, "bbbbbbbbbbbbbbbb"s, "b"s);
     presentation::add_rule(p2, "abb"s, "baa"s);
@@ -2005,8 +1996,7 @@ namespace libsemigroups {
                           "aaaaaaaab = aaaaaaaaab strong "
                           "compression",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaaaaaaab"s, "aaaaaaaaab"s);
     REQUIRE(presentation::strongly_compress(p));
     REQUIRE(p.rules == decltype(p.rules)({"a", "aa"}));
@@ -2032,8 +2022,7 @@ namespace libsemigroups {
                           "case where strong compression doesn't "
                           "work",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "abaaaabab"s, "abbabaaaab"s);
     REQUIRE(presentation::strongly_compress(p));
     REQUIRE(p.rules == decltype(p.rules)({"abccdae", "fgeabccd"}));
@@ -2051,8 +2040,7 @@ namespace libsemigroups {
                           "051",
                           "proof that",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aabb"s, "aaabaaab"s);
     REQUIRE(presentation::strongly_compress(p));
     presentation::reverse(p);
@@ -2088,8 +2076,7 @@ namespace libsemigroups {
                           "052",
                           "decompression",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.rules = {"aabb", "aaabaab"};
     REQUIRE(presentation::strongly_compress(p));
     REQUIRE(p.rules == decltype(p.rules)({"abc", "aabdab"}));
@@ -2108,8 +2095,7 @@ namespace libsemigroups {
 
     REQUIRE(!lenlex_cmp(chain(prefix1, suffix1), chain(prefix2, suffix2)));
 
-    Presentation<std::string> p;
-    p.alphabet_v4().init("bacd"s);
+    Presentation p("bacd"s);
     p.rules = {"baabbabaa",
                "abaaba",
                "abbaba",
@@ -2375,264 +2361,264 @@ namespace libsemigroups {
     presentation::sort_rules(p);
     REQUIRE(presentation::are_rules_sorted(p));
     REQUIRE(p.rules
-            == std::vector<std::string>({"abb",
-                                         "d",
-                                         "daba",
-                                         "c",
-                                         "abbaba",
-                                         "c",
-                                         "dabd",
-                                         "cbb",
-                                         "dbaca",
-                                         "caba",
-                                         "dbacc",
-                                         "cabc",
-                                         "dbacd",
-                                         "cabd",
-                                         "abaaba",
-                                         "baca",
-                                         "abaabc",
-                                         "bacc",
-                                         "abaabd",
-                                         "bacd",
-                                         "cbbaba",
-                                         "dabc",
-                                         "cbaaba",
-                                         "ddaca",
-                                         "cbaabc",
-                                         "ddacc",
-                                         "cbaabd",
-                                         "ddacd",
-                                         "dabcbb",
-                                         "cbbabd",
-                                         "bacaaba",
-                                         "ababaca",
-                                         "bacaabc",
-                                         "ababacc",
-                                         "bacaabd",
-                                         "ababacd",
-                                         "bacbaca",
-                                         "abadaca",
-                                         "bacbacc",
-                                         "abadacc",
-                                         "bacbacd",
-                                         "abadacd",
-                                         "dabcaba",
-                                         "cbbbaca",
-                                         "dabcabc",
-                                         "cbbbacc",
-                                         "dabcabd",
-                                         "cbbbacd",
-                                         "baabbabaa",
-                                         "abaaba",
-                                         "daababaca",
-                                         "ccaaba",
-                                         "daababacc",
-                                         "ccaabc",
-                                         "daababacd",
-                                         "ccaabd",
-                                         "daabadaca",
-                                         "ccbaca",
-                                         "daabadacc",
-                                         "ccbacc",
-                                         "daabadacd",
-                                         "ccbacd",
-                                         "ddacaaba",
-                                         "cbabaca",
-                                         "ddacaabc",
-                                         "cbabacc",
-                                         "ddacaabd",
-                                         "cbabacd",
-                                         "ddacbaca",
-                                         "cbadaca",
-                                         "ddacbacc",
-                                         "cbadacc",
-                                         "ddacbacd",
-                                         "cbadacd",
-                                         "abababaca",
-                                         "dacaaba",
-                                         "abababacc",
-                                         "dacaabc",
-                                         "abababacd",
-                                         "dacaabd",
-                                         "ababadaca",
-                                         "dacbaca",
-                                         "ababadacc",
-                                         "dacbacc",
-                                         "ababadacd",
-                                         "dacbacd",
-                                         "abaaababaca",
-                                         "bacacaaba",
-                                         "abaaababacc",
-                                         "bacacaabc",
-                                         "abaaababacd",
-                                         "bacacaabd",
-                                         "abaaabadaca",
-                                         "bacacbaca",
-                                         "abaaabadacc",
-                                         "bacacbacc",
-                                         "abaaabadacd",
-                                         "bacacbacd",
-                                         "bacababaca",
-                                         "abadacaaba",
-                                         "bacababacc",
-                                         "abadacaabc",
-                                         "bacababacd",
-                                         "abadacaabd",
-                                         "bacabadaca",
-                                         "abadacbaca",
-                                         "bacabadacc",
-                                         "abadacbacc",
-                                         "bacabadacd",
-                                         "abadacbacd",
-                                         "cbbaababaca",
-                                         "dabccaaba",
-                                         "cbbaababacc",
-                                         "dabccaabc",
-                                         "cbbaababacd",
-                                         "dabccaabd",
-                                         "cbbaabadaca",
-                                         "dabccbaca",
-                                         "cbbaabadacc",
-                                         "dabccbacc",
-                                         "cbbaabadacd",
-                                         "dabccbacd",
-                                         "dabcbabaca",
-                                         "cbbdacaaba",
-                                         "dabcbabacc",
-                                         "cbbdacaabc",
-                                         "dabcbabacd",
-                                         "cbbdacaabd",
-                                         "dabcbadaca",
-                                         "cbbdacbaca",
-                                         "dabcbadacc",
-                                         "cbbdacbacc",
-                                         "dabcbadacd",
-                                         "cbbdacbacd",
-                                         "cbaaababaca",
-                                         "ddacacaaba",
-                                         "cbaaababacc",
-                                         "ddacacaabc",
-                                         "cbaaababacd",
-                                         "ddacacaabd",
-                                         "cbaaabadaca",
-                                         "ddacacbaca",
-                                         "cbaaabadacc",
-                                         "ddacacbacc",
-                                         "cbaaabadacd",
-                                         "ddacacbacd",
-                                         "daabadacbaca",
-                                         "ccabadaca",
-                                         "daabadacbacc",
-                                         "ccabadacc",
-                                         "daabadacbacd",
-                                         "ccabadacd",
-                                         "ddacababaca",
-                                         "cbadacaaba",
-                                         "ddacababacc",
-                                         "cbadacaabc",
-                                         "ddacababacd",
-                                         "cbadacaabd",
-                                         "ddacabadaca",
-                                         "cbadacbaca",
-                                         "ddacabadacc",
-                                         "cbadacbacc",
-                                         "ddacabadacd",
-                                         "cbadacbacd",
-                                         "ababadacbaca",
-                                         "dacabadaca",
-                                         "ababadacbacc",
-                                         "dacabadacc",
-                                         "ababadacbacd",
-                                         "dacabadacd",
-                                         "bacaaababaca",
-                                         "ababacacaaba",
-                                         "bacaaababacc",
-                                         "ababacacaabc",
-                                         "bacaaababacd",
-                                         "ababacacaabd",
-                                         "bacaaabadaca",
-                                         "ababacacbaca",
-                                         "bacaaabadacc",
-                                         "ababacacbacc",
-                                         "bacaaabadacd",
-                                         "ababacacbacd",
-                                         "ddacaaababaca",
-                                         "cbabacacaaba",
-                                         "ddacaaababacc",
-                                         "cbabacacaabc",
-                                         "ddacaaababacd",
-                                         "cbabacacaabd",
-                                         "ddacaaabadaca",
-                                         "cbabacacbaca",
-                                         "ddacaaabadacc",
-                                         "cbabacacbacc",
-                                         "ddacaaabadacd",
-                                         "cbabacacbacd",
-                                         "abaaabadacbaca",
-                                         "bacacabadaca",
-                                         "abaaabadacbacc",
-                                         "bacacabadacc",
-                                         "abaaabadacbacd",
-                                         "bacacabadacd",
-                                         "bacabadacbaca",
-                                         "abadacabadaca",
-                                         "bacabadacbacc",
-                                         "abadacabadacc",
-                                         "bacabadacbacd",
-                                         "abadacabadacd",
-                                         "cbbaabadacbaca",
-                                         "dabccabadaca",
-                                         "cbbaabadacbacc",
-                                         "dabccabadacc",
-                                         "cbbaabadacbacd",
-                                         "dabccabadacd",
-                                         "dabcbadacaaba",
-                                         "cbbdacababaca",
-                                         "dabcbadacaabc",
-                                         "cbbdacababacc",
-                                         "dabcbadacaabd",
-                                         "cbbdacababacd",
-                                         "dabcbadacbaca",
-                                         "cbbdacabadaca",
-                                         "dabcbadacbacc",
-                                         "cbbdacabadacc",
-                                         "dabcbadacbacd",
-                                         "cbbdacabadacd",
-                                         "cbaaabadacbaca",
-                                         "ddacacabadaca",
-                                         "cbaaabadacbacc",
-                                         "ddacacabadacc",
-                                         "cbaaabadacbacd",
-                                         "ddacacabadacd",
-                                         "ddacabadacbaca",
-                                         "cbadacabadaca",
-                                         "ddacabadacbacc",
-                                         "cbadacabadacc",
-                                         "ddacabadacbacd",
-                                         "cbadacabadacd",
-                                         "bacaaabadacbaca",
-                                         "ababacacabadaca",
-                                         "bacaaabadacbacc",
-                                         "ababacacabadacc",
-                                         "bacaaabadacbacd",
-                                         "ababacacabadacd",
-                                         "dabcbabacacaaba",
-                                         "cbbdacaaababaca",
-                                         "dabcbabacacaabc",
-                                         "cbbdacaaababacc",
-                                         "dabcbabacacaabd",
-                                         "cbbdacaaababacd",
-                                         "dabcbabacacbaca",
-                                         "cbbdacaaabadaca",
-                                         "dabcbabacacbacc",
-                                         "cbbdacaaabadacc",
-                                         "dabcbabacacbacd",
-                                         "cbbdacaaabadacd",
-                                         "dabcbadacabadaca",
-                                         "cbbdacabadacbaca",
-                                         "dabcbadacabadacc",
-                                         "cbbdacabadacbacc"}));
+            == std::vector({"abb"s,
+                            "d"s,
+                            "daba"s,
+                            "c"s,
+                            "abbaba"s,
+                            "c"s,
+                            "dabd"s,
+                            "cbb"s,
+                            "dbaca"s,
+                            "caba"s,
+                            "dbacc"s,
+                            "cabc"s,
+                            "dbacd"s,
+                            "cabd"s,
+                            "abaaba"s,
+                            "baca"s,
+                            "abaabc"s,
+                            "bacc"s,
+                            "abaabd"s,
+                            "bacd"s,
+                            "cbbaba"s,
+                            "dabc"s,
+                            "cbaaba"s,
+                            "ddaca"s,
+                            "cbaabc"s,
+                            "ddacc"s,
+                            "cbaabd"s,
+                            "ddacd"s,
+                            "dabcbb"s,
+                            "cbbabd"s,
+                            "bacaaba"s,
+                            "ababaca"s,
+                            "bacaabc"s,
+                            "ababacc"s,
+                            "bacaabd"s,
+                            "ababacd"s,
+                            "bacbaca"s,
+                            "abadaca"s,
+                            "bacbacc"s,
+                            "abadacc"s,
+                            "bacbacd"s,
+                            "abadacd"s,
+                            "dabcaba"s,
+                            "cbbbaca"s,
+                            "dabcabc"s,
+                            "cbbbacc"s,
+                            "dabcabd"s,
+                            "cbbbacd"s,
+                            "baabbabaa"s,
+                            "abaaba"s,
+                            "daababaca"s,
+                            "ccaaba"s,
+                            "daababacc"s,
+                            "ccaabc"s,
+                            "daababacd"s,
+                            "ccaabd"s,
+                            "daabadaca"s,
+                            "ccbaca"s,
+                            "daabadacc"s,
+                            "ccbacc"s,
+                            "daabadacd"s,
+                            "ccbacd"s,
+                            "ddacaaba"s,
+                            "cbabaca"s,
+                            "ddacaabc"s,
+                            "cbabacc"s,
+                            "ddacaabd"s,
+                            "cbabacd"s,
+                            "ddacbaca"s,
+                            "cbadaca"s,
+                            "ddacbacc"s,
+                            "cbadacc"s,
+                            "ddacbacd"s,
+                            "cbadacd"s,
+                            "abababaca"s,
+                            "dacaaba"s,
+                            "abababacc"s,
+                            "dacaabc"s,
+                            "abababacd"s,
+                            "dacaabd"s,
+                            "ababadaca"s,
+                            "dacbaca"s,
+                            "ababadacc"s,
+                            "dacbacc"s,
+                            "ababadacd"s,
+                            "dacbacd"s,
+                            "abaaababaca"s,
+                            "bacacaaba"s,
+                            "abaaababacc"s,
+                            "bacacaabc"s,
+                            "abaaababacd"s,
+                            "bacacaabd"s,
+                            "abaaabadaca"s,
+                            "bacacbaca"s,
+                            "abaaabadacc"s,
+                            "bacacbacc"s,
+                            "abaaabadacd"s,
+                            "bacacbacd"s,
+                            "bacababaca"s,
+                            "abadacaaba"s,
+                            "bacababacc"s,
+                            "abadacaabc"s,
+                            "bacababacd"s,
+                            "abadacaabd"s,
+                            "bacabadaca"s,
+                            "abadacbaca"s,
+                            "bacabadacc"s,
+                            "abadacbacc"s,
+                            "bacabadacd"s,
+                            "abadacbacd"s,
+                            "cbbaababaca"s,
+                            "dabccaaba"s,
+                            "cbbaababacc"s,
+                            "dabccaabc"s,
+                            "cbbaababacd"s,
+                            "dabccaabd"s,
+                            "cbbaabadaca"s,
+                            "dabccbaca"s,
+                            "cbbaabadacc"s,
+                            "dabccbacc"s,
+                            "cbbaabadacd"s,
+                            "dabccbacd"s,
+                            "dabcbabaca"s,
+                            "cbbdacaaba"s,
+                            "dabcbabacc"s,
+                            "cbbdacaabc"s,
+                            "dabcbabacd"s,
+                            "cbbdacaabd"s,
+                            "dabcbadaca"s,
+                            "cbbdacbaca"s,
+                            "dabcbadacc"s,
+                            "cbbdacbacc"s,
+                            "dabcbadacd"s,
+                            "cbbdacbacd"s,
+                            "cbaaababaca"s,
+                            "ddacacaaba"s,
+                            "cbaaababacc"s,
+                            "ddacacaabc"s,
+                            "cbaaababacd"s,
+                            "ddacacaabd"s,
+                            "cbaaabadaca"s,
+                            "ddacacbaca"s,
+                            "cbaaabadacc"s,
+                            "ddacacbacc"s,
+                            "cbaaabadacd"s,
+                            "ddacacbacd"s,
+                            "daabadacbaca"s,
+                            "ccabadaca"s,
+                            "daabadacbacc"s,
+                            "ccabadacc"s,
+                            "daabadacbacd"s,
+                            "ccabadacd"s,
+                            "ddacababaca"s,
+                            "cbadacaaba"s,
+                            "ddacababacc"s,
+                            "cbadacaabc"s,
+                            "ddacababacd"s,
+                            "cbadacaabd"s,
+                            "ddacabadaca"s,
+                            "cbadacbaca"s,
+                            "ddacabadacc"s,
+                            "cbadacbacc"s,
+                            "ddacabadacd"s,
+                            "cbadacbacd"s,
+                            "ababadacbaca"s,
+                            "dacabadaca"s,
+                            "ababadacbacc"s,
+                            "dacabadacc"s,
+                            "ababadacbacd"s,
+                            "dacabadacd"s,
+                            "bacaaababaca"s,
+                            "ababacacaaba"s,
+                            "bacaaababacc"s,
+                            "ababacacaabc"s,
+                            "bacaaababacd"s,
+                            "ababacacaabd"s,
+                            "bacaaabadaca"s,
+                            "ababacacbaca"s,
+                            "bacaaabadacc"s,
+                            "ababacacbacc"s,
+                            "bacaaabadacd"s,
+                            "ababacacbacd"s,
+                            "ddacaaababaca"s,
+                            "cbabacacaaba"s,
+                            "ddacaaababacc"s,
+                            "cbabacacaabc"s,
+                            "ddacaaababacd"s,
+                            "cbabacacaabd"s,
+                            "ddacaaabadaca"s,
+                            "cbabacacbaca"s,
+                            "ddacaaabadacc"s,
+                            "cbabacacbacc"s,
+                            "ddacaaabadacd"s,
+                            "cbabacacbacd"s,
+                            "abaaabadacbaca"s,
+                            "bacacabadaca"s,
+                            "abaaabadacbacc"s,
+                            "bacacabadacc"s,
+                            "abaaabadacbacd"s,
+                            "bacacabadacd"s,
+                            "bacabadacbaca"s,
+                            "abadacabadaca"s,
+                            "bacabadacbacc"s,
+                            "abadacabadacc"s,
+                            "bacabadacbacd"s,
+                            "abadacabadacd"s,
+                            "cbbaabadacbaca"s,
+                            "dabccabadaca"s,
+                            "cbbaabadacbacc"s,
+                            "dabccabadacc"s,
+                            "cbbaabadacbacd"s,
+                            "dabccabadacd"s,
+                            "dabcbadacaaba"s,
+                            "cbbdacababaca"s,
+                            "dabcbadacaabc"s,
+                            "cbbdacababacc"s,
+                            "dabcbadacaabd"s,
+                            "cbbdacababacd"s,
+                            "dabcbadacbaca"s,
+                            "cbbdacabadaca"s,
+                            "dabcbadacbacc"s,
+                            "cbbdacabadacc"s,
+                            "dabcbadacbacd"s,
+                            "cbbdacabadacd"s,
+                            "cbaaabadacbaca"s,
+                            "ddacacabadaca"s,
+                            "cbaaabadacbacc"s,
+                            "ddacacabadacc"s,
+                            "cbaaabadacbacd"s,
+                            "ddacacabadacd"s,
+                            "ddacabadacbaca"s,
+                            "cbadacabadaca"s,
+                            "ddacabadacbacc"s,
+                            "cbadacabadacc"s,
+                            "ddacabadacbacd"s,
+                            "cbadacabadacd"s,
+                            "bacaaabadacbaca"s,
+                            "ababacacabadaca"s,
+                            "bacaaabadacbacc"s,
+                            "ababacacabadacc"s,
+                            "bacaaabadacbacd"s,
+                            "ababacacabadacd"s,
+                            "dabcbabacacaaba"s,
+                            "cbbdacaaababaca"s,
+                            "dabcbabacacaabc"s,
+                            "cbbdacaaababacc"s,
+                            "dabcbabacacaabd"s,
+                            "cbbdacaaababacd"s,
+                            "dabcbabacacbaca"s,
+                            "cbbdacaaabadaca"s,
+                            "dabcbabacacbacc"s,
+                            "cbbdacaaabadacc"s,
+                            "dabcbabacacbacd"s,
+                            "cbbdacaaabadacd"s,
+                            "dabcbadacabadaca"s,
+                            "cbbdacabadacbaca"s,
+                            "dabcbadacabadacc"s,
+                            "cbbdacabadacbacc"s}));
 
     std::vector<std::string> expected;
     for (auto it = p.rules.cbegin(); it < p.rules.cend(); it += 2) {
@@ -2653,8 +2639,7 @@ namespace libsemigroups {
     using literals::operator""_w;
 
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init(std::string({0, 1}));
+      Presentation p(std::string({0, 1}));
       REQUIRE_EXCEPTION_MSG(
           p.alphabet_v4().init(257),
           "expected a value in the range [0, 257), found 257");
@@ -2792,26 +2777,22 @@ namespace libsemigroups {
     using literals::operator""_w;
 
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("ab"s);
+      Presentation p("ab"s);
       alphabet::add_letter(p.alphabet_v4());
       REQUIRE(p.alphabet_v4().letters() == "abc");
     }
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("ac"s);
+      Presentation p("ac"s);
       alphabet::add_letter(p.alphabet_v4());
       REQUIRE(p.alphabet_v4().letters() == "acb");
     }
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("ac"s);
+      Presentation p("ac"s);
       p.alphabet_v4().add_letter('b');
       REQUIRE(p.alphabet_v4().letters() == "acb");
     }
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("ac"s);
+      Presentation p("ac"s);
       REQUIRE_EXCEPTION_MSG(p.alphabet_v4().add_letter('c'),
                             "the argument 'c' already belongs to the alphabet "
                             "\"ac\", expected an unused letter");
@@ -2925,15 +2906,13 @@ namespace libsemigroups {
                  "and length 0>");
     }
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("a"s);
+      Presentation p("a"s);
       REQUIRE(
           to_human_readable_repr(p)
           == "<semigroup presentation with 1 letter, 0 rules, and length 0>");
     }
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("a"s);
+      Presentation p("a"s);
       presentation::add_rule_no_checks(p, "aa"s, "a"s);
       REQUIRE(
           to_human_readable_repr(p)
@@ -2955,9 +2934,8 @@ namespace libsemigroups {
                           "059",
                           "to_word",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
+    Presentation p("ab"s);
 
-    p.alphabet_v4().init("ab"s);
     v4::ToWord to_word(p.alphabet_v4().letters());
     REQUIRE(to_word("aaabbbab") == word_type({0, 0, 0, 1, 1, 1, 0, 1}));
 
@@ -2971,10 +2949,8 @@ namespace libsemigroups {
                           "060",
                           "to_string",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-
-    p.alphabet_v4().init("ab"s);
-    ToString to_string(p.alphabet_v4().letters());
+    Presentation p("ab"s);
+    ToString     to_string(p.alphabet_v4().letters());
     REQUIRE(to_string(word_type({0, 0, 0, 1, 1, 1, 0, 1})) == "aaabbbab");
 
     std::string output("sample");
@@ -3065,8 +3041,7 @@ namespace libsemigroups {
                                    StaticVector) {
     using W = TestType;
 
-    InversePresentation<W> ip;
-    ip.alphabet_v4().init(W({0, 1, 2}));
+    InversePresentation ip(W({0, 1, 2}));
     presentation::add_rule_no_checks(ip, W({0, 0, 0}), W({0}));
     REQUIRE(ip.rules.size() == 2);
     presentation::add_rule(ip, W({0, 0, 0}), W({0}));
@@ -3109,18 +3084,17 @@ namespace libsemigroups {
                                    std::string,
                                    StaticVector) {
     using W = TestType;
-    Presentation<W> p;
-    p.alphabet_v4().init(W({0, 1, 2}));
+    Presentation p(W({0, 1, 2}));
     presentation::add_rule_no_checks(p, W({0, 0, 0}), W({0}));
     presentation::add_rule(p, W({0, 0, 0}), W({0}));
-    InversePresentation<W> ip(p);
+    InversePresentation ip(p);
     REQUIRE_THROWS_AS(ip.throw_if_bad_alphabet_rules_or_inverses(),
                       LibsemigroupsException);
     REQUIRE(ip.alphabet_v4().letters() == p.alphabet_v4().letters());
     REQUIRE(ip.rules == ip.rules);
     REQUIRE(ip.inverses() == W({}));
 
-    InversePresentation<W> ip2(std::move(p));
+    InversePresentation ip2(std::move(p));
     REQUIRE_THROWS_AS(ip2.throw_if_bad_alphabet_rules_or_inverses(),
                       LibsemigroupsException);
     REQUIRE(ip2.alphabet_v4().letters() == ip.alphabet_v4().letters());
@@ -3141,8 +3115,7 @@ namespace libsemigroups {
                                    std::string,
                                    StaticVector) {
     using W = TestType;
-    InversePresentation<W> ip;
-    ip.alphabet_v4().init(W({0, 1, 2}));
+    InversePresentation ip(W({0, 1, 2}));
     presentation::add_rule_no_checks(ip, W({0, 0, 0}), W({0}));
     presentation::add_rule(ip, W({0, 0, 0}), W({0}));
     ip.inverses_no_checks({0, 0, 0});
@@ -3206,8 +3179,7 @@ namespace libsemigroups {
                           "068",
                           "change_alphabet",
                           "[quick][presentation]") {
-    InversePresentation<std::string> p;
-    p.alphabet_v4().init("102345");
+    InversePresentation p("102345"s);
     p.inverses("013254");
     presentation::add_rule(p, "102"s, "345"s);
 
@@ -3216,20 +3188,20 @@ namespace libsemigroups {
 
     REQUIRE(new_alphabet == "012345");
     REQUIRE(p.alphabet_v4().letters() == "012345");
-    REQUIRE(p.rules == std::vector<std::string>({"012", "345"}));
+    REQUIRE(p.rules == std::vector({"012"s, "345"s}));
     REQUIRE(p.inverses() == "103254");
     REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
 
     presentation::change_alphabet(p, "abcdef"s);
 
     REQUIRE(p.alphabet_v4().letters() == "abcdef");
-    REQUIRE(p.rules == std::vector<std::string>({"abc", "def"}));
+    REQUIRE(p.rules == std::vector({"abc"s, "def"s}));
     REQUIRE(p.inverses() == "badcfe");
     REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
 
     presentation::change_alphabet(p, "abcdef"s);
     REQUIRE(p.alphabet_v4().letters() == "abcdef");
-    REQUIRE(p.rules == std::vector<std::string>({"abc", "def"}));
+    REQUIRE(p.rules == std::vector({"abc"s, "def"s}));
     REQUIRE(p.inverses() == "badcfe");
 
     REQUIRE_THROWS_AS(presentation::change_alphabet(p, "abc"s),
@@ -3237,11 +3209,10 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(presentation::change_alphabet(p, "abcdea"s),
                       LibsemigroupsException);
     REQUIRE(p.alphabet_v4().letters() == "abcdef");
-    REQUIRE(p.rules == std::vector<std::string>({"abc", "def"}));
+    REQUIRE(p.rules == std::vector({"abc"s, "def"s}));
     REQUIRE(p.inverses() == "badcfe");
 
-    InversePresentation<std::string> q;
-    q.alphabet_v4().init("ab");
+    InversePresentation q("ab"s);
     q.inverses("ba");
     q.rules = {"ba"s, "a"s};
     REQUIRE_EXCEPTION_MSG(
@@ -3249,7 +3220,7 @@ namespace libsemigroups {
         "the new alphabet \"ba\" cannot be one of the rules of the "
         "presentation, but it is item 0 in the rules");
     REQUIRE(q.alphabet_v4().letters() == "ab");
-    REQUIRE(q.rules == std::vector<std::string>({"ba", "a"}));
+    REQUIRE(q.rules == std::vector({"ba"s, "a"s}));
     REQUIRE(q.inverses() == "ba");
 
     q.rules      = {"ab"s, "ba"s};
@@ -3257,19 +3228,19 @@ namespace libsemigroups {
     presentation::change_alphabet_no_checks(q, new_alphabet);
     REQUIRE(new_alphabet == "xy");
     REQUIRE(q.alphabet_v4().letters() == "xy");
-    REQUIRE(q.rules == std::vector<std::string>({"xy", "yx"}));
+    REQUIRE(q.rules == std::vector({"xy"s, "yx"s}));
     REQUIRE(q.inverses() == "yx");
 
     presentation::change_alphabet_no_checks(q, "ab"s);
     REQUIRE(q.alphabet_v4().letters() == "ab");
-    REQUIRE(q.rules == std::vector<std::string>({"ab", "ba"}));
+    REQUIRE(q.rules == std::vector({"ab"s, "ba"s}));
     REQUIRE(q.inverses() == "ba");
 
     q.inverses_no_checks("aa"s);
     REQUIRE_THROWS_AS(presentation::change_alphabet(q, "xy"s),
                       LibsemigroupsException);
     REQUIRE(q.alphabet_v4().letters() == "ab");
-    REQUIRE(q.rules == std::vector<std::string>({"ab", "ba"}));
+    REQUIRE(q.rules == std::vector({"ab"s, "ba"s}));
     REQUIRE(q.inverses() == "aa");
   }
 
@@ -3290,8 +3261,7 @@ namespace libsemigroups {
                           "068",
                           "longest_subword_reducing_length #02",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaaaa"s, "bbb"s);
     presentation::add_rule(p, "ababa"s, "aaabaabaaabaa"s);
     REQUIRE(presentation::longest_subword_reducing_length(p) == "aba");
@@ -3301,8 +3271,7 @@ namespace libsemigroups {
                           "069",
                           "longest_subword_reducing_length #03",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aaaaa"s, "bbb"s);
     presentation::add_rule(p, "cba"s, "aaccaca"s);
@@ -3369,8 +3338,7 @@ namespace libsemigroups {
                           "073",
                           "longest_subword_reducing_length #07",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aaaaaaaaaaaaaa"s, "bbbbbbbbbbbbbb"s);
     presentation::add_rule(p, "cccccccccccccc"s, "aaaaba"s);
@@ -3388,8 +3356,7 @@ namespace libsemigroups {
                           "074",
                           "longest_subword_reducing_length #08",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "aaaaaaaaaaaaaa"s, "bbbbbbbbbbbbbb"s);
     presentation::add_rule(p, "ddddcc"s, "aaaaba"s);
     presentation::add_rule(p, "bbb"s, "bbbbab"s);
@@ -3405,8 +3372,7 @@ namespace libsemigroups {
                           "075",
                           "longest_subword_reducing_length #09",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"s, "bbb"s);
     presentation::add_rule(
         p, "ababa"s, "aaaaaaaaaaaaaaaabaaaabaaaaaaaaaaaaaaaabaaaa"s);
@@ -3418,8 +3384,7 @@ namespace libsemigroups {
                           "076",
                           "longest_subword_reducing_length #10",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcABC"s);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aBCbac"s, "bACbaacA"s);
     presentation::add_rule(p, "accAABab"s, ""s);
@@ -3467,8 +3432,7 @@ namespace libsemigroups {
                                    StaticVector) {
     using Word = TestType;
 
-    Presentation<Word> p;
-    p.alphabet_v4().init(Word({97, 98, 99}));
+    Presentation p(Word({97, 98, 99}));
     p.contains_empty_word(true);
 
     presentation::add_cyclic_conjugates(p, {97, 98, 99});
@@ -3506,8 +3470,7 @@ namespace libsemigroups {
                                    std::string,
                                    word_type,
                                    StaticVector) {
-    Presentation<TestType> p;
-    p.alphabet_v4().init(TestType({0, 1, 2}));
+    Presentation p(TestType({0, 1, 2}));
     REQUIRE_NOTHROW(presentation::throw_if_not_normalized(p));
     p.alphabet_v4().init(TestType({0, 2, 1}));
     REQUIRE_THROWS_AS(presentation::throw_if_not_normalized(p),
@@ -3521,28 +3484,27 @@ namespace libsemigroups {
                           "080",
                           "add_cyclic_conjugates(std::string)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_cyclic_conjugates(p, "bca"s);
     presentation::add_cyclic_conjugates(p, "abc"s);
     REQUIRE(p.rules
-            == std::vector<std::string>({"bca",
-                                         "",
-                                         "cab",
-                                         "",
-                                         "abc",
-                                         "",
-                                         "bca",
-                                         "",
-                                         "abc",
-                                         "",
-                                         "bca",
-                                         "",
-                                         "cab",
-                                         "",
-                                         "abc",
-                                         ""}));
+            == std::vector({"bca"s,
+                            ""s,
+                            "cab"s,
+                            ""s,
+                            "abc"s,
+                            ""s,
+                            "bca"s,
+                            ""s,
+                            "abc"s,
+                            ""s,
+                            "bca"s,
+                            ""s,
+                            "cab"s,
+                            ""s,
+                            "abc"s,
+                            ""s}));
     REQUIRE_THROWS_AS(presentation::add_cyclic_conjugates(p, "de"s),
                       LibsemigroupsException);
     p.contains_empty_word(false);
@@ -3565,8 +3527,7 @@ namespace libsemigroups {
                           "082",
                           "throw_if_bad_inverses 2 args",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     REQUIRE_EXCEPTION_MSG(presentation::throw_if_bad_inverses(p, "adc"s),
                           "invalid letter 'd', valid letters are \"abc\"");
     REQUIRE_EXCEPTION_MSG(
@@ -3584,8 +3545,7 @@ namespace libsemigroups {
                           "083",
                           "throw_if_bad_inverses 3 args",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     REQUIRE_NOTHROW(presentation::throw_if_bad_inverses(p, "ab"s, "ab"s));
     REQUIRE_NOTHROW(presentation::throw_if_bad_inverses(p, "ab"s, "ba"s));
     REQUIRE_EXCEPTION_MSG(presentation::throw_if_bad_inverses(p, "bc"s, "ac"s),
@@ -3608,8 +3568,7 @@ namespace libsemigroups {
                           "089",
                           "is_rule (std::string)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
     p.rules = {"aaa", "", "ba", "", "ba", "ab"};
     REQUIRE(presentation::is_rule(p, "ba"s, "ab"s));
@@ -3628,8 +3587,7 @@ namespace libsemigroups {
                           "090",
                           "find_rule (std::string)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
     p.rules = {"aaa", "", "ba", "", "ba", "ab"};
 
@@ -3651,8 +3609,7 @@ namespace libsemigroups {
                           "091",
                           "index_rule (std::string)",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
     p.rules = {"aaa", "", "ba", "", "ba", "ab"};
 
@@ -3862,8 +3819,7 @@ namespace libsemigroups {
                                    word_type) {
     using W = TestType;
     using L = typename Presentation<W>::native_letter_type;
-    Presentation<W> p;
-    p.alphabet_v4().init(W({0, 1, 2, 3}));
+    Presentation p(W({0, 1, 2, 3}));
     p.contains_empty_word(true);
     SECTION("alphabet + inverses provided") {
       presentation::add_commutator_rule(
@@ -4080,8 +4036,7 @@ namespace libsemigroups {
                           "064",
                           "check inverses copied",
                           "[quick]") {
-    InversePresentation<std::string> p;
-    p.alphabet_v4().init("abcABC"s);
+    InversePresentation p("abcABC"s);
     p.inverses("ABCabc");
     REQUIRE(p.inverses() == "ABCabc");
 
@@ -4093,8 +4048,7 @@ namespace libsemigroups {
                           "097",
                           "to_ace_string",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_rule_no_checks(p, "aBCbac"s, ""s);
     presentation::add_rule_no_checks(p, "bACbaacA"s, ""s);
@@ -4110,8 +4064,7 @@ End;)xxx");
                           "098",
                           "Higman-Sims to_ace_string",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
     using literals::operator""_p;
 
@@ -4145,8 +4098,7 @@ End;)xxx");
                           "099",
                           "Mathieu M11 to_ace_string",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
     using literals::operator""_p;
 
@@ -4167,8 +4119,7 @@ End;)xxx");
                           "100",
                           "to_ace_string exceptions",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abAB"s);
+    Presentation p("abAB"s);
     REQUIRE_EXCEPTION_MSG(presentation::to_ace_string(p),
                           "expected alphabet to consist only of lowercase "
                           "letters, found \"abAB\"!");
@@ -4196,9 +4147,7 @@ End;)xxx");
                           "102",
                           "inverse_alphabet_no_checks (word_type)",
                           "[quick][presentation]") {
-    InversePresentation<word_type> p;
-
-    p.alphabet_v4().init(0123_w);
+    InversePresentation p(0123_w);
     p.inverses(2301_w);
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "01"_w);
 
@@ -4215,8 +4164,7 @@ End;)xxx");
                           "103",
                           "inverse_alphabet_no_checks (std::string)",
                           "[quick][presentation]") {
-    InversePresentation<std::string> p;
-    p.alphabet_v4().init("abAB");
+    InversePresentation p("abAB"s);
     p.inverses("ABab");
 
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "ab");
@@ -4234,8 +4182,7 @@ End;)xxx");
                           "104",
                           "normalize_alphabet (InversePresentation<word_type>)",
                           "[quick][presentation]") {
-    InversePresentation<word_type> p;
-    p.alphabet_v4().init(word_type({5, 7, 3, 9}));
+    InversePresentation p(word_type({5, 7, 3, 9}));
     p.inverses(word_type({7, 5, 9, 3}));
     presentation::add_rule(p, word_type({5, 3, 7}), word_type({9, 5}));
 
@@ -4252,15 +4199,14 @@ End;)xxx");
       "105",
       "normalize_alphabet (InversePresentation<std::string>)",
       "[quick][presentation]") {
-    InversePresentation<std::string> p;
-    p.alphabet_v4().init("xXyY"s);
+    InversePresentation p("xXyY"s);
     p.inverses("XxYy"s);
     presentation::add_rule(p, "xyX"s, "Yx"s);
 
     presentation::normalize_alphabet(p);
 
     REQUIRE(p.alphabet_v4().letters() == "abcd");
-    REQUIRE(p.rules == std::vector<std::string>({"acb", "da"}));
+    REQUIRE(p.rules == std::vector({"acb"s, "da"s}));
     REQUIRE(p.inverses() == "badc");
     REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
   }
@@ -4325,8 +4271,7 @@ End;)xxx");
                           "108",
                           "remove_trivial_rules perf",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
     std::vector rules(50'000, ""s);
     p.rules = rules;
@@ -4339,7 +4284,7 @@ End;)xxx");
 
     presentation::remove_trivial_rules(p);
     REQUIRE(p.rules
-            == std::vector<std::string>(
+            == std::vector(
                 {"aaa"s, ""s, "bbbbb"s, ""s, "abababababa"s, "ababab"s}));
   }
 
@@ -4347,8 +4292,7 @@ End;)xxx");
                           "109",
                           "replace_subword perf",
                           "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
     p.rules = random_strings("ab"s, 2'000'000, 8, 9) | rx::to_vector();
 
