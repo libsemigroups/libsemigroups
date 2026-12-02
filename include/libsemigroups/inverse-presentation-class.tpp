@@ -16,9 +16,6 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-#ifndef LIBSEMIGROUPS_INVERSE_PRESENTATION_CLASS_TPP_
-#define LIBSEMIGROUPS_INVERSE_PRESENTATION_CLASS_TPP_
-
 namespace libsemigroups {
 
   template <typename Word>
@@ -52,4 +49,4 @@ namespace libsemigroups {
     presentation::throw_if_bad_inverses(p, p.inverses());
   }
 
-#endif  // LIBSEMIGROUPS_INVERSE_PRESENTATION_CLASS_TPP_
+}  // namespace libsemigroups
