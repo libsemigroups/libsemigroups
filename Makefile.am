@@ -1248,6 +1248,7 @@ EXTRA_PROGRAMS += test_froidure_pin_projmaxplus
 EXTRA_PROGRAMS += test_froidure_pin_transf
 EXTRA_PROGRAMS += test_gabow
 EXTRA_PROGRAMS += test_hpcombi
+EXTRA_PROGRAMS += test_inverse_presentation
 EXTRA_PROGRAMS += test_is_transf
 EXTRA_PROGRAMS += test_iterator
 EXTRA_PROGRAMS += test_kambites
@@ -1349,6 +1350,7 @@ test_all_SOURCES += tests/test-froidure-pin-projmaxplus.cpp
 test_all_SOURCES += tests/test-froidure-pin-transf.cpp
 test_all_SOURCES += tests/test-gabow.cpp
 test_all_SOURCES += tests/test-hpcombi.cpp
+test_all_SOURCES += tests/test-inverse-presentation.cpp
 test_all_SOURCES += tests/test-iterator.cpp
 test_all_SOURCES += tests/test-is-transf.cpp
 test_all_SOURCES += tests/test-kambites.cpp
@@ -1598,6 +1600,11 @@ test_hpcombi_SOURCES =  tests/test-hpcombi.cpp
 test_hpcombi_SOURCES += tests/test-main.cpp
 test_hpcombi_SOURCES += $(CATCH2_SOURCES)
 test_hpcombi_LDADD = $(LDADD) $(CATCH2_LIBS) $(CATCH2MAIN_LIBS)
+
+test_inverse_presentation_SOURCES =  tests/test-inverse-presentation.cpp
+test_inverse_presentation_SOURCES += tests/test-main.cpp
+test_inverse_presentation_SOURCES += $(CATCH2_SOURCES)
+test_inverse_presentation_LDADD = $(LDADD) $(CATCH2_LIBS) $(CATCH2MAIN_LIBS)
 
 test_is_transf_SOURCES =  tests/test-is-transf.cpp
 test_is_transf_SOURCES += tests/test-main.cpp

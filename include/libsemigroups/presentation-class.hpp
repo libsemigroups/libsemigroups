@@ -18,7 +18,6 @@
 
 // TODO:
 // * split presentation.cpp
-// * split the test file
 
 #ifndef LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
 #define LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
