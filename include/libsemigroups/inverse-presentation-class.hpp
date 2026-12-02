@@ -307,6 +307,10 @@ namespace libsemigroups {
       presentation::throw_if_bad_inverses(*this, inverses());
     }
   };  // class InversePresentation
+
+  template <typename Word>
+  void validate(InversePresentation<Word> const& p);
+
 }  // namespace libsemigroups
 
 #include "inverse-presentation-class.tpp"

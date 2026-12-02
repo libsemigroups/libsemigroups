@@ -46,6 +46,10 @@ namespace libsemigroups {
     return _inverses[Presentation<Word>::alphabet_v4().index(x)];
   }
 
-}  // namespace libsemigroups
+  template <typename Word>
+  void validate(InversePresentation<Word> const& p) {
+    validate(static_cast<Presentation<Word> const&>(p));
+    presentation::throw_if_bad_inverses(p, p.inverses());
+  }
 
 #endif  // LIBSEMIGROUPS_INVERSE_PRESENTATION_CLASS_TPP_
