@@ -68,12 +68,14 @@ namespace libsemigroups {
   template <typename Word>
   Presentation<Word>::~Presentation() = default;
 
+  // TODO(v4) deprecated
   template <typename Word>
   Presentation<Word>& Presentation<Word>::alphabet(size_type n) {
     _alphabet.init(n);
     return *this;
   }
 
+  // TODO(v4) deprecated
   template <typename Word>
   Presentation<Word>&
   Presentation<Word>::alphabet(native_word_type const& lphbt) {
@@ -81,6 +83,7 @@ namespace libsemigroups {
     return *this;
   }
 
+  // TODO(v4) deprecated
   template <typename Word>
   Presentation<Word>& Presentation<Word>::alphabet(native_word_type&& lphbt) {
     _alphabet.init(std::move(lphbt));
