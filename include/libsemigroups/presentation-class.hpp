@@ -58,7 +58,7 @@ namespace libsemigroups {
   //!
   //! \brief For an implementation of presentations for semigroups or monoids.
   //!
-  //! Defined in `presentation.hpp`.
+  //! Defined in `presentation-class.hpp`.
   //!
   //! This class template can be used to construction presentations for
   //! semigroups or monoids and is intended to be used as the input to other
