@@ -194,8 +194,8 @@ namespace libsemigroups {
     //! \complexity
     //! Constant.
     //!
-    //! \deprecated_warning{function} Use \ref alphabet_v4() instead.
-    [[deprecated("Use alphabet_v4().letter() "
+    //! \deprecated_warning{function} Use `alphabet_v4().letters()` instead.
+    [[deprecated("Use alphabet_v4().letters() "
                  "instead!")]] [[nodiscard]] native_word_type const&
     alphabet() const noexcept {
       return _alphabet.letters();
@@ -320,7 +320,7 @@ namespace libsemigroups {
     //!
     //! \sa \ref validate(Presentation<Word> const&)
     //!
-    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
+    //! \deprecated_warning{function} Use `alphabet_v4().init(n)` instead.
     [[deprecated("Use alphabet_v4().init(n) instead!")]] Presentation&
     alphabet(size_type n);
 
@@ -344,7 +344,8 @@ namespace libsemigroups {
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
     //!
-    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
+    //! \deprecated_warning{function} Use `alphabet_v4().init(new_alphabet)`
+    //! instead.
     [[deprecated("Use alphabet_v4().init(new_alphabet) instead")]] Presentation&
     alphabet_no_checks(native_word_type const& new_alphabet) {
       _alphabet.init(new_alphabet);
@@ -375,7 +376,7 @@ namespace libsemigroups {
     //!
     //! \sa \ref validate(Presentation<Word> const&)
     //!
-    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
+    //! \deprecated_warning{function} Use `alphabet_v4().init(lphbt)` instead.
     [[deprecated("Use alphabet_v4().init() instead!")]] Presentation&
     alphabet(native_word_type const& lphbt);
 
@@ -396,7 +397,7 @@ namespace libsemigroups {
     //!
     //! \sa \ref validate(Presentation<Word> const&)
     //!
-    //! \deprecated_warning{function} Use \ref alphabet_v4().init() instead.
+    //! \deprecated_warning{function} Use `alphabet_v4().init(lphbt)` instead.
     [[deprecated("Use alphabet_v4().init() instead!")]] Presentation&
     alphabet(native_word_type&& lphbt);
 
@@ -477,7 +478,7 @@ namespace libsemigroups {
     //! \warning
     //! This function performs no bound checks on the argument \p i.
     //!
-    //! \deprecated_warning{function} Use alphabet_v4().letter_no_checks(i)
+    //! \deprecated_warning{function} Use `alphabet_v4().letter_no_checks(i)`
     //! instead.
     [[deprecated("Use alphabet_v4().letter_no_checks(i) "
                  "instead")]] [[nodiscard]] native_letter_type
@@ -496,7 +497,7 @@ namespace libsemigroups {
     //! \sa
     //! * \ref letter_no_checks
     //!
-    //! \deprecated_warning{function} Use alphabet_v4().letter(i) instead.
+    //! \deprecated_warning{function} Use `alphabet_v4().letter(i)` instead.
     [[deprecated("Use alphabet_v4().letter(i) "
                  "instead")]] [[nodiscard]] native_letter_type
     letter(size_type i) const {
@@ -589,6 +590,7 @@ namespace libsemigroups {
     //! right-hand side of the rule to be added.
     //! \param rhs_end an iterator pointing one past the last letter of the
     //! right-hand side of the rule to be added.
+    //!
     //! \returns A reference to \c *this.
     //!
     //! \exceptions
