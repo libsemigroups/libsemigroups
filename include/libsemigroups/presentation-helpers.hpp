@@ -1180,9 +1180,8 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p p already has an alphabet of
     //! the maximum possible size supported by `native_letter_type`.
-    // TODO(v4) remove in favour of direct call to alphabet helper of the same
-    // name, can't currently do this because we don't expose the Alphabet in
-    // Presentation.
+    // TODO(v4) Deprecate in favour of
+    // alphabet::first_unused_letter(p.alphabet_v4()).
     template <typename Word>
     typename Presentation<Word>::native_letter_type
     first_unused_letter(Presentation<Word> const& p);
@@ -1286,6 +1285,8 @@ namespace libsemigroups {
     //! \no_libsemigroups_except
     //!
     //! \sa \ref throw_if_not_normalized.
+    // TODO(v4) Move the normalization check to an Alphabet helper and
+    // deprecate this overload.
     template <typename Word>
     [[nodiscard]] bool is_normalized(Presentation<Word> const& p);
 
@@ -2085,6 +2086,8 @@ namespace libsemigroups {
     //! `p.alphabet.size()`.
     //!
     //! \sa \ref is_normalized.
+    // TODO(v4) Move the normalization check to an Alphabet helper and
+    // deprecate this overload.
     template <typename Word>
     void throw_if_not_normalized(Presentation<Word> const& p,
                                  std::string_view          arg = "1st");
@@ -2101,7 +2104,7 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if the distance from \p first to \p last
     //! is not even.
-    // TODO deprecate
+    // TODO deprecate in favour of detail::throw_if_odd_number_of_rules
     template <typename Iterator>
     void throw_if_odd_number_of_rules(Iterator first, Iterator last) {
       detail::throw_if_odd_number_of_rules(first, last);
@@ -2118,7 +2121,7 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if the number of words in `p.rules`
     //! is not even.
-    // TODO deprecate
+    // TODO deprecate in favour of detail::throw_if_odd_number_of_rules
     template <typename Word>
     void throw_if_odd_number_of_rules(Presentation<Word> const& p) {
       detail::throw_if_odd_number_of_rules(p.rules.cbegin(), p.rules.cend());
