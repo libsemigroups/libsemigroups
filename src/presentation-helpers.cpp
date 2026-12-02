@@ -16,23 +16,22 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-// This file contains implementations of the functions declared in
-// presentation.hpp
+#include "libsemigroups/presentation-helpers.hpp"
 
-// TODO rename this file
+#include <algorithm>    // for any_of, lower_bound, sort
+#include <cctype>       // for islower
+#include <cstddef>      // for size_t
+#include <cstring>      // for strlen
+#include <string>       // for string
+#include <string_view>  // for string_view
+#include <utility>      // for pair
 
-#include <algorithm>      // for transform
-#include <cctype>         // for isprint
-#include <cstddef>        // for size_t
-#include <string>         // for basic_string, operator+
-#include <unordered_map>  // for operator==
-#include <vector>         // for vector
+#include "libsemigroups/exception.hpp"  // for LIBSEMIGROUPS_EXCEPTION
+#include "libsemigroups/presentation-helpers-deprecated.hpp"  // for add_rule
+#include "libsemigroups/types.hpp"                            // for word_type
+#include "libsemigroups/ukkonen.hpp"                          // for Ukkonen
 
-#include "libsemigroups/exception.hpp"     // for LIBSEMIGROUPS_EXCEPTION
-#include "libsemigroups/presentation.hpp"  // for Presentation, to_string, to_word
-#include "libsemigroups/types.hpp"         // for word_type
-
-#include "libsemigroups/detail/fmt.hpp"  // for format
+#include "libsemigroups/detail/fmt.hpp"  // for format, join
 
 namespace libsemigroups {
   namespace detail {

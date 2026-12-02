@@ -16,9 +16,6 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-// TODO:
-// * split presentation.cpp
-
 #ifndef LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
 #define LIBSEMIGROUPS_PRESENTATION_CLASS_HPP_
 
