@@ -3483,29 +3483,30 @@ namespace libsemigroups {
     using W = std::string;
     SECTION("alphabet specified, inverses specified ") {
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(W{0}, W{}, W{}, W{}),
+          std::ignore = presentation::commutator(W{0}, W{}, W{}, W{}),
           "invalid letter (char with value) 0, there are no letters in the "
           "alphabet");
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(W{}, W{0}, W{}, W{}),
+          std::ignore = presentation::commutator(W{}, W{0}, W{}, W{}),
           "invalid letter (char with value) 0, there are no letters in the "
           "alphabet");
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(W{}, W{}, W{0}, W{}),
+          std::ignore = presentation::commutator(W{}, W{}, W{0}, W{}),
           "invalid number of inverses, expected 1 but found 0");
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(W{}, W{}, W{}, W{0}),
+          std::ignore = presentation::commutator(W{}, W{}, W{}, W{0}),
           "invalid number of inverses, expected 0 but found 1");
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(W{}, W{}, W{0, 0}, W{0, 1}),
+          std::ignore = presentation::commutator(W{}, W{}, W{0, 0}, W{0, 1}),
           "duplicate letter in alphabet, found (char with value) 0 in position "
           "1, first occurrence in position 0");
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(W{}, W{}, W{0, 1}, W{0, 0}),
+          std::ignore = presentation::commutator(W{}, W{}, W{0, 1}, W{0, 0}),
           "duplicate inverse, found (char with value) 0 in position 1, first "
           "occurrence in position 0");
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(W{}, W{}, W{0, 1, 2}, W{1, 2, 0}),
+          std::ignore
+          = presentation::commutator(W{}, W{}, W{0, 1, 2}, W{1, 2, 0}),
           "invalid inverses, (char with value) 0 ^ -1 = (char with value) 1 "
           "but (char with value) 1 ^ -1 = (char with value) 2");
     }
@@ -3513,35 +3514,40 @@ namespace libsemigroups {
       Presentation<W> p;
       p.contains_empty_word(true);
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(p, W{0}, W{}, W{}),
+          std::ignore = presentation::commutator(p, W{0}, W{}, W{}),
           "invalid letter (char with value) 0, there are no letters in the "
           "alphabet");
 
       p.alphabet_v4().init(W({0}));
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{1}, W{}, W{0}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{1}, W{}, W{0}),
                             "invalid letter (char with value) 1, valid letters "
                             "are (char values) [0]");
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{}, W{1}, W{0}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{}, W{1}, W{0}),
                             "invalid letter (char with value) 1, valid letters "
                             "are (char values) [0]");
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(p, W{}, W{}, W{}),
+          std::ignore = presentation::commutator(p, W{}, W{}, W{}),
           "invalid number of inverses, expected 1 but found 0");
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{}, W{}, W{1}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{}, W{}, W{1}),
                             "invalid letter (char with value) 1, valid letters "
                             "are (char values) [0]");
 
       p.alphabet_v4().init(W({0, 1}));
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(p, W{}, W{}, W{0, 0}),
+          std::ignore = presentation::commutator(p, W{}, W{}, W{0, 0}),
           "duplicate inverse, found (char with value) 0 in position 1, first "
           "occurrence in position 0");
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{}, W{}, W{0, 2}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{}, W{}, W{0, 2}),
                             "invalid letter (char with value) 2, valid letters "
                             "are (char values) [0, 1]");
 
       p.alphabet_v4().init(W({0, 1, 2}));
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{}, W{}, W{1, 2, 0}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{}, W{}, W{1, 2, 0}),
                             "invalid inverses, (char with value) 0 ^ -1 = "
                             "(char with value) 1 but "
                             "(char with value) 1 ^ -1 = (char with value) 2");
@@ -3550,15 +3556,17 @@ namespace libsemigroups {
       Presentation<W> p;
       p.contains_empty_word(true);
       REQUIRE_EXCEPTION_MSG(
-          presentation::commutator(p, W{0}, W{}),
+          std::ignore = presentation::commutator(p, W{0}, W{}),
           "invalid letter (char with value) 0, there are no letters in the "
           "alphabet");
 
       p.alphabet_v4().init(W({0}));
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{1}, W{}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{1}, W{}),
                             "invalid letter (char with value) 1, valid letters "
                             "are (char values) [0]");
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{}, W{1}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{}, W{1}),
                             "invalid letter (char with value) 1, valid letters "
                             "are (char values) [0]");
 
@@ -3575,7 +3583,7 @@ namespace libsemigroups {
       //
       // TODO(1): Better exception message here; the "2- or 3- argument
       // version of this function" refers to <try_detect_group_inverses>.
-      REQUIRE_THROWS_AS(presentation::commutator(p, W{}, W{}),
+      REQUIRE_THROWS_AS(std::ignore = presentation::commutator(p, W{}, W{}),
                         LibsemigroupsException);
       p.init();
       p.contains_empty_word(true);
@@ -3583,7 +3591,8 @@ namespace libsemigroups {
       // 0 and 1 have inverses, but 2 does not
       presentation::add_rule(p, W({0, 1}), W({}));
       presentation::add_rule(p, W({1, 0}), W({}));
-      REQUIRE_EXCEPTION_MSG(presentation::commutator(p, W{0, 1, 2}, W{1, 2}),
+      REQUIRE_EXCEPTION_MSG(std::ignore
+                            = presentation::commutator(p, W{0, 1, 2}, W{1, 2}),
                             "invalid letter (char with value) 2, valid letters "
                             "are (char values) [1, 0]");
     }
@@ -3875,7 +3884,7 @@ End;)xxx");
                           "to_ace_string exceptions",
                           "[quick][presentation]") {
     Presentation p("abAB"s);
-    REQUIRE_EXCEPTION_MSG(presentation::to_ace_string(p),
+    REQUIRE_EXCEPTION_MSG(std::ignore = presentation::to_ace_string(p),
                           "expected alphabet to consist only of lowercase "
                           "letters, found \"abAB\"!");
   }
