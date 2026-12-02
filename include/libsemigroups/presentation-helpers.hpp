@@ -58,7 +58,7 @@ namespace libsemigroups {
   //!
   //! \brief Namespace for Presentation helper functions.
   //!
-  //! Defined in `presentation.hpp`.
+  //! Defined in `presentation-helpers.hpp`.
   //!
   //! This namespace contains various helper functions for the class
   //! \ref Presentation. These functions could be functions of \ref Presentation
