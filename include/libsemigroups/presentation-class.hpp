@@ -161,21 +161,23 @@ namespace libsemigroups {
     Presentation& operator=(Presentation&&);
 
     // TODO doc
-    Presentation(Alphabet<native_word_type> const& alphabet) : Presentation() {
+    explicit Presentation(Alphabet<native_word_type> const& alphabet)
+        : Presentation() {
       alphabet_no_checks(alphabet);
     }
 
     // TODO doc
-    Presentation(Alphabet<native_word_type>&& alphabet) : Presentation() {
+    explicit Presentation(Alphabet<native_word_type>&& alphabet)
+        : Presentation() {
       alphabet_no_checks(std::move(alphabet));
     }
 
     // TODO doc
-    Presentation(native_word_type const& alphabet)
+    explicit Presentation(native_word_type const& alphabet)
         : Presentation(Alphabet(alphabet)) {}
 
     // TODO doc
-    Presentation(native_word_type&& alphabet)
+    explicit Presentation(native_word_type&& alphabet)
         : Presentation(Alphabet(std::move(alphabet))) {}
 
     ~Presentation();
