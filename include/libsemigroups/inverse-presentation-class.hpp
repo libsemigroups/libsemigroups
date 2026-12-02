@@ -133,6 +133,13 @@ namespace libsemigroups {
       Presentation<Word>::alphabet(n);
       return *this;
     }
+    // TODO doc
+    explicit InversePresentation(Alphabet<Word> const& alphabet)
+        : Presentation<Word>(alphabet) {}
+
+    // TODO doc
+    explicit InversePresentation(Alphabet<Word>&& alphabet)
+        : Presentation<Word>(std::move(alphabet)) {}
 
     // TODO doc
     explicit InversePresentation(Word const& alphabet)
