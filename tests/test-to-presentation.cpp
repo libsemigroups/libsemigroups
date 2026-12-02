@@ -229,7 +229,6 @@ namespace libsemigroups {
                           "from present. and alphabet",
                           "[quick][to_presentation]") {
     Presentation p(01_w);
-    ;
     p.contains_empty_word(false);
     presentation::add_rule_no_checks(p, 012_w, 01_w);
     presentation::add_rule_no_checks(p, 012_w, ""_w);
@@ -256,7 +255,6 @@ namespace libsemigroups {
       "use human readable alphabet for v4::to<Presentation>",
       "[quick][presentation]") {
     Presentation p(01_w);
-    ;
     p.contains_empty_word(true);
     presentation::add_rule(p, 01_w, ""_w);
 
@@ -679,7 +677,6 @@ namespace libsemigroups {
     using literals::operator""_w;
 
     Presentation p(01_w);
-    ;
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
     presentation::reverse(p);

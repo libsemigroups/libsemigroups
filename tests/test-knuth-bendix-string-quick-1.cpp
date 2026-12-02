@@ -185,7 +185,7 @@ namespace libsemigroups {
 
     Presentation p("01"s);
     p.contains_empty_word(true);
-    ;
+
     presentation::add_rule_no_checks(p, "000"s, ""s);
     presentation::add_rule_no_checks(p, "111"s, ""s);
     presentation::add_rule_no_checks(p, "010101"s, ""s);
@@ -242,7 +242,7 @@ namespace libsemigroups {
 
     Presentation p("abcd"s);
     p.contains_empty_word(true);
-    ;
+
     presentation::add_rule_no_checks(p, "ab"s, ""s);
     presentation::add_rule_no_checks(p, "ba"s, ""s);
     presentation::add_rule_no_checks(p, "cd"s, ""s);
@@ -283,7 +283,7 @@ namespace libsemigroups {
 
     Presentation p("aAbB"s);
     p.contains_empty_word(true);
-    ;
+
     presentation::add_inverse_rules(p, "AaBb"s);
     presentation::add_rule_no_checks(p, "ba"s, "ab"s);
 
@@ -321,7 +321,7 @@ namespace libsemigroups {
 
     Presentation p("ab"s);
     p.contains_empty_word(true);
-    ;
+
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bbb"s, ""s);
     presentation::add_rule_no_checks(p, "ababab"s, ""s);
@@ -369,7 +369,7 @@ namespace libsemigroups {
 
     Presentation p("Bab"s);
     p.contains_empty_word(true);
-    ;
+
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bB"s, ""s);
     presentation::add_rule_no_checks(p, "bbb"s, ""s);
@@ -641,7 +641,7 @@ namespace libsemigroups {
 
     Presentation p1("abcd"s);
     p1.contains_empty_word(true);
-    ;
+
     presentation::add_rule_no_checks(p1, "ab"s, ""s);
     presentation::add_rule_no_checks(p1, "ba"s, ""s);
     presentation::add_rule_no_checks(p1, "cd"s, ""s);
@@ -650,7 +650,7 @@ namespace libsemigroups {
 
     Presentation p2("01"s);
     p2.contains_empty_word(true);
-    ;
+
     presentation::add_rule_no_checks(p2, "000"s, ""s);
     presentation::add_rule_no_checks(p2, "111"s, ""s);
     presentation::add_rule_no_checks(p2, "010101"s, ""s);
@@ -733,7 +733,6 @@ namespace libsemigroups {
 
     Presentation p("abc"s);
     p.contains_empty_word(true);
-    ;
 
     presentation::add_rule_no_checks(p, "aa"s, ""s);
     presentation::add_rule_no_checks(p, "bc"s, ""s);

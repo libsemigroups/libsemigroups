@@ -122,7 +122,6 @@ namespace libsemigroups {
                                    LenLexTrie) {
     Presentation p("abc"s);
     p.contains_empty_word(true);
-    ;
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bc"s, ""s);
@@ -157,7 +156,6 @@ namespace libsemigroups {
                                    LenLexTrie) {
     Presentation p("aAbBcC"s);
     p.contains_empty_word(true);
-    ;
 
     presentation::add_inverse_rules(p, "AaBbCc"s);
 
