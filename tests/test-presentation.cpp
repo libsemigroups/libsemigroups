@@ -1991,8 +1991,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "049",
-                          "aaaaaaaab = aaaaaaaaab strong "
-                          "compression",
+                          "aaaaaaaab = aaaaaaaaab strong compression",
                           "[quick][presentation]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "aaaaaaaab"s, "aaaaaaaaab"s);
@@ -2005,6 +2004,7 @@ namespace libsemigroups {
 
     REQUIRE(presentation::strongly_compress(p));
     REQUIRE(presentation::reduce_to_2_generators(p));
+    REQUIRE(!presentation::reduce_to_2_generators(p));
     REQUIRE(p.rules
             == decltype(p.rules)(
                 {std::string(19, 0), std::string({1}) + std::string(17, 0)}));
@@ -2030,7 +2030,6 @@ namespace libsemigroups {
 
     auto q = p;
     REQUIRE(presentation::reduce_to_2_generators(q));
-    INFO(detail::to_printable(q.rules));
     REQUIRE(q.rules
             == decltype(q.rules)({std::string({0, 0, 0, 0, 0, 0, 0}),
                                   std::string({1, 0, 0, 0, 0, 0, 0, 0})}));

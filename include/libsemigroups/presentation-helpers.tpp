@@ -857,12 +857,16 @@ namespace libsemigroups {
       std::vector<typename Presentation<Word>::native_letter_type>
           non_trivial_scc = {u.front(), v.front()};
 
-      auto const other = non_trivial_scc[(index + 1) % 2];
-
+      auto const other   = non_trivial_scc[(index + 1) % 2];
+      bool       changed = false;
       for (auto const& x : p.alphabet_v4().letters()) {
-        if (x != other) {
+        if (x != other && x != non_trivial_scc[index]) {
+          changed = true;
           replace_subword(p, {x}, {non_trivial_scc[index]});
         }
+      }
+      if (!changed) {
+        return false;
       }
       p.alphabet_from_rules();
       normalize_alphabet(p);
