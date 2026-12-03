@@ -40,9 +40,18 @@ namespace libsemigroups {
       report_default("{}: running until predicate returns true or finished\n",
                      report_prefix());
 
-      _stopper = std::forward<Func>(func);
-      if (!_stopper()) {
-        set_state(state::running_until);
+      // Don't store func until we know that we will run, so that if func throws
+      // or returns true here, then *this is left unchanged.
+      detail::FunctionRef<bool(void)> stopper(std::forward<Func>(func));
+      if (stopper()) {
+        return;
+      }
+
+      _stopper = stopper;
+      set_state(state::running_until);
+      // Both run_impl and finished can throw anything, because they can call
+      // the user supplied func.
+      try {
         run_impl();
         if (!finished()) {
           if (!dead()) {
@@ -51,6 +60,12 @@ namespace libsemigroups {
         } else {
           set_state(state::not_running);
         }
+      } catch (...) {
+        // The state must be changed before _stopper is invalidated, because
+        // stopped_by_predicate calls _stopper if the state is running_until.
+        set_state(state::not_running);
+        _stopper.invalidate();
+        throw;
       }
       _stopper.invalidate();
     }
