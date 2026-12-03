@@ -472,25 +472,13 @@ namespace libsemigroups {
 
     presentation::add_commutes_rules(p, W{1, 1}, W{2});
     REQUIRE(p.rules
-            == std::vector<W>({{0, 1, 2, 1},
-                               {0, 0},
-                               {0, 1},
-                               {1, 0},
-                               {2, 1},
-                               {1, 2},
-                               {2, 1},
-                               {1, 2}}));
+            == std::vector<W>(
+                {{0, 1, 2, 1}, {0, 0}, {0, 1}, {1, 0}, {2, 1}, {1, 2}}));
 
     presentation::add_commutes_rules(p, W({2}));
     REQUIRE(p.rules
-            == std::vector<W>({{0, 1, 2, 1},
-                               {0, 0},
-                               {0, 1},
-                               {1, 0},
-                               {2, 1},
-                               {1, 2},
-                               {2, 1},
-                               {1, 2}}));
+            == std::vector<W>(
+                {{0, 1, 2, 1}, {0, 0}, {0, 1}, {1, 0}, {2, 1}, {1, 2}}));
 
     presentation::add_commutes_rules(p, W({2, 0}));
     REQUIRE(p.rules
@@ -498,8 +486,6 @@ namespace libsemigroups {
                                {0, 0},
                                {0, 1},
                                {1, 0},
-                               {2, 1},
-                               {1, 2},
                                {2, 1},
                                {1, 2},
                                {2, 0},
@@ -513,8 +499,6 @@ namespace libsemigroups {
                 {0, 0},
                 {0, 1},
                 {1, 0},
-                {2, 1},
-                {1, 2},
                 {2, 1},
                 {1, 2},
                 {2, 0},

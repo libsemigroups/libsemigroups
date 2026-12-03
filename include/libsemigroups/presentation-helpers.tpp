@@ -245,19 +245,24 @@ namespace libsemigroups {
                                       Word const&         letters1,
                                       Word const&         letters2) {
       using words::operator+;
-      size_t       m = letters1.size(), n = letters2.size();
-      Word const * shorter = &letters1, *longer = &letters2;
+      using Letter = typename Word::value_type;
+      using Pair   = std::pair<Letter, Letter>;
+
+      size_t      m = letters1.size(), n = letters2.size();
+      Word const *shorter = &letters1, *longer = &letters2;
       if (m > n) {
         std::swap(shorter, longer);
         std::swap(m, n);
       }
-      Presentation<Word> q;
-      for (size_t i = 0; i < m; ++i) {
-        Word u = {(*shorter)[i]};
-        for (size_t j = i; j < n; ++j) {
-          Word v = {(*longer)[j]};
-          if (u != v) {
-            presentation::add_rule_no_checks(q, u + v, v + u);
+      // Use an independent copy here in case letters or words belongs to p (as
+      // a rule or the alphabet).
+      Presentation<Word>                   q;
+      std::unordered_set<Pair, Hash<Pair>> seen;
+
+      for (auto a : *shorter) {
+        for (auto b : *longer) {
+          if (a != b && seen.emplace(std::min(a, b), std::max(a, b)).second) {
+            presentation::add_rule_no_checks(q, Word{a, b}, Word{b, a});
           }
         }
       }
