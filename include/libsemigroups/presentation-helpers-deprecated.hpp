@@ -654,6 +654,41 @@ namespace libsemigroups {
     [[deprecated]] void throw_if_not_normalized(Presentation<Word> const& p,
                                                 std::string_view arg = "1st");
 
+    //! \brief Throw if the distance between iterators is not even.
+    //!
+    //! This function throws an exception if the distance between \p first and
+    //! \p last is not an even number.
+    //!
+    //! \tparam Iterator the type of the arguments.
+    //!
+    //! \param first iterator pointing at the first words.
+    //! \param last iterator pointing one beyond the last word.
+    //!
+    //! \throws LibsemigroupsException if the distance from \p first to \p last
+    //! is not even.
+    template <typename Iterator>
+    [[deprecated]] void throw_if_odd_number_of_rules(Iterator first,
+                                                     Iterator last) {
+      detail::throw_if_odd_number_of_rules(first, last);
+    }
+
+    //! \brief Throw if the number of words in a presentation is odd.
+    //!
+    //! This function throws an exception if number of words in `p.rules` is
+    //! odd.
+    //!
+    //! \tparam Word the type of the words in the Presentation \p p.
+    //!
+    //! \param p the presentation to check.
+    //!
+    //! \throws LibsemigroupsException if the number of words in `p.rules`
+    //! is not even.
+    template <typename Word>
+    [[deprecated]] void
+    throw_if_odd_number_of_rules(Presentation<Word> const& p) {
+      detail::throw_if_odd_number_of_rules(p.rules.cbegin(), p.rules.cend());
+    }
+
   }  // namespace presentation
 }  // namespace libsemigroups
 

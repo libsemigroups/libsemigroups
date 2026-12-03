@@ -371,7 +371,7 @@ namespace libsemigroups {
     template <typename Word, typename Compare>
     bool are_rules_sorted(Presentation<Word> const& p, Compare cmp) {
       using namespace rx;  // NOLINT(build/namespaces)
-      throw_if_odd_number_of_rules(p);
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
       auto const&  rules = p.rules;
       size_t const n     = rules.size() / 2;
       return is_sorted((seq<size_t>() | take(n)),
@@ -745,7 +745,7 @@ namespace libsemigroups {
     template <typename Word>
     void reduce_complements(Presentation<Word>& p) {
       // the first loop below depends on p.rules being of even length
-      throw_if_odd_number_of_rules(p);
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
 
       libsemigroups::detail::Duf<> duf;
       duf.resize(p.rules.size());
@@ -829,7 +829,7 @@ namespace libsemigroups {
 
     template <typename Word>
     void remove_duplicate_rules(Presentation<Word>& p) {
-      throw_if_odd_number_of_rules(p);
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
 
       std::unordered_set<std::pair<Word, Word>, Hash<std::pair<Word, Word>>>
           relations_set;
@@ -850,7 +850,7 @@ namespace libsemigroups {
     template <typename Word>
     void remove_redundant_generators(Presentation<Word>& p) {
       using letter_type_ = typename Presentation<Word>::native_letter_type;
-      throw_if_odd_number_of_rules(p);
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
 
       remove_trivial_rules(p);
       for (size_t i = 0; i != p.rules.size(); i += 2) {
@@ -880,7 +880,7 @@ namespace libsemigroups {
 
     template <typename Word>
     void remove_trivial_rules(Presentation<Word>& p) {
-      throw_if_odd_number_of_rules(p);
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
 
       size_t read  = 0;
       size_t write = 0;
@@ -1020,7 +1020,7 @@ namespace libsemigroups {
     template <typename Word, typename Compare>
     bool sort_each_rule(Presentation<Word>& p, Compare cmp) {
       bool result = false;
-      throw_if_odd_number_of_rules(p);
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
       // Sort each relation so that the lhs is greater than the rhs
       // according to func.
       for (auto it = p.rules.begin(); it < p.rules.end(); it += 2) {
@@ -1039,7 +1039,7 @@ namespace libsemigroups {
       using rx::sort;
       using rx::take;
       using rx::to_vector;
-      throw_if_odd_number_of_rules(p);
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
 
       auto&        rules = p.rules;
       size_t const n     = rules.size() / 2;
