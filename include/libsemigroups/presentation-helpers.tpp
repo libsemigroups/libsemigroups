@@ -646,22 +646,6 @@ namespace libsemigroups {
     }
 
     template <typename Word>
-    bool is_normalized(Presentation<Word> const& p) {
-      using native_letter_type =
-          typename Presentation<Word>::native_letter_type;
-      auto first = std::begin(p.alphabet_v4().letters()),
-           last  = std::end(p.alphabet_v4().letters());
-      if (!std::is_sorted(first, last)) {
-        return false;
-      }
-      auto it = std::max_element(first, last);
-      return it == last
-             || *it
-                    == static_cast<native_letter_type>(p.alphabet_v4().size()
-                                                       - 1);
-    }
-
-    template <typename Word>
     bool is_strongly_compressible(Presentation<Word> const& p) {
       if (p.rules.size() != 2) {
         return false;

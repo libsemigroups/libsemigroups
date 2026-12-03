@@ -38,6 +38,10 @@ namespace libsemigroups {
     return alphabet::first_unused_letter(p.alphabet_v4());
   }
 
+  bool is_normalized(Presentation<Word> const& p) {
+    return alphabet::is_normalized(p.alphabet_v4());
+  }
+
 }  // namespace libsemigroups
 
 #endif  // LIBSEMIGROUPS_PRESENTATION_HELPERS_DEPRECATED_TPP_

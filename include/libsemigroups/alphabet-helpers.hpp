@@ -100,6 +100,22 @@ namespace libsemigroups {
     template <typename Word>
     typename Alphabet<Word>::native_letter_type
     add_letter(Alphabet<Word>& alphabet);
+
+    //! \brief Check if an alphabet is normalized.
+    //!
+    //! This function returns `true` if \p alphabet is `0` to
+    //! `p.alphabet_v4().size() - 1` and `false` otherwise.
+    //!
+    //! \param alphabet the alphabet to check.
+    //!
+    //! \returns Whether or not \p alphabet is normalized.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \sa \ref throw_if_not_normalized.
+    template <typename Word>
+    [[nodiscard]] bool is_normalized(Alphabet<Word> const& p);
   }  // namespace alphabet
 
   //! \relates Alphabet

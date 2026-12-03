@@ -3908,29 +3908,30 @@ Mess: 100000; # message frequency, adjust as necessary
 End;)xxx");
   }
 
+  // TODO move to test-alphabet-helpers.cpp
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "106",
                           "is_normalized",
                           "[quick][presentation]") {
     Presentation<std::string> p;
-    REQUIRE(presentation::is_normalized(p));
+    REQUIRE(alphabet::is_normalized(p.alphabet_v4()));
     REQUIRE_NOTHROW(presentation::throw_if_not_normalized(p));
 
     p.alphabet_v4().init(std::string{2, 1, 0});
-    REQUIRE(!presentation::is_normalized(p));
+    REQUIRE(!alphabet::is_normalized(p.alphabet_v4()));
     REQUIRE_EXCEPTION_MSG(presentation::throw_if_not_normalized(p),
                           "the 1st argument (presentation) must have sorted "
                           "alphabet, found (char values) [2, 1, 0]");
 
     p.alphabet_v4().init(std::string{0, 1, 4});
-    REQUIRE(!presentation::is_normalized(p));
+    REQUIRE(!alphabet::is_normalized(p.alphabet_v4()));
     REQUIRE_EXCEPTION_MSG(
         presentation::throw_if_not_normalized(p),
         "the 1st argument (presentation) has invalid "
         "alphabet, expected [0, ..., 2] found (char values) [0, 1, 4]");
 
     p.alphabet_v4().init(std::string{0, 1, 2});
-    REQUIRE(presentation::is_normalized(p));
+    REQUIRE(alphabet::is_normalized(p.alphabet_v4()));
     REQUIRE_NOTHROW(presentation::throw_if_not_normalized(p));
   }
 

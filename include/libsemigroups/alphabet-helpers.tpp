@@ -80,4 +80,17 @@ namespace libsemigroups::alphabet {
     alphabet.add_letter_no_checks(result);
     return result;
   }
+
+  template <typename Word>
+  bool is_normalized(Alphabet<Word> const& alphabet) {
+    using native_letter_type = typename Alphabet<Word>::native_letter_type;
+    auto first               = std::begin(alphabet.letters()),
+         last                = std::end(alphabet.letters());
+    if (!std::is_sorted(first, last)) {
+      return false;
+    }
+    auto it = std::max_element(first, last);
+    return it == last
+           || *it == static_cast<native_letter_type>(alphabet.size() - 1);
+  }
 }  // namespace libsemigroups::alphabet

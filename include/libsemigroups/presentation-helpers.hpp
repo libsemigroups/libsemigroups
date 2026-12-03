@@ -1257,25 +1257,6 @@ namespace libsemigroups {
                                               Word const&               lhs,
                                               Word const&               rhs);
 
-    //! \brief Check if the presentation is normalized.
-    //!
-    //! This function returns `true` if the \ref Presentation::alphabet of
-    //! \p p is `0` to `p.alphabet_v4().size() - 1` and `false`
-    //! otherwise.
-    //!
-    //! \param p the presentation to check.
-    //!
-    //! \returns Whether or not the presentation \p p is normalized.
-    //!
-    //! \exceptions
-    //! \no_libsemigroups_except
-    //!
-    //! \sa \ref throw_if_not_normalized.
-    // TODO(v4) Move the normalization check to an Alphabet helper and
-    // deprecate this overload.
-    template <typename Word>
-    [[nodiscard]] bool is_normalized(Presentation<Word> const& p);
-
     //! \brief Check whether a rule belongs to a presentation.
     //!
     //! This function returns \c true if \p lhs and \p rhs form a rule in \p p.

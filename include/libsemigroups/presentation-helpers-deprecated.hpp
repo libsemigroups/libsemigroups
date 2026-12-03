@@ -614,6 +614,24 @@ namespace libsemigroups {
     typename Presentation<Word>::native_letter_type
     first_unused_letter(Presentation<Word> const& p);
 
+    //! \brief Check if the presentation is normalized.
+    //!
+    //! This function returns `true` if the \ref Presentation::alphabet of
+    //! \p p is `0` to `p.alphabet_v4().size() - 1` and `false`
+    //! otherwise.
+    //!
+    //! \param p the presentation to check.
+    //!
+    //! \returns Whether or not the presentation \p p is normalized.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \sa \ref throw_if_not_normalized.
+    template <typename Word>
+    [[deprecated]] [[nodiscard]] bool
+    is_normalized(Presentation<Word> const& p);
+
   }  // namespace presentation
 }  // namespace libsemigroups
 
