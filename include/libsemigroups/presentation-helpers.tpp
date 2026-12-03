@@ -1035,7 +1035,8 @@ namespace libsemigroups {
       detail::throw_if_odd_number_of_rules(first, last);
 
       auto   result = last;
-      size_t min    = POSITIVE_INFINITY;
+      size_t min    = std::numeric_limits<size_t>::max();
+
       for (auto it = first; it != last; it += 2) {
         size_t val = it->size() + (it + 1)->size();
         if (val < min) {
