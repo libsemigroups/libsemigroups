@@ -1448,6 +1448,20 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "009",
+                                   "longest_rule corner case",
+                                   "[quick][presentation]",
+                                   std::string,
+                                   word_type,
+                                   StaticVector) {
+    using W = TestType;
+    Presentation<W> p;
+    presentation::add_rule_no_checks(p, W{}, W{});
+    presentation::add_rule_no_checks(p, W{}, W{});
+    REQUIRE(presentation::longest_rule(p) == p.rules.cbegin());
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "034",
                                    "helpers longest_rule_length",
                                    "[quick][presentation]",

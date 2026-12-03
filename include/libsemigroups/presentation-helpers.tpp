@@ -706,7 +706,7 @@ namespace libsemigroups {
     Iterator longest_rule(Iterator first, Iterator last) {
       detail::throw_if_odd_number_of_rules(first, last);
 
-      auto   result = last;
+      auto   result = first;
       size_t max    = 0;
       for (auto it = first; it != last; it += 2) {
         size_t val = it->size() + (it + 1)->size();
