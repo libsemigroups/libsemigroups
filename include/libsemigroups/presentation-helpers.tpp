@@ -1162,6 +1162,7 @@ namespace libsemigroups {
     template <typename Word>
     void throw_if_bad_inverses(Presentation<Word> const& p,
                                Word const&               inverses) {
+      validate(p);
       p.alphabet_v4().throw_if_letter_not_in_alphabet(inverses.begin(),
                                                       inverses.end());
       detail::throw_if_bad_inverses(p.alphabet_v4().letters(), inverses);
@@ -1174,9 +1175,11 @@ namespace libsemigroups {
       if (letters == p.alphabet_v4().letters()) {
         throw_if_bad_inverses(p, inverses);
       } else {
+        validate(p);
         p.throw_if_empty_word_not_allowed(letters.begin(), letters.end());
         p.alphabet_v4().throw_if_letter_not_in_alphabet(letters.begin(),
                                                         letters.end());
+        // TODO cleanup this isn't required
         Presentation q(letters);
         throw_if_bad_inverses(q, inverses);
       }
