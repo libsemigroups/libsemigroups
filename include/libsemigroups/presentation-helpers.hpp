@@ -1939,37 +1939,6 @@ namespace libsemigroups {
     template <typename Word>
     [[nodiscard]] bool strongly_compress(Presentation<Word>& p);
 
-    //! \brief Throws an exception if \p inverses fails the inverse consistency
-    //! checks for \p alphabet.
-    //!
-    //! Checks that \p alphabet and \p inverses have the same length, that
-    //! \p inverses contains no duplicate letters, and that whenever the
-    //! \f$i\f$th letter of \p inverses is the \f$j\f$th letter of \p alphabet,
-    //! the \f$j\f$th letter of \p inverses is the \f$i\f$th letter of
-    //! \p alphabet. In other words, the inverse map is checked to be an
-    //! involution wherever it maps into \p alphabet.
-    //!
-    //! \tparam Word the type of \p alphabet and \p inverses.
-    //!
-    //! \param alphabet the alphabet.
-    //! \param inverses the proposed inverses for \p alphabet.
-    //!
-    //! \throws LibsemigroupsException if \p alphabet and \p inverses have
-    //! different lengths, if \p inverses contains a duplicate letter, or if
-    //! the inverse map fails the consistency check described above.
-    //!
-    //! \complexity
-    //! Worst case \f$O(n^2)\f$ where \f$n\f$ is the length of \p alphabet.
-    //!
-    //! \note
-    //! This function does not check that \p alphabet is duplicate-free or that
-    //! every letter in \p inverses belongs to \p alphabet. Callers requiring
-    //! these checks should perform them separately or use an overload taking a
-    //! \ref Presentation.
-    // TODO deprecate and move into detail
-    template <typename Word>
-    void throw_if_bad_inverses(Word const& alphabet, Word const& inverses);
-
     //! \brief Throws an exception if \p inverses does not define valid
     //! inverses.
     //!
@@ -1993,14 +1962,9 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if any of the conditions listed above
     //! do not hold.
-    // TODO deprecate and move into detail
     template <typename Word>
     void throw_if_bad_inverses(Presentation<Word> const& p,
-                               Word const&               inverses) {
-      p.alphabet_v4().throw_if_letter_not_in_alphabet(inverses.begin(),
-                                                      inverses.end());
-      throw_if_bad_inverses(p.alphabet_v4().letters(), inverses);
-    }
+                               Word const&               inverses);
 
     //! \brief Throws an exception if the argument \p inverses does not define
     //! valid inverses for \p letters.
@@ -2027,7 +1991,6 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if any of the conditions listed above
     //! do not hold.
-    // TODO deprecate and move into detail
     template <typename Word>
     void throw_if_bad_inverses(Presentation<Word> const& p,
                                Word const&               letters,

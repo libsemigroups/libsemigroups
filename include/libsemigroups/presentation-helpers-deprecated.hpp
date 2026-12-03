@@ -35,6 +35,8 @@
 
 #include "detail/fmt.hpp"  // for format
 
+// TODO sort
+
 namespace libsemigroups {
   namespace presentation {
 
@@ -631,6 +633,37 @@ namespace libsemigroups {
     template <typename Word>
     [[deprecated]] [[nodiscard]] bool
     is_normalized(Presentation<Word> const& p);
+
+    //! \brief Throws an exception if \p inverses fails the inverse consistency
+    //! checks for \p alphabet.
+    //!
+    //! Checks that \p alphabet and \p inverses have the same length, that
+    //! \p inverses contains no duplicate letters, and that whenever the
+    //! \f$i\f$th letter of \p inverses is the \f$j\f$th letter of \p alphabet,
+    //! the \f$j\f$th letter of \p inverses is the \f$i\f$th letter of
+    //! \p alphabet. In other words, the inverse map is checked to be an
+    //! involution wherever it maps into \p alphabet.
+    //!
+    //! \tparam Word the type of \p alphabet and \p inverses.
+    //!
+    //! \param alphabet the alphabet.
+    //! \param inverses the proposed inverses for \p alphabet.
+    //!
+    //! \throws LibsemigroupsException if \p alphabet and \p inverses have
+    //! different lengths, if \p inverses contains a duplicate letter, or if
+    //! the inverse map fails the consistency check described above.
+    //!
+    //! \complexity
+    //! Worst case \f$O(n^2)\f$ where \f$n\f$ is the length of \p alphabet.
+    //!
+    //! \note
+    //! This function does not check that \p alphabet is duplicate-free or that
+    //! every letter in \p inverses belongs to \p alphabet. Callers requiring
+    //! these checks should perform them separately or use an overload taking a
+    //! \ref Presentation.
+    template <typename Word>
+    [[deprecated]] void throw_if_bad_inverses(Word const& alphabet,
+                                              Word const& inverses);
 
     //! \brief Throws if the presentation isn't normalized.
     //!

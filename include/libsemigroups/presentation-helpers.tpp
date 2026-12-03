@@ -36,6 +36,37 @@ namespace libsemigroups {
       }
     }
 
+    // Checks involution, and for lack of duplicates, doesn't check that
+    // everything in alphabet is also in inverses!!
+    template <typename Word>
+    void throw_if_bad_inverses(Word const& alphabet, Word const& inverses) {
+      if (alphabet.size() != inverses.size()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "invalid number of inverses, expected {} but found {}",
+            alphabet.size(),
+            inverses.size());
+      }
+
+      throw_if_duplicates(inverses.begin(), inverses.end(), "inverse");
+
+      // Check that (x ^ - 1) ^ -1 = x
+      for (size_t i = 0; i < alphabet.size(); ++i) {
+        for (size_t j = 0; j < alphabet.size(); ++j) {
+          if (alphabet[j] == inverses[i]) {
+            if (inverses[j] != alphabet[i]) {
+              LIBSEMIGROUPS_EXCEPTION(
+                  "invalid inverses, {} ^ -1 = {} but {} ^ -1 = {}",
+                  to_printable(alphabet[i]),
+                  to_printable(inverses[i]),
+                  to_printable(alphabet[j]),
+                  to_printable(inverses[j]));
+            }
+            break;
+          }
+        }
+      }
+    }
+
     class GreedyReduceHelper {
      private:
       size_t              _best;
@@ -83,7 +114,10 @@ namespace libsemigroups {
                                                       std::end(inverses));
       detail::throw_if_duplicates(
           alphabet.begin(), alphabet.end(), "letter in alphabet");
-      throw_if_bad_inverses(alphabet, inverses);
+      detail::throw_if_bad_inverses(alphabet, inverses);
+      // TODO check that this really works properly when alphabet = ab and
+      // inverses = xy
+
       Alphabet<Word> lphbt(alphabet);
       lphbt.throw_if_letter_not_in_alphabet(x.cbegin(), x.cend());
       lphbt.throw_if_letter_not_in_alphabet(y.cbegin(), y.cend());
@@ -499,7 +533,8 @@ namespace libsemigroups {
                     Word const& inverses) {
       detail::throw_if_duplicates(
           alphabet.begin(), alphabet.end(), "letter in alphabet");
-      throw_if_bad_inverses(alphabet, inverses);
+      detail::throw_if_bad_inverses(alphabet, inverses);
+      // TODO check this previous line is checking the correct thing
       Alphabet<Word> lphbt(alphabet);
       lphbt.throw_if_letter_not_in_alphabet(x.cbegin(), x.cend());
       lphbt.throw_if_letter_not_in_alphabet(y.cbegin(), y.cend());
@@ -1114,32 +1149,11 @@ namespace libsemigroups {
     }
 
     template <typename Word>
-    void throw_if_bad_inverses(Word const& alphabet, Word const& inverses) {
-      if (alphabet.size() != inverses.size()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "invalid number of inverses, expected {} but found {}",
-            alphabet.size(),
-            inverses.size());
-      }
-
-      detail::throw_if_duplicates(inverses.begin(), inverses.end(), "inverse");
-
-      // Check that (x ^ - 1) ^ -1 = x
-      for (size_t i = 0; i < alphabet.size(); ++i) {
-        for (size_t j = 0; j < alphabet.size(); ++j) {
-          if (alphabet[j] == inverses[i]) {
-            if (inverses[j] != alphabet[i]) {
-              LIBSEMIGROUPS_EXCEPTION(
-                  "invalid inverses, {} ^ -1 = {} but {} ^ -1 = {}",
-                  detail::to_printable(alphabet[i]),
-                  detail::to_printable(inverses[i]),
-                  detail::to_printable(alphabet[j]),
-                  detail::to_printable(inverses[j]));
-            }
-            break;
-          }
-        }
-      }
+    void throw_if_bad_inverses(Presentation<Word> const& p,
+                               Word const&               inverses) {
+      p.alphabet_v4().throw_if_letter_not_in_alphabet(inverses.begin(),
+                                                      inverses.end());
+      detail::throw_if_bad_inverses(p.alphabet_v4().letters(), inverses);
     }
 
     template <typename Word>
@@ -1149,8 +1163,6 @@ namespace libsemigroups {
       if (letters == p.alphabet_v4().letters()) {
         throw_if_bad_inverses(p, inverses);
       } else {
-        // Must check that letters is valid because it obviously is when we
-        // create q.
         p.throw_if_empty_word_not_allowed(letters.begin(), letters.end());
         p.alphabet_v4().throw_if_letter_not_in_alphabet(letters.begin(),
                                                         letters.end());

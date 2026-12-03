@@ -16,8 +16,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-#ifndef LIBSEMIGROUPS_PRESENTATION_HELPERS_DEPRECATED_TPP_
-#define LIBSEMIGROUPS_PRESENTATION_HELPERS_DEPRECATED_TPP_
+// TODO sort
 
 namespace libsemigroups {
 
@@ -48,6 +47,8 @@ namespace libsemigroups {
     alphabet::throw_if_not_normalized(p.alphabet_v4(), arg);
   }
 
+  template <typename Word>
+  void throw_if_bad_inverses(Word const& letters, Word const& inverses) {
+    detail::throw_if_bad_inverses(letters, inverses);
+  }
 }  // namespace libsemigroups
-
-#endif  // LIBSEMIGROUPS_PRESENTATION_HELPERS_DEPRECATED_TPP_
