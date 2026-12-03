@@ -2510,7 +2510,7 @@ namespace libsemigroups {
     presentation::remove_trivial_rules(p);
 
     presentation::normalize_alphabet(p);
-    REQUIRE(p.alphabet_v4().letters() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == std::string({0, 1, 2}));
 
     presentation::sort_each_rule(p);
     presentation::sort_rules(p);

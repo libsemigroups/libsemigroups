@@ -763,19 +763,23 @@ namespace libsemigroups {
 
     template <typename Word>
     void normalize_alphabet(Presentation<Word>& p) {
-      using native_letter_type =
-          typename Presentation<Word>::native_letter_type;
+      using Letter = typename Word::value_type;
 
-      validate(p);
+      auto const     n = p.alphabet_v4().size();
+      constexpr auto max_letter
+          = static_cast<size_t>(std::numeric_limits<Letter>::max());
 
-      for (auto& rule : p.rules) {
-        std::for_each(rule.begin(), rule.end(), [&p](native_letter_type& x) {
-          x = words::human_readable_letter<Word>(
-              p.alphabet_v4().index_no_checks(x));
-        });
+      if (n != 0 && n - 1 > max_letter) {
+        LIBSEMIGROUPS_EXCEPTION("cannot normalize an alphabet of size {}, the "
+                                "largest representable letter is {}",
+                                n,
+                                max_letter);
       }
 
-      p.alphabet_v4().init(p.alphabet_v4().size());
+      validate(p);
+      Word new_alphabet(p.alphabet_v4().size(), 0);
+      std::iota(new_alphabet.begin(), new_alphabet.end(), size_t(0));
+      change_alphabet_no_checks(p, std::move(new_alphabet));
 #ifdef LIBSEMIGROUPS_DEBUG
       validate(p);
 #endif

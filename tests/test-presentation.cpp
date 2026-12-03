@@ -715,9 +715,9 @@ namespace libsemigroups {
                 {"bb"s, "a"s, "bcb"s, "a"s, "abcb"s, "a"s, "bbcb"s, "a"s}));
     REQUIRE(p.alphabet_v4().letters() == "abc");
     presentation::normalize_alphabet(p);
-    REQUIRE(p.alphabet_v4().letter_no_checks(0) == human_readable_letter(0));
-    REQUIRE(p.alphabet_v4().letter_no_checks(1) == human_readable_letter(1));
-    REQUIRE(p.alphabet_v4().letter_no_checks(2) == human_readable_letter(2));
+    REQUIRE(p.alphabet_v4().letter_no_checks(0) == 0);
+    REQUIRE(p.alphabet_v4().letter_no_checks(1) == 1);
+    REQUIRE(p.alphabet_v4().letter_no_checks(2) == 2);
     validate(p);
 
     presentation::add_rule_no_checks(p, "abcb"s, "ecb"s);
@@ -1776,7 +1776,7 @@ namespace libsemigroups {
                           "[quick][presentation]") {
     Presentation p("axy"s);
     presentation::normalize_alphabet(p);
-    REQUIRE(p.alphabet_v4().letters() == "abc");
+    REQUIRE(p.alphabet_v4().letters() == std::string({0, 1, 2}));
     Presentation q(word_type({0, 10, 12}));
     presentation::normalize_alphabet(q);
     REQUIRE(q.alphabet_v4().letters() == word_type({0, 1, 2}));
@@ -1998,19 +1998,20 @@ namespace libsemigroups {
     Presentation p("ab"s);
     presentation::add_rule(p, "aaaaaaaab"s, "aaaaaaaaab"s);
     REQUIRE(presentation::strongly_compress(p));
-    REQUIRE(p.rules == decltype(p.rules)({"a", "aa"}));
+    REQUIRE(p.rules
+            == decltype(p.rules)({std::string({0}), std::string({0, 0})}));
 
     p.rules = {"adadnadnasnamdnamdna", "akdjskadjksajdaldja"};
     p.alphabet_from_rules();
 
     REQUIRE(presentation::strongly_compress(p));
     REQUIRE(presentation::reduce_to_2_generators(p));
-    REQUIRE(
-        p.rules
-        == decltype(p.rules)({"aaaaaaaaaaaaaaaaaaa", "baaaaaaaaaaaaaaaaa"}));
+    REQUIRE(p.rules
+            == decltype(p.rules)(
+                {std::string(19, 0), std::string({1}) + std::string(17, 0)}));
 
     // Only works for 1-relation monoids at present
-    p.alphabet_v4().init("ab"s);
+    p = Presentation("ab"s);
     presentation::add_rule(p, "aaaaaaaab"s, "aaaaaaaaab"s);
     presentation::add_rule(p, "aaaaaaaab"s, "aaaaaaaaab"s);
     REQUIRE(!presentation::strongly_compress(p));
@@ -2024,15 +2025,22 @@ namespace libsemigroups {
     Presentation p("ab"s);
     presentation::add_rule(p, "abaaaabab"s, "abbabaaaab"s);
     REQUIRE(presentation::strongly_compress(p));
-    REQUIRE(p.rules == decltype(p.rules)({"abccdae", "fgeabccd"}));
+    REQUIRE(p.rules
+            == decltype(p.rules)({std::string({0, 1, 2, 2, 3, 0, 4}),
+                                  std::string({5, 6, 4, 0, 1, 2, 2, 3})}));
 
     auto q = p;
     REQUIRE(presentation::reduce_to_2_generators(q));
-    REQUIRE(q.rules == decltype(q.rules)({"aaaaaaa", "baaaaaaa"}));
+    INFO(detail::to_printable(q.rules));
+    REQUIRE(q.rules
+            == decltype(q.rules)({std::string({0, 0, 0, 0, 0, 0, 0}),
+                                  std::string({1, 0, 0, 0, 0, 0, 0, 0})}));
 
     q = p;
     REQUIRE(presentation::reduce_to_2_generators(q, 1));
-    REQUIRE(q.rules == decltype(q.rules)({"abbbbab", "bbbabbbb"}));
+    REQUIRE(q.rules
+            == decltype(q.rules)({std::string({0, 1, 1, 1, 1, 0, 1}),
+                                  std::string({1, 1, 1, 0, 1, 1, 1, 1})}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -2043,31 +2051,37 @@ namespace libsemigroups {
     presentation::add_rule(p, "aabb"s, "aaabaaab"s);
     REQUIRE(presentation::strongly_compress(p));
     presentation::reverse(p);
-    REQUIRE(p.rules == decltype(p.rules)({"cba", "baadbaa"}));
+    REQUIRE(p.rules
+            == decltype(p.rules)(
+                {std::string({2, 1, 0}), std::string({1, 0, 0, 3, 1, 0, 0})}));
 
     auto q = p;
     REQUIRE(presentation::reduce_to_2_generators(q));
-    REQUIRE(q.rules == decltype(q.rules)({"aba", "baaabaa"}));
+    REQUIRE(q.rules
+            == decltype(q.rules)(
+                {std::string({0, 1, 0}), std::string({1, 0, 0, 0, 1, 0, 0})}));
 
     q = p;
     REQUIRE(presentation::reduce_to_2_generators(q, 1));
-    REQUIRE(q.rules == decltype(q.rules)({"abb", "bbbbbbb"}));
+    REQUIRE(q.rules
+            == decltype(q.rules)({std::string({0, 1, 1}), std::string(7, 1)}));
 
     // Wrong index
     REQUIRE_THROWS_AS(presentation::reduce_to_2_generators(q, 2),
                       LibsemigroupsException);
     q = p;
-    presentation::add_rule(q, "aabb"s, "aaabaaab"s);
+    presentation::add_rule(
+        q, std::string({0, 0, 1, 1}), std::string({0, 0, 0, 1, 0, 0, 0, 1}));
     // not 1-relation
     REQUIRE(!presentation::reduce_to_2_generators(q, 1));
 
-    q.rules = {"aaaaa", "a"};
+    q.rules = {std::string(5, 0), {0}};
     REQUIRE(!presentation::reduce_to_2_generators(q));
 
-    q.rules = {"aaaaa", ""};
+    q.rules = {std::string(5, 0), {}};
     REQUIRE(!presentation::reduce_to_2_generators(q));
 
-    q.rules = {"abcacbabab", ""};
+    q.rules = {{0, 1, 2, 0, 2, 1, 0, 1, 0, 1}, {}};
     REQUIRE(!presentation::reduce_to_2_generators(q));
   }
 
@@ -2078,11 +2092,15 @@ namespace libsemigroups {
     Presentation p("ab"s);
     p.rules = {"aabb", "aaabaab"};
     REQUIRE(presentation::strongly_compress(p));
-    REQUIRE(p.rules == decltype(p.rules)({"abc", "aabdab"}));
+    REQUIRE(p.rules
+            == decltype(p.rules)(
+                {std::string({0, 1, 2}), std::string({0, 0, 1, 3, 0, 1})}));
     REQUIRE(!presentation::reduce_to_2_generators(p));
     presentation::reverse(p);
     REQUIRE(presentation::reduce_to_2_generators(p));
-    REQUIRE(p.rules == decltype(p.rules)({"aba", "baabaa"}));
+    REQUIRE(p.rules
+            == decltype(p.rules)(
+                {std::string({0, 1, 0}), std::string({1, 0, 0, 1, 0, 0})}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
