@@ -42,6 +42,12 @@ namespace libsemigroups {
     return alphabet::is_normalized(p.alphabet_v4());
   }
 
+  template <typename Word>
+  void throw_if_not_normalized(Presentation<Word> const& p,
+                               std::string_view          arg) {
+    alphabet::throw_if_not_normalized(p.alphabet_v4(), arg);
+  }
+
 }  // namespace libsemigroups
 
 #endif  // LIBSEMIGROUPS_PRESENTATION_HELPERS_DEPRECATED_TPP_

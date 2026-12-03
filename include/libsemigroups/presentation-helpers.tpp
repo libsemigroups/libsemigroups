@@ -1160,36 +1160,6 @@ namespace libsemigroups {
     }
 
     template <typename Word>
-    void throw_if_not_normalized(Presentation<Word> const& p,
-                                 std::string_view          arg) {
-      using native_letter_type =
-          typename Presentation<Word>::native_letter_type;
-      auto first = std::begin(p.alphabet_v4().letters()),
-           last  = std::end(p.alphabet_v4().letters());
-      if (!std::is_sorted(first, last)) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the {} argument (presentation) must have "
-            "sorted alphabet, found {}",
-            arg,
-            detail::to_printable(p.alphabet_v4().letters()));
-      }
-
-      auto it = std::max_element(first, last);
-
-      if (it != last
-          && *it
-                 != static_cast<native_letter_type>(p.alphabet_v4().size()
-                                                    - 1)) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the {} argument (presentation) has invalid "
-            "alphabet, expected [0, ..., {}] found {}",
-            arg,
-            p.alphabet_v4().size() - 1,
-            detail::to_printable(p.alphabet_v4().letters()));
-      }
-    }
-
-    template <typename Word>
     std::string to_report_string(Presentation<Word> const& p) {
       using detail::group_digits;
       return fmt::format("|A| = {}, |R| = {}, "

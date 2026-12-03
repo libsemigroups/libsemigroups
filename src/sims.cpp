@@ -1561,7 +1561,7 @@ namespace libsemigroups {
       LIBSEMIGROUPS_EXCEPTION(
           "the argument (a presentation) must not have 0 generators");
     }
-    presentation::throw_if_not_normalized(p);
+    alphabet::throw_if_not_normalized(p.alphabet_v4());
     // TODO(1): (reiniscirpons) change this so that we just have a concrete
     // implementation for word_type and then another which takes a Word and then
     // calls the concete implementation like e.g. ToddCoxeter

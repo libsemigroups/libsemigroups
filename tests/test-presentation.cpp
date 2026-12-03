@@ -3242,6 +3242,7 @@ namespace libsemigroups {
                       LibsemigroupsException);
   }
 
+  // TODO move to alphabet
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "079",
                                    "throw_if_not_normalized",
@@ -3250,12 +3251,12 @@ namespace libsemigroups {
                                    word_type,
                                    StaticVector) {
     Presentation p(TestType({0, 1, 2}));
-    REQUIRE_NOTHROW(presentation::throw_if_not_normalized(p));
+    REQUIRE_NOTHROW(alphabet::throw_if_not_normalized(p.alphabet_v4()));
     p.alphabet_v4().init(TestType({0, 2, 1}));
-    REQUIRE_THROWS_AS(presentation::throw_if_not_normalized(p),
+    REQUIRE_THROWS_AS(alphabet::throw_if_not_normalized(p.alphabet_v4()),
                       LibsemigroupsException);
     p.alphabet_v4().init(TestType({10, 11, 12}));
-    REQUIRE_THROWS_AS(presentation::throw_if_not_normalized(p),
+    REQUIRE_THROWS_AS(alphabet::throw_if_not_normalized(p.alphabet_v4()),
                       LibsemigroupsException);
   }
 
@@ -3915,24 +3916,24 @@ End;)xxx");
                           "[quick][presentation]") {
     Presentation<std::string> p;
     REQUIRE(alphabet::is_normalized(p.alphabet_v4()));
-    REQUIRE_NOTHROW(presentation::throw_if_not_normalized(p));
+    REQUIRE_NOTHROW(alphabet::throw_if_not_normalized(p.alphabet_v4()));
 
     p.alphabet_v4().init(std::string{2, 1, 0});
     REQUIRE(!alphabet::is_normalized(p.alphabet_v4()));
-    REQUIRE_EXCEPTION_MSG(presentation::throw_if_not_normalized(p),
+    REQUIRE_EXCEPTION_MSG(alphabet::throw_if_not_normalized(p.alphabet_v4()),
                           "the 1st argument (presentation) must have sorted "
                           "alphabet, found (char values) [2, 1, 0]");
 
     p.alphabet_v4().init(std::string{0, 1, 4});
     REQUIRE(!alphabet::is_normalized(p.alphabet_v4()));
     REQUIRE_EXCEPTION_MSG(
-        presentation::throw_if_not_normalized(p),
+        alphabet::throw_if_not_normalized(p.alphabet_v4()),
         "the 1st argument (presentation) has invalid "
         "alphabet, expected [0, ..., 2] found (char values) [0, 1, 4]");
 
     p.alphabet_v4().init(std::string{0, 1, 2});
     REQUIRE(alphabet::is_normalized(p.alphabet_v4()));
-    REQUIRE_NOTHROW(presentation::throw_if_not_normalized(p));
+    REQUIRE_NOTHROW(alphabet::throw_if_not_normalized(p.alphabet_v4()));
   }
 
   // TODO this really only tests Alphabet, so move it to the alphabet test file

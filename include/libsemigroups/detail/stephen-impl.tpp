@@ -146,7 +146,7 @@ namespace libsemigroups {
         std::shared_ptr<PresentationType> const& ptr) {
       throw_if_presentation_empty(*ptr);
       validate(*ptr);
-      presentation::throw_if_not_normalized(*ptr);
+      alphabet::throw_if_not_normalized(ptr->alphabet_v4());
       init();
       _internal_presentation = ptr;
       return *this;
@@ -483,5 +483,5 @@ namespace libsemigroups {
                == last;
       }
     }  // namespace stephen
-  }  // namespace detail
+  }    // namespace detail
 }  // namespace libsemigroups

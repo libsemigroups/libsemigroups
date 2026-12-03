@@ -26,6 +26,7 @@
 #include "inverse-presentation-helpers.hpp"
 #include "presentation-class.hpp"
 #include "presentation-deprecated.hpp"
+#include "presentation-helpers-deprecated.hpp"
 #include "presentation-helpers.hpp"
 
 #endif  // LIBSEMIGROUPS_PRESENTATION_HPP_

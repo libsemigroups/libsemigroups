@@ -176,7 +176,7 @@ namespace libsemigroups {
       // - that the out-degree of wg equals the size of p.alphabet()
       // - maybe that's all?
       validate(p);
-      presentation::throw_if_not_normalized(p);
+      alphabet::throw_if_not_normalized(p.alphabet_v4());
 
       detail::CongruenceCommon::init(knd);
       _finished  = false;

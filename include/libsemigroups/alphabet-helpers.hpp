@@ -104,7 +104,7 @@ namespace libsemigroups {
     //! \brief Check if an alphabet is normalized.
     //!
     //! This function returns `true` if \p alphabet is `0` to
-    //! `p.alphabet_v4().size() - 1` and `false` otherwise.
+    //! `alphabet.size() - 1` and `false` otherwise.
     //!
     //! \param alphabet the alphabet to check.
     //!
@@ -115,7 +115,29 @@ namespace libsemigroups {
     //!
     //! \sa \ref throw_if_not_normalized.
     template <typename Word>
-    [[nodiscard]] bool is_normalized(Alphabet<Word> const& p);
+    [[nodiscard]] bool is_normalized(Alphabet<Word> const& alphabet);
+
+    //! \brief Throws if the alphabet isn't normalized.
+    //!
+    //! This function throws a LibsemigroupsException if the letters of the
+    //! alphabet \p alphabet are not `0` to `alphabet().size() - 1`.
+    //!
+    //! The second parameter \p arg is used in the formatting of the exception
+    //! message to specify which parameter the alphabet corresponds to
+    //! in the calling function.
+    //!
+    //! \param alphabet the presentation to check.
+    //! \param arg the position of \p alphabet in calling function's argument
+    //! list (defaults to `"1st"`).
+    //!
+    //! \throws LibsemigroupsException if the letters of \p alphabet aren't
+    //! `0` to `alphabet.size() - 1`.
+    //!
+    //! \sa \ref is_normalized.
+    template <typename Word>
+    void throw_if_not_normalized(Alphabet<Word> const& alphabet,
+                                 std::string_view      arg = "1st");
+
   }  // namespace alphabet
 
   //! \relates Alphabet

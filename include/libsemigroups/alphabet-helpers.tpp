@@ -93,4 +93,29 @@ namespace libsemigroups::alphabet {
     return it == last
            || *it == static_cast<native_letter_type>(alphabet.size() - 1);
   }
+
+  template <typename Word>
+  void throw_if_not_normalized(Alphabet<Word> const& alphabet,
+                               std::string_view      arg) {
+    using native_letter_type = typename Alphabet<Word>::native_letter_type;
+    auto first               = std::begin(alphabet.letters()),
+         last                = std::end(alphabet.letters());
+    if (!std::is_sorted(first, last)) {
+      LIBSEMIGROUPS_EXCEPTION("the {} argument (presentation) must have "
+                              "sorted alphabet, found {}",
+                              arg,
+                              detail::to_printable(alphabet.letters()));
+    }
+
+    auto it = std::max_element(first, last);
+
+    if (it != last
+        && *it != static_cast<native_letter_type>(alphabet.size() - 1)) {
+      LIBSEMIGROUPS_EXCEPTION("the {} argument (presentation) has invalid "
+                              "alphabet, expected [0, ..., {}] found {}",
+                              arg,
+                              alphabet.size() - 1,
+                              detail::to_printable(alphabet.letters()));
+    }
+  }
 }  // namespace libsemigroups::alphabet

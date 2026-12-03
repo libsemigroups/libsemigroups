@@ -2058,30 +2058,6 @@ namespace libsemigroups {
       detail::throw_if_bad_rules(p, first, last);
     }
 
-    //! \brief Throws if the presentation isn't normalized.
-    //!
-    //! This function throws a LibsemigroupsException if the
-    //! \ref Presentation::alphabet of \p p is not `0` to
-    //! `p.alphabet_v4().size() - 1`.
-    //!
-    //! The second parameter \p arg is used in the formatting of the exception
-    //! message to specify which parameter the presentation \p p corresponds to
-    //! in the calling function.
-    //!
-    //! \param p the presentation to check.
-    //! \param arg the position of \p p in calling function's argument list
-    //! (defaults to `"1st"`).
-    //!
-    //! \throws LibsemigroupsException if the alphabet of \p p is not `0` to
-    //! `p.alphabet.size()`.
-    //!
-    //! \sa \ref is_normalized.
-    // TODO(v4) Move the normalization check to an Alphabet helper and
-    // deprecate this overload.
-    template <typename Word>
-    void throw_if_not_normalized(Presentation<Word> const& p,
-                                 std::string_view          arg = "1st");
-
     //! \brief Throw if the distance between iterators is not even.
     //!
     //! This function throws an exception if the distance between \p first and

@@ -77,7 +77,7 @@ namespace libsemigroups {
     // TODO(1): (reiniscirpons) use the citw stuff from ToddCoxeter once its
     // available.
 
-    presentation::throw_if_not_normalized(p);
+    alphabet::throw_if_not_normalized(p.alphabet_v4());
     try {
       presentation::throw_if_bad_rules(
           p, included_pairs().cbegin(), included_pairs().cend());
