@@ -603,8 +603,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "020",
-                          "helpers add_inverse_rules "
-                          "(std::string)",
+                          "helpers add_inverse_rules (std::string)",
                           "[quick][presentation]") {
     Presentation p("aAbBcCe"s);
     p.contains_empty_word(false);
@@ -4018,5 +4017,25 @@ End;)xxx");
     REQUIRE(rule.size() == 8);
     REQUIRE(std::all_of(
         rule.begin(), rule.end(), [](auto letter) { return letter == 'b'; }));
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "062",
+                          "try_detect_group_inverses requires both products",
+                          "[quick][presentation]") {
+    Presentation p(01_w);
+    p.contains_empty_word(true);
+    presentation::add_rule(p, 01_w, word_type{});
+
+    auto [letters, inverses] = presentation::try_detect_group_inverses(p);
+    REQUIRE(letters.empty());
+    REQUIRE(inverses.empty());
+
+    presentation::add_rule(p, 10_w, word_type{});
+    std::tie(letters, inverses) = presentation::try_detect_group_inverses(p);
+    // letters is constructed by traversing a std::unordered_map so the order is
+    // not guaranteed
+    REQUIRE((letters == 01_w || letters == 10_w));
+    REQUIRE(inverses == word_type({letters[1], letters[0]}));
   }
 }  // namespace libsemigroups

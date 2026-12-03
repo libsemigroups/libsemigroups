@@ -1236,7 +1236,8 @@ namespace libsemigroups {
         }
       }
       for (auto const& [key, val] : map) {
-        if (map[val.first].first == key) {
+        auto it = map.find(val.first);
+        if (it != map.end() && it->second.first == key) {
           letters.push_back(key);
           inverses.push_back(val.first);
         }
