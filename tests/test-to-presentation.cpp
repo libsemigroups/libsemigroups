@@ -358,16 +358,10 @@ namespace libsemigroups {
 
     InversePresentation<TestType> ip = v4::to<InversePresentation>(p);
     REQUIRE(!ip.contains_empty_word());
-    if constexpr (std::is_same_v<TestType, std::string>) {
-      REQUIRE(ip.alphabet_v4().letters() == "abcdef");
-      REQUIRE(ip.rules == std::vector<TestType>({"abc", "ab", "acb", "c"}));
-      REQUIRE(ip.inverses() == "defabc");
-    } else {
-      REQUIRE(ip.alphabet_v4().letters() == TestType({0, 1, 2, 3, 4, 5}));
-      REQUIRE(ip.rules
-              == std::vector<TestType>({{0, 1, 2}, {0, 1}, {0, 2, 1}, {2}}));
-      REQUIRE(ip.inverses() == TestType({3, 4, 5, 0, 1, 2}));
-    }
+    REQUIRE(ip.alphabet_v4().letters() == TestType({0, 1, 2, 3, 4, 5}));
+    REQUIRE(ip.rules
+            == std::vector<TestType>({{0, 1, 2}, {0, 1}, {0, 2, 1}, {2}}));
+    REQUIRE(ip.inverses() == TestType({3, 4, 5, 0, 1, 2}));
 
     {
       Presentation<std::vector<uint16_t>> q;

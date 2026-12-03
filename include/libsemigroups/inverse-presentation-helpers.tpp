@@ -164,12 +164,29 @@ namespace libsemigroups {
     auto to(Presentation<Word> const& p) -> std::enable_if_t<
         std::is_same_v<InversePresentation<Word>, Thing<Word>>,
         InversePresentation<Word>> {
+      using Letter = typename Word::value_type;
+
+      if (p.alphabet_v4().size() > std::numeric_limits<Letter>::max() / 2 + 1) {
+        // If we have signed chars, for example, then we cannot do {0, ...,
+        // 128}, since 128 cannot be represented, it equals -128
+        LIBSEMIGROUPS_EXCEPTION(
+            "the alphabet of the argument (a presentation) is too large, "
+            "expected at most {}, but found {}",
+            std::numeric_limits<Letter>::max() / 2 + 1,
+            p.alphabet_v4().size());
+      }
+
       InversePresentation<Word> result(p);
       presentation::normalize_alphabet(
           static_cast<Presentation<Word>&>(result));  // calls validate(p)
 
-      result.alphabet_v4().init(2 * result.alphabet_v4().size());
-      auto invs = result.alphabet_v4().letters();
+      Word new_alphabet(2 * result.alphabet_v4().size(), 0);
+      std::iota(new_alphabet.begin(),
+                new_alphabet.end(),
+                typename Word::value_type(0));
+
+      auto invs = new_alphabet;
+      result.alphabet_v4().init(std::move(new_alphabet));
 
       // The below pragma exists to suppress the false-positive warnings
       // produced by g++ 13.2.0
