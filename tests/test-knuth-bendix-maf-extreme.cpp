@@ -67,8 +67,8 @@ namespace libsemigroups {
                           "[extreme][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -106,8 +106,8 @@ namespace libsemigroups {
                           "[extreme][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAhHfFdDbBiIgGeEcC"s).contains_empty_word(true);
+    Presentation p("aAhHfFdDbBiIgGeEcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -152,8 +152,8 @@ namespace libsemigroups {
                           "[extreme][maf][onerelq]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -268,8 +268,8 @@ namespace libsemigroups {
                           "[extreme][maf][lesson2]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -293,8 +293,8 @@ namespace libsemigroups {
                           "[extreme][maf][lesson2]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -318,8 +318,8 @@ namespace libsemigroups {
                           "[extreme][maf][lesson2]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -343,8 +343,8 @@ namespace libsemigroups {
                           "[extreme][maf][lesson2]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbcC"s).contains_empty_word(true);
+    Presentation p("aAbcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -372,8 +372,8 @@ namespace libsemigroups {
                           "[extreme][maf][Fibonacci]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgG"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -413,8 +413,8 @@ namespace libsemigroups {
                           "[extreme][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -452,8 +452,8 @@ namespace libsemigroups {
                           "[extreme][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -489,8 +489,8 @@ namespace libsemigroups {
                           "[extreme][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);

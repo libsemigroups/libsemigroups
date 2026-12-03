@@ -67,8 +67,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -128,8 +128,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -156,8 +156,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -185,8 +185,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -210,8 +210,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -274,8 +274,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -310,8 +310,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -335,8 +335,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAcd"s).contains_empty_word(true);
+    Presentation p("aAcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -362,8 +362,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("acC"s).contains_empty_word(true);
+    Presentation p("acC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "cC"s, ""s);
@@ -388,8 +388,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -421,8 +421,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -464,8 +464,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dDacCbB"s).contains_empty_word(true);
+    Presentation p("dDacCbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dD"s, ""s);
     presentation::add_rule(p, "Dd"s, ""s);
@@ -689,8 +689,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("zZx"s).contains_empty_word(true);
+    Presentation p("zZx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "zZ"s, ""s);
     presentation::add_rule(p, "Zz"s, ""s);
@@ -730,8 +730,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dDacCbB"s).contains_empty_word(true);
+    Presentation p("dDacCbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dD"s, ""s);
     presentation::add_rule(p, "Dd"s, ""s);
@@ -868,8 +868,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -908,8 +908,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -938,8 +938,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "ba"s, ""s);
@@ -979,8 +979,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "ba"s, ""s);
@@ -1018,8 +1018,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -1111,8 +1111,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -1148,8 +1148,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -1196,8 +1196,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1243,8 +1243,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefghijkl"s).contains_empty_word(true);
+    Presentation p("abcdefghijkl"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "ba"s, ""s);
@@ -1379,8 +1379,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefghi"s).contains_empty_word(true);
+    Presentation p("abcdefghi"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -1441,8 +1441,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcdef"s).contains_empty_word(true);
+    Presentation p("aAbBcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1487,8 +1487,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgG"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1526,8 +1526,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdD"s).contains_empty_word(true);
+    Presentation p("aAbBcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1560,8 +1560,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s).contains_empty_word(true);
+    Presentation p("abcdefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -1593,8 +1593,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("eEdDcCbBaA"s).contains_empty_word(true);
+    Presentation p("eEdDcCbBaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "eE"s, ""s);
     presentation::add_rule(p, "Ee"s, ""s);
@@ -1628,8 +1628,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1655,8 +1655,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1686,8 +1686,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1722,8 +1722,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("fFeEdDcCbBaA"s).contains_empty_word(true);
+    Presentation p("fFeEdDcCbBaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "fF"s, ""s);
     presentation::add_rule(p, "Ff"s, ""s);
@@ -1760,8 +1760,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYtT"s).contains_empty_word(true);
+    Presentation p("xXyYtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -1786,8 +1786,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCbBaA"s).contains_empty_word(true);
+    Presentation p("cCbBaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -1813,8 +1813,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1836,8 +1836,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiIjJkKlL"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiIjJkKlL"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1887,8 +1887,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefghijklmno"s).contains_empty_word(true);
+    Presentation p("abcdefghijklmno"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -2038,8 +2038,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("pPqQ"s).contains_empty_word(true);
+    Presentation p("pPqQ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "pP"s, ""s);
     presentation::add_rule(p, "Pp"s, ""s);
@@ -2065,8 +2065,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdD"s).contains_empty_word(true);
+    Presentation p("aAbBcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2092,8 +2092,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAcCbBdD"s).contains_empty_word(true);
+    Presentation p("aAcCbBdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2125,8 +2125,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("hHgGfFeEdDcCbBaA"s).contains_empty_word(true);
+    Presentation p("hHgGfFeEdDcCbBaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -2167,8 +2167,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("AaBbCc"s).contains_empty_word(true);
+    Presentation p("AaBbCc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "Aa"s, ""s);
     presentation::add_rule(p, "aA"s, ""s);
@@ -2193,8 +2193,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2222,8 +2222,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2248,8 +2248,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2274,8 +2274,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2306,8 +2306,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2332,8 +2332,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2359,8 +2359,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2388,8 +2388,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2417,8 +2417,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAcCbB"s).contains_empty_word(true);
+    Presentation p("aAcCbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2443,8 +2443,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAcCbB"s).contains_empty_word(true);
+    Presentation p("aAcCbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2469,8 +2469,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAcCbB"s).contains_empty_word(true);
+    Presentation p("aAcCbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2496,8 +2496,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2532,8 +2532,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcABC"s).contains_empty_word(true);
+    Presentation p("abcABC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -2558,8 +2558,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcABC"s).contains_empty_word(true);
+    Presentation p("abcABC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -2585,8 +2585,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -2611,8 +2611,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -2637,8 +2637,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -2664,8 +2664,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBcCaA"s).contains_empty_word(true);
+    Presentation p("bBcCaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -2690,8 +2690,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCaAbB"s).contains_empty_word(true);
+    Presentation p("cCaAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -2716,8 +2716,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCaAbB"s).contains_empty_word(true);
+    Presentation p("cCaAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -2742,8 +2742,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCbBaA"s).contains_empty_word(true);
+    Presentation p("cCbBaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -2768,8 +2768,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCbBaA"s).contains_empty_word(true);
+    Presentation p("cCbBaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -2796,8 +2796,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("AaBbCc"s).contains_empty_word(true);
+    Presentation p("AaBbCc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "Aa"s, ""s);
     presentation::add_rule(p, "aA"s, ""s);
@@ -2824,8 +2824,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("AaBbCc"s).contains_empty_word(true);
+    Presentation p("AaBbCc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "Aa"s, ""s);
     presentation::add_rule(p, "aA"s, ""s);
@@ -2852,8 +2852,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2880,8 +2880,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2908,8 +2908,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("AaBbCc"s).contains_empty_word(true);
+    Presentation p("AaBbCc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "Aa"s, ""s);
     presentation::add_rule(p, "aA"s, ""s);
@@ -2935,8 +2935,8 @@ namespace libsemigroups {
                           "[fail][maf][onerelq]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -2976,8 +2976,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3000,8 +3000,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyYuUvV"s).contains_empty_word(true);
+    Presentation p("xyYuUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -3031,8 +3031,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3056,8 +3056,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -3081,8 +3081,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyYzZ"s).contains_empty_word(true);
+    Presentation p("xyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -3108,8 +3108,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("pqruUvVxyY"s).contains_empty_word(true);
+    Presentation p("pqruUvVxyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "pp"s, ""s);
     presentation::add_rule(p, "qq"s, ""s);
@@ -3157,8 +3157,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3192,8 +3192,8 @@ namespace libsemigroups {
                           "[fail][maf][onerelq]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3232,8 +3232,8 @@ namespace libsemigroups {
                           "[fail][maf][onerelq]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3279,8 +3279,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -3302,8 +3302,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3370,8 +3370,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUx"s).contains_empty_word(true);
+    Presentation p("uUx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3417,8 +3417,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -3442,8 +3442,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("pqr"s).contains_empty_word(true);
+    Presentation p("pqr"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "pp"s, ""s);
     presentation::add_rule(p, "qq"s, ""s);
@@ -3479,8 +3479,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -3515,8 +3515,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyYuUvV"s).contains_empty_word(true);
+    Presentation p("xyYuUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -3570,8 +3570,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("pqr"s).contains_empty_word(true);
+    Presentation p("pqr"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "pp"s, ""s);
     presentation::add_rule(p, "qq"s, ""s);
@@ -3597,8 +3597,8 @@ namespace libsemigroups {
                           "[fail][maf][onerelq]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("wWuUvV"s).contains_empty_word(true);
+    Presentation p("wWuUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "wW"s, ""s);
     presentation::add_rule(p, "Ww"s, ""s);
@@ -3709,8 +3709,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("sStT"s).contains_empty_word(true);
+    Presentation p("sStT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "sS"s, ""s);
     presentation::add_rule(p, "Ss"s, ""s);
@@ -3749,8 +3749,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("rRsS"s).contains_empty_word(true);
+    Presentation p("rRsS"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "rR"s, ""s);
     presentation::add_rule(p, "Rr"s, ""s);
@@ -3827,8 +3827,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("wWuU"s).contains_empty_word(true);
+    Presentation p("wWuU"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "wW"s, ""s);
     presentation::add_rule(p, "Ww"s, ""s);
@@ -3853,8 +3853,8 @@ namespace libsemigroups {
                           "[fail][maf][onerelq]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("yYx"s).contains_empty_word(true);
+    Presentation p("yYx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yY"s, ""s);
     presentation::add_rule(p, "Yy"s, ""s);
@@ -3923,8 +3923,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -3949,8 +3949,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("yYxuUvV"s).contains_empty_word(true);
+    Presentation p("yYxuUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yY"s, ""s);
     presentation::add_rule(p, "Yy"s, ""s);
@@ -3981,8 +3981,8 @@ namespace libsemigroups {
                           "[fail][maf][onerelq]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("pqr"s).contains_empty_word(true);
+    Presentation p("pqr"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "pp"s, ""s);
     presentation::add_rule(p, "qq"s, ""s);
@@ -4018,8 +4018,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("uUwW"s).contains_empty_word(true);
+    Presentation p("uUwW"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -4055,8 +4055,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCdDeEaAbBuUvV"s).contains_empty_word(true);
+    Presentation p("cCdDeEaAbBuUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -4141,8 +4141,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4183,8 +4183,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("wWzZuU"s).contains_empty_word(true);
+    Presentation p("wWzZuU"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "wW"s, ""s);
     presentation::add_rule(p, "Ww"s, ""s);
@@ -4223,8 +4223,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -4259,8 +4259,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -4294,8 +4294,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUx"s).contains_empty_word(true);
+    Presentation p("uUx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -4318,8 +4318,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvVxyY"s).contains_empty_word(true);
+    Presentation p("uUvVxyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -4360,8 +4360,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -4396,8 +4396,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("zZyYx"s).contains_empty_word(true);
+    Presentation p("zZyYx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "zZ"s, ""s);
     presentation::add_rule(p, "Zz"s, ""s);
@@ -4444,8 +4444,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4527,8 +4527,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("abAB"s).contains_empty_word(true);
+    Presentation p("abAB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -4553,8 +4553,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("abAB"s).contains_empty_word(true);
+    Presentation p("abAB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -4588,8 +4588,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXtT"s).contains_empty_word(true);
+    Presentation p("xXtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -4623,8 +4623,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZ"s).contains_empty_word(true);
+    Presentation p("xXyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -4678,8 +4678,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4744,8 +4744,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4792,8 +4792,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("sxyrRcCdD"s).contains_empty_word(true);
+    Presentation p("sxyrRcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ss"s, ""s);
     presentation::add_rule(p, "xx"s, ""s);
@@ -4847,8 +4847,8 @@ namespace libsemigroups {
                           "[fail][maf][subgroups]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAtTuUlLj"s).contains_empty_word(true);
+    Presentation p("aAtTuUlLj"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4900,8 +4900,8 @@ namespace libsemigroups {
                           "[fail][maf][subgroups]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbcCe"s).contains_empty_word(true);
+    Presentation p("aAbcCe"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5025,8 +5025,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAtTuUlLj"s).contains_empty_word(true);
+    Presentation p("aAtTuUlLj"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5061,8 +5061,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("atTuUl"s).contains_empty_word(true);
+    Presentation p("atTuUl"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "tT"s, ""s);
@@ -5092,8 +5092,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAmMtTuU"s).contains_empty_word(true);
+    Presentation p("aAmMtTuU"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5124,8 +5124,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("atTuUm"s).contains_empty_word(true);
+    Presentation p("atTuUm"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "tT"s, ""s);
@@ -5153,8 +5153,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("atTuU"s).contains_empty_word(true);
+    Presentation p("atTuU"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "tT"s, ""s);
@@ -5196,8 +5196,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYz"s).contains_empty_word(true);
+    Presentation p("xXyYz"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -5243,8 +5243,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZwWk"s).contains_empty_word(true);
+    Presentation p("xXyYzZwWk"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -5333,8 +5333,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("atTuUl"s).contains_empty_word(true);
+    Presentation p("atTuUl"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "tT"s, ""s);
@@ -5363,8 +5363,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvVbBrR"s).contains_empty_word(true);
+    Presentation p("uUvVbBrR"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -5404,8 +5404,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("ubvUBVrRlL"s).contains_empty_word(true);
+    Presentation p("ubvUBVrRlL"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -5448,8 +5448,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUbBvV"s).contains_empty_word(true);
+    Presentation p("uUbBvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -5495,8 +5495,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvVbB"s).contains_empty_word(true);
+    Presentation p("uUvVbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -5533,8 +5533,8 @@ namespace libsemigroups {
                           "[fail][maf][subgroups]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5590,8 +5590,8 @@ namespace libsemigroups {
                           "[fail][maf][subgroups]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5637,8 +5637,8 @@ namespace libsemigroups {
                           "[fail][subgroups][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -5661,8 +5661,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("rRsStT"s).contains_empty_word(true);
+    Presentation p("rRsStT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "rR"s, ""s);
     presentation::add_rule(p, "Rr"s, ""s);
@@ -5717,8 +5717,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5743,8 +5743,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5786,8 +5786,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5829,9 +5829,8 @@ namespace libsemigroups {
                           "[fail][maf][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-
-    p.alphabet("aAdD"s).contains_empty_word(true);  // codespell:ignore
+    Presentation p("aAdD"s);
+    p.contains_empty_word(true);  // codespell:ignore
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5882,9 +5881,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-
-    p.alphabet("aAdD"s).contains_empty_word(true);  // codespell:ignore
+    Presentation p("aAdD"s);
+    p.contains_empty_word(true);  // codespell:ignore
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5925,8 +5923,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAdDgGhHbBeEfFiIcC"s).contains_empty_word(true);
+    Presentation p("aAdDgGhHbBeEfFiIcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6040,8 +6038,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAdDgG"s).contains_empty_word(true);
+    Presentation p("aAdDgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6068,8 +6066,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAgG"s).contains_empty_word(true);
+    Presentation p("aAgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6093,8 +6091,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiI"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6139,8 +6137,8 @@ namespace libsemigroups {
                           "[fail][unknown]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6164,8 +6162,8 @@ namespace libsemigroups {
                           "[fail]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -6188,8 +6186,8 @@ namespace libsemigroups {
                           "[fail]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6214,8 +6212,8 @@ namespace libsemigroups {
                           "[fail]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbcC"s).contains_empty_word(true);
+    Presentation p("aAbcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6241,8 +6239,8 @@ namespace libsemigroups {
                           "[fail]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet("gGfFqQrmhHvV"s).contains_empty_word(true);
+    Presentation p("gGfFqQrmhHvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "gG"s, ""s);
     presentation::add_rule(p, "Gg"s, ""s);
@@ -6277,8 +6275,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, "c"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -6302,8 +6300,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s).contains_empty_word(true);
+    Presentation p("abcdefg"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, "c"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -6329,8 +6327,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s).contains_empty_word(true);
+    Presentation p("ab"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bababbababbabbababbab"s, "a"s);
     presentation::add_rule(p, "abbabbababbaba"s, "b"s);
@@ -6350,8 +6348,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s).contains_empty_word(true);
+    Presentation p("abcdefg"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, "c"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -6377,8 +6375,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s).contains_empty_word(true);
+    Presentation p("abcdefg"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, "c"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -6402,8 +6400,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "abc"s, "d"s);
     presentation::add_rule(p, "bcd"s, "e"s);
@@ -6425,8 +6423,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "abc"s, "d"s);
     presentation::add_rule(p, "bcd"s, "e"s);
@@ -6451,8 +6449,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cc"s, ""s);
     presentation::add_rule(p, "dd"s, ""s);
@@ -6481,8 +6479,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -6505,8 +6503,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -6531,8 +6529,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -6555,8 +6553,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -6580,8 +6578,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -6604,8 +6602,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -6635,8 +6633,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -6679,8 +6677,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6704,8 +6702,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6729,8 +6727,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6754,8 +6752,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6779,8 +6777,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6804,8 +6802,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6831,8 +6829,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6859,8 +6857,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6887,8 +6885,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -6930,8 +6928,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6957,8 +6955,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -6984,8 +6982,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -7015,8 +7013,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -7039,8 +7037,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -7075,8 +7073,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abBcC"s).contains_empty_word(true);
+    Presentation p("abBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -7114,8 +7112,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -7153,8 +7151,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("yYx"s).contains_empty_word(true);
+    Presentation p("yYx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yY"s, ""s);
     presentation::add_rule(p, "Yy"s, ""s);
@@ -7176,8 +7174,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("yYx"s).contains_empty_word(true);
+    Presentation p("yYx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yY"s, ""s);
     presentation::add_rule(p, "Yy"s, ""s);
@@ -7199,8 +7197,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyY"s).contains_empty_word(true);
+    Presentation p("xyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yY"s, ""s);
@@ -7236,8 +7234,8 @@ namespace libsemigroups {
                           "[fail][maf]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -7283,8 +7281,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson5]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -7352,8 +7350,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson5]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCdDeEfFgGhHiI"s).contains_empty_word(true);
+    Presentation p("cCdDeEfFgGhHiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -7419,8 +7417,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson5]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("yYcCdDeEfFgGhHiI"s).contains_empty_word(true);
+    Presentation p("yYcCdDeEfFgGhHiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yY"s, ""s);
     presentation::add_rule(p, "Yy"s, ""s);
@@ -7495,8 +7493,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson5]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("yfFiIgGeEdDcChHabB"s).contains_empty_word(true);
+    Presentation p("yfFiIgGeEdDcChHabB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yy"s, ""s);
     presentation::add_rule(p, "fF"s, ""s);
@@ -7758,8 +7756,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson5]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abBx"s).contains_empty_word(true);
+    Presentation p("abBx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -7787,8 +7785,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson5]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -7837,8 +7835,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson5]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbcC"s).contains_empty_word(true);
+    Presentation p("aAbcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -7864,8 +7862,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson4]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -7888,8 +7886,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson4]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xaAbB"s).contains_empty_word(true);
+    Presentation p("xaAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "aA"s, ""s);
@@ -7951,8 +7949,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson4]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xaAbB"s).contains_empty_word(true);
+    Presentation p("xaAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "aA"s, ""s);
@@ -7993,8 +7991,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8023,8 +8021,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8052,8 +8050,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "ba"s, ""s);
@@ -8093,8 +8091,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "ba"s, ""s);
@@ -8133,8 +8131,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("acC"s).contains_empty_word(true);
+    Presentation p("acC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "cC"s, ""s);
@@ -8176,8 +8174,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dDacC"s).contains_empty_word(true);
+    Presentation p("dDacC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dD"s, ""s);
     presentation::add_rule(p, "Dd"s, ""s);
@@ -8487,8 +8485,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("acC"s).contains_empty_word(true);
+    Presentation p("acC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "cC"s, ""s);
@@ -8514,8 +8512,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBa"s).contains_empty_word(true);
+    Presentation p("bBa"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -8556,8 +8554,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson3]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dDacCbB"s).contains_empty_word(true);
+    Presentation p("dDacCbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dD"s, ""s);
     presentation::add_rule(p, "Dd"s, ""s);
@@ -8621,8 +8619,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson2]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -8645,8 +8643,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson2]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -8671,8 +8669,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson2]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8695,8 +8693,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson2]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8721,8 +8719,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson2]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8747,8 +8745,8 @@ namespace libsemigroups {
                           "[fail][maf][lesson2]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbcC"s).contains_empty_word(true);
+    Presentation p("aAbcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8776,8 +8774,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -8834,8 +8832,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -8858,8 +8856,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8884,8 +8882,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8910,8 +8908,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8952,8 +8950,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -8981,8 +8979,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -9010,8 +9008,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bcC"s).contains_empty_word(true);
+    Presentation p("bcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bb"s, ""s);
     presentation::add_rule(p, "cC"s, ""s);
@@ -9034,8 +9032,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -9060,8 +9058,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbcC"s).contains_empty_word(true);
+    Presentation p("aAbcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -9087,8 +9085,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -9204,8 +9202,8 @@ namespace libsemigroups {
                           "[fail][maf][hyperbolic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -9243,8 +9241,8 @@ namespace libsemigroups {
                           "[fail][maf][huge]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBa"s).contains_empty_word(true);
+    Presentation p("bBa"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -9791,8 +9789,8 @@ namespace libsemigroups {
                           "[fail][maf][huge]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -9815,8 +9813,8 @@ namespace libsemigroups {
                           "[fail][maf][huge]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dDbBeEfha"s).contains_empty_word(true);
+    Presentation p("dDbBeEfha"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dD"s, ""s);
     presentation::add_rule(p, "Dd"s, ""s);
@@ -9869,8 +9867,8 @@ namespace libsemigroups {
                           "[fail][maf][huge]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -9934,8 +9932,8 @@ namespace libsemigroups {
                           "[fail][maf][huge]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBa"s).contains_empty_word(true);
+    Presentation p("bBa"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -9958,8 +9956,8 @@ namespace libsemigroups {
                           "[fail][maf][hard]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -9984,8 +9982,8 @@ namespace libsemigroups {
                           "[fail][maf][hard]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("pqr"s).contains_empty_word(true);
+    Presentation p("pqr"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "pp"s, ""s);
     presentation::add_rule(p, "qq"s, ""s);
@@ -10024,8 +10022,8 @@ namespace libsemigroups {
                           "[fail][maf][hard]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10050,8 +10048,8 @@ namespace libsemigroups {
                           "[fail][maf][hard]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10082,8 +10080,8 @@ namespace libsemigroups {
                           "[fail][maf][hard]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -10117,8 +10115,8 @@ namespace libsemigroups {
                           "[fail][maf][hard]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBxX"s).contains_empty_word(true);
+    Presentation p("aAbBxX"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10145,8 +10143,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiIjJ"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiIjJ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10194,8 +10192,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiIjJkK"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiIjJkK"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10246,8 +10244,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiIjJkKlL"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiIjJkKlL"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10301,9 +10299,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrR"s)
-        .contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrR"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10388,8 +10385,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10441,8 +10438,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10466,8 +10463,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10536,8 +10533,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10561,8 +10558,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10607,8 +10604,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiI"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10653,8 +10650,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdD"s).contains_empty_word(true);
+    Presentation p("aAbBcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10688,8 +10685,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgG"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10728,8 +10725,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10771,8 +10768,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s).contains_empty_word(true);
+    Presentation p("abcdefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -10806,8 +10803,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiI"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10852,8 +10849,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiI"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10898,8 +10895,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgG"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10938,8 +10935,8 @@ namespace libsemigroups {
                           "[fail][maf][Fibonacci]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -10980,8 +10977,8 @@ namespace libsemigroups {
                           "[fail][maf][elliptic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11009,8 +11006,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11060,8 +11057,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s).contains_empty_word(true);
+    Presentation p("abcdefg"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11122,8 +11119,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s).contains_empty_word(true);
+    Presentation p("abcdefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11192,8 +11189,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dabcefghi"s).contains_empty_word(true);
+    Presentation p("dabcefghi"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dd"s, ""s);
     presentation::add_rule(p, "aa"s, ""s);
@@ -11267,8 +11264,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11310,8 +11307,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11343,8 +11340,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11375,8 +11372,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s).contains_empty_word(true);
+    Presentation p("abcdefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11440,8 +11437,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s).contains_empty_word(true);
+    Presentation p("ab"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11466,8 +11463,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11500,8 +11497,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11533,8 +11530,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abdc"s).contains_empty_word(true);
+    Presentation p("abdc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11580,8 +11577,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11627,8 +11624,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11683,8 +11680,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11723,8 +11720,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11753,8 +11750,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("efghijdcba"s).contains_empty_word(true);
+    Presentation p("efghijdcba"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ee"s, ""s);
     presentation::add_rule(p, "ff"s, ""s);
@@ -11805,8 +11802,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11841,8 +11838,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11884,8 +11881,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11918,8 +11915,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s).contains_empty_word(true);
+    Presentation p("abcdefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -11987,8 +11984,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s).contains_empty_word(true);
+    Presentation p("abcdefg"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -12048,8 +12045,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dabcefgh"s).contains_empty_word(true);
+    Presentation p("dabcefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dd"s, ""s);
     presentation::add_rule(p, "aa"s, ""s);
@@ -12117,8 +12114,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dabcefgh"s).contains_empty_word(true);
+    Presentation p("dabcefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dd"s, ""s);
     presentation::add_rule(p, "aa"s, ""s);
@@ -12184,8 +12181,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -12224,8 +12221,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -12261,8 +12258,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -12305,8 +12302,8 @@ namespace libsemigroups {
                           "[fail][maf][coxeter]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("jihgfedcba"s).contains_empty_word(true);
+    Presentation p("jihgfedcba"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "jj"s, ""s);
     presentation::add_rule(p, "ii"s, ""s);
@@ -12347,8 +12344,8 @@ namespace libsemigroups {
                           "[fail][maf][confluent]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -12387,7 +12384,8 @@ namespace libsemigroups {
   //   auto rg = ReportGuard(false);
 
   //   Presentation<std::string> p;
-  //   p.alphabet("hHvVqQx"s).contains_empty_word(true);
+  //   p.alphabet("hHvVqQx"s);
+  // p.contains_empty_word(true);
 
   //   presentation::add_rule(p, "hH"s, ""s);
   //   presentation::add_rule(p, "Hh"s, ""s);
@@ -12424,7 +12422,8 @@ namespace libsemigroups {
   //   auto rg = ReportGuard(false);
 
   //   Presentation<std::string> p;
-  //   p.alphabet("qQxhHvV"s).contains_empty_word(true);
+  //   p.alphabet("qQxhHvV"s);
+  // p.contains_empty_word(true);
 
   //   presentation::add_rule(p, "qQ"s, ""s);
   //   presentation::add_rule(p, "Qq"s, ""s);
@@ -12474,8 +12473,8 @@ namespace libsemigroups {
                           "[fail][maf][confluent]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("hHvVxqQ"s).contains_empty_word(true);
+    Presentation p("hHvVxqQ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -12505,8 +12504,8 @@ namespace libsemigroups {
                           "[fail][maf][confluent]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("rltf"s).contains_empty_word(true);
+    Presentation p("rltf"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "rr"s, ""s);
     presentation::add_rule(p, "ll"s, ""s);
@@ -12573,8 +12572,8 @@ namespace libsemigroups {
                           "[fail][maf][braid]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -12597,8 +12596,8 @@ namespace libsemigroups {
                           "[fail][maf][braid]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -12664,8 +12663,8 @@ namespace libsemigroups {
                           "[fail][maf][braid]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDtTeEfFgG"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDtTeEfFgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -12706,8 +12705,8 @@ namespace libsemigroups {
                           "[fail][maf][braid]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdD"s).contains_empty_word(true);
+    Presentation p("aAbBcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -12753,8 +12752,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZ"s).contains_empty_word(true);
+    Presentation p("xXyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -12787,8 +12786,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("tTxXaA"s).contains_empty_word(true);
+    Presentation p("tTxXaA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "tT"s, ""s);
     presentation::add_rule(p, "Tt"s, ""s);
@@ -12818,8 +12817,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -12845,8 +12844,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbe"s).contains_empty_word(true);
+    Presentation p("aAbe"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -12899,8 +12898,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("hHvVgG"s).contains_empty_word(true);
+    Presentation p("hHvVgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -12926,8 +12925,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("hHvVy"s).contains_empty_word(true);
+    Presentation p("hHvVy"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -12953,8 +12952,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("hHvVr"s).contains_empty_word(true);
+    Presentation p("hHvVr"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -12980,8 +12979,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("hHvVqQr"s).contains_empty_word(true);
+    Presentation p("hHvVqQr"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -13013,8 +13012,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("hHvVqQrxyde"s).contains_empty_word(true);
+    Presentation p("hHvVqQrxyde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -13067,8 +13066,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xqQhHvV"s).contains_empty_word(true);
+    Presentation p("xqQhHvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "qQ"s, ""s);
@@ -13107,8 +13106,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s).contains_empty_word(true);
+    Presentation p("ab"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -13128,8 +13127,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13156,8 +13155,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZ"s).contains_empty_word(true);
+    Presentation p("xXyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13187,8 +13186,8 @@ namespace libsemigroups {
                           "[fail][maf][both]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abBzZ"s).contains_empty_word(true);
+    Presentation p("abBzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -13343,8 +13342,8 @@ namespace libsemigroups {
                           "[fail][maf][Baumslag-Solitar]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13366,8 +13365,8 @@ namespace libsemigroups {
                           "[fail][maf][Baumslag-Solitar]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13389,8 +13388,8 @@ namespace libsemigroups {
                           "[fail][maf][Baumslag-Solitar]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13412,8 +13411,8 @@ namespace libsemigroups {
                           "[fail][maf][Baumslag-Solitar]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13435,8 +13434,8 @@ namespace libsemigroups {
                           "[fail][maf][Baumslag-Solitar]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13458,8 +13457,8 @@ namespace libsemigroups {
                           "[fail][maf][Baumslag-Solitar]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13481,8 +13480,8 @@ namespace libsemigroups {
                           "[fail][maf][Baumslag-Solitar]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13505,8 +13504,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -13529,8 +13528,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13565,8 +13564,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13592,8 +13591,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13619,8 +13618,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13646,8 +13645,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13673,8 +13672,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13697,8 +13696,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13721,8 +13720,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13745,8 +13744,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13769,8 +13768,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13793,8 +13792,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13821,8 +13820,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13886,8 +13885,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13913,8 +13912,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13940,8 +13939,8 @@ namespace libsemigroups {
                           "[fail][maf][balanced]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13967,8 +13966,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -13993,8 +13992,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14032,8 +14031,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14058,8 +14057,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14086,8 +14085,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14122,8 +14121,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14158,8 +14157,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14194,8 +14193,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgG"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgG"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14235,8 +14234,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAdDtT"s).contains_empty_word(true);
+    Presentation p("aAdDtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14264,8 +14263,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14292,8 +14291,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdD"s).contains_empty_word(true);
+    Presentation p("aAbBcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14320,8 +14319,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14346,8 +14345,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14372,8 +14371,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14399,8 +14398,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZ"s).contains_empty_word(true);
+    Presentation p("xXyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14441,8 +14440,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZtT"s).contains_empty_word(true);
+    Presentation p("xXyYzZtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14471,8 +14470,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14500,8 +14499,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZtT"s).contains_empty_word(true);
+    Presentation p("xXyYzZtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14536,8 +14535,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAxXyYzZtT"s).contains_empty_word(true);
+    Presentation p("aAxXyYzZtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14569,8 +14568,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZtTuUvVwW"s).contains_empty_word(true);
+    Presentation p("xXyYzZtTuUvVwW"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14621,8 +14620,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("uUyY"s).contains_empty_word(true);
+    Presentation p("uUyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -14646,8 +14645,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAxXyYzZtTuUvVwW"s).contains_empty_word(true);
+    Presentation p("aAxXyYzZtTuUvVwW"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14688,8 +14687,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZ"s).contains_empty_word(true);
+    Presentation p("xXyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14715,8 +14714,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xyz"s).contains_empty_word(true);
+    Presentation p("xyz"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xx"s, ""s);
     presentation::add_rule(p, "yy"s, ""s);
@@ -14739,8 +14738,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyY"s).contains_empty_word(true);
+    Presentation p("xXyY"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14763,8 +14762,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYtT"s).contains_empty_word(true);
+    Presentation p("xXyYtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -14790,8 +14789,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("dDfF"s).contains_empty_word(true);
+    Presentation p("dDfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dD"s, ""s);
     presentation::add_rule(p, "Dd"s, ""s);
@@ -14813,8 +14812,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14840,8 +14839,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14868,8 +14867,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhHiIjJkKlL"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhHiIjJkKlL"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14925,8 +14924,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAtTuUlLj"s).contains_empty_word(true);
+    Presentation p("aAtTuUlLj"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -14970,8 +14969,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAtTuUmM"s).contains_empty_word(true);
+    Presentation p("aAtTuUmM"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15004,8 +15003,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abdDeE"s).contains_empty_word(true);
+    Presentation p("abdDeE"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -15037,8 +15036,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdDeEfF"s).contains_empty_word(true);
+    Presentation p("abcdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -15082,8 +15081,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("abcdeABCDE"s).contains_empty_word(true);
+    Presentation p("abcdeABCDE"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -15115,8 +15114,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15141,8 +15140,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeE"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeE"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15175,8 +15174,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15213,8 +15212,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("yYx"s).contains_empty_word(true);
+    Presentation p("yYx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yY"s, ""s);
     presentation::add_rule(p, "Yy"s, ""s);
@@ -15239,8 +15238,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("xXyYtT"s).contains_empty_word(true);
+    Presentation p("xXyYtT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -15267,8 +15266,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdD"s).contains_empty_word(true);
+    Presentation p("aAbBcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15295,8 +15294,8 @@ namespace libsemigroups {
                           "[fail][maf][automatic]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15318,8 +15317,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15351,8 +15350,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15380,8 +15379,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBCc"s).contains_empty_word(true);
+    Presentation p("aAbBCc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15409,8 +15408,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCaAbB"s).contains_empty_word(true);
+    Presentation p("cCaAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -15556,8 +15555,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("cCaAbB"s).contains_empty_word(true);
+    Presentation p("cCaAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -15583,8 +15582,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("gGhHiIdDeEfFcCaAbB"s).contains_empty_word(true);
+    Presentation p("gGhHiIdDeEfFcCaAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "gG"s, ""s);
     presentation::add_rule(p, "Gg"s, ""s);
@@ -15642,8 +15641,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15669,8 +15668,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15696,8 +15695,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15723,8 +15722,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15750,8 +15749,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15777,8 +15776,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15804,8 +15803,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15831,8 +15830,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -15858,8 +15857,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15885,8 +15884,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15912,8 +15911,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15939,8 +15938,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -15981,8 +15980,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -16020,8 +16019,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -16062,8 +16061,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -16091,8 +16090,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -16118,8 +16117,8 @@ namespace libsemigroups {
                           "[fail][maf][6561]") {
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
-    p.alphabet("bBaAcC"s).contains_empty_word(true);
+    Presentation p("bBaAcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);

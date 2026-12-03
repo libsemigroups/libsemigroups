@@ -65,8 +65,8 @@ namespace libsemigroups {
                           "558",
                           "MAF: subgroups/2374",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -99,8 +99,8 @@ namespace libsemigroups {
                           "559",
                           "MAF: subgroups/ab1",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aA"s).contains_empty_word(true);
+    Presentation p("aA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -128,8 +128,8 @@ namespace libsemigroups {
                           "560",
                           "MAF: subgroups/ab2",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -183,8 +183,8 @@ namespace libsemigroups {
                           "561",
                           "MAF: subgroups/d6",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -223,8 +223,8 @@ namespace libsemigroups {
                           "562",
                           "MAF: subgroups/edeson",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("yuUvV"s).contains_empty_word(true);
+    Presentation p("yuUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yy"s, ""s);
     presentation::add_rule(p, "uU"s, ""s);
@@ -265,8 +265,8 @@ namespace libsemigroups {
                           "563",
                           "MAF: subgroups/inv(3)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("pqr"s).contains_empty_word(true);
+    Presentation p("pqr"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "pp"s, ""s);
     presentation::add_rule(p, "qq"s, ""s);
@@ -308,8 +308,8 @@ namespace libsemigroups {
                           "564",
                           "MAF: subgroups/klein",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("wWuU"s).contains_empty_word(true);
+    Presentation p("wWuU"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "wW"s, ""s);
     presentation::add_rule(p, "Ww"s, ""s);
@@ -359,8 +359,8 @@ namespace libsemigroups {
                           "565",
                           "MAF: subgroups/mcgq",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("sxyrRcCdD"s).contains_empty_word(true);
+    Presentation p("sxyrRcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ss"s, ""s);
     presentation::add_rule(p, "xx"s, ""s);
@@ -398,7 +398,8 @@ namespace libsemigroups {
   //   auto rg = ReportGuard(false);
 
   //   Presentation<std::string> p;
-  //   p.alphabet("aAtTuU"s).contains_empty_word(true);
+  //   p.alphabet("aAtTuU"s);
+  // p.contains_empty_word(true);
 
   //   presentation::add_rule(p, "aA"s, ""s);
   //   presentation::add_rule(p, "Aa"s, ""s);
@@ -426,8 +427,8 @@ namespace libsemigroups {
                           "567",
                           "MAF: symmetric/Sym(10)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefghi"s).contains_empty_word(true);
+    Presentation p("abcdefghi"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -516,8 +517,8 @@ namespace libsemigroups {
                           "568",
                           "MAF: symmetric/Sym(16)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefghijklmno"s).contains_empty_word(true);
+    Presentation p("abcdefghijklmno"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -652,8 +653,8 @@ namespace libsemigroups {
                           "569",
                           "MAF: symmetric/Sym(4)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -688,8 +689,8 @@ namespace libsemigroups {
                           "570",
                           "MAF: symmetric/sym(6)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -722,8 +723,8 @@ namespace libsemigroups {
                           "571",
                           "MAF: symmetric/Sym(7)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -775,8 +776,8 @@ namespace libsemigroups {
                           "572",
                           "MAF: symmetric/sym(8)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefg"s).contains_empty_word(true);
+    Presentation p("abcdefg"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -822,8 +823,8 @@ namespace libsemigroups {
                           "573",
                           "MAF: symmetric/Sym(9)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefgh"s).contains_empty_word(true);
+    Presentation p("abcdefgh"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -897,8 +898,8 @@ namespace libsemigroups {
                           "574",
                           "MAF: trivial/degen1",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet(""s).contains_empty_word(true);
+    Presentation p(""s);
+    p.contains_empty_word(true);
 
     using RewritingSystem = detail::RewritingSystemTrie<LenLexCmp>;
     KnuthBendix<std::string, RewritingSystem> kb(congruence_kind::twosided, p);
@@ -911,8 +912,8 @@ namespace libsemigroups {
                           "575",
                           "MAF: trivial/degen2",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aA"s).contains_empty_word(true);
+    Presentation p("aA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -930,8 +931,8 @@ namespace libsemigroups {
                           "576",
                           "MAF: trivial/degen3",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -952,8 +953,8 @@ namespace libsemigroups {
                           "577",
                           "MAF: trivial/degen4",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -977,8 +978,8 @@ namespace libsemigroups {
                           "578",
                           "MAF: trivial/degen4a",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("rRsStT"s).contains_empty_word(true);
+    Presentation p("rRsStT"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "rR"s, ""s);
     presentation::add_rule(p, "Rr"s, ""s);
@@ -1002,8 +1003,8 @@ namespace libsemigroups {
                           "579",
                           "MAF: unknown/g9(1_3)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aAdDgGbBeEhHcCfFiI"s).contains_empty_word(true);
+    Presentation p("aAdDgGbBeEhHcCfFiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1048,8 +1049,8 @@ namespace libsemigroups {
                           "580",
                           "MAF: wallpaper/P4GM",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("gGfFm"s).contains_empty_word(true);
+    Presentation p("gGfFm"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "gG"s, ""s);
     presentation::add_rule(p, "Gg"s, ""s);
@@ -1076,8 +1077,8 @@ namespace libsemigroups {
                           "581",
                           "MAF: wallpaper/t(4_2_4)",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -1421,7 +1422,8 @@ namespace libsemigroups {
   //   auto rg = ReportGuard(true);
 
   //   Presentation<std::string> p;
-  //   p.alphabet("abc"s).contains_empty_word(true);
+  //   p.alphabet("abc"s);
+  // p.contains_empty_word(true);
 
   //   presentation::add_rule(p, "aa"s, ""s);
   //   presentation::add_rule(p, "bb"s, ""s);
@@ -1445,8 +1447,8 @@ namespace libsemigroups {
                           "583",
                           "MAF: wallpaper/t(6_2_3)",
                           "[maf][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -1598,8 +1600,8 @@ namespace libsemigroups {
                           "584",
                           "MAF: coxeter/hermiller2",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("jihgfedcba"s).contains_empty_word(true);
+    Presentation p("jihgfedcba"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "jj"s, ""s);
     presentation::add_rule(p, "ii"s, ""s);
@@ -1681,8 +1683,8 @@ namespace libsemigroups {
                           "585",
                           "MAF: recursive/conder",
                           "[maf][quick]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcdef"s).contains_empty_word(true);
+    Presentation p("aAbBcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -1817,8 +1819,8 @@ namespace libsemigroups {
                           "586",
                           "MAF: rubik/antislice",
                           "[quick][maf][rubik]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "ba"s, ""s);
@@ -1913,8 +1915,8 @@ namespace libsemigroups {
                           "587",
                           "MAF: rubik/antislice_alt",
                           "[quick][maf][rubik]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ab"s, ""s);
     presentation::add_rule(p, "ba"s, ""s);
@@ -2015,8 +2017,8 @@ namespace libsemigroups {
                           "588",
                           "MAF: onerelq/q18",
                           "[quick][maf][onerelq]") {
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -2063,8 +2065,8 @@ namespace libsemigroups {
                           "589",
                           "MAF: onerelq/q40_uv",
                           "[quick][maf][onerelq]") {
-    Presentation<std::string> p;
-    p.alphabet("uUvV"s).contains_empty_word(true);
+    Presentation p("uUvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "uU"s, ""s);
     presentation::add_rule(p, "Uu"s, ""s);
@@ -2128,8 +2130,8 @@ namespace libsemigroups {
                           "590",
                           "MAF: onerelq/q41_xy",
                           "[quick][maf][onerelq]") {
-    Presentation<std::string> p;
-    p.alphabet("yYx"s).contains_empty_word(true);
+    Presentation p("yYx"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "yY"s, ""s);
     presentation::add_rule(p, "Yy"s, ""s);
@@ -2177,8 +2179,8 @@ namespace libsemigroups {
                           "591",
                           "MAF: subgroups/t(4_2_4)",
                           "[quick][maf][subgroups]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -2247,8 +2249,8 @@ namespace libsemigroups {
                           "592",
                           "MAF: subgroups/trace",
                           "[quick][maf][subgroups]") {
-    Presentation<std::string> p;
-    p.alphabet("lrfLR"s).contains_empty_word(true);
+    Presentation p("lrfLR"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "lL"s, ""s);
     presentation::add_rule(p, "rR"s, ""s);
@@ -2285,8 +2287,8 @@ namespace libsemigroups {
                           "593",
                           "MAF: unknown/g9(1_4)",
                           "[quick][unknown][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aAgGdDbBhHeEcCiIfF"s).contains_empty_word(true);
+    Presentation p("aAgGdDbBhHeEcCiIfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2342,8 +2344,8 @@ namespace libsemigroups {
                           "594",
                           "MAF: monoids/a4monoid",
                           "[quick][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bb"s, "B"s);
     presentation::add_rule(p, "BaB"s, "aba"s);
@@ -2360,8 +2362,8 @@ namespace libsemigroups {
                           "595",
                           "MAF: lesson5/2379_i504",
                           "[quick][maf][lesson5]") {
-    Presentation<std::string> p;
-    p.alphabet("cChHgGeEdDiIfF"s).contains_empty_word(true);
+    Presentation p("cChHgGeEdDiIfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -2452,8 +2454,8 @@ namespace libsemigroups {
                           "596",
                           "MAF: lesson5/7237",
                           "[quick][maf][lesson5]") {
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2475,8 +2477,8 @@ namespace libsemigroups {
                           "597",
                           "MAF: lesson5/fred2",
                           "[quick][maf][lesson5]") {
-    Presentation<std::string> p;
-    p.alphabet("cCdDeEfFgGhHiI"s).contains_empty_word(true);
+    Presentation p("cCdDeEfFgGhHiI"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "cC"s, ""s);
     presentation::add_rule(p, "Cc"s, ""s);
@@ -2615,8 +2617,8 @@ namespace libsemigroups {
                           "598",
                           "MAF: lesson2/723",
                           "[quick][maf][lesson2]") {
-    Presentation<std::string> p;
-    p.alphabet("aAb"s).contains_empty_word(true);
+    Presentation p("aAb"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2637,8 +2639,8 @@ namespace libsemigroups {
                           "599",
                           "MAF: lesson2/723_abc",
                           "[quick][maf][lesson2]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbcC"s).contains_empty_word(true);
+    Presentation p("aAbcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2683,8 +2685,8 @@ namespace libsemigroups {
                           "600",
                           "MAF: hyperbolic/d(3_3_4)_abc",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2710,8 +2712,8 @@ namespace libsemigroups {
                           "601",
                           "MAF: hyperbolic/d(3_3_4)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2734,8 +2736,8 @@ namespace libsemigroups {
                           "602",
                           "MAF: hyperbolic/d(3_3_7)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2758,8 +2760,8 @@ namespace libsemigroups {
                           "603",
                           "MAF: hyperbolic/d(3_5_7)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2782,8 +2784,8 @@ namespace libsemigroups {
                           "604",
                           "MAF: hyperbolic/d(4_3_7)_abc",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2809,8 +2811,8 @@ namespace libsemigroups {
                           "605",
                           "MAF: hyperbolic/d(4_3_7)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2833,8 +2835,8 @@ namespace libsemigroups {
                           "606",
                           "MAF: hyperbolic/d(5_5_5)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -2857,8 +2859,8 @@ namespace libsemigroups {
                           "607",
                           "MAF: hyperbolic/d(7_2_3)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbcC"s).contains_empty_word(true);
+    Presentation p("aAbcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -3064,8 +3066,8 @@ namespace libsemigroups {
                           "608",
                           "MAF: hyperbolic/d(7_7_7)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -3088,8 +3090,8 @@ namespace libsemigroups {
                           "609",
                           "MAF: hyperbolic/d(7_7_8)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -3112,8 +3114,8 @@ namespace libsemigroups {
                           "610",
                           "MAF: hyperbolic/d(7_8_8)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -3136,8 +3138,8 @@ namespace libsemigroups {
                           "611",
                           "MAF: hyperbolic/d(8_8_8)_recursive",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -3160,8 +3162,8 @@ namespace libsemigroups {
                           "612",
                           "MAF: hyperbolic/t(12_2_3)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3197,8 +3199,8 @@ namespace libsemigroups {
                           "613",
                           "MAF: hyperbolic/t(2_3_7)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3237,8 +3239,8 @@ namespace libsemigroups {
                           "614",
                           "MAF: hyperbolic/t(2_4_5)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3275,8 +3277,8 @@ namespace libsemigroups {
                           "615",
                           "MAF: hyperbolic/t(4_2_5)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3326,8 +3328,8 @@ namespace libsemigroups {
                           "616",
                           "MAF: hyperbolic/t(4_3_4)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3381,8 +3383,8 @@ namespace libsemigroups {
                           "617",
                           "MAF: hyperbolic/t(5_2_4)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3436,8 +3438,8 @@ namespace libsemigroups {
                           "618",
                           "MAF: hyperbolic/t(5_2_5)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3478,8 +3480,8 @@ namespace libsemigroups {
                           "619",
                           "MAF: hyperbolic/t(6_2_4)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3556,8 +3558,8 @@ namespace libsemigroups {
                           "620",
                           "MAF: hyperbolic/t(6_2_6)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3594,8 +3596,8 @@ namespace libsemigroups {
                           "621",
                           "MAF: hyperbolic/t(6_3_4)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3632,8 +3634,8 @@ namespace libsemigroups {
                           "622",
                           "MAF: hyperbolic/t(6_5_4)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3670,8 +3672,8 @@ namespace libsemigroups {
                           "623",
                           "MAF: hyperbolic/t(7_2_3)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3707,8 +3709,8 @@ namespace libsemigroups {
                           "624",
                           "MAF: hyperbolic/t(8_2_3)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3756,8 +3758,8 @@ namespace libsemigroups {
                           "625",
                           "MAF: hyperbolic/t(8_2_4)",
                           "[quick][maf][hyperbolic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -3795,8 +3797,8 @@ namespace libsemigroups {
                           "626",
                           "MAF: free/Free(2)",
                           "[quick][maf][free]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -3878,8 +3880,8 @@ namespace libsemigroups {
                           "627",
                           "MAF: free/free(3)",
                           "[quick][maf][free]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -3930,8 +3932,8 @@ namespace libsemigroups {
                           "628",
                           "MAF: free/free(3)_xyz",
                           "[quick][maf][free]") {
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZ"s).contains_empty_word(true);
+    Presentation p("xXyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -4005,8 +4007,8 @@ namespace libsemigroups {
                           "629",
                           "MAF: free/free(8)",
                           "[quick][maf][free]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4038,8 +4040,8 @@ namespace libsemigroups {
                           "630",
                           "MAF: Fibonacci/f2_5",
                           "[quick][maf][Fibonacci]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeE"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeE"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4070,8 +4072,8 @@ namespace libsemigroups {
                           "631",
                           "MAF: Fibonacci/f3_5",
                           "[quick][maf][Fibonacci]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeE"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeE"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4114,8 +4116,8 @@ namespace libsemigroups {
                           "632",
                           "MAF: elliptic/D(2_3_5)",
                           "[quick][maf][elliptic]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -4147,8 +4149,8 @@ namespace libsemigroups {
                           "633",
                           "MAF: elliptic/t(4_2_2)",
                           "[quick][maf][elliptic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4169,8 +4171,8 @@ namespace libsemigroups {
                           "634",
                           "MAF: elliptic/t(4_2_3)",
                           "[quick][maf][elliptic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4192,8 +4194,8 @@ namespace libsemigroups {
                           "635",
                           "MAF: elliptic/t(5_2_3)",
                           "[quick][maf][elliptic]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4225,8 +4227,8 @@ namespace libsemigroups {
                           "636",
                           "MAF: coxeter/~a3",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4266,8 +4268,8 @@ namespace libsemigroups {
                           "637",
                           "MAF: coxeter/~a4",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4309,8 +4311,8 @@ namespace libsemigroups {
                           "638",
                           "MAF: coxeter/~b3",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("dabc"s).contains_empty_word(true);
+    Presentation p("dabc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dd"s, ""s);
     presentation::add_rule(p, "aa"s, ""s);
@@ -4347,8 +4349,8 @@ namespace libsemigroups {
                           "639",
                           "MAF: coxeter/~c3",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("dabc"s).contains_empty_word(true);
+    Presentation p("dabc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "dd"s, ""s);
     presentation::add_rule(p, "aa"s, ""s);
@@ -4386,8 +4388,8 @@ namespace libsemigroups {
                           "640",
                           "MAF: coxeter/~d4",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcde"s).contains_empty_word(true);
+    Presentation p("abcde"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4433,8 +4435,8 @@ namespace libsemigroups {
                           "641",
                           "MAF: coxeter/~d5",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4482,8 +4484,8 @@ namespace libsemigroups {
                           "642",
                           "MAF: coxeter/~h2",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4505,8 +4507,8 @@ namespace libsemigroups {
                           "643",
                           "MAF: coxeter/777",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("fedcba"s).contains_empty_word(true);
+    Presentation p("fedcba"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "ff"s, ""s);
     presentation::add_rule(p, "ee"s, ""s);
@@ -4538,8 +4540,8 @@ namespace libsemigroups {
                           "644",
                           "MAF: coxeter/a15",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdefghijklmno"s).contains_empty_word(true);
+    Presentation p("abcdefghijklmno"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4686,8 +4688,8 @@ namespace libsemigroups {
                           "645",
                           "MAF: coxeter/b3",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4721,8 +4723,8 @@ namespace libsemigroups {
                           "646",
                           "MAF: coxeter/b4",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4748,8 +4750,8 @@ namespace libsemigroups {
                           "647",
                           "MAF: coxeter/cox3363",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcd"s).contains_empty_word(true);
+    Presentation p("abcd"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4807,8 +4809,8 @@ namespace libsemigroups {
                           "648",
                           "MAF: coxeter/e6",
                           "[quick][maf][coxeter]") {
-    Presentation<std::string> p;
-    p.alphabet("abcdef"s).contains_empty_word(true);
+    Presentation p("abcdef"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bb"s, ""s);
@@ -4845,8 +4847,8 @@ namespace libsemigroups {
                           "649",
                           "MAF: braid/b3new",
                           "[quick][maf][braid]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBtTcCdD"s).contains_empty_word(true);
+    Presentation p("aAbBtTcCdD"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4876,8 +4878,8 @@ namespace libsemigroups {
                           "650",
                           "MAF: both/3a6",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("abAB"s).contains_empty_word(true);
+    Presentation p("abAB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -4901,8 +4903,8 @@ namespace libsemigroups {
                           "651",
                           "MAF: both/a4",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("abc"s).contains_empty_word(true);
+    Presentation p("abc"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bc"s, ""s);
@@ -4923,8 +4925,8 @@ namespace libsemigroups {
                           "652",
                           "MAF: both/c2",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("a"s).contains_empty_word(true);
+    Presentation p("a"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
 
@@ -4941,8 +4943,8 @@ namespace libsemigroups {
                           "653",
                           "MAF: both/c5",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("aA"s).contains_empty_word(true);
+    Presentation p("aA"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -4961,8 +4963,8 @@ namespace libsemigroups {
                           "654",
                           "MAF: both/d(2_3_5)",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -4984,8 +4986,8 @@ namespace libsemigroups {
                           "655",
                           "MAF: both/d22",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5033,8 +5035,8 @@ namespace libsemigroups {
                           "656",
                           "MAF: both/d6",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("abB"s).contains_empty_word(true);
+    Presentation p("abB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -5055,8 +5057,8 @@ namespace libsemigroups {
                           "657",
                           "MAF: both/f2_unusual",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeE"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeE"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5085,8 +5087,8 @@ namespace libsemigroups {
                           "658",
                           "MAF: both/gp55",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5109,8 +5111,8 @@ namespace libsemigroups {
                           "659",
                           "MAF: both/P",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("hHvV"s).contains_empty_word(true);
+    Presentation p("hHvV"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -5130,8 +5132,8 @@ namespace libsemigroups {
                           "660",
                           "MAF: both/p2mm",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("hHvVrxy"s).contains_empty_word(true);
+    Presentation p("hHvVrxy"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "hH"s, ""s);
     presentation::add_rule(p, "Hh"s, ""s);
@@ -5162,8 +5164,8 @@ namespace libsemigroups {
                           "661",
                           "MAF: both/zw2",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("bBaAt"s).contains_empty_word(true);
+    Presentation p("bBaAt"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "bB"s, ""s);
     presentation::add_rule(p, "Bb"s, ""s);
@@ -5185,8 +5187,8 @@ namespace libsemigroups {
                           "662",
                           "MAF: balanced/G(-3_-3)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbB"s).contains_empty_word(true);
+    Presentation p("aAbB"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5207,8 +5209,8 @@ namespace libsemigroups {
                           "663",
                           "MAF: balanced/Mennicke(-1_-1_-1)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5232,8 +5234,8 @@ namespace libsemigroups {
                           "664",
                           "MAF: balanced/Mennicke(1_-1_-1)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5257,8 +5259,8 @@ namespace libsemigroups {
                           "665",
                           "MAF: balanced/Mennicke(1_-1_1)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5282,8 +5284,8 @@ namespace libsemigroups {
                           "666",
                           "MAF: balanced/Mennicke(1_1_-1)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5307,8 +5309,8 @@ namespace libsemigroups {
                           "667",
                           "MAF: balanced/Mennicke(1_1_1)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5332,8 +5334,8 @@ namespace libsemigroups {
                           "668",
                           "MAF: balanced/Mennicke(2_2_-2)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5357,8 +5359,8 @@ namespace libsemigroups {
                           "669",
                           "MAF: balanced/Mennicke(2_2_2)",
                           "[quick][maf][balanced]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -5387,8 +5389,8 @@ namespace libsemigroups {
                           "670",
                           "MAF: automatic/ul(2_Z)",
                           "[quick][maf][automatic]") {
-    Presentation<std::string> p;
-    p.alphabet("lLrRstj"s).contains_empty_word(true);
+    Presentation p("lLrRstj"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "lL"s, ""s);
     presentation::add_rule(p, "Ll"s, ""s);
@@ -5417,8 +5419,8 @@ namespace libsemigroups {
                           "467",
                           "MAF: both/sfdo2",
                           "[quick][maf][both]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcC"s).contains_empty_word(true);
+    Presentation p("aAbBcC"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);

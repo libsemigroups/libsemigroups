@@ -65,8 +65,8 @@ namespace libsemigroups {
                           "671",
                           "MAF: subgroups/l3231",
                           "[standard][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("abBuvw"s).contains_empty_word(true);
+    Presentation p("abBuvw"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aa"s, ""s);
     presentation::add_rule(p, "bB"s, ""s);
@@ -126,8 +126,8 @@ namespace libsemigroups {
                           "672",
                           "MAF: trivial/degen4b",
                           "[standard][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("xXyYzZ"s).contains_empty_word(true);
+    Presentation p("xXyYzZ"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "xX"s, ""s);
     presentation::add_rule(p, "Xx"s, ""s);
@@ -150,8 +150,8 @@ namespace libsemigroups {
                           "673",
                           "MAF: unknown/g8(1_3)",
                           "[standard][maf]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfFgGhH"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfFgGhH"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
@@ -190,8 +190,8 @@ namespace libsemigroups {
                           "674",
                           "MAF: Fibonacci/f3_6",
                           "[standard][maf][Fibonacci]") {
-    Presentation<std::string> p;
-    p.alphabet("aAbBcCdDeEfF"s).contains_empty_word(true);
+    Presentation p("aAbBcCdDeEfF"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "aA"s, ""s);
     presentation::add_rule(p, "Aa"s, ""s);
