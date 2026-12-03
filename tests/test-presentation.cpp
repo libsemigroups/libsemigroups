@@ -1784,6 +1784,7 @@ namespace libsemigroups {
     REQUIRE(q.alphabet_v4().letters() == word_type({0, 1, 2}));
   }
 
+  // TODO move to alphabet tests
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "044",
                           "first_unused_letter/letter",
@@ -1792,19 +1793,19 @@ namespace libsemigroups {
     Presentation p("ab"s);
 
     presentation::add_rule(p, "baabaa"s, "ababa"s);
-    REQUIRE(presentation::first_unused_letter(p) == 'c');
+    REQUIRE(alphabet::first_unused_letter(p.alphabet_v4()) == 'c');
     p.alphabet_v4().init("abcdefghijklmnopq"s);
-    REQUIRE(presentation::first_unused_letter(p) == 'r');
+    REQUIRE(alphabet::first_unused_letter(p.alphabet_v4()) == 'r');
     p.alphabet_v4().init("abcdefghijklmnopqrstuvwxyz"s);
-    REQUIRE(presentation::first_unused_letter(p) == 'A');
+    REQUIRE(alphabet::first_unused_letter(p.alphabet_v4()) == 'A');
     p.alphabet_v4().init("abcdefgijklmnopqrstuvwxyz"s);
-    REQUIRE(presentation::first_unused_letter(p) == 'h');
+    REQUIRE(alphabet::first_unused_letter(p.alphabet_v4()) == 'h');
     p.alphabet_v4().init("abcdefghijklmnopqrstuvwxyzABCD"
                          "EFGHIJKLMNOPQRSTUVWXYZ"s);
-    REQUIRE(presentation::first_unused_letter(p) == '0');
+    REQUIRE(alphabet::first_unused_letter(p.alphabet_v4()) == '0');
     p.alphabet_v4().init("abcdefghijklmnopqrstuvwxyzABCD"
                          "EFGHIJKLMNOPQRSTUVWXYZ02"s);
-    REQUIRE(presentation::first_unused_letter(p) == '1');
+    REQUIRE(alphabet::first_unused_letter(p.alphabet_v4()) == '1');
     std::string const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHI"
                                 "JKLMNOPQRSTUVWXYZ0123456789";
     std::unordered_set<letter_type> set;
@@ -1817,7 +1818,7 @@ namespace libsemigroups {
     }
     REQUIRE_THROWS_AS(human_readable_letter(256), LibsemigroupsException);
     p.alphabet_v4().init(256);
-    REQUIRE_THROWS_AS(presentation::first_unused_letter(p),
+    REQUIRE_THROWS_AS(alphabet::first_unused_letter(p.alphabet_v4()),
                       LibsemigroupsException);
     REQUIRE_THROWS_AS(p.alphabet_v4().init(257), LibsemigroupsException);
   }

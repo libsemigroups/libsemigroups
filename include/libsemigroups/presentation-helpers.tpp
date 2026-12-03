@@ -602,13 +602,6 @@ namespace libsemigroups {
       return p.rules.end();
     }
 
-    // TODO(v4) rm
-    template <typename Word>
-    typename Presentation<Word>::native_letter_type
-    first_unused_letter(Presentation<Word> const& p) {
-      return alphabet::first_unused_letter(p.alphabet_v4());
-    }
-
     template <typename Word>
     void greedy_reduce_length(Presentation<Word>& p) {
       auto w = longest_subword_reducing_length(p);
@@ -735,7 +728,7 @@ namespace libsemigroups {
       if (!p.contains_empty_word()) {
         return UNDEFINED;
       }
-      auto e = first_unused_letter(p);
+      auto e = alphabet::first_unused_letter(p.alphabet_v4());
       p.alphabet_v4().add_letter_no_checks(e);
       presentation::replace_word(p, {}, {e});
       presentation::add_identity_rules(p, e);

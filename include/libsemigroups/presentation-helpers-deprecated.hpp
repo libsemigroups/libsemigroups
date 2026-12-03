@@ -593,6 +593,27 @@ namespace libsemigroups {
       add_cyclic_conjugates(p, std::string(relator));
     }
 
+    //! \brief Return the first letter **not** in the alphabet of a
+    //! presentation.
+    //!
+    //! This function returns `letter(p, i)` when `i` is the least possible
+    //! value such that `!p.in_alphabet(letter(p, i))` if such a letter
+    //! exists.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //!
+    //! \param p the presentation.
+    //!
+    //! \returns A `native_letter_type`.
+    //!
+    //! \throws LibsemigroupsException if \p p already has an alphabet of
+    //! the maximum possible size supported by `native_letter_type`.
+    template <typename Word>
+    [[deprecated("Use alphabet::first_unused_letter(p.alphabet_v4()) "
+                 "instead!")]] [[nodiscard]]
+    typename Presentation<Word>::native_letter_type
+    first_unused_letter(Presentation<Word> const& p);
+
   }  // namespace presentation
 }  // namespace libsemigroups
 

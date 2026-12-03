@@ -1172,27 +1172,6 @@ namespace libsemigroups {
       return find_rule_no_checks(const_cast<Presentation<Word>&>(p), lhs, rhs);
     }
 
-    //! \brief Return the first letter **not** in the alphabet of a
-    //! presentation.
-    //!
-    //! This function returns `letter(p, i)` when `i` is the least possible
-    //! value such that `!p.in_alphabet(letter(p, i))` if such a letter
-    //! exists.
-    //!
-    //! \tparam Word the type of the words in the presentation.
-    //!
-    //! \param p the presentation.
-    //!
-    //! \returns A `native_letter_type`.
-    //!
-    //! \throws LibsemigroupsException if \p p already has an alphabet of
-    //! the maximum possible size supported by `native_letter_type`.
-    // TODO(v4) Deprecate in favour of
-    // alphabet::first_unused_letter(p.alphabet_v4()).
-    template <typename Word>
-    [[nodiscard]] typename Presentation<Word>::native_letter_type
-    first_unused_letter(Presentation<Word> const& p);
-
     //! \brief Greedily reduce the length of the presentation using
     //! `longest_subword_reducing_length`.
     //!

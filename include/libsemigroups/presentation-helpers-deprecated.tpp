@@ -32,6 +32,12 @@ namespace libsemigroups {
                                                              word.cend());
   }
 
+  template <typename Word>
+  typename Presentation<Word>::native_letter_type
+  first_unused_letter(Presentation<Word> const& p) {
+    return alphabet::first_unused_letter(p.alphabet_v4());
+  }
+
 }  // namespace libsemigroups
 
 #endif  // LIBSEMIGROUPS_PRESENTATION_HELPERS_DEPRECATED_TPP_
