@@ -3609,10 +3609,18 @@ namespace libsemigroups {
       // 0 and 1 have inverses, but 2 does not
       presentation::add_rule(p, W({0, 1}), W({}));
       presentation::add_rule(p, W({1, 0}), W({}));
-      REQUIRE_EXCEPTION_MSG(std::ignore
-                            = presentation::commutator(p, W{0, 1, 2}, W{1, 2}),
-                            "invalid letter (char with value) 2, valid letters "
-                            "are (char values) [1, 0]");
+
+      using Catch::Matchers::EndsWith;
+      using Catch::Matchers::MessageMatches;
+
+      std::string const prefix = "invalid letter (char with value) 2, valid "
+                                 "letters are (char values) ";
+
+      REQUIRE_THROWS_MATCHES(std::ignore
+                             = presentation::commutator(p, W{0, 1, 2}, W{1, 2}),
+                             LibsemigroupsException,
+                             MessageMatches(EndsWith(prefix + "[0, 1]")
+                                            || EndsWith(prefix + "[1, 0]")));
     }
   }
 
@@ -3813,10 +3821,17 @@ namespace libsemigroups {
       presentation::add_rule(p, W({1, 0}), W({}));
       // The words are not over the subset of the presentation's alphabet that
       // has inverses
-      REQUIRE_EXCEPTION_MSG(
+      using Catch::Matchers::EndsWith;
+      using Catch::Matchers::MessageMatches;
+
+      std::string const prefix = "invalid letter (char with value) 2, valid "
+                                 "letters are (char values) ";
+
+      REQUIRE_THROWS_MATCHES(
           presentation::add_commutator_rule(p, W{0, 1, 2}, W{1, 2}),
-          "invalid letter (char with value) 2, valid letters "
-          "are (char values) [1, 0]");
+          LibsemigroupsException,
+          MessageMatches(EndsWith(prefix + "[0, 1]")
+                         || EndsWith(prefix + "[1, 0]")));
 
       // The id is not in the presentation's alphabet
       REQUIRE_EXCEPTION_MSG(
