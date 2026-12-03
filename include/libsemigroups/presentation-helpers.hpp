@@ -66,10 +66,6 @@ namespace libsemigroups {
   //! they are declared as free functions instead.
   namespace presentation {
 
-    ////////////////////////////////////////////////////////////////////////
-    // add_commutator_rules - Word
-    ////////////////////////////////////////////////////////////////////////
-
     //! \brief Add a commutator rule.
     //!
     //! Adds the rule \f$x^{-1}y^{-1}xy = id\f$ to \p p. The letter `a` with
@@ -370,10 +366,22 @@ namespace libsemigroups {
     //! \brief Add all cyclic permutations of a word as relators in a
     //! presentation.
     //!
-    //! This is an overload for
-    //! \ref add_cyclic_conjugates(Presentation<Word1>&, Word2 const&)
-    //! to allow, for example, std::initializer_list to be used for the
-    //! parameters \p relator.
+    //! This function adds one rule with left-hand side \c w and right-hand side
+    //! the empty word to the presentation \p p, for every cyclic
+    //! permutation \c w of \p relator.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation.
+    //! \param relator the word.
+    //!
+    //! \throws LibsemigroupsException if \p relator contains any letters not
+    //! belonging to `p.alphabet_v4()`.
+    //!
+    //! \throws LibsemigroupsException if \p p does not contain the empty word.
+    //!
+    //! \note If multiple cyclic permutations of \p relator are equal, then
+    //! there will be duplicate rules added to the presentation \p p. You can
+    //! remove these by calling \ref remove_duplicate_rules.
     template <typename Word>
     void add_cyclic_conjugates(Presentation<Word>& p, Word const& relator);
 
@@ -456,9 +464,9 @@ namespace libsemigroups {
     //! \brief Add rules for inverses.
     //!
     //! The letter \c a with index \c i in \p vals is the inverse of the
-    //! letter in `alphabet()` with index \c i. The rules added are \f$a_ib_i
-    //! = e\f$ where the alphabet is \f$\{a_1, \ldots, a_n\}\f$; the 2nd
-    //! parameter \p vals is \f$\{b_1, \ldots, b_n\}\f$; and \f$e\f$ is the
+    //! letter in `alphabet_v4().letters()` with index \c i. The rules added are
+    //! \f$a_ib_i = e\f$ where the alphabet is \f$\{a_1, \ldots, a_n\}\f$; the
+    //! 2nd parameter \p vals is \f$\{b_1, \ldots, b_n\}\f$; and \f$e\f$ is the
     //! 3rd parameter.
     //!
     //! \tparam Word the type of the words in the presentation.
@@ -468,14 +476,14 @@ namespace libsemigroups {
     //! the empty word).
     //!
     //! \throws LibsemigroupsException if any of the following apply:
-    //! * the length of \p vals is not equal to `alphabet().size()`;
-    //! * the letters in \p vals are not exactly those in `alphabet()`
+    //! * the length of \p vals is not equal to `alphabet_v4().size()`;
+    //! * the letters in \p vals are not exactly those in `alphabet_v4()`
     //! (perhaps in a different order);
     //! * \f$(a_i ^ {-1}) ^ {-1} = a_i\f$ does not hold for some \f$i\f$;
     //! * \f$e ^ {-1} = e\f$ does not hold
     //!
     //! \complexity
-    //! \f$O(n)\f$ where \f$n\f$ is `p.alphabet_v4().size()`.
+    //! \f$O(n^2)\f$ where \f$n\f$ is `p.alphabet_v4().size()`.
     // TODO(v4): split into two overloads one with "e" and one without
     template <typename Word>
     void add_inverse_rules(Presentation<Word>&                             p,
@@ -712,11 +720,10 @@ namespace libsemigroups {
     //! \brief Balance the length of the left-hand and right-hand sides.
     //!
     //! See
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! for details about this function.
     //!
-    //! \tparam Word1 the type of the words in the presentation.
-    //! \tparam Word2 the type of the words \p letters and \p inverses.
+    //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
     //! \param letters the letters that can be replaced in the left-hand side.
     //! \param inverses the inverses of the letters.
@@ -727,10 +734,8 @@ namespace libsemigroups {
     //! called with \p letters and \p inverses. This does not check that the
     //! values in \p inverses are actually inverses for the values in
     //! \p letters, and balances the relations as described in
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! assuming that this is the case.
-    // Note that this doesn't work when Word = std::string and so we also
-    // require an overload specifically taking initializer_list's too.
     template <typename Word>
     void balance(Presentation<Word>& p,
                  Word const&         letters,
@@ -739,7 +744,7 @@ namespace libsemigroups {
     //! \brief Balance the length of the left-hand and right-hand sides.
     //!
     //! This function just calls
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! where the 2nd parameter is defined to be `p.alphabet_v4().letters()`.
     //!
     //! \tparam Word the type of the words in the presentation.
@@ -753,7 +758,7 @@ namespace libsemigroups {
     //! function does not check that the values in \p inverses are actually
     //! inverses for the values in `p.alphabet_v4().letters()`, and balances the
     //! relations as described in
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! assuming that this is the case.
     template <typename Word>
     void balance(Presentation<Word>& p, Word const& inverses);
@@ -762,7 +767,7 @@ namespace libsemigroups {
     //! right-hand sides.
     //!
     //! This function calls
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! where the 2nd and 3rd arguments are deduced from the rules in the
     //! using \ref try_detect_group_inverses.
     //!
@@ -789,8 +794,7 @@ namespace libsemigroups {
     //! left-hand side is removed and the corresponding value in \p inverses is
     //! appended to the front of the right-hand side.
     //!
-    //! \tparam Word1 the type of the words in the presentation.
-    //! \tparam Word2 the type of the words \p letters and \p inverses.
+    //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
     //! \param letters the letters that can be replaced in the left-hand side.
     //! \param inverses the inverses of the letters.
@@ -813,7 +817,7 @@ namespace libsemigroups {
     //! \brief Balance the length of the left-hand and right-hand sides.
     //!
     //! This function just calls
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! where the 2nd parameter is defined to be `p.alphabet_v4().letters()`.
     //!
     //! \tparam Word the type of the words in the presentation.
@@ -894,10 +898,6 @@ namespace libsemigroups {
       // Call the rvalue ref version
       change_alphabet_no_checks(p, Word(new_alphabet));
     }
-
-    ////////////////////////////////////////////////////////////////////////
-    // commutator - Word
-    ////////////////////////////////////////////////////////////////////////
 
     //! \brief Return the commutator of two words.
     //!
@@ -1062,8 +1062,8 @@ namespace libsemigroups {
 
     //! \brief Check if a presentation contains a rule.
     //!
-    //! Checks if the rule with left-hand side \p lhs and right-hand side \p rhs
-    //! is contained in \p p.
+    //! This function checks if `is_rule(p, lhs, rhs)` or
+    //! `is_rule(p, rhs, lhs)`.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
@@ -1077,6 +1077,8 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Linear in the number of rules.
+    //!
+    //! \sa \ref is_rule
     template <typename Word>
     [[nodiscard]] bool contains_rule(Presentation<Word>& p,
                                      Word const&         lhs,
@@ -1175,33 +1177,30 @@ namespace libsemigroups {
     //! \brief Greedily reduce the length of the presentation using
     //! `longest_subword_reducing_length`.
     //!
-    //! This function repeatedly calls
-    //! `presentation::longest_subword_reducing_length` and
-    //! `presentation::replace_subword` to introduce a new generator and reduce
-    //! the length of the presentation \p p until
-    //! `presentation::longest_subword_reducing_length` returns the empty word.
+    //! This function repeatedly calls `longest_subword_reducing_length` and
+    //! `replace_word_with_new_generator` to introduce a new generator and
+    //! reduce the length of the presentation \p p until
+    //! `longest_subword_reducing_length` returns the empty word.
     //!
     //! \tparam Word the type of the words in the presentation.
     //!
     //! \param p the presentation.
     //!
     //! \throws LibsemigroupsException if
-    //! `presentation::longest_subword_reducing_length` or
-    //!  `presentation::replace_word` does.
+    //! `longest_subword_reducing_length` or
+    //!  `replace_word_with_new_generator` does.
     template <typename Word>
     void greedy_reduce_length(Presentation<Word>& p);
 
     //! \brief Greedily reduce the length and number of generators of the
     //! presentation.
     //!
-    //! This function repeatedly calls
-    //! `presentation::longest_subword_reducing_length` and
-    //! `presentation::replace_subword` to introduce a new generator to try to
+    //! This function repeatedly calls `longest_subword_reducing_length` and
+    //! `replace_word_with_new_generator` to introduce a new generator to try to
     //! reduce the length of the presentation \p p and the number of generators.
-    //! This is done until either
-    //! `presentation::longest_subword_reducing_length` returns the empty word,
-    //! or the new length and number of generators is greater than or equal to
-    //! that of the presentation in the previous iteration.
+    //! This is done until either `longest_subword_reducing_length` returns the
+    //! empty word, or the new length plus number of generators is greater than
+    //! or equal to that of the presentation in the previous iteration.
     //!
     //! In the latter case, the presentation \p p gets restored to the state it
     //! was in after the previous iteration.
@@ -1211,16 +1210,16 @@ namespace libsemigroups {
     //! \param p the presentation.
     //!
     //! \throws LibsemigroupsException if
-    //! `presentations::longest_subword_reducing_length` or
-    //!  `presentations::replace_word` does.
+    //! `longest_subword_reducing_length` or
+    //!  `replace_word_with_new_generator` does.
     template <typename Word>
     void greedy_reduce_length_and_number_of_gens(Presentation<Word>& p);
 
     //! \brief Returns the index of a rule or \ref UNDEFINED.
     //!
-    //! This function returns the minimum index \c i of \p lhs such that
-    //! `p.rules[i + 1]` equals \p rhs; or \ref UNDEFINED if there is not
-    //! such rule
+    //! This function returns the least even index \c i such that
+    //! `p.rules[i]` equals \p lhs and `p.rules[i + 1]` equals \p rhs; or
+    //! \ref UNDEFINED if there is not such rule
     //!
     //! \param p the presentation.
     //! \param lhs the left-hand side of the rule.
@@ -1237,9 +1236,9 @@ namespace libsemigroups {
 
     //! \brief Returns the index of a rule or \ref UNDEFINED.
     //!
-    //! This function returns the minimum index \c i of \p lhs such that
-    //! `p.rules[i + 1]` equals \p rhs; or \ref UNDEFINED if there is not
-    //! such rule
+    //! This function returns the least even index \c i such that
+    //! `p.rules[i]` equals \p lhs and `p.rules[i + 1]` equals \p rhs; or
+    //! \ref UNDEFINED if there is not such rule
     //!
     //! \param p the presentation.
     //! \param lhs the left-hand side of the rule.
@@ -1420,7 +1419,8 @@ namespace libsemigroups {
     //!
     //! \returns A value of type `Iterator::value_type::size_type`.
     //!
-    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
+    //! \throws LibsemigroupsException if the distance from \p first to
+    //! \p last is odd.
     template <typename Iterator>
     [[nodiscard]] typename Iterator::value_type::size_type
     longest_rule_length(Iterator first, Iterator last);
@@ -1445,14 +1445,16 @@ namespace libsemigroups {
       return longest_rule_length(p.rules.cbegin(), p.rules.cend());
     }
 
-    //! \brief Return the longest common subword of the rules.
+    //! \brief Return the common subword of the rules that would maximally
+    //! reduce the length of the presentation if a new generator, equal to the
+    //! subword, was added.
     //!
     //! If it is possible to find a subword \f$w\f$ of the rules \f$u_1 = v_1,
     //! \ldots, u_n = v_n\f$ such that the introduction of a new generator
     //! \f$z\f$ and the relation \f$z = w\f$ reduces the `presentation::length`
-    //! of the presentation, then this function returns the longest such word
-    //! \f$w\f$. If no such word can be found, then a word of length \f$0\f$ is
-    //! returned.
+    //! of the presentation, then this function returns word
+    //! \f$w\f$ yielding the largest reduction in length. If no such word can be
+    //! found, then a word of length \f$0\f$ is returned.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
@@ -1497,7 +1499,7 @@ namespace libsemigroups {
     //! \param p the presentation.
     //!
     //! \throws LibsemigroupsException if
-    //! \ref validate(Presentation<Word>) throws on the initial
+    //! \ref validate(Presentation<Word> const&) throws on the initial
     //! presentation.
     template <typename Word>
     void normalize_alphabet(Presentation<Word>& p);
@@ -1819,7 +1821,8 @@ namespace libsemigroups {
     //!
     //! \returns A value of type `Iterator::value_type::size_type`.
     //!
-    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
+    //! \throws LibsemigroupsException if the distance from \p first to
+    //! \p last is odd.
     template <typename Iterator>
     [[nodiscard]] typename Iterator::value_type::size_type
     shortest_rule_length(Iterator first, Iterator last);
