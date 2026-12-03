@@ -43,29 +43,23 @@ namespace libsemigroups {
 
     template <typename Word>
     void normalize_alphabet(InversePresentation<Word>& p) {
-      using letter_type = typename InversePresentation<Word>::letter_type;
+      using Letter = typename Word::value_type;
 
-      p.throw_if_bad_alphabet_rules_or_inverses();
+      auto const     n = p.alphabet_v4().size();
+      constexpr auto max_letter
+          = static_cast<size_t>(std::numeric_limits<Letter>::max());
 
-      for (auto& rule : p.rules) {
-        std::for_each(rule.begin(), rule.end(), [&p](letter_type& x) {
-          x = words::human_readable_letter<Word>(
-              p.alphabet_v4().index_no_checks(x));
-        });
+      if (n != 0 && n - 1 > max_letter) {
+        LIBSEMIGROUPS_EXCEPTION("cannot normalize an alphabet of size {}, the "
+                                "largest representable letter is {}",
+                                n,
+                                max_letter);
       }
 
-      Alphabet<Word> new_alphabet(p.alphabet_v4().size());
-      Word           new_inverses(p.inverses());
-
-      std::for_each(new_inverses.begin(),
-                    new_inverses.end(),
-                    [&p, &new_alphabet](auto& letter) {
-                      letter = new_alphabet.letter(
-                          p.alphabet_v4().index_no_checks(letter));
-                    });
-
-      p.alphabet_no_checks(std::move(new_alphabet));
-      p.inverses_no_checks(new_inverses);
+      validate(p);
+      Word new_alphabet(p.alphabet_v4().size(), 0);
+      std::iota(new_alphabet.begin(), new_alphabet.end(), size_t(0));
+      change_alphabet_no_checks(p, std::move(new_alphabet));
 
 #ifdef LIBSEMIGROUPS_DEBUG
       p.throw_if_bad_alphabet_rules_or_inverses();
@@ -166,13 +160,16 @@ namespace libsemigroups {
         InversePresentation<Word>> {
       using Letter = typename Word::value_type;
 
-      if (p.alphabet_v4().size() > std::numeric_limits<Letter>::max() / 2 + 1) {
+      constexpr auto max_letter
+          = static_cast<size_t>(std::numeric_limits<Letter>::max() / 2 + 1);
+
+      if (p.alphabet_v4().size() > max_letter) {
         // If we have signed chars, for example, then we cannot do {0, ...,
         // 128}, since 128 cannot be represented, it equals -128
         LIBSEMIGROUPS_EXCEPTION(
             "the alphabet of the argument (a presentation) is too large, "
             "expected at most {}, but found {}",
-            std::numeric_limits<Letter>::max() / 2 + 1,
+            max_letter,
             p.alphabet_v4().size());
       }
 

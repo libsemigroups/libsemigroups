@@ -350,10 +350,12 @@ namespace libsemigroups {
     presentation::add_rule(p, "xyX"s, "Yx"s);
 
     presentation::normalize_alphabet(p);
+    REQUIRE(alphabet::is_normalized(p.alphabet_v4()));
 
-    REQUIRE(p.alphabet_v4().letters() == "abcd");
-    REQUIRE(p.rules == std::vector({"acb"s, "da"s}));
-    REQUIRE(p.inverses() == "badc");
-    REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
+    REQUIRE(p.alphabet_v4().letters() == std::string({0, 1, 2, 3}));
+    REQUIRE(p.rules
+            == std::vector({std::string({0, 2, 1}), std::string({3, 0})}));
+    REQUIRE(p.inverses() == std::string({1, 0, 3, 2}));
+    REQUIRE_NOTHROW(validate(p));
   }
 }  // namespace libsemigroups
