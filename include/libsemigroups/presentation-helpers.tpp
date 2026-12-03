@@ -861,10 +861,7 @@ namespace libsemigroups {
 
       for (auto const& x : p.alphabet_v4().letters()) {
         if (x != other) {
-          replace_subword(
-              p,
-              {x},
-              {words::human_readable_letter<Word>(non_trivial_scc[index])});
+          replace_subword(p, {x}, {non_trivial_scc[index]});
         }
       }
       p.alphabet_from_rules();
