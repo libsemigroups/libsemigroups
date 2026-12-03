@@ -16,6 +16,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+#include "libsemigroups/presentation-helpers.hpp"
 #define CATCH_CONFIG_ENABLE_PAIR_STRINGMAKER
 
 #include <algorithm>         // for all_of, equal, fill, sort
@@ -25,6 +26,7 @@
 #include <cstdint>           // for uint16_t, uint8_t
 #include <initializer_list>  // for initializer_list
 #include <iterator>          // for distance
+#include <numeric>           // for iota
 #include <string>            // for basic_string, operator==
 #include <tuple>             // for ignore
 #include <type_traits>       // for is_same, is_unsigned_v
@@ -1997,7 +1999,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "aaaaaaaab"s, "aaaaaaaaab"s);
     REQUIRE(presentation::strongly_compress(p));
     REQUIRE(p.rules
-            == decltype(p.rules)({std::string({0}), std::string({0, 0})}));
+            == decltype(p.rules)({std::string({0}), std::string({1, 0})}));
 
     p.rules = {"adadnadnasnamdnamdna", "akdjskadjksajdaldja"};
     p.alphabet_from_rules();
@@ -4052,5 +4054,48 @@ End;)xxx");
     // not guaranteed
     REQUIRE((letters == 01_w || letters == 10_w));
     REQUIRE(inverses == word_type({letters[1], letters[0]}));
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "063",
+                          "strong_compress bug",
+                          "[quick][presentation]") {
+    Presentation p("abd"s);
+    p.rules = {"ada", "aba"};  // codespell:ignore
+
+    REQUIRE(presentation::strongly_compress(p));
+    REQUIRE(p.rules == std::vector({std::string({0, 1}), std::string({2, 3})}));
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "064",
+                          "strongly_compress at the uint8_t letter limit",
+                          "[quick][presentation]") {
+    using Word = std::vector<uint8_t>;
+
+    // The left side has 255 distinct adjacent pairs: (0, 1), ..., (254, 0).
+    Word lhs(255);
+    std::iota(lhs.begin(), lhs.end(), 0);
+    lhs.push_back(0);
+
+    Presentation<Word> p;
+    p.rules = {std::move(lhs), {0, 0, 0}};
+    p.alphabet_from_rules();
+
+    SECTION("the 256th pair can be used twice") {
+      REQUIRE(presentation::strongly_compress(p));
+      REQUIRE(p.alphabet_v4().size() == 256);
+      REQUIRE(p.rules[1] == Word({255, 255}));
+    }
+
+    SECTION("the 257th pair on the right leaves the presentation unchanged") {
+      // (0, 0) takes the last available ID, then (0, 254) needs one more.
+      p.rules[1]          = {0, 0, 254, 0};
+      auto const original = p;
+      REQUIRE_THROWS_AS(std::ignore = presentation::strongly_compress(p),
+                        LibsemigroupsException);
+      REQUIRE(p == original);
+      REQUIRE(p.contains_empty_word() == original.contains_empty_word());
+    }
   }
 }  // namespace libsemigroups

@@ -1117,6 +1117,8 @@ namespace libsemigroups {
 
     template <typename Word>
     bool strongly_compress(Presentation<Word>& p) {
+      using Letter = typename Presentation<Word>::native_letter_type;
+
       if (!is_strongly_compressible(p)) {
         return false;
       }
@@ -1132,15 +1134,17 @@ namespace libsemigroups {
                  // same return type
                  + 1;
 
-      size_t const n = p.alphabet_v4().size();
-
-      auto word_to_num = [&k, &n](auto first, auto last) {
-        LIBSEMIGROUPS_ASSERT(static_cast<size_t>(std::distance(first, last))
-                             == k);
-        (void) k;
-        size_t result = 0;
-        for (auto it = first; it != last; ++it) {
-          result += std::pow(n, it - first) * (*it);
+      std::unordered_map<Word, size_t, Hash<Word>, EqualTo<Word>> map;
+      auto word_to_num = [&map](auto first, auto last) {
+        auto result
+            = map.try_emplace(Word(first, last), map.size()).first->second;
+        if (result > std::numeric_limits<Letter>::max()) {
+          LIBSEMIGROUPS_EXCEPTION(
+              "exceeded the capacity of "
+              "Presentation<Word>::native_letter_type, which is {}, convert "
+              "your presentation using the \"to\" function with a wider letter "
+              "type, and try again!",
+              std::numeric_limits<Letter>::max());
         }
         return result;
       };
@@ -1153,8 +1157,12 @@ namespace libsemigroups {
         return result;
       };
 
-      p.rules[0] = compress_word(p.rules[0]);
-      p.rules[1] = compress_word(p.rules[1]);
+      // Create these rules first in case the exception above throws, for
+      // strong exception guarantee
+      std::vector<Word> new_rules
+          = {compress_word(p.rules[0]), compress_word(p.rules[1])};
+      p.rules = std::move(new_rules);
+
       p.alphabet_from_rules();
       normalize_alphabet(p);
       return true;
