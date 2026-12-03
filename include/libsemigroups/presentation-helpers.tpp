@@ -274,7 +274,8 @@ namespace libsemigroups {
                                       Word const&              letters,
                                       std::vector<Word> const& words) {
       using words::operator+;
-
+      // Use an independent copy here in case letters or words belongs to p (as
+      // a rule or the alphabet).
       Presentation<Word> q;
       for (auto a : letters) {
         Word u = {a};
@@ -1200,8 +1201,7 @@ namespace libsemigroups {
       std::unordered_map<value_type, std::pair<value_type, size_t>> map;
 
       for (size_t pos = 0; pos != p.rules.size(); pos += 2) {
-        // We use pointers here so that they can be swapped without changing
-        // <p>
+        // We use pointers here so that they can be swapped without changing <p>
         Word const* lhs = &p.rules[pos];
         Word const* rhs = &p.rules[pos + 1];
         if (lhs->empty() && rhs->size() == 2) {
