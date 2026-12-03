@@ -18,11 +18,14 @@
 
 // The purpose of this file is to test the Runner class.
 
-#include <chrono>   // for operator==, seconds, mill...
-#include <cstddef>  // for size_t
-#include <string>   // for operator==, basic_string
-#include <thread>   // for sleep_for
-#include <utility>  // for move, forward
+#include <chrono>      // for operator==, seconds, mill...
+#include <cstddef>     // for size_t
+#include <functional>  // for function
+#include <new>         // for bad_alloc
+#include <stdexcept>   // for runtime_error
+#include <string>      // for operator==, basic_string
+#include <thread>      // for sleep_for
+#include <utility>     // for move, forward
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
@@ -80,6 +83,25 @@ namespace libsemigroups {
 
       bool finished_impl() const override {
         return started();
+      }
+    };
+
+    // run_impl does whatever it is told to
+    class TestRunner5 : public Runner {
+     public:
+      std::function<void(TestRunner5&)> func;
+      bool                              finished_throws = false;
+
+     private:
+      void run_impl() override {
+        func(*this);
+      }
+
+      bool finished_impl() const override {
+        if (finished_throws) {
+          throw std::runtime_error("testing");
+        }
+        return false;
       }
     };
 
@@ -315,6 +337,150 @@ namespace libsemigroups {
 
       other = std::move(tr);
       REQUIRE(other.finished());
+    }
+
+    LIBSEMIGROUPS_TEST_CASE("Runner",
+                            "013",
+                            "run_until, run_impl throws (issue #1150)",
+                            "[quick]") {
+      auto never = []() -> bool { return false; };
+      auto spin  = [](TestRunner5& r) {
+        while (!r.stopped()) {
+        }
+      };
+      auto check_not_running = [](TestRunner5 const& r) {
+        REQUIRE(r.current_state() == Runner::state::not_running);
+        REQUIRE(r.started());
+        REQUIRE(!r.running());
+        REQUIRE(!r.running_until());
+        REQUIRE(r.stopped());
+        REQUIRE(!r.stopped_by_predicate());
+        REQUIRE(!r.timed_out());
+        REQUIRE_NOTHROW(r.report_why_we_stopped());
+      };
+
+      TestRunner5 tr;
+
+      tr.func = [](TestRunner5&) { LIBSEMIGROUPS_EXCEPTION("testing"); };
+      REQUIRE_THROWS_AS(tr.run_until(never), LibsemigroupsException);
+      check_not_running(tr);
+
+      // Not just LibsemigroupsException, and the type must be preserved
+      tr.init();
+      tr.func = [](TestRunner5&) { throw std::bad_alloc(); };
+      REQUIRE_THROWS_AS(tr.run_until(never), std::bad_alloc);
+      check_not_running(tr);
+
+      // Not just std::exception
+      tr.init();
+      tr.func = [](TestRunner5&) { throw 42; };
+      REQUIRE_THROWS_AS(tr.run_until(never), int);
+      check_not_running(tr);
+
+      // Can run again
+      size_t i = 0;
+      tr.func  = spin;
+      tr.run_until([&i]() -> bool { return ++i > 10; });
+      REQUIRE(tr.stopped_by_predicate());
+
+      // The state from the previous successful run isn't restored
+      tr.func = [](TestRunner5&) { throw std::runtime_error("testing"); };
+      REQUIRE_THROWS_AS(tr.run_until(never), std::runtime_error);
+      check_not_running(tr);
+
+      // The function pointer overload
+      tr.init();
+      REQUIRE_THROWS_AS(tr.run_until(+never), std::runtime_error);
+      check_not_running(tr);
+
+      // finished_impl throws after run_impl returns
+      tr.init();
+      tr.func = [](TestRunner5& r) { r.finished_throws = true; };
+      REQUIRE_THROWS_AS(tr.run_until(never), std::runtime_error);
+      tr.finished_throws = false;
+      check_not_running(tr);
+
+      // Nested
+      tr.init();
+      i       = 0;
+      tr.func = [&](TestRunner5& r) {
+        if (i++ == 0) {
+          r.run_until(never);
+        } else {
+          throw std::bad_alloc();
+        }
+      };
+      REQUIRE_THROWS_AS(tr.run_until(never), std::bad_alloc);
+      check_not_running(tr);
+
+      // Remains dead if killed
+      tr.init();
+      tr.func = [](TestRunner5& r) {
+        r.kill();
+        throw std::runtime_error("testing");
+      };
+      REQUIRE_THROWS_AS(tr.run_until(never), std::runtime_error);
+      REQUIRE(tr.dead());
+    }
+
+    LIBSEMIGROUPS_TEST_CASE("Runner",
+                            "014",
+                            "run_until, predicate throws (issue #1150)",
+                            "[quick]") {
+      TestRunner5 tr;
+      tr.func = [](TestRunner5& r) {
+        while (!r.stopped()) {
+        }
+      };
+
+      // If the predicate throws before we start running, then we never ran
+      REQUIRE_THROWS_AS(
+          tr.run_until([]() -> bool { throw std::runtime_error("testing"); }),
+          std::runtime_error);
+      REQUIRE(tr.current_state() == Runner::state::never_run);
+      REQUIRE(!tr.started());
+
+      size_t i = 0;
+      REQUIRE_THROWS_AS(tr.run_until([&i]() -> bool {
+        if (++i > 10) {
+          throw std::runtime_error("testing");
+        }
+        return false;
+      }),
+                        std::runtime_error);
+      REQUIRE(i == 11);
+      REQUIRE(tr.current_state() == Runner::state::not_running);
+      REQUIRE(!tr.stopped_by_predicate());
+      REQUIRE(tr.stopped());
+      // The predicate isn't called again by any of the above
+      REQUIRE(i == 11);
+    }
+
+    LIBSEMIGROUPS_TEST_CASE("Runner",
+                            "015",
+                            "run_until, nested predicate already true",
+                            "[quick]") {
+      TestRunner5 tr;
+      size_t      outer = 0;
+      tr.func           = [&outer](TestRunner5& r) {
+        r.run_until([]() -> bool { return true; });
+        // The inner call doesn't run, and so must not replace or invalidate
+        // the predicate of the outer call.
+        REQUIRE(r.running_until());
+        REQUIRE(outer == 1);
+        REQUIRE(!r.stopped_by_predicate());
+        REQUIRE(outer == 2);
+        // Ditto if the inner predicate throws.
+        REQUIRE_THROWS_AS(
+            r.run_until([]() -> bool { throw std::runtime_error("testing"); }),
+            std::runtime_error);
+        REQUIRE(r.running_until());
+        REQUIRE(r.stopped_by_predicate());
+        REQUIRE(outer == 3);
+      };
+      tr.run_until([&outer]() -> bool { return ++outer > 2; });
+      REQUIRE(tr.stopped_by_predicate());
+      REQUIRE(outer == 3);
     }
 
   }  // namespace detail
