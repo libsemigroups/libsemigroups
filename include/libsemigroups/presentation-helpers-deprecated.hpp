@@ -36,6 +36,8 @@
 #include "detail/fmt.hpp"  // for format
 
 // TODO sort
+// TODO add deprecation notices to doc
+// TODO add alternatives to deprecated attributes
 
 namespace libsemigroups {
   namespace presentation {
@@ -446,8 +448,6 @@ namespace libsemigroups {
     //! are performed.
     //!
     //! \deprecated_warning{function}
-    // TODO (1): remove this in v4; this convenience function is only really
-    // useful in the tests
     template <typename Word>
     [[deprecated]] void
     add_commutes_rules_no_checks(Presentation<Word>&         p,
@@ -470,8 +470,6 @@ namespace libsemigroups {
     //! letter in any word in \p words, is not in `p.alphabet()`.
     //!
     //! \deprecated_warning{function}
-    // TODO (1): remove this in v4; this convenience function is only really
-    // useful in the tests
     template <typename Word>
     [[deprecated]] void add_commutes_rules(Presentation<Word>&         p,
                                            Word const&                 letters,
@@ -494,7 +492,7 @@ namespace libsemigroups {
     [[deprecated]] void balance_no_checks(Presentation<Word1>& p,
                                           Word2 const&         letters,
                                           Word2 const&         inverses) {
-      balance_no_checks(p, letters, Word1(inverses));
+      balance_no_checks(p, Word1(letters), Word1(inverses));
     }
 
     //! \brief Balance the length of the left-hand and right-hand sides.
@@ -724,5 +722,7 @@ namespace libsemigroups {
 
   }  // namespace presentation
 }  // namespace libsemigroups
+
+#include "presentation-helpers-deprecated.tpp"
 
 #endif  // LIBSEMIGROUPS_PRESENTATION_HELPERS_DEPRECATED_HPP_

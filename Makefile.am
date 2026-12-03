@@ -148,6 +148,7 @@ pkginclude_HEADERS += include/libsemigroups/presentation-class.tpp
 pkginclude_HEADERS += include/libsemigroups/presentation-deprecated.hpp
 pkginclude_HEADERS += include/libsemigroups/presentation-examples.hpp
 pkginclude_HEADERS += include/libsemigroups/presentation-helpers-deprecated.hpp
+pkginclude_HEADERS += include/libsemigroups/presentation-helpers-deprecated.tpp
 pkginclude_HEADERS += include/libsemigroups/presentation-helpers.hpp
 pkginclude_HEADERS += include/libsemigroups/presentation-helpers.tpp
 pkginclude_HEADERS += include/libsemigroups/presentation.hpp

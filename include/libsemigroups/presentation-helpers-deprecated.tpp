@@ -18,7 +18,7 @@
 
 // TODO sort
 
-namespace libsemigroups {
+namespace libsemigroups::presentation {
 
   template <typename Word>
   void throw_if_contains_duplicates(Word const& word, std::string_view where) {
@@ -37,6 +37,7 @@ namespace libsemigroups {
     return alphabet::first_unused_letter(p.alphabet_v4());
   }
 
+  template <typename Word>
   bool is_normalized(Presentation<Word> const& p) {
     return alphabet::is_normalized(p.alphabet_v4());
   }
@@ -51,4 +52,11 @@ namespace libsemigroups {
   void throw_if_bad_inverses(Word const& letters, Word const& inverses) {
     detail::throw_if_bad_inverses(letters, inverses);
   }
-}  // namespace libsemigroups
+
+  template <typename Word1, typename Word2>
+  void throw_if_bad_inverses(Presentation<Word1> const& p,
+                             Word2 const&               letters,
+                             Word2 const&               inverses) {
+    throw_if_bad_inverses(p, Word1(letters), Word1(inverses));
+  }
+}  // namespace libsemigroups::presentation
