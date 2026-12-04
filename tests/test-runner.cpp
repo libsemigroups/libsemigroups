@@ -105,6 +105,23 @@ namespace libsemigroups {
       }
     };
 
+    template <typename Thing>
+    class ThrowOnCall {
+     public:
+      explicit ThrowOnCall(Thing const& val) : _val(val) {}
+
+      [[noreturn]] bool operator()() const {
+        throw _val;
+      }
+
+      [[noreturn]] void operator()(TestRunner5&) const {
+        throw _val;
+      }
+
+     private:
+      Thing _val;
+    };
+
     LIBSEMIGROUPS_TEST_CASE("Reporter", "000", "Code coverage", "[quick]") {
       Reporter r;
       REQUIRE(!r.report());
@@ -367,13 +384,13 @@ namespace libsemigroups {
 
       // Not just LibsemigroupsException, and the type must be preserved
       tr.init();
-      tr.func = [](TestRunner5&) { throw std::bad_alloc(); };
+      tr.func = ThrowOnCall(std::bad_alloc());
       REQUIRE_THROWS_AS(tr.run_until(never), std::bad_alloc);
       check_not_running(tr);
 
       // Not just std::exception
       tr.init();
-      tr.func = [](TestRunner5&) { throw 42; };
+      tr.func = ThrowOnCall(42);
       REQUIRE_THROWS_AS(tr.run_until(never), int);
       check_not_running(tr);
 
@@ -384,7 +401,7 @@ namespace libsemigroups {
       REQUIRE(tr.stopped_by_predicate());
 
       // The state from the previous successful run isn't restored
-      tr.func = [](TestRunner5&) { throw std::runtime_error("testing"); };
+      tr.func = ThrowOnCall(std::runtime_error("testing"));
       REQUIRE_THROWS_AS(tr.run_until(never), std::runtime_error);
       check_not_running(tr);
 
@@ -435,7 +452,7 @@ namespace libsemigroups {
 
       // If the predicate throws before we start running, then we never ran
       REQUIRE_THROWS_AS(
-          tr.run_until([]() -> bool { throw std::runtime_error("testing"); }),
+          tr.run_until(ThrowOnCall(std::runtime_error("testing"))),
           std::runtime_error);
       REQUIRE(tr.current_state() == Runner::state::never_run);
       REQUIRE(!tr.started());
@@ -472,7 +489,7 @@ namespace libsemigroups {
         REQUIRE(outer == 2);
         // Ditto if the inner predicate throws.
         REQUIRE_THROWS_AS(
-            r.run_until([]() -> bool { throw std::runtime_error("testing"); }),
+            r.run_until(ThrowOnCall(std::runtime_error("testing"))),
             std::runtime_error);
         REQUIRE(r.running_until());
         REQUIRE(r.stopped_by_predicate());
