@@ -19,6 +19,7 @@
 #ifndef LIBSEMIGROUPS_PRESENTATION_HELPERS_TPP_
 #define LIBSEMIGROUPS_PRESENTATION_HELPERS_TPP_
 
+#include "libsemigroups/presentation-helpers.hpp"
 namespace libsemigroups {
   namespace detail {
 
@@ -1170,28 +1171,30 @@ namespace libsemigroups {
 
     template <typename Word>
     void throw_if_bad_inverses(Presentation<Word> const& p,
+                               Word const&               letters,
                                Word const&               inverses) {
       validate(p);
-      p.alphabet_v4().throw_if_letter_not_in_alphabet(inverses.begin(),
-                                                      inverses.end());
-      detail::throw_if_bad_inverses(p.alphabet_v4().letters(), inverses);
+
+      if (&letters != &p.alphabet_v4().letters()
+          && letters != p.alphabet_v4().letters()) {
+        p.throw_if_empty_word_not_allowed(letters.begin(), letters.end());
+        p.alphabet_v4().throw_if_letter_not_in_alphabet(letters.begin(),
+                                                        letters.end());
+        Alphabet subset(letters);
+        subset.throw_if_letter_not_in_alphabet(inverses.begin(),
+                                               inverses.end());
+
+      } else {
+        p.alphabet_v4().throw_if_letter_not_in_alphabet(inverses.begin(),
+                                                        inverses.end());
+      }
+      detail::throw_if_bad_inverses(letters, inverses);
     }
 
     template <typename Word>
     void throw_if_bad_inverses(Presentation<Word> const& p,
-                               Word const&               letters,
                                Word const&               inverses) {
-      if (letters == p.alphabet_v4().letters()) {
-        throw_if_bad_inverses(p, inverses);
-      } else {
-        validate(p);
-        p.throw_if_empty_word_not_allowed(letters.begin(), letters.end());
-        p.alphabet_v4().throw_if_letter_not_in_alphabet(letters.begin(),
-                                                        letters.end());
-        // TODO cleanup this isn't required
-        Presentation q(letters);
-        throw_if_bad_inverses(q, inverses);
-      }
+      throw_if_bad_inverses(p, p.alphabet_v4().letters(), inverses);
     }
 
     template <typename Word>
