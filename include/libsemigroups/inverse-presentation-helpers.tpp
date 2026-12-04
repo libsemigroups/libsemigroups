@@ -61,7 +61,7 @@ namespace libsemigroups {
 
     template <typename Word>
     Word inverse_alphabet(InversePresentation<Word> const& p) {
-      p.throw_if_bad_alphabet_rules_or_inverses();
+      validate(p);
       return inverse_alphabet_no_checks(p);
     }
 
