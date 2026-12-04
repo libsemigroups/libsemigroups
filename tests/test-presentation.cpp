@@ -3725,8 +3725,8 @@ End;)xxx");
                           "063",
                           "strong_compress bug",
                           "[quick][presentation]") {
-    Presentation p("abd"s);
-    p.rules = {"ada", "aba"};  // codespell:ignore
+    Presentation p("abd"s);  // codespell:ignore
+    p.rules = {"ada", "aba"};
 
     REQUIRE(presentation::strongly_compress(p));
     REQUIRE(p.rules == std::vector({std::string({0, 1}), std::string({2, 3})}));
