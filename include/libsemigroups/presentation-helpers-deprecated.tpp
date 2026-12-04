@@ -16,20 +16,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-// TODO sort
-
 namespace libsemigroups::presentation {
-
-  template <typename Word>
-  void throw_if_contains_duplicates(Word const& word, std::string_view where) {
-    detail::throw_if_duplicates(word.begin(), word.end(), where);
-  }
-
-  template <typename Word>
-  void throw_if_word_not_over_alphabet(Word const& alphabet, Word const& word) {
-    Alphabet<Word>(alphabet).throw_if_letter_not_in_alphabet(word.cbegin(),
-                                                             word.cend());
-  }
 
   template <typename Word>
   typename Presentation<Word>::native_letter_type
@@ -43,12 +30,6 @@ namespace libsemigroups::presentation {
   }
 
   template <typename Word>
-  void throw_if_not_normalized(Presentation<Word> const& p,
-                               std::string_view          arg) {
-    alphabet::throw_if_not_normalized(p.alphabet_v4(), arg);
-  }
-
-  template <typename Word>
   void throw_if_bad_inverses(Word const& letters, Word const& inverses) {
     detail::throw_if_bad_inverses(letters, inverses);
   }
@@ -58,5 +39,22 @@ namespace libsemigroups::presentation {
                              Word2 const&               letters,
                              Word2 const&               inverses) {
     throw_if_bad_inverses(p, Word1(letters), Word1(inverses));
+  }
+
+  template <typename Word>
+  void throw_if_contains_duplicates(Word const& word, std::string_view where) {
+    detail::throw_if_duplicates(word.begin(), word.end(), where);
+  }
+
+  template <typename Word>
+  void throw_if_not_normalized(Presentation<Word> const& p,
+                               std::string_view          arg) {
+    alphabet::throw_if_not_normalized(p.alphabet_v4(), arg);
+  }
+
+  template <typename Word>
+  void throw_if_word_not_over_alphabet(Word const& alphabet, Word const& word) {
+    Alphabet<Word>(alphabet).throw_if_letter_not_in_alphabet(word.cbegin(),
+                                                             word.cend());
   }
 }  // namespace libsemigroups::presentation
