@@ -1134,6 +1134,7 @@ libsemigroups_la_SOURCES += src/max-plus-trunc-mat.cpp
 libsemigroups_la_SOURCES += src/obvinf.cpp
 libsemigroups_la_SOURCES += src/pbr.cpp
 libsemigroups_la_SOURCES += src/presentation-examples.cpp
+libsemigroups_la_SOURCES += src/presentation-helpers-deprecated.cpp
 libsemigroups_la_SOURCES += src/presentation-helpers.cpp
 libsemigroups_la_SOURCES += src/runner.cpp
 libsemigroups_la_SOURCES += src/sims.cpp
