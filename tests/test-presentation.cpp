@@ -3043,6 +3043,10 @@ namespace libsemigroups {
         "position 0");
     REQUIRE_EXCEPTION_MSG(presentation::throw_if_bad_inverses(p, "ac"s),
                           "invalid number of inverses, expected 3 but found 2");
+
+    p.alphabet_v4().init("ab"s);
+    REQUIRE_EXCEPTION_MSG(presentation::throw_if_bad_inverses(p, "xy"s),
+                          "invalid letter 'x', valid letters are \"ab\"");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -3376,6 +3380,17 @@ namespace libsemigroups {
                                  {2, 0, 2, 2, 0, 0},
                                  {0}}));
     }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "038",
+                          "empty letter + inverses intersection",
+                          "[quick]") {
+    Presentation p("abxy"s);
+    p.contains_empty_word(true);
+    REQUIRE_EXCEPTION_MSG(
+        presentation::add_commutator_rule(p, "y"s, "x"s, "ab"s, "xy"s),
+        "invalid letter 'y', valid letters are \"ab\"");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",

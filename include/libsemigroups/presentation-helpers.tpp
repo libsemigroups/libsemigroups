@@ -116,8 +116,6 @@ namespace libsemigroups {
       detail::throw_if_duplicates(
           alphabet.begin(), alphabet.end(), "letter in alphabet");
       detail::throw_if_bad_inverses(alphabet, inverses);
-      // TODO check that this really works properly when alphabet = ab and
-      // inverses = xy
 
       Alphabet<Word> lphbt(alphabet);
       lphbt.throw_if_letter_not_in_alphabet(x.cbegin(), x.cend());
