@@ -455,8 +455,7 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if no inverses have been set, or if
     //! `index(native_letter_type x) const` throws.
-    // TODO deprecate and make a helper?
-    // inverses_v4().letter(alphabet_v4().index(x))
+    // TODO(v4) make a helper
     native_letter_type inverse(native_letter_type x) const;
 
     //! \brief Check if the InversePresentation is valid.

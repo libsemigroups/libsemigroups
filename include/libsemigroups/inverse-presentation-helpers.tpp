@@ -54,7 +54,8 @@ namespace libsemigroups {
 
       change_alphabet_no_checks(static_cast<Presentation<Word>&>(p),
                                 std::move(new_alphabet));
-      // TODO really init should do no checks, since we know we're good here.
+      // TODO(v4) really init should do no checks, since we know we're good
+      // here.
       p.inverses_v4().init(std::move(new_inverses));
     }
 
