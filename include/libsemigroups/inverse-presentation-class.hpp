@@ -158,13 +158,11 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if the constructor of Alphabet with
     //! argument \p alphabet throws.
-    // TODO deprecate or privatise
     [[deprecated("Use the two argument constructor "
                  "instead")]] explicit InversePresentation(Word const& alphabet)
         : InversePresentation(Alphabet(alphabet)) {}
 
     //! \copydoc Presentation(Word const&)
-    // TODO deprecate or privatise
     [[deprecated("Use the two argument constructor "
                  "instead")]] explicit InversePresentation(Word&& alphabet)
         : InversePresentation(Alphabet(std::move(alphabet))) {}
