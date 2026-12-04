@@ -71,10 +71,15 @@ namespace libsemigroups {
           _seen;
 
       Word result;
-      for (auto a : p.alphabet_v4().letters()) {
-        if (_seen.emplace(a).second) {
-          _seen.emplace(p.inverse(a));
-          result.push_back(a);
+
+      size_t const n           = p.alphabet_v4().size();
+      auto const&  inv_letters = p.inverses_v4().letters();
+      auto const&  letters     = p.alphabet_v4().letters();
+
+      for (size_t i = 0; i != n; ++i) {
+        if (_seen.emplace(letters[i]).second) {
+          _seen.emplace(inv_letters[i]);
+          result.push_back(letters[i]);
         }
       }
       return result;
