@@ -35,9 +35,6 @@
 
 #include "detail/fmt.hpp"  // for format
 
-// TODO add deprecation notices to doc
-// TODO add alternatives to deprecated attributes
-
 namespace libsemigroups {
   namespace presentation {
 
@@ -54,11 +51,14 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if any letter in \p letters, or any
     //! letter in any word in \p words, is not in `p.alphabet()`.
     //!
-    //! \deprecated_warning{function}
+    //! \deprecated_warning{overload} Pass the words to `add_commutes_rules` as
+    //! a `std::vector<Word>`.
     template <typename Word>
-    [[deprecated]] void add_commutes_rules(Presentation<Word>&         p,
-                                           Word const&                 letters,
-                                           std::initializer_list<Word> words) {
+    [[deprecated("Pass the words to add_commutes_rules "
+                 "as a std::vector<Word>.")]] void
+    add_commutes_rules(Presentation<Word>&         p,
+                       Word const&                 letters,
+                       std::initializer_list<Word> words) {
       add_commutes_rules(p, letters, std::vector(words));
     }
 
@@ -79,9 +79,11 @@ namespace libsemigroups {
     //! No checks that the arguments describe words over the alphabet of \p p
     //! are performed.
     //!
-    //! \deprecated_warning{function}
+    //! \deprecated_warning{overload} Pass the words to
+    //! `add_commutes_rules_no_checks` as a `std::vector<Word>`.
     template <typename Word>
-    [[deprecated]] void
+    [[deprecated("Pass the words to add_commutes_rules_no_checks as a "
+                 "std::vector<Word>.")]] void
     add_commutes_rules_no_checks(Presentation<Word>&         p,
                                  Word const&                 letters,
                                  std::initializer_list<Word> words) {
@@ -108,9 +110,13 @@ namespace libsemigroups {
     //! \note If multiple cyclic permutations of \p relator are equal, then
     //! there will be duplicate rules added to the presentation \p p. You can
     //! remove these by calling \ref remove_duplicate_rules.
+    //!
+    //! \deprecated_warning{overload} Use `add_cyclic_conjugates(p,
+    //! Word1(relator))` instead.
     template <typename Word1, typename Word2>
-    [[deprecated]] void add_cyclic_conjugates(Presentation<Word1>& p,
-                                              Word2 const&         relator) {
+    [[deprecated("Use add_cyclic_conjugates(p, Word1(relator)) "
+                 "instead.")]] void
+    add_cyclic_conjugates(Presentation<Word1>& p, Word2 const& relator) {
       add_cyclic_conjugates(p, Word1(relator));
     }
 
@@ -118,9 +124,13 @@ namespace libsemigroups {
     //! presentation.
     //!
     //! This is an overload for
-    //! \ref add_cyclic_conjugates(Presentation<Word1>&, Word2 const&)
-    //! to allow string literals to be used for the parameters \p relator.
-    [[deprecated]] inline void
+    //! \ref add_cyclic_conjugates(Presentation<Word>&, Word const&)
+    //! to allow a string literal for \p relator.
+    //!
+    //! \deprecated_warning{overload} Use `add_cyclic_conjugates(p,
+    //! std::string(relator))` instead.
+    [[deprecated("Use add_cyclic_conjugates(p, std::string(relator)) "
+                 "instead.")]] inline void
     add_cyclic_conjugates(Presentation<std::string>& p, char const* relator) {
       add_cyclic_conjugates(p, std::string(relator));
     }
@@ -130,10 +140,15 @@ namespace libsemigroups {
     //!
     //! This is an overload for
     //! \ref add_cyclic_conjugates_no_checks(Presentation<Word>&, Word const&)
-    //! to allow, words of different types for the parameter \p relator.
+    //! to allow a different word type for \p relator.
+    //!
+    //! \deprecated_warning{overload} Use `add_cyclic_conjugates_no_checks(p,
+    //! Word1(relator))` instead.
     template <typename Word1, typename Word2>
-    [[deprecated]] void add_cyclic_conjugates_no_checks(Presentation<Word1>& p,
-                                                        Word2 const& relator) {
+    [[deprecated("Use add_cyclic_conjugates_no_checks(p, Word1(relator)) "
+                 "instead.")]] void
+    add_cyclic_conjugates_no_checks(Presentation<Word1>& p,
+                                    Word2 const&         relator) {
       add_cyclic_conjugates_no_checks(p, Word1(relator));
     }
 
@@ -142,8 +157,12 @@ namespace libsemigroups {
     //!
     //! This is an overload for
     //! \ref add_cyclic_conjugates_no_checks(Presentation<Word>&, Word const&)
-    //! to allow, words of different types for the parameter \p relator.
-    [[deprecated]] inline void
+    //! to allow a string literal for \p relator.
+    //!
+    //! \deprecated_warning{overload} Use `add_cyclic_conjugates_no_checks(p,
+    //! std::string(relator))` instead.
+    [[deprecated("Use add_cyclic_conjugates_no_checks(p, std::string(relator)) "
+                 "instead.")]] inline void
     add_cyclic_conjugates_no_checks(Presentation<std::string>& p,
                                     char const*                relator) {
       add_cyclic_conjugates_no_checks(p, std::string(relator));
@@ -172,9 +191,14 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! \f$O(n)\f$ where \f$n\f$ is `p.alphabet().size()`.
-    [[deprecated]] void add_inverse_rules(Presentation<std::string>& p,
-                                          char const*                vals,
-                                          char e = UNDEFINED);
+    //!
+    //! \deprecated_warning{overload} Use `add_inverse_rules(p,
+    //! std::string(vals), e)` instead.
+    [[deprecated("Use add_inverse_rules(p, std::string(vals), e) "
+                 "instead.")]] void
+    add_inverse_rules(Presentation<std::string>& p,
+                      char const*                vals,
+                      char                       e = UNDEFINED);
 
     //! \brief Add a rule to the presentation by `char const*`.
     //!
@@ -187,9 +211,12 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p lhop or \p rhop contains any
     //! letters not belonging to `p.alphabet()`.
-    [[deprecated]] void add_rule(Presentation<std::string>& p,
-                                 char const*                lhop,
-                                 char const*                rhop);
+    //!
+    //! \deprecated_warning{overload} Use `add_rule(p, std::string(lhop),
+    //! std::string(rhop))` instead.
+    [[deprecated("Use add_rule(p, std::string(lhop), std::string(rhop)) "
+                 "instead.")]] void
+    add_rule(Presentation<std::string>& p, char const* lhop, char const* rhop);
 
     //! \brief Add a rule to the presentation by `string const &` and
     //! `char const*`.
@@ -203,9 +230,14 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p lhop or \p rhop contains any
     //! letters not belonging to `p.alphabet()`.
-    [[deprecated]] void add_rule(Presentation<std::string>& p,
-                                 std::string const&         lhop,
-                                 char const*                rhop);
+    //!
+    //! \deprecated_warning{overload} Use `add_rule(p, lhop, std::string(rhop))`
+    //! instead.
+    [[deprecated("Use add_rule(p, lhop, std::string(rhop)) "
+                 "instead.")]] void
+    add_rule(Presentation<std::string>& p,
+             std::string const&         lhop,
+             char const*                rhop);
 
     //! \brief Add a rule to the presentation by `char const*` and
     //! `string const &`.
@@ -219,9 +251,14 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p lhop or \p rhop contains any
     //! letters not belonging to `p.alphabet()`.
-    [[deprecated]] void add_rule(Presentation<std::string>& p,
-                                 char const*                lhop,
-                                 std::string const&         rhop);
+    //!
+    //! \deprecated_warning{overload} Use `add_rule(p, std::string(lhop), rhop)`
+    //! instead.
+    [[deprecated("Use add_rule(p, std::string(lhop), rhop) "
+                 "instead.")]] void
+    add_rule(Presentation<std::string>& p,
+             char const*                lhop,
+             std::string const&         rhop);
 
     //! \brief Add a rule to the presentation by `initializer_list`.
     //!
@@ -236,10 +273,15 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p lhop or \p rhop contains any
     //! letters not belonging to `p.alphabet()`.
+    //!
+    //! \deprecated_warning{overload} Pass the two iterator ranges to
+    //! `p.add_rule` instead.
     template <typename Word, typename Letter>
-    [[deprecated]] void add_rule(Presentation<Word>&           p,
-                                 std::initializer_list<Letter> lhop,
-                                 std::initializer_list<Letter> rhop) {
+    [[deprecated("Pass the two iterator ranges "
+                 "to p.add_rule instead.")]] void
+    add_rule(Presentation<Word>&           p,
+             std::initializer_list<Letter> lhop,
+             std::initializer_list<Letter> rhop) {
       p.add_rule(lhop.begin(), lhop.end(), rhop.begin(), rhop.end());
     }
 
@@ -259,10 +301,13 @@ namespace libsemigroups {
     //! No checks that the arguments describe words over the alphabet of the
     //! presentation are performed.
     //!
-    //! \deprecated_warning{function}.
-    [[deprecated]] void add_rule_no_checks(Presentation<std::string>& p,
-                                           char const*                lhop,
-                                           char const*                rhop);
+    //! \deprecated_warning{overload} Use `add_rule_no_checks(p,
+    //! std::string(lhop), std::string(rhop))` instead.
+    [[deprecated("Use add_rule_no_checks(p, std::string(lhop), "
+                 "std::string(rhop)) instead.")]] void
+    add_rule_no_checks(Presentation<std::string>& p,
+                       char const*                lhop,
+                       char const*                rhop);
 
     //! \brief Add a rule to the presentation by `string const&` and
     //! `char const*`.
@@ -280,9 +325,14 @@ namespace libsemigroups {
     //! \warning
     //! No checks that the arguments describe words over the alphabet of the
     //! presentation are performed.
-    [[deprecated]] void add_rule_no_checks(Presentation<std::string>& p,
-                                           std::string const&         lhop,
-                                           char const*                rhop);
+    //!
+    //! \deprecated_warning{overload} Use `add_rule_no_checks(p, lhop,
+    //! std::string(rhop))` instead.
+    [[deprecated("Use add_rule_no_checks(p, lhop, std::string(rhop)) "
+                 "instead.")]] void
+    add_rule_no_checks(Presentation<std::string>& p,
+                       std::string const&         lhop,
+                       char const*                rhop);
 
     //! \brief Add a rule to the presentation by `char const*` and
     //! `string const&`.
@@ -300,9 +350,14 @@ namespace libsemigroups {
     //! \warning
     //! No checks that the arguments describe words over the alphabet of the
     //! presentation are performed.
-    [[deprecated]] void add_rule_no_checks(Presentation<std::string>& p,
-                                           char const*                lhop,
-                                           std::string const&         rhop);
+    //!
+    //! \deprecated_warning{overload} Use `add_rule_no_checks(p,
+    //! std::string(lhop), rhop)` instead.
+    [[deprecated("Use add_rule_no_checks(p, std::string(lhop), rhop) "
+                 "instead.")]] void
+    add_rule_no_checks(Presentation<std::string>& p,
+                       char const*                lhop,
+                       std::string const&         rhop);
 
     //! \brief Add a rule to the presentation by `initializer_list`.
     //!
@@ -321,44 +376,45 @@ namespace libsemigroups {
     //! \warning
     //! No checks that the arguments describe words over the alphabet of the
     //! presentation are performed.
+    //!
+    //! \deprecated_warning{overload} Pass the two iterator ranges to
+    //! `p.add_rule_no_checks` instead.
     template <typename Word, typename Letter>
-    [[deprecated]] void add_rule_no_checks(Presentation<Word>&           p,
-                                           std::initializer_list<Letter> lhop,
-                                           std::initializer_list<Letter> rhop) {
+    [[deprecated("Pass the two iterator ranges to p.add_rule_no_checks "
+                 "instead.")]] void
+    add_rule_no_checks(Presentation<Word>&           p,
+                       std::initializer_list<Letter> lhop,
+                       std::initializer_list<Letter> rhop) {
       p.add_rule_no_checks(lhop.begin(), lhop.end(), rhop.begin(), rhop.end());
     }
 
     //! \brief Balance the length of the left-hand and right-hand sides.
     //!
-    //! This is an overload for \ref balance_no_checks(Presentation<Word>&,
-    //! Word const&, Word const&) to allow, different types for the parameters
-    //! \p letters and \p inverses and for \p p.
-    // clang-format off
-    // NOLINTNEXTLINE(whitespace/line_length)
-    //! \deprecated_alias_warning{balance_no_checks(Presentation<Word>&, Word const&, Word const&)}
-    // clang-format on
-    // Note that this doesn't work when Word = std::string and so we also
-    // require an overload specifically taking initializer_list's too.
+    //! This overload constructs words of type \c Word1 from \p letters and
+    //! \p inverses.
+    //!
+    //! \deprecated_warning{overload} Pass both \p letters and \p inverses to
+    //! `balance_no_checks` as `Word1` objects.
     template <typename Word1, typename Word2>
-    [[deprecated]] void balance_no_checks(Presentation<Word1>& p,
-                                          Word2 const&         letters,
-                                          Word2 const&         inverses) {
+    [[deprecated("Pass letters and inverses to balance_no_checks as Word1 "
+                 "objects.")]] void
+    balance_no_checks(Presentation<Word1>& p,
+                      Word2 const&         letters,
+                      Word2 const&         inverses) {
       balance_no_checks(p, Word1(letters), Word1(inverses));
     }
 
     //! \brief Balance the length of the left-hand and right-hand sides.
     //!
     //! This is an overload for
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! to allow std::string_view to be used for the parameters \p letters and
     //! \p inverses.
     //!
-    // clang-format off
-    // NOLINTNEXTLINE(whitespace/line_length)
-    //! \deprecated_alias_warning{balance_no_checks(Presentation<Word>&, Word const&, Word const&)}
-// TODO check if deprecated_alias_warning is correctly used here
-    // clang-format on
-    [[deprecated]] static inline void
+    //! \deprecated_warning{overload} Pass both \p letters and \p inverses to
+    //! `balance_no_checks` as `std::string` objects.
+    [[deprecated("Pass letters and inverses to balance_no_checks as "
+                 "std::string objects.")]] static inline void
     balance_no_checks(Presentation<std::string>& p,
                       std::string_view           letters,
                       std::string_view           inverses) {
@@ -368,15 +424,14 @@ namespace libsemigroups {
     //! \brief Balance the length of the left-hand and right-hand sides.
     //!
     //! This is an overload for
-    //! \ref balance_no_checks(Presentation<Word1>&, Word2 const&, Word2 const&)
+    //! \ref balance_no_checks(Presentation<Word>&, Word const&, Word const&)
     //! to allow string literals to be used for the parameters \p letters and
     //! \p inverses.
     //!
-    // clang-format off
-    // NOLINTNEXTLINE(whitespace/line_length)
-    //! \deprecated_alias_warning{balance_no_checks(Presentation<Word>&, Word const&, Word const&)}
-    // clang-format on
-    [[deprecated]] static inline void
+    //! \deprecated_warning{overload} Pass both \p letters and \p inverses to
+    //! `balance_no_checks` as `std::string` objects.
+    [[deprecated("Pass letters and inverses to balance_no_checks as "
+                 "std::string objects.")]] static inline void
     balance_no_checks(Presentation<std::string>& p,
                       char const*                letters,
                       char const*                inverses) {
@@ -394,8 +449,12 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if the size of `p.alphabet()` and
     //! \p new_alphabet do not agree.
-    [[deprecated]] inline void change_alphabet(Presentation<std::string>& p,
-                                               char const* new_alphabet) {
+    //!
+    //! \deprecated_warning{overload} Use `change_alphabet(p,
+    //! std::string(new_alphabet))` instead.
+    [[deprecated("Use change_alphabet(p, std::string(new_alphabet)) "
+                 "instead.")]] inline void
+    change_alphabet(Presentation<std::string>& p, char const* new_alphabet) {
       change_alphabet(p, std::string(new_alphabet));
     }
 
@@ -414,6 +473,9 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p p already has an alphabet of
     //! the maximum possible size supported by `native_letter_type`.
+    //!
+    //! \deprecated_warning{function} Use
+    //! `alphabet::first_unused_letter(p.alphabet_v4())` instead.
     template <typename Word>
     [[deprecated("Use alphabet::first_unused_letter(p.alphabet_v4()) "
                  "instead!")]] [[nodiscard]]
@@ -434,12 +496,16 @@ namespace libsemigroups {
     //! \no_libsemigroups_except
     //!
     //! \sa \ref throw_if_not_normalized.
+    //!
+    //! \deprecated_warning{function} Use
+    //! `alphabet::is_normalized(p.alphabet_v4())` instead.
     template <typename Word>
-    [[deprecated]] [[nodiscard]] bool
+    [[deprecated("Use alphabet::is_normalized(p.alphabet_v4()) "
+                 "instead.")]] [[nodiscard]] bool
     is_normalized(Presentation<Word> const& p);
 
     //! \brief Replace non-overlapping instances of a subword by another word by
-    //! `const chat*`.
+    //! `char const*`.
     //!
     //! This function replaces every non-overlapping instance of \p existing in
     //! every rule by \p replacement. The presentation \p p is changed in-place.
@@ -450,9 +516,14 @@ namespace libsemigroups {
     //! \param replacement the replacement word.
     //!
     //! \throws LibsemigroupsException if `existing` is empty.
-    [[deprecated]] inline void replace_subword(Presentation<std::string>& p,
-                                               char const* existing,
-                                               char const* replacement) {
+    //!
+    //! \deprecated_warning{overload} Pass both \p existing and \p replacement
+    //! to `replace_subword` as `std::string` objects.
+    [[deprecated("Pass existing and replacement to replace_subword as "
+                 "std::string objects.")]] inline void
+    replace_subword(Presentation<std::string>& p,
+                    char const*                existing,
+                    char const*                replacement) {
       replace_subword(p,
                       existing,
                       existing + std::strlen(existing),
@@ -474,7 +545,12 @@ namespace libsemigroups {
     //! \returns The new generator added.
     //!
     //! \throws LibsemigroupsException if \p w is empty.
-    [[deprecated]] typename Presentation<std::string>::native_letter_type
+    //!
+    //! \deprecated_warning{overload} Use `replace_word_with_new_generator(p,
+    //! std::string(w))` instead.
+    [[deprecated("Use replace_word_with_new_generator(p, std::string(w)) "
+                 "instead.")]]
+    typename Presentation<std::string>::native_letter_type
     replace_word_with_new_generator(Presentation<std::string>& p,
                                     char const*                w);
 
@@ -500,14 +576,15 @@ namespace libsemigroups {
     //! \complexity
     //! Worst case \f$O(n^2)\f$ where \f$n\f$ is the length of \p alphabet.
     //!
-    //! \note
-    //! This function does not check that \p alphabet is duplicate-free or that
-    //! every letter in \p inverses belongs to \p alphabet. Callers requiring
-    //! these checks should perform them separately or use an overload taking a
-    //! \ref Presentation.
+    //! \deprecated_warning{overload} For inverses within \p alphabet, use
+    //! `throw_if_bad_inverses(Presentation<Word>(alphabet), inverses)`. This
+    //! also checks that the alphabet has distinct letters and contains every
+    //! inverse.
     template <typename Word>
-    [[deprecated]] void throw_if_bad_inverses(Word const& alphabet,
-                                              Word const& inverses);
+    [[deprecated("For inverses within the alphabet, use "
+                 "throw_if_bad_inverses(Presentation<Word>(alphabet), "
+                 "inverses).")]] void
+    throw_if_bad_inverses(Word const& alphabet, Word const& inverses);
 
     //! \brief Throws an exception if \p inverses does not define valid
     //! inverses.
@@ -522,13 +599,13 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p inverses does not define valid
     //! inverses for `p.alphabet()`.
-    // clang-format off
-    // NOLINTNEXTLINE(whitespace/line_length)
-    //! \deprecated_alias_warning{throw_if_bad_inverses(Presentation<Word> const&, Word const&)}
-    // clang-format on
+    //!
+    //! \deprecated_warning{overload} Use `throw_if_bad_inverses(p,
+    //! Word1(inverses))` instead. This also validates \p p.
     template <typename Word1, typename Word2>
-    [[deprecated]] void throw_if_bad_inverses(Presentation<Word1> const& p,
-                                              Word2 const& inverses) {
+    [[deprecated("Use throw_if_bad_inverses(p, Word1(inverses)) "
+                 "instead.")]] void
+    throw_if_bad_inverses(Presentation<Word1> const& p, Word2 const& inverses) {
       p.throw_if_letter_not_in_alphabet(inverses.begin(), inverses.end());
       throw_if_bad_inverses(p.alphabet(), Word1(inverses));
     }
@@ -547,14 +624,15 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p inverses does not define valid
     //! inverses for \p letters.
-    // clang-format off
-    // NOLINTNEXTLINE(whitespace/line_length)
-    //! \deprecated_alias_warning{throw_if_bad_inverses(Presentation<Word> const&, Word const&, Word const&)}
-    // clang-format on
+    //!
+    //! \deprecated_warning{overload} Use `throw_if_bad_inverses(p,
+    //! Word1(letters), Word1(inverses))` instead.
     template <typename Word1, typename Word2>
-    [[deprecated]] void throw_if_bad_inverses(Presentation<Word1> const& p,
-                                              Word2 const& letters,
-                                              Word2 const& inverses);
+    [[deprecated("Use throw_if_bad_inverses(p, Word1(letters), "
+                 "Word1(inverses)) instead.")]] void
+    throw_if_bad_inverses(Presentation<Word1> const& p,
+                          Word2 const&               letters,
+                          Word2 const&               inverses);
 
     //! \brief Throws an exception if a word contains duplicate letters.
     //!
@@ -570,9 +648,14 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Linear in the length of \p word.
+    //!
+    //! \deprecated_warning{function} For alphabet letters, construct
+    //! `Alphabet<Word>{word}`. Its constructor throws on a duplicate and
+    //! supplies its own exception message.
     template <typename Word>
-    [[deprecated]] void throw_if_contains_duplicates(Word const&      word,
-                                                     std::string_view where);
+    [[deprecated("For alphabet letters, construct Alphabet<Word>{word} to "
+                 "check for duplicates.")]] void
+    throw_if_contains_duplicates(Word const& word, std::string_view where);
 
     //! \brief Throws if the presentation isn't normalized.
     //!
@@ -592,9 +675,14 @@ namespace libsemigroups {
     //! `p.alphabet.size()`.
     //!
     //! \sa \ref is_normalized.
+    //!
+    //! \deprecated_warning{function} Use
+    //! `alphabet::throw_if_not_normalized(p.alphabet_v4(), arg)` instead.
     template <typename Word>
-    [[deprecated]] void throw_if_not_normalized(Presentation<Word> const& p,
-                                                std::string_view arg = "1st");
+    [[deprecated("Use alphabet::throw_if_not_normalized(p.alphabet_v4(), arg) "
+                 "instead.")]] void
+    throw_if_not_normalized(Presentation<Word> const& p,
+                            std::string_view          arg = "1st");
 
     //! \brief Throw if the distance between iterators is not even.
     //!
@@ -608,9 +696,13 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if the distance from \p first to \p last
     //! is not even.
+    //!
+    //! \deprecated_warning{overload} Check whether `std::distance(first, last)
+    //! % 2 != 0` instead.
     template <typename Iterator>
-    [[deprecated]] void throw_if_odd_number_of_rules(Iterator first,
-                                                     Iterator last) {
+    [[deprecated("Check whether std::distance(first, last) % 2 != 0 "
+                 "instead.")]] void
+    throw_if_odd_number_of_rules(Iterator first, Iterator last) {
       detail::throw_if_odd_number_of_rules(first, last);
     }
 
@@ -625,8 +717,12 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if the number of words in `p.rules`
     //! is not even.
+    //!
+    //! \deprecated_warning{overload} Check whether `p.rules.size() % 2 != 0`,
+    //! or use `validate(p)` to check the entire presentation.
     template <typename Word>
-    [[deprecated]] void
+    [[deprecated("Check p.rules.size() % 2 != 0, or use validate(p) to check "
+                 "the entire presentation.")]] void
     throw_if_odd_number_of_rules(Presentation<Word> const& p) {
       detail::throw_if_odd_number_of_rules(p.rules.cbegin(), p.rules.cend());
     }
@@ -648,11 +744,13 @@ namespace libsemigroups {
     //! is the length of \p word and \f$n\f$ is the length of \p alphabet.
     //!
     //! \deprecated_warning{function} Construct an \ref Alphabet from
-    //! \p alphabet and use `Alphabet::throw_if_letter_not_in_alphabet`
-    //! instead.
+    //! \p alphabet and pass `word.cbegin()` and `word.cend()` to
+    //! \ref Alphabet::throw_if_letter_not_in_alphabet.
     template <typename Word>
-    [[deprecated]] void throw_if_word_not_over_alphabet(Word const& alphabet,
-                                                        Word const& word);
+    [[deprecated(
+        "Construct an Alphabet from alphabet and pass the word's "
+        "iterators to Alphabet::throw_if_letter_not_in_alphabet.")]] void
+    throw_if_word_not_over_alphabet(Word const& alphabet, Word const& word);
 
     //! \brief Try to detect group inverses.
     //!
@@ -681,12 +779,14 @@ namespace libsemigroups {
     //! are detected.
     //!
     //! \deprecated_warning{function} Use
-    //! \ref try_detect_group_inverses(Presentation<Word> const&, Word&, Word&)}
+    //! \ref try_detect_group_inverses(Presentation<Word> const&, Word&, Word&)
     //! instead.
     template <typename Word>
-    [[deprecated]] void try_detect_inverses(Presentation<Word> const& p,
-                                            Word&                     letters,
-                                            Word& inverses) {
+    [[deprecated("Use try_detect_group_inverses(p, letters, inverses) "
+                 "instead.")]] void
+    try_detect_inverses(Presentation<Word> const& p,
+                        Word&                     letters,
+                        Word&                     inverses) {
       try_detect_group_inverses(p, letters, inverses);
     }
 
@@ -712,9 +812,10 @@ namespace libsemigroups {
     //! are detected.
     //!
     //! \deprecated_warning{function} Use
-    //! \ref try_detect_group_inverses(Presentation<Word> const&)} instead.
+    //! \ref try_detect_group_inverses(Presentation<Word> const&) instead.
     template <typename Word>
-    [[deprecated]] std::pair<Word, Word>
+    [[deprecated("Use try_detect_group_inverses(p) "
+                 "instead.")]] std::pair<Word, Word>
     try_detect_inverses(Presentation<Word> const& p) {
       return try_detect_group_inverses(p);
     }
