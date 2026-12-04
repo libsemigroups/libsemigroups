@@ -16,10 +16,6 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-#ifndef LIBSEMIGROUPS_PRESENTATION_HELPERS_TPP_
-#define LIBSEMIGROUPS_PRESENTATION_HELPERS_TPP_
-
-#include "libsemigroups/presentation-helpers.hpp"
 namespace libsemigroups {
   namespace detail {
 
@@ -755,7 +751,15 @@ namespace libsemigroups {
       if (!p.contains_empty_word()) {
         return UNDEFINED;
       }
+
       auto e = alphabet::first_unused_letter(p.alphabet_v4());
+      if (e == UNDEFINED) {
+        auto occupied = p.alphabet_v4();
+        occupied.add_letter_no_checks(e);
+        // Throws if there are no more unused letters
+        e = alphabet::first_unused_letter(occupied);
+      }
+
       p.alphabet_v4().add_letter_no_checks(e);
       presentation::replace_word(p, {}, {e});
       presentation::add_identity_rules(p, e);
@@ -1349,5 +1353,3 @@ namespace libsemigroups {
   }  // namespace v4
 
 }  // namespace libsemigroups
-
-#endif  // LIBSEMIGROUPS_PRESENTATION_HELPERS_TPP_
