@@ -29,60 +29,32 @@
 namespace libsemigroups {
 
   namespace presentation {
-    //! \brief Return an inverse semigroup generating set.
-    //!
-    //! This function returns an inverse semigroup generating set of the
-    //! semigroup defined by an inverse presentation. More specifically, for
-    //! every letter \f$x\f$ in the alphabet of \p p the returned \c Word
-    //! contains precisely one of \f$x\f$ and \f$x^{-1}\f$.
-    //!
-    //! \param p the InversePresentation
-    //! \returns the inverse semigroup generating set.
-    //!
-    //! \warning
-    //! This function does no checks on its arguments.
-    //!
-    //! \sa inverse_alphabet
+    //! \copydoc change_alphabet(InversePresentation<Word>&, Word const&)
     template <typename Word>
-    Word inverse_alphabet_no_checks(InversePresentation<Word> const& p);
+    void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet);
 
-    //! \brief Return an inverse semigroup generating set.
+    //! \brief Change or re-order the alphabet.
     //!
-    //! This function returns an inverse semigroup generating set of the
-    //! semigroup defined by an inverse presentation. More specifically, for
-    //! every letter \f$x\f$ in the alphabet of \p p the returned \c Word
-    //! contains precisely one of \f$x\f$ and \f$x^{-1}\f$.
-    //!
-    //! \param p the InversePresentation
-    //! \returns the inverse semigroup generating set.
-    //!
-    //! \throws LibsemigroupsException if
-    //! `p.throw_if_bad_alphabet_rules_or_inverses()` throws.
-    //!
-    //! \sa inverse_alphabet
-    template <typename Word>
-    Word inverse_alphabet(InversePresentation<Word> const& p) {
-      p.throw_if_bad_alphabet_rules_or_inverses();
-      return inverse_alphabet_no_checks(p);
-    }
-
-    //! \brief Normalize the alphabet to \f$\{0, \ldots, n - 1\}\f$.
-    //!
-    //! Modify the presentation in-place so that the alphabet is \f$\{0, \ldots,
-    //! n - 1\}\f$ (or equivalent) and rewrites the inverses and the rules to
-    //! use this alphabet.
-    //!
-    //! If the alphabet is already normalized, then no changes are made to the
-    //! presentation.
+    //! This function replaces `p.alphabet()` with \p new_alphabet, where
+    //! possible, and re-writes the rules and inverses in the presentation using
+    //! the new alphabet.
     //!
     //! \tparam Word the type of the words in the presentation.
-    //! \param p the presentation.
+    //! \param p the inverse presentation.
+    //! \param new_alphabet the replacement alphabet.
     //!
-    //! \throws LibsemigroupsException if
-    //! \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses throws
-    //! on the initial presentation.
+    //! \throws LibsemigroupsException if:
+    //! * \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses
+    //!   throws on the initial presentation;
+    //! * the size of `p.alphabet()` and \p new_alphabet do not agree;
+    //! * \p new_alphabet contains duplicate letters; or
+    //! * \p new_alphabet is passed as an rvalue and refers to an element of
+    //!   `p.rules`.
     template <typename Word>
-    void normalize_alphabet(InversePresentation<Word>& p);
+    void change_alphabet(InversePresentation<Word>& p,
+                         Word const&                new_alphabet) {
+      change_alphabet(p, Word(new_alphabet));
+    }
 
     //! \brief Change or re-order the alphabet without checking.
     //!
@@ -112,37 +84,86 @@ namespace libsemigroups {
       change_alphabet_no_checks(p, Word(new_alphabet));
     }
 
-    //! \copydoc change_alphabet(InversePresentation<Word>&, Word const&)
-    template <typename Word>
-    void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet);
-
-    //! \brief Change or re-order the alphabet.
+    //! \brief Return an inverse semigroup generating set.
     //!
-    //! This function replaces `p.alphabet()` with \p new_alphabet, where
-    //! possible, and re-writes the rules and inverses in the presentation using
-    //! the new alphabet.
+    //! This function returns an inverse semigroup generating set of the
+    //! semigroup defined by an inverse presentation. More specifically, for
+    //! every letter \f$x\f$ in the alphabet of \p p the returned \c Word
+    //! contains precisely one of \f$x\f$ and \f$x^{-1}\f$.
+    //!
+    //! \param p the InversePresentation
+    //! \returns the inverse semigroup generating set.
+    //!
+    //! \throws LibsemigroupsException if
+    //! `p.throw_if_bad_alphabet_rules_or_inverses()` throws.
+    //!
+    //! \sa inverse_alphabet
+    template <typename Word>
+    Word inverse_alphabet(InversePresentation<Word> const& p);
+
+    //! \brief Return an inverse semigroup generating set.
+    //!
+    //! This function returns an inverse semigroup generating set of the
+    //! semigroup defined by an inverse presentation. More specifically, for
+    //! every letter \f$x\f$ in the alphabet of \p p the returned \c Word
+    //! contains precisely one of \f$x\f$ and \f$x^{-1}\f$.
+    //!
+    //! \param p the InversePresentation
+    //! \returns the inverse semigroup generating set.
+    //!
+    //! \warning
+    //! This function does no checks on its arguments.
+    //!
+    //! \sa inverse_alphabet
+    template <typename Word>
+    Word inverse_alphabet_no_checks(InversePresentation<Word> const& p);
+
+    //! \brief Normalize the alphabet to \f$\{0, \ldots, n - 1\}\f$.
+    //!
+    //! Modify the presentation in-place so that the alphabet is \f$\{0, \ldots,
+    //! n - 1\}\f$ (or equivalent) and rewrites the inverses and the rules to
+    //! use this alphabet.
+    //!
+    //! If the alphabet is already normalized, then no changes are made to the
+    //! presentation.
     //!
     //! \tparam Word the type of the words in the presentation.
-    //! \param p the inverse presentation.
-    //! \param new_alphabet the replacement alphabet.
+    //! \param p the presentation.
     //!
-    //! \throws LibsemigroupsException if:
-    //! * \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses
-    //!   throws on the initial presentation;
-    //! * the size of `p.alphabet()` and \p new_alphabet do not agree;
-    //! * \p new_alphabet contains duplicate letters; or
-    //! * \p new_alphabet is passed as an rvalue and refers to an element of
-    //!   `p.rules`.
+    //! \throws LibsemigroupsException if
+    //! \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses throws
+    //! on the initial presentation.
     template <typename Word>
-    void change_alphabet(InversePresentation<Word>& p,
-                         Word const&                new_alphabet) {
-      change_alphabet(p, Word(new_alphabet));
-    }
+    void normalize_alphabet(InversePresentation<Word>& p);
   }  // namespace presentation
 
   ////////////////////////////////////////////////////////////////////////
   // Helpers in the global libsemigroups namespace
   ////////////////////////////////////////////////////////////////////////
+
+  //! \ingroup presentations_group
+  //!
+  //! \brief Compare for inequality.
+  //!
+  //! Returns \c true if \p lhop does not equal \p rhop by comparing the
+  //! the alphabets and the rules.
+  //!
+  //! \tparam Word the type of the words in the inverse presentations.
+  //! \param lhop an inverse presentation that is to be compared.
+  //! \param rhop an inverse presentation that is to be compared.
+  //!
+  //! \returns A value of type \c bool.
+  //!
+  //! \exceptions
+  //! \no_libsemigroups_except
+  //!
+  //! \complexity
+  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
+  template <typename Word>
+  bool operator!=(InversePresentation<Word> const& lhop,
+                  InversePresentation<Word> const& rhop) {
+    return !(lhop == rhop);
+  }
 
   //! \ingroup presentations_group
   //!
@@ -168,30 +189,6 @@ namespace libsemigroups {
                   InversePresentation<Word> const& rhop) {
     return lhop.alphabet_v4() == rhop.alphabet_v4() && lhop.rules == rhop.rules
            && lhop.inverses() == rhop.inverses();
-  }
-
-  //! \ingroup presentations_group
-  //!
-  //! \brief Compare for inequality.
-  //!
-  //! Returns \c true if \p lhop does not equal \p rhop by comparing the
-  //! the alphabets and the rules.
-  //!
-  //! \tparam Word the type of the words in the inverse presentations.
-  //! \param lhop an inverse presentation that is to be compared.
-  //! \param rhop an inverse presentation that is to be compared.
-  //!
-  //! \returns A value of type \c bool.
-  //!
-  //! \exceptions
-  //! \no_libsemigroups_except
-  //!
-  //! \complexity
-  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
-  template <typename Word>
-  bool operator!=(InversePresentation<Word> const& lhop,
-                  InversePresentation<Word> const& rhop) {
-    return !(lhop == rhop);
   }
 
   //! \ingroup presentations_group

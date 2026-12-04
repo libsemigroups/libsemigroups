@@ -18,15 +18,50 @@
 
 namespace libsemigroups {
 
-  template <typename Word>
-  std::string to_human_readable_repr(InversePresentation<Word> const& p) {
-    std::string out
-        = to_human_readable_repr(static_cast<Presentation<Word> const&>(p));
-    out.insert(1, "inverse ");
-    return out;
-  }
-
   namespace presentation {
+    template <typename Word>
+    void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet) {
+      validate(p);
+
+      if (new_alphabet.size() != p.alphabet_v4().size()) {
+        LIBSEMIGROUPS_EXCEPTION("expected an alphabet of size {}, found {}",
+                                p.alphabet_v4().size(),
+                                new_alphabet.size());
+      }
+      detail::throw_if_duplicates(
+          new_alphabet.begin(), new_alphabet.end(), "letter in alphabet");
+      detail::throw_if_alphabet_is_rule(p, new_alphabet);
+
+      change_alphabet_no_checks(p, std::move(new_alphabet));
+    }
+
+    template <typename Word>
+    void change_alphabet_no_checks(InversePresentation<Word>& p,
+                                   Word&&                     new_alphabet) {
+      LIBSEMIGROUPS_ASSERT(new_alphabet.size() == p.alphabet_v4().size());
+      if (p.alphabet_v4().letters() == new_alphabet) {
+        return;
+      }
+
+      Word new_inverses(p.inverses());
+      std::for_each(
+          new_inverses.begin(),
+          new_inverses.end(),
+          [&p, &new_alphabet](auto& letter) {
+            letter = new_alphabet[p.alphabet_v4().index_no_checks(letter)];
+          });
+
+      change_alphabet_no_checks(static_cast<Presentation<Word>&>(p),
+                                std::move(new_alphabet));
+      p.inverses_no_checks(std::move(new_inverses));
+    }
+
+    template <typename Word>
+    Word inverse_alphabet(InversePresentation<Word> const& p) {
+      p.throw_if_bad_alphabet_rules_or_inverses();
+      return inverse_alphabet_no_checks(p);
+    }
+
     template <typename Word>
     Word inverse_alphabet_no_checks(InversePresentation<Word> const& p) {
       std::unordered_set<typename InversePresentation<Word>::native_letter_type>
@@ -66,44 +101,15 @@ namespace libsemigroups {
       p.throw_if_bad_alphabet_rules_or_inverses();
 #endif
     }
-
-    template <typename Word>
-    void change_alphabet_no_checks(InversePresentation<Word>& p,
-                                   Word&&                     new_alphabet) {
-      LIBSEMIGROUPS_ASSERT(new_alphabet.size() == p.alphabet_v4().size());
-      if (p.alphabet_v4().letters() == new_alphabet) {
-        return;
-      }
-
-      Word new_inverses(p.inverses());
-      std::for_each(
-          new_inverses.begin(),
-          new_inverses.end(),
-          [&p, &new_alphabet](auto& letter) {
-            letter = new_alphabet[p.alphabet_v4().index_no_checks(letter)];
-          });
-
-      change_alphabet_no_checks(static_cast<Presentation<Word>&>(p),
-                                std::move(new_alphabet));
-      p.inverses_no_checks(std::move(new_inverses));
-    }
-
-    template <typename Word>
-    void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet) {
-      validate(p);
-
-      if (new_alphabet.size() != p.alphabet_v4().size()) {
-        LIBSEMIGROUPS_EXCEPTION("expected an alphabet of size {}, found {}",
-                                p.alphabet_v4().size(),
-                                new_alphabet.size());
-      }
-      detail::throw_if_duplicates(
-          new_alphabet.begin(), new_alphabet.end(), "letter in alphabet");
-      detail::throw_if_alphabet_is_rule(p, new_alphabet);
-
-      change_alphabet_no_checks(p, std::move(new_alphabet));
-    }
   }  // namespace presentation
+
+  template <typename Word>
+  std::string to_human_readable_repr(InversePresentation<Word> const& p) {
+    std::string out
+        = to_human_readable_repr(static_cast<Presentation<Word> const&>(p));
+    out.insert(1, "inverse ");
+    return out;
+  }
 
   namespace v4 {
     ////////////////////////////////////////////////////////////////////////
