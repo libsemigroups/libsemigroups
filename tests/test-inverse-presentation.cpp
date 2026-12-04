@@ -16,7 +16,8 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-#include <cstdint>      // for uint16_t
+#include <cstdint>      // for int8_t, uint16_t
+#include <limits>       // for numeric_limits
 #include <string>       // for string, operator""s
 #include <type_traits>  // for is_same_v
 #include <utility>      // for move
@@ -24,7 +25,9 @@
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
+#include "libsemigroups/alphabet-class.hpp"        // for Alphabet
 #include "libsemigroups/alphabet-helpers.hpp"      // for add_letter
+#include "libsemigroups/constants.hpp"             // for UNDEFINED
 #include "libsemigroups/exception.hpp"             // for LibsemigroupsException
 #include "libsemigroups/inverse-presentation.hpp"  // for InversePresentation
 #include "libsemigroups/presentation-helpers.hpp"  // for add_rule
@@ -346,5 +349,44 @@ namespace libsemigroups {
             == std::vector({std::string({0, 2, 1}), std::string({3, 0})}));
     REQUIRE(p.inverses_v4().letters() == std::string({1, 0, 3, 2}));
     REQUIRE_NOTHROW(validate(p));
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("InversePresentation",
+                          "106",
+                          "make_semigroup",
+                          "[quick][presentation][inverse-presentation]") {
+    SECTION("the new identity is self-inverse") {
+      InversePresentation p("aA"s, "Aa"s);
+      p.contains_empty_word(true);
+      presentation::add_rule(p, "aA"s, ""s);
+
+      auto const id = presentation::make_semigroup(p);
+      REQUIRE_FALSE(p.contains_empty_word());
+      REQUIRE(p.rules.at(1) == std::string(1, id));
+      REQUIRE(p.inverse('a') == 'A');
+      REQUIRE(p.inverse('A') == 'a');
+      REQUIRE(p.inverse(id) == id);
+      REQUIRE_NOTHROW(validate(p));
+
+      auto const converted = p;
+      REQUIRE(presentation::make_semigroup(p) == UNDEFINED);
+      REQUIRE(p == converted);
+      REQUIRE_FALSE(p.contains_empty_word());
+    }
+
+    SECTION("the largest signed letter can be the new identity") {
+      auto constexpr max_letter = std::numeric_limits<int8_t>::max();
+      auto constexpr min_letter = std::numeric_limits<int8_t>::min();
+      Alphabet<std::vector<int8_t>> const alphabet(max_letter);
+      InversePresentation                 p(alphabet, alphabet);
+      p.contains_empty_word(true);
+
+      auto const id = presentation::make_semigroup(p);
+      REQUIRE(static_cast<int>(id) == min_letter);
+      REQUIRE(p.alphabet_v4().letters().back() == id);
+      REQUIRE(p.inverses_v4().size() == p.alphabet_v4().size());
+      REQUIRE(p.inverse(id) == id);
+      REQUIRE_NOTHROW(validate(p));
+    }
   }
 }  // namespace libsemigroups

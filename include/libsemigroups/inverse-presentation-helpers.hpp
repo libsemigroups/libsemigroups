@@ -118,6 +118,26 @@ namespace libsemigroups {
     template <typename Word>
     Word inverse_alphabet_no_checks(InversePresentation<Word> const& p);
 
+    //! \brief Convert a monoid presentation to a semigroup presentation.
+    //!
+    //! This function modifies its argument in-place by replacing the empty
+    //! word in all relations by a new generator, and the identity rules for
+    //! that new generator. If `p.contains_empty_word()` is `false`, then the
+    //! presentation is not modified and \ref UNDEFINED is returned. If a new
+    //! generator is added as the identity, then this generator is returned.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //!
+    //! \param p the presentation.
+    //!
+    //! \returns The new generator added, if any, and \ref UNDEFINED if not.
+    //!
+    //! \throws LibsemigroupsException if `replace_word` or
+    //!  `add_identity_rules` does.
+    template <typename Word>
+    [[nodiscard]] typename InversePresentation<Word>::native_letter_type
+    make_semigroup(InversePresentation<Word>& p);
+
     //! \brief Normalize the alphabet to \f$\{0, \ldots, n - 1\}\f$.
     //!
     //! Modify the presentation in-place so that the alphabet is \f$\{0, \ldots,

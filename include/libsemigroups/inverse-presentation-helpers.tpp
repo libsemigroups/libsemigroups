@@ -81,6 +81,19 @@ namespace libsemigroups {
     }
 
     template <typename Word>
+    typename InversePresentation<Word>::native_letter_type
+    make_semigroup(InversePresentation<Word>& p) {
+      if (!p.contains_empty_word()) {
+        return UNDEFINED;
+      }
+
+      validate(p);
+      auto const id = make_semigroup(static_cast<Presentation<Word>&>(p));
+      p.inverses_v4().add_letter_no_checks(id);
+      return id;
+    }
+
+    template <typename Word>
     void normalize_alphabet(InversePresentation<Word>& p) {
       using Letter = typename Word::value_type;
 
