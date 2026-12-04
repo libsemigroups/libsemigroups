@@ -99,6 +99,7 @@ pkginclude_HEADERS += include/libsemigroups/hpcombi.tpp
 pkginclude_HEADERS += include/libsemigroups/inverse-presentation-class.hpp
 pkginclude_HEADERS += include/libsemigroups/inverse-presentation-class.tpp
 pkginclude_HEADERS += include/libsemigroups/inverse-presentation-deprecated.hpp
+pkginclude_HEADERS += include/libsemigroups/inverse-presentation-helpers-deprecated.hpp
 pkginclude_HEADERS += include/libsemigroups/inverse-presentation-helpers.hpp
 pkginclude_HEADERS += include/libsemigroups/inverse-presentation-helpers.tpp
 pkginclude_HEADERS += include/libsemigroups/inverse-presentation.hpp
