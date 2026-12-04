@@ -156,6 +156,25 @@ namespace libsemigroups {
     //! on the initial presentation.
     template <typename Word>
     void normalize_alphabet(InversePresentation<Word>& p);
+
+    //! \brief Remove any trivially redundant generators.
+    //!
+    //! If one side of any of the rules in the presentation \p p is a letter
+    //! \c a and the other side of the rule does not contain \c a, then this
+    //! function replaces every occurrence of \c a in every rule by the other
+    //! side of the rule and removes \c a and its inverse from the alphabet and
+    //! the inverses of the presentation. This substitution is performed for
+    //! every such rule in the presentation; and the trivial rules (with both
+    //! sides being identical) are removed. If both sides of a rule are letters,
+    //! then the greater letter is replaced by the lesser one.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation.
+    //!
+    //! \throws LibsemigroupsException if `p.rules.size()` is odd.
+    template <typename Word>
+    void remove_redundant_generators(InversePresentation<Word>& p);
+
   }  // namespace presentation
 
   ////////////////////////////////////////////////////////////////////////

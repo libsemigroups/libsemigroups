@@ -122,6 +122,45 @@ namespace libsemigroups {
       validate(p);
 #endif
     }
+
+    template <typename Word>
+    void remove_redundant_generators(InversePresentation<Word>& p) {
+      validate(p);
+      remove_trivial_rules(p);
+
+      for (size_t i = 0; i != p.rules.size(); i += 2) {
+        auto lhs = p.rules[i], rhs = p.rules[i + 1];
+        if (lhs.size() != 1 && rhs.size() != 1) {
+          continue;
+        }
+
+        if (rhs.size() == 1 && lenlex_cmp(rhs, lhs)) {
+          std::swap(lhs, rhs);
+        }
+
+        auto gen = lhs[0];
+        if (std::none_of(rhs.cbegin(), rhs.cend(), [&gen](auto a) {
+              return a == gen;
+            })) {
+          replace_subword(p, lhs, rhs);
+
+          auto inv_gen = p.inverse(gen);
+          Word inv_lhs = {inv_gen};
+          // Can't change rhs in-place because we need it to remain equal to
+          // lhs for removal later.
+          auto inv_rhs = invert_no_checks(p, rhs);
+
+          replace_subword(p, inv_lhs, inv_rhs);
+          p.alphabet_v4().remove_letter_no_checks(gen);
+          p.inverses_v4().remove_letter_no_checks(gen);
+          if (lhs != inv_lhs) {
+            p.alphabet_v4().remove_letter_no_checks(inv_gen);
+            p.inverses_v4().remove_letter_no_checks(inv_gen);
+          }
+        }
+      }
+      remove_trivial_rules(p);
+    }
   }  // namespace presentation
 
   template <typename Word>

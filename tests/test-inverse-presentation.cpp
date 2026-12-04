@@ -389,4 +389,21 @@ namespace libsemigroups {
       REQUIRE_NOTHROW(validate(p));
     }
   }
+
+  LIBSEMIGROUPS_TEST_CASE("InversePresentation",
+                          "069",
+                          "remove_redundant_generators",
+                          "[quick][presentation]") {
+    InversePresentation<std::string> p("abAB"s, "ABab"s);
+    presentation::add_rule(p, "b"s, "aa"s);
+    presentation::add_rule(p, "Ba"s, "aB"s);
+
+    presentation::remove_redundant_generators(p);
+
+    REQUIRE(p.alphabet_v4().letters() == "aA");
+    REQUIRE(p.rules == std::vector<std::string>({"AAa", "aAA"}));
+    REQUIRE(p.inverses_v4().letters() == "Aa");
+    REQUIRE_NOTHROW(validate(p));
+  }
+
 }  // namespace libsemigroups
