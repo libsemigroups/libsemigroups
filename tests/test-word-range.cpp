@@ -1099,14 +1099,15 @@ namespace libsemigroups {
     // constants
     // "(aba)^2ba(abaab)^3a^2b(aba)^2": no nested & cf without exponentiation
     // symbol constants
-    // "((abaab)^2aab)^2abaaba”: nested & cf includes exponentiation symbol constants
+    // "((abaab)^2aab)^2abaaba”: nested & cf includes exponentiation symbol
+    // constants
     // "((aba^2b)^2a^2b)^2(aba)^2": nested & cf without exponentiation symbol
     // constants
     REQUIRE("abaababaabaababaababaabaababaaba"_c
             == "((aba^2b)^2a^2b)^2(aba)^2");
-            
-    // verifying whitespace clearance 
-    REQUIRE("a ba aba baaba ababaaba baabaababaaba"_c 
+
+    // verifying whitespace clearance
+    REQUIRE("a ba aba baaba ababaaba baabaababaaba"_c
             == "((aba^2b)^2a^2b)^2(aba)^2");
 
     // difficult to manually trace, so just print and validate output
