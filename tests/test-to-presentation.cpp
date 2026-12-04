@@ -288,11 +288,11 @@ namespace libsemigroups {
     if constexpr (std::is_same_v<W1, std::string>) {
       presentation::add_rule_no_checks(ip, "abc"s, "ab"s);
       presentation::add_rule_no_checks(ip, "abc"s, ""s);
-      ip.inverses_no_checks("cba");
+      ip.inverses_v4().init("cba");
     } else {
       presentation::add_rule_no_checks(ip, W1({0, 1, 2}), W1({0, 1}));
       presentation::add_rule_no_checks(ip, W1({0, 1, 2}), W1({}));
-      ip.inverses_no_checks({2, 1, 0});
+      ip.inverses_v4().init(W1({2, 1, 0}));
     }
     validate(ip);
 
@@ -302,11 +302,11 @@ namespace libsemigroups {
     if constexpr (std::is_same_v<W2, std::string>) {
       REQUIRE(iq.alphabet_v4().letters() == "abc");
       REQUIRE(iq.rules == std::vector<W2>({"abc", "ab", "abc", ""}));
-      REQUIRE(iq.inverses() == "cba");
+      REQUIRE(iq.inverses_v4().letters() == "cba");
     } else {
       REQUIRE(iq.alphabet_v4().letters() == W2({0, 1, 2}));
       REQUIRE(iq.rules == std::vector<W2>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
-      REQUIRE(iq.inverses() == W2({2, 1, 0}));
+      REQUIRE(iq.inverses_v4().letters() == W2({2, 1, 0}));
     }
     validate(iq);
 
@@ -315,11 +315,11 @@ namespace libsemigroups {
     if constexpr (std::is_same_v<W1, std::string>) {
       REQUIRE(ip.alphabet_v4().letters() == "abc");
       REQUIRE(ip.rules == std::vector<W1>({"abc", "ab", "abc", ""}));
-      REQUIRE(ip.inverses() == "cba");
+      REQUIRE(ip.inverses_v4().letters() == "cba");
     } else {
       REQUIRE(ip.alphabet_v4().letters() == W1({0, 1, 2}));
       REQUIRE(ip.rules == std::vector<W1>({{0, 1, 2}, {0, 1}, {0, 1, 2}, {}}));
-      REQUIRE(ip.inverses() == W1({2, 1, 0}));
+      REQUIRE(ip.inverses_v4().letters() == W1({2, 1, 0}));
     }
     validate(ip);
 
@@ -332,7 +332,7 @@ namespace libsemigroups {
     REQUIRE(ir.contains_empty_word());
     REQUIRE(ir.alphabet_v4().letters() == W2({3, 4, 5}));
     REQUIRE(ir.rules == std::vector<W2>({{3, 4, 5}, {3, 4}, {3, 4, 5}, {}}));
-    REQUIRE(ir.inverses() == W2({5, 4, 3}));
+    REQUIRE(ir.inverses_v4().letters() == W2({5, 4, 3}));
 
     validate(ir);
   }
@@ -361,7 +361,7 @@ namespace libsemigroups {
     REQUIRE(ip.alphabet_v4().letters() == TestType({0, 1, 2, 3, 4, 5}));
     REQUIRE(ip.rules
             == std::vector<TestType>({{0, 1, 2}, {0, 1}, {0, 2, 1}, {2}}));
-    REQUIRE(ip.inverses() == TestType({3, 4, 5, 0, 1, 2}));
+    REQUIRE(ip.inverses_v4().letters() == TestType({3, 4, 5, 0, 1, 2}));
 
     {
       Presentation<std::vector<uint16_t>> q;

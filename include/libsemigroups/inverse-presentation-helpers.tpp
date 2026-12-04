@@ -19,6 +19,7 @@
 namespace libsemigroups {
 
   namespace presentation {
+
     template <typename Word>
     void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet) {
       validate(p);
@@ -43,7 +44,7 @@ namespace libsemigroups {
         return;
       }
 
-      Word new_inverses(p.inverses());
+      Word new_inverses(p.inverses_v4().letters());
       std::for_each(
           new_inverses.begin(),
           new_inverses.end(),
@@ -53,7 +54,8 @@ namespace libsemigroups {
 
       change_alphabet_no_checks(static_cast<Presentation<Word>&>(p),
                                 std::move(new_alphabet));
-      p.inverses_no_checks(std::move(new_inverses));
+      // TODO really init should do no checks, since we know we're good here.
+      p.inverses_v4().init(std::move(new_inverses));
     }
 
     template <typename Word>
@@ -98,7 +100,7 @@ namespace libsemigroups {
       change_alphabet_no_checks(p, std::move(new_alphabet));
 
 #ifdef LIBSEMIGROUPS_DEBUG
-      p.throw_if_bad_alphabet_rules_or_inverses();
+      validate(p);
 #endif
     }
   }  // namespace presentation
@@ -126,29 +128,28 @@ namespace libsemigroups {
                     typename InversePresentation<Word>::native_letter_type>);
       using WordOutput = typename Result::native_word_type;
 
-      if (!ip.inverses().empty()) {
+      if (!ip.inverses_v4().empty()) {
         // If ip.contains_empty_word() is false, and the inverses are not set
         // (i.e. empty), then the next line throws, and the message is hard to
         // understand (as it is completely out of context).
         //
         // We could "throw_if_bad_inverses" here instead, but there's no need
         // because nothing actually goes wrong below if there are no inverses.
-        ip.throw_if_empty_word_not_allowed(ip.inverses().begin(),
-                                           ip.inverses().end());
-        ip.alphabet_v4().throw_if_letter_not_in_alphabet(ip.inverses().begin(),
-                                                         ip.inverses().end());
+        ip.throw_if_empty_word_not_allowed(ip.inverses_v4().begin(),
+                                           ip.inverses_v4().end());
+        ip.alphabet_v4().throw_if_letter_not_in_alphabet(
+            ip.inverses_v4().begin(), ip.inverses_v4().end());
       }
       InversePresentation<WordOutput> result(
           std::move(v4::to<Presentation<WordOutput>>(ip, f)));
 
       WordOutput new_inverses;
-      new_inverses.resize(ip.inverses().size());
-      std::transform(ip.inverses().cbegin(),
-                     ip.inverses().cend(),
+      new_inverses.resize(ip.inverses_v4().size());
+      std::transform(ip.inverses_v4().cbegin(),
+                     ip.inverses_v4().cend(),
                      new_inverses.begin(),
                      f);
-      // TODO(1) should move new_inverses into result
-      result.inverses_no_checks(new_inverses);
+      result.inverses_v4().init(std::move(new_inverses));
       return result;
     }
     ////////////////////////////////////////////////////////////////////////
@@ -200,7 +201,7 @@ namespace libsemigroups {
 #endif
       std::rotate(invs.begin(), invs.begin() + invs.size() / 2, invs.end());
 #pragma GCC diagnostic pop
-      result.inverses_no_checks(std::move(invs));
+      result.inverses_v4().init(std::move(invs));
       return result;
     }
   }  // namespace v4

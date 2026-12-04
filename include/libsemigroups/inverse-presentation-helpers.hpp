@@ -188,7 +188,7 @@ namespace libsemigroups {
   bool operator==(InversePresentation<Word> const& lhop,
                   InversePresentation<Word> const& rhop) {
     return lhop.alphabet_v4() == rhop.alphabet_v4() && lhop.rules == rhop.rules
-           && lhop.inverses() == rhop.inverses();
+           && lhop.inverses_v4() == rhop.inverses_v4();
   }
 
   //! \ingroup presentations_group

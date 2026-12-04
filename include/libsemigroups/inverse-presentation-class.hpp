@@ -67,7 +67,7 @@ namespace libsemigroups {
         typename Presentation<Word>::native_letter_type;
 
    private:
-    native_word_type _inverses;
+    Alphabet<Word> _inverses;
 
    public:
     ////////////////////////////////////////////////////////////////////////
@@ -92,7 +92,7 @@ namespace libsemigroups {
     //! \no_libsemigroups_except
     InversePresentation& init() {
       Presentation<Word>::init();
-      _inverses.clear();
+      _inverses.init();
       return *this;
     }
 
@@ -132,6 +132,16 @@ namespace libsemigroups {
     explicit InversePresentation(Alphabet<Word>&& alphabet)
         : Presentation<Word>(std::move(alphabet)) {}
 
+    // TODO doc
+    InversePresentation(Alphabet<Word> const& alphabet,
+                        Alphabet<Word> const& inverses)
+        : Presentation<Word>(alphabet), _inverses(inverses) {}
+
+    // TODO doc
+    InversePresentation(Alphabet<Word>&& alphabet, Alphabet<Word>&& inverses)
+        : Presentation<Word>(std::move(alphabet)),
+          _inverses(std::move(inverses)) {}
+
     //! \brief Construct from an alphabet.
     //!
     //! This function constructs a Presentation object from a
@@ -141,12 +151,23 @@ namespace libsemigroups {
     //! \param alphabet the alphabet.
     //!
     //! \warning This function does no checks on its argument whatsoever.
+    // TODO deprecate or privatise
     explicit InversePresentation(Word const& alphabet)
         : InversePresentation(Alphabet(alphabet)) {}
 
     //! \copydoc Presentation(Word const&)
+    // TODO deprecate or privatise
     explicit InversePresentation(Word&& alphabet)
         : InversePresentation(Alphabet(std::move(alphabet))) {}
+
+    // TODO doc
+    explicit InversePresentation(Word const& alphabet, Word const& inverses)
+        : InversePresentation(Alphabet(alphabet), Alphabet(inverses)) {}
+
+    // TODO doc
+    explicit InversePresentation(Word&& alphabet, Word&& inverses)
+        : InversePresentation(Alphabet(std::move(alphabet)),
+                              Alphabet(std::move(inverses))) {}
 
     //! \brief Construct an InversePresentation from a Presentation reference.
     //!
@@ -239,14 +260,16 @@ namespace libsemigroups {
     //! \copydoc Presentation::alphabet(native_word_type const&)
     [[deprecated(
         "Use alphabet_v4().init(new_alphabet) instead")]] InversePresentation&
-    alphabet(native_word_type const& lphbt) {
-      Presentation<Word>::alphabet(lphbt);
+    alphabet(native_word_type const& new_alphabet) {
+      Presentation<Word>::alphabet(new_alphabet);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::alphabet(native_word_type&&)
-    InversePresentation& alphabet(native_word_type&& lphbt) {
-      Presentation<Word>::alphabet(std::move(lphbt));
+    [[deprecated(
+        "Use alphabet_v4().init(new_alphabet) instead")]] InversePresentation&
+    alphabet(native_word_type&& new_alphabet) {
+      Presentation<Word>::alphabet(std::move(new_alphabet));
       return *this;
     }
 
@@ -357,10 +380,14 @@ namespace libsemigroups {
     //! This function does no checks on its argument. In particular, it does not
     //! check that the letters in \p w belong to the alphabet, nor does it add
     //! new letters to the alphabet.
-    InversePresentation& inverses_no_checks(native_word_type const& w);
+    //!
+    //! TODO add deprecation statement
+    [[deprecated("Use inverses_v4().init(w) instead!")]] InversePresentation&
+    inverses_no_checks(native_word_type const& w);
 
     //! \copydoc inverses_no_checks(native_word_type const&)
-    InversePresentation& inverses_no_checks(native_word_type&& w);
+    [[deprecated("Use inverses_v4().init(w) instead!")]] InversePresentation&
+    inverses_no_checks(native_word_type&& w);
 
     //! \brief Set the inverse of each letter in the alphabet.
     //!
@@ -383,7 +410,9 @@ namespace libsemigroups {
     //! \sa
     //! * \ref Alphabet::throw_if_duplicate_letters
     //! * \ref presentation::throw_if_bad_inverses
-    InversePresentation& inverses(native_word_type const& w) {
+    //! TODO add deprecation statement
+    [[deprecated("Use inverses_v4().init(w) instead!")]] InversePresentation&
+    inverses(native_word_type const& w) {
       Presentation<Word>::alphabet_v4().throw_if_duplicate_letters();
       presentation::throw_if_bad_inverses(*this, w);
       return inverses_no_checks(w);
@@ -397,9 +426,24 @@ namespace libsemigroups {
     //!
     //! \exceptions
     //! \noexcept
-    native_word_type const& inverses() const noexcept {
+    //! TODO add deprecation statement
+    [[deprecated(
+        "Use inverses_v4().letters(w) instead!")]] native_word_type const&
+    inverses() const noexcept {
+      return _inverses.letters();
+    }
+
+#ifndef LIBSEMIGROUPS_PARSED_BY_DOXYGEN
+    Alphabet<Word> const& inverses_v4() const noexcept {
       return _inverses;
     }
+
+    // We provide non-const access also, so that we can do things like
+    // add_letter etc.
+    Alphabet<Word>& inverses_v4() noexcept {
+      return _inverses;
+    }
+#endif
 
     //! \brief Return the inverse of a letter in the alphabet.
     //!
@@ -411,6 +455,8 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if no inverses have been set, or if
     //! `index(native_letter_type x) const` throws.
+    // TODO deprecate and make a helper?
+    // inverses_v4().letter(alphabet_v4().index(x))
     native_letter_type inverse(native_letter_type x) const;
 
     //! \brief Check if the InversePresentation is valid.
@@ -431,7 +477,7 @@ namespace libsemigroups {
     [[deprecated("Use validate(*this) instead!")]] void
     throw_if_bad_alphabet_rules_or_inverses() const {
       validate(static_cast<Presentation<Word> const&>(*this));
-      presentation::throw_if_bad_inverses(*this, inverses());
+      presentation::throw_if_bad_inverses(*this, inverses_v4().letters());
     }
   };  // class InversePresentation
 

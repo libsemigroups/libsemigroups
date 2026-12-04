@@ -1275,10 +1275,7 @@ namespace libsemigroups {
                           "step_hen test_schutzenbergergraph 001 "
                           "(string)",
                           "[stephen][quick]") {
-    InversePresentation p("abcABC"s);
-    p.inverses_no_checks("ABCabc");
-
-    auto S = Stephen(std::move(p));
+    auto S = Stephen(InversePresentation("abcABC"s, "ABCabc"s));
 
     stephen::set_word(S, "aBcAbC").run();
 
@@ -1299,11 +1296,8 @@ namespace libsemigroups {
                           "(inverse) "
                           "step_hen test_schutzenbergergraph 001",
                           "[stephen][quick]") {
-    v4::ToWord          to_word("abcABC");
-    InversePresentation p(to_word("abcABC"));
-    p.inverses_no_checks(to_word("ABCabc"));
-
-    Stephen S(p);
+    v4::ToWord to_word("abcABC");
+    Stephen    S(InversePresentation(to_word("abcABC"), to_word("ABCabc")));
     REQUIRE(to_word("aBcAbC") == 042315_w);
 
     stephen::set_word(S, to_word("aBcAbC")).run();
@@ -1326,8 +1320,7 @@ namespace libsemigroups {
                           "step_hen test_schutzenbergergraph 002",
                           "[stephen][quick]") {
     v4::ToWord          to_word("abcABC");
-    InversePresentation p("abcABC"s);
-    p.inverses_no_checks("ABCabc");
+    InversePresentation p("abcABC"s, "ABCabc"s);
 
     auto S = Stephen(p);
     stephen::set_word(S, "aBbcABAabCc").run();
@@ -1347,8 +1340,7 @@ namespace libsemigroups {
                           "step_hen test_schutzenbergergraph 003",
                           "[stephen][quick]") {
     v4::ToWord          to_word("xyXY");
-    InversePresentation p(to_word("xyXY"));
-    p.inverses_no_checks(to_word("XYxy"));
+    InversePresentation p(to_word("xyXY"), to_word("XYxy"));
 
     auto S = Stephen(p);
     stephen::set_word(S, to_word("xxxyyy")).run();
@@ -1365,8 +1357,7 @@ namespace libsemigroups {
                           "step_hen test_schutzenbergergraph 004",
                           "[stephen][quick]") {
     v4::ToWord          to_word("xyXY");
-    InversePresentation p("xyXY"s);
-    p.inverses_no_checks("XYxy");
+    InversePresentation p("xyXY"s, "XYxy"s);
     presentation::add_rule(p, "xyXxyX"s, "xyX"s);
 
     auto S = Stephen(p);
@@ -1402,8 +1393,7 @@ namespace libsemigroups {
                           "step_hen test_schutzenbergergraph 005",
                           "[stephen][quick]") {
     v4::ToWord          to_word("xyXY");
-    InversePresentation p(to_word("xyXY"));
-    p.inverses_no_checks(to_word("XYxy"));
+    InversePresentation p(to_word("xyXY"), to_word("XYxy"));
     presentation::add_rule(p, to_word("xyXxyX"), to_word("xyX"));
     presentation::add_rule(p, to_word("xyxy"), to_word("xy"));
 
@@ -1421,8 +1411,7 @@ namespace libsemigroups {
                           "step_hen test_schutzenbergergraph 006",
                           "[stephen][quick]") {
     v4::ToWord          to_word("abcABC");
-    InversePresentation p("abcABC"s);
-    p.inverses_no_checks("ABCabc");
+    InversePresentation p("abcABC"s, "ABCabc"s);
     presentation::add_rule(p, "ac"s, "ca"s);
     presentation::add_rule(p, "ab"s, "ba"s);
     presentation::add_rule(p, "bc"s, "cb"s);
@@ -1479,8 +1468,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Stephen", "041", "shared_ptr", "[stephen][quick]") {
     v4::ToWord          to_word("abcABC");
-    InversePresentation p(to_word("abcABC"));
-    p.inverses_no_checks(to_word("ABCabc"));
+    InversePresentation p(to_word("abcABC"), to_word("ABCabc"));
     presentation::add_rule(p, to_word("ac"), to_word("ca"));
     presentation::add_rule(p, to_word("ab"), to_word("ba"));
     presentation::add_rule(p, to_word("bc"), to_word("cb"));
@@ -1521,8 +1509,8 @@ namespace libsemigroups {
 
     {
       InversePresentation<word_type> p(symmetric_inverse_monoid(4));
-      p.inverses_no_checks(0123_w);
-      p.throw_if_bad_alphabet_rules_or_inverses();
+      p.inverses_v4().init(0123_w);
+      validate(p);
 
       Stephen S(p);
       auto    w = 0120112010222201_w;
@@ -1565,8 +1553,7 @@ namespace libsemigroups {
     using words::       operator+;
     ReportGuard         rg(false);
     v4::ToWord          to_word("abcABC");
-    InversePresentation p(to_word("abcABC"));
-    p.inverses_no_checks(to_word("ABCabc"));
+    InversePresentation p(to_word("abcABC"), to_word("ABCabc"));
     presentation::add_rule(p, to_word("ac"), to_word("ca"));
     presentation::add_rule(p, to_word("ab"), to_word("ba"));
     presentation::add_rule(p, to_word("bc"), to_word("cb"));
@@ -1684,8 +1671,7 @@ namespace libsemigroups {
     using words::pow;
     v4::ToWord to_word("abcABC");
 
-    InversePresentation p(to_word("abcABC"));
-    p.inverses_no_checks(to_word("ABCabc"));
+    InversePresentation p(to_word("abcABC"), to_word("ABCabc"));
 
     auto S = Stephen(p);
     auto T = Stephen(p);
@@ -1728,8 +1714,7 @@ namespace libsemigroups {
     stephen::set_word(T, to_word("CcBAabaACBbA"));
     S *= T;
 
-    InversePresentation q(to_word("abcABC"));
-    q.inverses_no_checks(to_word("ABCabc"));
+    InversePresentation q(to_word("abcABC"), to_word("ABCabc"));
     presentation::add_rule(q, to_word("ab"), to_word("ba"));
     T.init(q);
     stephen::set_word(T, to_word("CcBAabaACBbA"));
@@ -1744,8 +1729,7 @@ namespace libsemigroups {
                           "[stephen][fail]") {
     ReportGuard         rg(true);
     v4::ToWord          to_word("aA");
-    InversePresentation p(to_word("aA"));
-    p.inverses_no_checks(to_word("Aa"));
+    InversePresentation p(to_word("aA"), to_word("Aa"));
     p.contains_empty_word(true);
     presentation::add_rule(p, to_word("aA"), to_word(""));
 
@@ -1828,7 +1812,7 @@ namespace libsemigroups {
 
     v4::ToWord                     to_word("abcABC");
     InversePresentation<word_type> pi(to_word("abcABC"));
-    pi.inverses_no_checks(to_word("ABCabc"));
+    pi.inverses_v4().init(to_word("ABCabc"));
     presentation::add_rule(pi, to_word("ac"), to_word("ca"));
     presentation::add_rule(pi, to_word("ab"), to_word("ba"));
     presentation::add_rule(pi, to_word("bc"), to_word("cb"));
@@ -1866,8 +1850,7 @@ namespace libsemigroups {
                           "shared_ptr memory check",
                           "[stephen][standard]") {
     v4::ToWord          to_word("abcABC");
-    InversePresentation p(to_word("abcABC"));
-    p.inverses_no_checks(to_word("ABCabc"));
+    InversePresentation p(to_word("abcABC"), to_word("ABCabc"));
     presentation::add_rule(p, to_word("a"), to_word("b"));
     for (size_t i = 0; i < 2 << 14; ++i) {
       presentation::add_rule(p, random_word(2 << 9, 6), random_word(2 << 9, 6));
@@ -1926,9 +1909,8 @@ namespace libsemigroups {
     using words::pow;
     v4::ToWord to_word("abcABC");
 
-    InversePresentation p(to_word("abcABC"));
+    InversePresentation p(to_word("abcABC"), to_word("ABCabc"));
     REQUIRE(p.alphabet_v4().letters() == "012345"_w);
-    p.inverses_no_checks(to_word("ABCabc"));
 
     auto S  = Stephen(p);
     auto Si = Stephen(p);
@@ -1962,8 +1944,7 @@ namespace libsemigroups {
                           "[stephen][quick]") {
     using words::pow;
 
-    InversePresentation p("abcABC"s);
-    p.inverses_no_checks("ABCabc");
+    InversePresentation p("abcABC"s, "ABCabc"s);
 
     auto S  = Stephen(p);
     auto Si = Stephen(p);
@@ -1993,12 +1974,11 @@ namespace libsemigroups {
                           "061",
                           "exceptions x1",
                           "[stephen][quick]") {
-    InversePresentation p("aA"s);
-    p.inverses("Aa"s);
-    Stephen S(p);
+    InversePresentation p("aA"s, "Aa"s);
+    Stephen             S(p);
 
     p.alphabet_v4().init("bB"s);
-    p.inverses("Bb"s);
+    p.inverses_v4().init("Bb"s);
     Stephen T(p);
 
     REQUIRE_EXCEPTION_MSG(std::ignore = (S == T),
@@ -2024,10 +2004,7 @@ namespace libsemigroups {
                           "[stephen][quick]") {
     using std::literals::operator""s;
 
-    InversePresentation<std::string> p("AabBCc"s);
-    // TODO(later) can't chain with .inverses because TODO?
-    // p.alphabet_v4().letters() returns Presentation const&)
-    p.inverses("aABbcC"s);
+    InversePresentation<std::string> p("AabBCc"s, "aABbcC"s);
     p.contains_empty_word(true);
     p.rules = {"acb", "", "aCb", ""};
 
@@ -2106,8 +2083,7 @@ namespace libsemigroups {
     using std::literals::operator""s;
 
     //                    "AabBCc"
-    InversePresentation p("102345"_w);
-    p.inverses("013254"_w);
+    InversePresentation p("102345"_w, "013254"_w);
     p.contains_empty_word(true);
     p.rules = {"052"_w, ""_w, "042"_w, ""_w};
 
@@ -2184,9 +2160,8 @@ namespace libsemigroups {
                           "065",
                           "dot exceptions",
                           "[stephen][quick]") {
-    InversePresentation p(word_type({0, 10, 1}));
-    p.inverses(word_type({0, 10, 1}));
-    Stephen s(p);
+    InversePresentation p(word_type({0, 10, 1}), word_type({0, 10, 1}));
+    Stephen             s(p);
     stephen::set_word(s, 0_w).run();
     REQUIRE_EXCEPTION_MSG(
         std::ignore = stephen::dot(s),
@@ -2195,7 +2170,7 @@ namespace libsemigroups {
         "in position 1");
 
     p.alphabet_v4().init({12, 1});
-    p.inverses({12, 1});
+    p.inverses_v4().init({12, 1});
     Stephen t(p);
     stephen::set_word(t, 1_w).run();
     REQUIRE_EXCEPTION_MSG(
@@ -2209,18 +2184,15 @@ namespace libsemigroups {
                           "066",
                           "dot optional alphabet exceptions",
                           "[stephen][quick]") {
-    InversePresentation p(word_type({0, 1, 2}));
-    p.inverses(word_type({0, 1, 2}));
-    Stephen s(p);
+    InversePresentation p(012_w, 012_w);
+    Stephen             s(p);
     stephen::set_word(s, 0_w).run();
     REQUIRE_EXCEPTION_MSG(
-        std::ignore = stephen::dot(s, word_type({0, 3, 1}), 1),
+        std::ignore = stephen::dot(s, 031_w, 1),
         "the alphabet [0, 3, 1] contains invalid letters, expected values in "
         "[0, 1, 2] but found 3 in position 1");
 
-    InversePresentation q("aA"s);
-    q.inverses("Aa"s);
-    Stephen t(q);
+    Stephen t(InversePresentation("aA"s, "Aa"s));
     stephen::set_word(t, "a"s).run();
     REQUIRE_EXCEPTION_MSG(
         std::ignore = stephen::dot(t, "aZ"s, 1),
@@ -2232,9 +2204,8 @@ namespace libsemigroups {
                           "067",
                           "dot - duplicate optional alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation p("aA"s);
-    p.inverses("Aa"s);
-    Stephen s(p);
+    InversePresentation p("aA"s, "Aa"s);
+    Stephen             s(p);
     stephen::set_word(s, "a"s).run();
 
     REQUIRE_EXCEPTION_MSG(
@@ -2247,9 +2218,8 @@ namespace libsemigroups {
                           "068",
                           "dot - duplicate optional alphabet (word_type)",
                           "[stephen][quick]") {
-    InversePresentation p(01_w);
-    p.inverses(10_w);
-    Stephen s(p);
+    InversePresentation p(01_w, 10_w);
+    Stephen             s(p);
     stephen::set_word(s, 0_w).run();
 
     REQUIRE_EXCEPTION_MSG(
@@ -2262,8 +2232,7 @@ namespace libsemigroups {
                           "069",
                           "dot - non-printable alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation<std::string> p({1, 0, 2, 3, 4, 5});
-    p.inverses({0, 1, 3, 2, 5, 4});
+    InversePresentation<std::string> p({1, 0, 2, 3, 4, 5}, {0, 1, 3, 2, 5, 4});
     p.contains_empty_word(true);
     p.rules = {{0, 5, 2}, {}, {0, 4, 2}, {}};
 
@@ -2310,8 +2279,8 @@ namespace libsemigroups {
                           "070",
                           "dot - mixed non-/printable alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation p(std::string({1, 97, 2, 3, 4, 5}));
-    p.inverses(std::string({97, 1, 3, 2, 5, 4}));
+    InversePresentation p(std::string({1, 97, 2, 3, 4, 5}),
+                          std::string({97, 1, 3, 2, 5, 4}));
     p.contains_empty_word(true);
     p.rules = {{97, 5, 2}, {}, {97, 4, 2}, {}};
 
@@ -2358,8 +2327,8 @@ namespace libsemigroups {
                           "071",
                           "dot - non-printable alphabet (std::string)",
                           "[stephen][quick]") {
-    InversePresentation p(std::string({1, 127, 2, 3, 4, 5}));
-    p.inverses(std::string({127, 1, 3, 2, 5, 4}));
+    InversePresentation p(std::string({1, 127, 2, 3, 4, 5}),
+                          std::string({127, 1, 3, 2, 5, 4}));
     p.contains_empty_word(true);
     p.rules = {{127, 5, 2}, {}, {127, 4, 2}, {}};
     Stephen s(p);
@@ -2411,9 +2380,8 @@ namespace libsemigroups {
                           "dot - too many colors",
                           "[stephen][quick]") {
     std::string const   alphabet = "abcdefghijklmnopqrstuvwxy";
-    InversePresentation p(alphabet);
-    p.inverses(alphabet);
-    Stephen s(p);
+    InversePresentation p(alphabet, alphabet);
+    Stephen             s(p);
     stephen::set_word(s, "a"s).run();
 
     REQUIRE_EXCEPTION_MSG(
@@ -2448,8 +2416,7 @@ namespace libsemigroups {
                           "074",
                           "a self-inverse loop counts as one edge",
                           "[stephen][quick]") {
-    InversePresentation p(0_w);
-    p.inverses(0_w);
+    InversePresentation p(0_w, 0_w);
     p.contains_empty_word(true);
     p.rules = {0_w, {}};
     Stephen s(p);

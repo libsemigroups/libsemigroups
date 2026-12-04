@@ -21,15 +21,19 @@ namespace libsemigroups {
   template <typename Word>
   InversePresentation<Word>&
   InversePresentation<Word>::inverses_no_checks(native_word_type const& w) {
-    _inverses = w;
+    // This is now stupid, but will be deprecated so don't care.
+    _inverses.init();
+    for (auto letter : w) {
+      _inverses.add_letter_no_checks(letter);
+    }
     return *this;
   }
 
   template <typename Word>
   InversePresentation<Word>&
   InversePresentation<Word>::inverses_no_checks(native_word_type&& w) {
-    _inverses = std::move(w);
-    return *this;
+    // This is now stupid, but will be deprecated so don't care.
+    return inverses_no_checks(w);
   }
 
   template <typename Word>
@@ -38,13 +42,13 @@ namespace libsemigroups {
     if (_inverses.empty()) {
       LIBSEMIGROUPS_EXCEPTION("no inverses have been defined")
     }
-    return _inverses[Presentation<Word>::alphabet_v4().index(x)];
+    return _inverses.letter(Presentation<Word>::alphabet_v4().index(x));
   }
 
   template <typename Word>
   void validate(InversePresentation<Word> const& p) {
     validate(static_cast<Presentation<Word> const&>(p));
-    presentation::throw_if_bad_inverses(p, p.inverses());
+    presentation::throw_if_bad_inverses(p, p.inverses_v4().letters());
   }
 
 }  // namespace libsemigroups
