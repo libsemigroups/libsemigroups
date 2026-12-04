@@ -5347,6 +5347,8 @@ namespace libsemigroups {
 
     REQUIRE_THROWS_AS(tc.run_until([] { return false; }),
                       LibsemigroupsException);
+    REQUIRE(!tc.running_until());
+    REQUIRE(!tc.stopped_by_predicate());
     REQUIRE_THROWS_AS(tc.run_for(std::chrono::microseconds(1)),
                       LibsemigroupsException);
   }
