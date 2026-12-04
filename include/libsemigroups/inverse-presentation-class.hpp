@@ -43,16 +43,13 @@ namespace libsemigroups {
   template <typename Word>
   class InversePresentation : public Presentation<Word> {
    public:
-    using word_type [[deprecated("Use native_word_type instead!")]] =
-        typename Presentation<Word>::native_word_type;
-
     //! \brief Type of the words in the rules of an InversePresentation
     //! object.
     using native_word_type = typename Presentation<Word>::native_word_type;
 
     //! \brief Type of the letters in the words that constitute the rules of
     //! an InversePresentation object.
-    using letter_type = typename Presentation<Word>::native_letter_type;
+    using native_letter_type = typename Presentation<Word>::native_letter_type;
 
     //! \brief Type of a const iterator to either side of a rule.
     using const_iterator = typename Presentation<Word>::const_iterator;
@@ -62,6 +59,12 @@ namespace libsemigroups {
 
     //! \brief Size type for rules.
     using size_type = typename Presentation<Word>::size_type;
+
+    using word_type [[deprecated("Use native_word_type instead!")]] =
+        typename Presentation<Word>::native_word_type;
+
+    using letter_type [[deprecated("Use native_letter_type instead!")]] =
+        typename Presentation<Word>::native_letter_type;
 
    private:
     native_word_type _inverses;
@@ -193,25 +196,25 @@ namespace libsemigroups {
     }
 
     //! \copydoc Presentation<Word>::add_generator_no_checks
-    InversePresentation& add_generator_no_checks(letter_type x) {
+    InversePresentation& add_generator_no_checks(native_letter_type x) {
       Presentation<Word>::add_generator_no_checks(x);
       return *this;
     }
 
-    //! \copydoc Presentation<Word>::add_generator(letter_type)
-    InversePresentation& add_generator(letter_type x) {
+    //! \copydoc Presentation<Word>::add_generator(native_letter_type)
+    InversePresentation& add_generator(native_letter_type x) {
       Presentation<Word>::add_generator(x);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::remove_generator_no_checks
-    InversePresentation& remove_generator_no_checks(letter_type x) {
+    InversePresentation& remove_generator_no_checks(native_letter_type x) {
       Presentation<Word>::remove_generator_no_checks(x);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::remove_generator
-    InversePresentation& remove_generator(letter_type x) {
+    InversePresentation& remove_generator(native_letter_type x) {
       Presentation<Word>::remove_generator(x);
       return *this;
     }
@@ -291,11 +294,11 @@ namespace libsemigroups {
     //!
     //! \param x the letter whose index is sought.
     //!
-    //! \returns A value of type \ref letter_type.
+    //! \returns A value of type \ref native_letter_type.
     //!
     //! \throws LibsemigroupsException if no inverses have been set, or if
-    //! `index(letter_type x) const` throws.
-    letter_type inverse(letter_type x) const;
+    //! `index(native_letter_type x) const` throws.
+    native_letter_type inverse(native_letter_type x) const;
 
     //! \brief Check if the InversePresentation is valid.
     //!

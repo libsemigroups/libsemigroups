@@ -29,7 +29,8 @@ namespace libsemigroups {
   namespace presentation {
     template <typename Word>
     Word inverse_alphabet_no_checks(InversePresentation<Word> const& p) {
-      std::unordered_set<typename InversePresentation<Word>::letter_type> _seen;
+      std::unordered_set<typename InversePresentation<Word>::native_letter_type>
+          _seen;
 
       Word result;
       for (auto a : p.alphabet_v4().letters()) {
@@ -114,9 +115,9 @@ namespace libsemigroups {
         std::is_same_v<InversePresentation<typename Result::native_word_type>,
                        Result>,
         Result> {
-      static_assert(
-          std::is_invocable_v<std::decay_t<Func>,
-                              typename InversePresentation<Word>::letter_type>);
+      static_assert(std::is_invocable_v<
+                    std::decay_t<Func>,
+                    typename InversePresentation<Word>::native_letter_type>);
       using WordOutput = typename Result::native_word_type;
 
       if (!ip.inverses().empty()) {

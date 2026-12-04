@@ -33,13 +33,13 @@ namespace libsemigroups {
   }
 
   template <typename Word>
-  typename InversePresentation<Word>::letter_type
-  InversePresentation<Word>::inverse(letter_type x) const {
+  typename InversePresentation<Word>::native_letter_type
+  InversePresentation<Word>::inverse(native_letter_type x) const {
     if (_inverses.empty()) {
       LIBSEMIGROUPS_EXCEPTION("no inverses have been defined")
     }
     // TODO should throw if index is out of bounds, or should it, index(x) will
-    // through it x is not in the alphabet
+    // throw if x is not in the alphabet
     return _inverses[Presentation<Word>::alphabet_v4().index(x)];
   }
 

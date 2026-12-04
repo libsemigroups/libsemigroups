@@ -204,7 +204,7 @@ namespace libsemigroups {
     InversePresentation<word_type> q;
     static_assert(
         std::is_same_v<decltype(alphabet::add_letter(q.alphabet_v4())),
-                       InversePresentation<word_type>::letter_type>);
+                       InversePresentation<word_type>::native_letter_type>);
     word_type lhs = {0, 0};
     word_type rhs = {1};
 
