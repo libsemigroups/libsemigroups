@@ -18,24 +18,23 @@
 
 namespace libsemigroups::alphabet {
 
+  // TODO(later) it'd be better if this returned a std::optional, in case there
+  // is not unused letter, rather than assuming that there's an unused letter.
   template <typename Word>
   typename Alphabet<Word>::native_letter_type
   first_unused_letter_no_checks(Alphabet<Word> const& alphabet) {
     using native_letter_type = typename Alphabet<Word>::native_letter_type;
     using size_type          = typename Word::size_type;
 
-    auto const max_letter = static_cast<size_type>(
-        std::numeric_limits<native_letter_type>::max()
-        - std::numeric_limits<native_letter_type>::min());
-
     native_letter_type x;
-    for (size_type i = 0; i < max_letter; ++i) {
+    for (size_type i = 0;; ++i) {
       x = words::human_readable_letter<Word>(i);
       if (!alphabet.contains(x)) {
-        break;
+        // We assume that there is an unused letter here, so must reach this
+        // bit of code.
+        return x;
       }
     }
-    return x;
   }
 
   template <typename Word>
