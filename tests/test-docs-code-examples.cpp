@@ -435,11 +435,12 @@ namespace libsemigroups {
     matrix::row_space_size(x);  // returns 7
   }
 
-  // presentation.hpp: Line 1183
-  LIBSEMIGROUPS_TEST_CASE("docs",
-                          "025",
-                          "./include/libsemigroups/presentation.hpp:1183",
-                          "[docs][quick][no-valgrind]") {
+  // presentation-helpers.hpp: Line 2395
+  LIBSEMIGROUPS_TEST_CASE(
+      "docs",
+      "025",
+      "./include/libsemigroups/presentation-helpers.hpp:2395",
+      "[docs][quick][no-valgrind]") {
     Presentation<std::string> p;
     presentation::to_report_string(p);
     // "|A| = 0, |R| = 0, |u| + |v| ∈ [0, 0], ∑(|u| + |v|) = 0"
@@ -483,10 +484,10 @@ namespace libsemigroups {
     REQUIRE(toword("bac") == 102_w);
   }
 
-  // to-word.hpp: Line 349
+  // to-word.hpp: Line 348
   LIBSEMIGROUPS_TEST_CASE("docs",
                           "029",
-                          "./include/libsemigroups/to-word.hpp:349",
+                          "./include/libsemigroups/to-word.hpp:348",
                           "[docs][quick][no-valgrind]") {
     using rx::  operator|;
     StringRange strings;
@@ -500,10 +501,10 @@ namespace libsemigroups {
     //  0001_w}));
   }
 
-  // to-word.hpp: Line 454
+  // to-word.hpp: Line 461
   LIBSEMIGROUPS_TEST_CASE("docs",
                           "030",
-                          "./include/libsemigroups/to-word.hpp:454",
+                          "./include/libsemigroups/to-word.hpp:461",
                           "[docs][quick][no-valgrind]") {
     ToString tostring("bac");
     REQUIRE(tostring(word_type({1, 0, 2})) == "abc");
@@ -513,10 +514,10 @@ namespace libsemigroups {
     REQUIRE(tostring(word_type({1, 0, 2})) == "bac");
   }
 
-  // to-word.hpp: Line 707
+  // to-word.hpp: Line 714
   LIBSEMIGROUPS_TEST_CASE("docs",
                           "031",
-                          "./include/libsemigroups/to-word.hpp:707",
+                          "./include/libsemigroups/to-word.hpp:714",
                           "[docs][quick][no-valgrind]") {
     using rx::operator|;
     WordRange words;
@@ -710,10 +711,10 @@ namespace libsemigroups {
         .max(5);               // to 5
   }
 
-  // words-helpers.hpp: Line 440
+  // words-helpers.hpp: Line 416
   LIBSEMIGROUPS_TEST_CASE("docs",
                           "042",
-                          "./include/libsemigroups/words-helpers.hpp:440",
+                          "./include/libsemigroups/words-helpers.hpp:416",
                           "[docs][quick][no-valgrind]") {
     using namespace words;
     word_type w = 012345_w;
