@@ -905,25 +905,26 @@ namespace libsemigroups {
     //! \brief Return the commutator of two words.
     //!
     //! Returns the word \f$x^{-1}y^{-1}xy\f$. The letter `a` with index `i`
-    //! in `inverses` is the inverse of the letter in `alphabet` with index `i`.
+    //! in \p inverses is the inverse of the letter in \p alphabet with index
+    //! `i`. Letters in \p inverses do not have to belong to \p alphabet.
     //!
-    //! \tparam Word the type of the words.
+    //!  \tparam Word the type of the words.
     //!
-    //! \param x the first word in the commutator.
-    //! \param y the second word in the commutator.
-    //! \param alphabet the alphabet, which should be a superset of the letters
-    //! in \p x and \p y.
-    //! \param inverses the inverses of the letters in \p alphabet.
+    //!  \param x the first word in the commutator.
+    //!  \param y the second word in the commutator.
+    //!  \param alphabet the alphabet, which should be a superset of the letters
+    //!  in \p x and \p y.
+    //!  \param inverses the inverses of the letters in \p alphabet.
     //!
-    //! \returns The commutator \f$x^{-1}y^{-1}xy\f$.
+    //!  \returns The commutator \f$x^{-1}y^{-1}xy\f$.
     //!
-    //! \throws LibsemigroupsException if \p alphabet contains duplicates, if
-    //! \p inverses are not valid inverses for \p alphabet, or if \p x or \p y
-    //! contains a letter not belonging to \p alphabet.
+    //!  \throws LibsemigroupsException if \p alphabet contains duplicates, if
+    //!  \p inverses are not valid inverses for \p alphabet, or if \p x or \p y
+    //!  contains a letter not belonging to \p alphabet.
     //!
-    //! \sa
-    //! \ref throw_if_bad_inverses and
-    //! \ref throw_if_word_not_over_alphabet.
+    //!  \sa
+    //!  \ref throw_if_bad_inverses and
+    //!  \ref throw_if_word_not_over_alphabet.
     template <typename Word>
     [[nodiscard]] Word commutator(Word const& x,
                                   Word const& y,
