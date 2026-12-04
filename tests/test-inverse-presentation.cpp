@@ -43,9 +43,8 @@ namespace libsemigroups {
                           "058",
                           "to_human_readable_repr",
                           "[quick][presentation][inverse-presentation]") {
-    InversePresentation<word_type> ip(0123_w);
+    InversePresentation<word_type> ip(0123_w, 0123_w);
     presentation::add_rule_no_checks(ip, 000_w, 13_w);
-    ip.inverses_v4().init(0123_w);
     REQUIRE(to_human_readable_repr(ip)
             == "<inverse semigroup presentation with 4 letters, 1 rule, and "
                "length 5>");
@@ -61,7 +60,9 @@ namespace libsemigroups {
       StaticVector) {
     using W = TestType;
 
-    InversePresentation ip(W({0, 1, 2}));
+    InversePresentation ip(W({0, 1, 2}), W({0, 1, 2}));
+    // intentionally invalidate the object
+    ip.inverses_v4().init();
     presentation::add_rule_no_checks(ip, W({0, 0, 0}), W({0}));
     REQUIRE(ip.rules.size() == 2);
     presentation::add_rule(ip, W({0, 0, 0}), W({0}));
@@ -110,8 +111,7 @@ namespace libsemigroups {
                           "064",
                           "check inverses copied",
                           "[quick][inverse-presentation]") {
-    InversePresentation p("abcABC"s);
-    p.inverses_v4().init("ABCabc");
+    InversePresentation p("abcABC"s, "ABCabc"s);
     REQUIRE(p.inverses_v4().letters() == "ABCabc");
 
     InversePresentation copy(p);
@@ -157,7 +157,7 @@ namespace libsemigroups {
       std::string,
       StaticVector) {
     using W = TestType;
-    InversePresentation ip(W({0, 1, 2}));
+    InversePresentation ip(W({0, 1, 2}), W());
     presentation::add_rule_no_checks(ip, W({0, 0, 0}), W({0}));
     presentation::add_rule(ip, W({0, 0, 0}), W({0}));
     REQUIRE_THROWS_AS(ip.inverses_v4().init({0, 0, 0}), LibsemigroupsException);
@@ -180,16 +180,14 @@ namespace libsemigroups {
                           "067",
                           "fluent modifiers",
                           "[quick][presentation][inverse-presentation]") {
-    InversePresentation p("aA"s);
+    InversePresentation p("aA"s, "Aa"s);
 
     static_assert(std::is_same_v<decltype(p.alphabet_v4().letters()),
                                  std::string const&>);
     static_assert(std::is_same_v<decltype(p.contains_empty_word()), bool>);
 
-    auto& result = p.contains_empty_word(true);
-    result.inverses_v4().init("Aa");
+    p.contains_empty_word(true);
 
-    REQUIRE(&result == &p);
     REQUIRE(p.alphabet_v4().letters() == "aA");
     REQUIRE(p.inverses_v4().letters() == "Aa");
     REQUIRE(p.contains_empty_word());
@@ -223,8 +221,7 @@ namespace libsemigroups {
                           "068",
                           "change_alphabet",
                           "[quick][presentation][inverse-presentation]") {
-    InversePresentation p("102345"s);
-    p.inverses_v4().init("013254");
+    InversePresentation p("102345"s, "013254"s);
     presentation::add_rule(p, "102"s, "345"s);
 
     std::string new_alphabet = "012345";
@@ -256,8 +253,7 @@ namespace libsemigroups {
     REQUIRE(p.rules == std::vector({"abc"s, "def"s}));
     REQUIRE(p.inverses_v4().letters() == "badcfe");
 
-    InversePresentation q("ab"s);
-    q.inverses_v4().init("ba");
+    InversePresentation q("ab"s, "ba"s);
     q.rules = {"ba"s, "a"s};
     REQUIRE_EXCEPTION_MSG(
         presentation::change_alphabet(q, std::move(q.rules[0])),
@@ -291,8 +287,7 @@ namespace libsemigroups {
                           "102",
                           "inverse_alphabet_no_checks (word_type)",
                           "[quick][presentation][inverse-presentation]") {
-    InversePresentation p(0123_w);
-    p.inverses_v4().init(2301_w);
+    InversePresentation p(0123_w, 2301_w);
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "01"_w);
 
     p.alphabet_v4().init(0213_w);
@@ -308,8 +303,7 @@ namespace libsemigroups {
                           "103",
                           "inverse_alphabet_no_checks (std::string)",
                           "[quick][presentation][inverse-presentation]") {
-    InversePresentation p("abAB"s);
-    p.inverses_v4().init("ABab");
+    InversePresentation p("abAB"s, "ABab"s);
 
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "ab");
 
@@ -326,8 +320,7 @@ namespace libsemigroups {
                           "104",
                           "normalize_alphabet (word_type)",
                           "[quick][presentation][inverse-presentation]") {
-    InversePresentation p(word_type({5, 7, 3, 9}));
-    p.inverses_v4().init(word_type({7, 5, 9, 3}));
+    InversePresentation p(word_type({5, 7, 3, 9}), word_type({7, 5, 9, 3}));
     presentation::add_rule(p, word_type({5, 3, 7}), word_type({9, 5}));
 
     presentation::normalize_alphabet(p);
@@ -342,8 +335,7 @@ namespace libsemigroups {
                           "105",
                           "normalize_alphabet (std::string)",
                           "[quick][presentation][inverse-presentation]") {
-    InversePresentation p("xXyY"s);
-    p.inverses_v4().init("XxYy"s);
+    InversePresentation p("xXyY"s, "XxYy"s);
     presentation::add_rule(p, "xyX"s, "Yx"s);
 
     presentation::normalize_alphabet(p);

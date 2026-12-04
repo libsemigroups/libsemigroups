@@ -125,19 +125,25 @@ namespace libsemigroups {
     //! \warning This function does no checks on its argument whatsoever. In
     //! particular, it does not check whether or not \p alphabet is itself
     //! valid.
-    explicit InversePresentation(Alphabet<Word> const& alphabet)
+    [[deprecated("Use the two argument constructor "
+                 "instead")]] explicit InversePresentation(Alphabet<Word> const&
+                                                               alphabet)
         : Presentation<Word>(alphabet) {}
 
     //! \copydoc Presentation(Alphabet<Word> const&)
-    explicit InversePresentation(Alphabet<Word>&& alphabet)
+    [[deprecated(
+        "Use the two argument constructor "
+        "instead")]] explicit InversePresentation(Alphabet<Word>&& alphabet)
         : Presentation<Word>(std::move(alphabet)) {}
 
     // TODO doc
+    // TODO analogous init
     InversePresentation(Alphabet<Word> const& alphabet,
                         Alphabet<Word> const& inverses)
         : Presentation<Word>(alphabet), _inverses(inverses) {}
 
     // TODO doc
+    // TODO analogous init
     InversePresentation(Alphabet<Word>&& alphabet, Alphabet<Word>&& inverses)
         : Presentation<Word>(std::move(alphabet)),
           _inverses(std::move(inverses)) {}
@@ -150,21 +156,26 @@ namespace libsemigroups {
     //!
     //! \param alphabet the alphabet.
     //!
-    //! \warning This function does no checks on its argument whatsoever.
+    //! \throws LibsemigroupsException if the constructor of Alphabet with
+    //! argument \p alphabet throws.
     // TODO deprecate or privatise
-    explicit InversePresentation(Word const& alphabet)
+    [[deprecated("Use the two argument constructor "
+                 "instead")]] explicit InversePresentation(Word const& alphabet)
         : InversePresentation(Alphabet(alphabet)) {}
 
     //! \copydoc Presentation(Word const&)
     // TODO deprecate or privatise
-    explicit InversePresentation(Word&& alphabet)
+    [[deprecated("Use the two argument constructor "
+                 "instead")]] explicit InversePresentation(Word&& alphabet)
         : InversePresentation(Alphabet(std::move(alphabet))) {}
 
     // TODO doc
+    // TODO analogous init
     explicit InversePresentation(Word const& alphabet, Word const& inverses)
         : InversePresentation(Alphabet(alphabet), Alphabet(inverses)) {}
 
     // TODO doc
+    // TODO analogous init
     explicit InversePresentation(Word&& alphabet, Word&& inverses)
         : InversePresentation(Alphabet(std::move(alphabet)),
                               Alphabet(std::move(inverses))) {}

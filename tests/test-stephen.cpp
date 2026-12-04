@@ -1811,8 +1811,7 @@ namespace libsemigroups {
                            to_human_readable_repr(stephen.presentation())));
 
     v4::ToWord                     to_word("abcABC");
-    InversePresentation<word_type> pi(to_word("abcABC"));
-    pi.inverses_v4().init(to_word("ABCabc"));
+    InversePresentation<word_type> pi(to_word("abcABC"), to_word("ABCabc"));
     presentation::add_rule(pi, to_word("ac"), to_word("ca"));
     presentation::add_rule(pi, to_word("ab"), to_word("ba"));
     presentation::add_rule(pi, to_word("bc"), to_word("cb"));
