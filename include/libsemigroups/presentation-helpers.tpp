@@ -289,7 +289,11 @@ namespace libsemigroups {
 
     template <typename Word>
     void add_cyclic_conjugates(Presentation<Word>& p, Word const& relator) {
-      // TODO should relator be non-empty too?
+      if (relator.empty()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the 2nd argument <relator> (a Word const reference) must not be "
+            "empty, the empty relator would only add the trivial rule ε = ε");
+      }
       p.alphabet_v4().throw_if_letter_not_in_alphabet(relator.begin(),
                                                       relator.end());
       if (!p.contains_empty_word()) {

@@ -379,6 +379,9 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p p does not contain the empty word.
     //!
+    //! \throws LibsemigroupsException if \p relator is empty.
+    //!
+    //!
     //! \note If multiple cyclic permutations of \p relator are equal, then
     //! there will be duplicate rules added to the presentation \p p. You can
     //! remove these by calling \ref remove_duplicate_rules.
