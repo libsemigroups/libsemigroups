@@ -959,12 +959,12 @@ namespace libsemigroups {
                       replacement.cend());
     }
 
-    template <typename Word, typename Iterator1, typename Iterator2>
+    template <typename Word, typename Iterator>
     void replace_subword(Presentation<Word>& p,
-                         Iterator1           first_existing,
-                         Iterator1           last_existing,
-                         Iterator2           first_replacement,
-                         Iterator2           last_replacement) {
+                         Iterator            first_existing,
+                         Iterator            last_existing,
+                         Iterator            first_replacement,
+                         Iterator            last_replacement) {
       if (first_existing == last_existing) {
         LIBSEMIGROUPS_EXCEPTION(
             "cannot replace the empty word with a new subword, but the 2nd "
@@ -1027,9 +1027,12 @@ namespace libsemigroups {
                                     Iterator            first,
                                     Iterator            last) {
       auto x = alphabet::add_letter(p.alphabet_v4());
-      // TODO use iterators pointing into alphabet_v4().letters() instead of &x
-      replace_subword(p, first, last, &x, &x + 1);
-      p.add_rule_no_checks(&x, &x + 1, first, last);
+      LIBSEMIGROUPS_ASSERT(p.alphabet_v4().back() == x);
+      auto x_first = p.alphabet_v4().letters().end() - 1;
+      auto x_last  = x_first + 1;
+
+      replace_subword(p, first, last, x_first, x_last);
+      p.add_rule_no_checks(x_first, x_last, first, last);
       return x;
     }
 

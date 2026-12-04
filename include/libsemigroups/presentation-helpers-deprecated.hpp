@@ -531,6 +531,15 @@ namespace libsemigroups {
                       replacement + std::strlen(replacement));
     }
 
+    template <typename Word, typename Iterator1, typename Iterator2>
+    [[deprecated(
+        "Use the version with a single Iterator template parameter")]] void
+    replace_subword(Presentation<Word>& p,
+                    Iterator1           first_existing,
+                    Iterator1           last_existing,
+                    Iterator2           first_replacement,
+                    Iterator2           last_replacement);
+
     //! \brief Replace non-overlapping instances of a subword via `char const*`.
     //!
     //! If \f$w=\f$`[first, last)` is a word, then replaces every

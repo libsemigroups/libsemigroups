@@ -1637,10 +1637,7 @@ namespace libsemigroups {
     //! `[first_replacement, last_replacement)`. The presentation \p p  is
     //! changed in-place
     //!
-    //! \tparam Iterator1 the type of the first two parameters (iterators, or
-    //! pointers).
-    //! \tparam Iterator2 the type of the second two parameters (iterators,
-    //! or pointers).
+    //! \tparam Iterator the type of the last 4 parameters (iterators).
     //!
     //! \param p the presentation.
     //! \param first_existing an iterator pointing to the first letter of the
@@ -1653,12 +1650,12 @@ namespace libsemigroups {
     //! of the replacement word.
     //!
     //! \throws LibsemigroupsException if `first_existing == last_existing`.
-    template <typename Word, typename Iterator1, typename Iterator2>
+    template <typename Word, typename Iterator>
     void replace_subword(Presentation<Word>& p,
-                         Iterator1           first_existing,
-                         Iterator1           last_existing,
-                         Iterator2           first_replacement,
-                         Iterator2           last_replacement);
+                         Iterator            first_existing,
+                         Iterator            last_existing,
+                         Iterator            first_replacement,
+                         Iterator            last_replacement);
 
     //! \brief Replace instances of a word on either side of a rule by another
     //! word.
