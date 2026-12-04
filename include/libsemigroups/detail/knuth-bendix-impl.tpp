@@ -711,11 +711,9 @@ namespace libsemigroups {
         // Make sure the Gilman-graph starts from the node represented by the
         // octo if the presentation is one-sided.
         if (onesided_presentation) {
-          // TODO can't the next line just be p.alphabet_v4().size() - 1?
-          letter_type const octo = p.alphabet_v4().index_no_checks(
-              p.alphabet_v4().letters().back());
-          index_type const src = trie.traverse_no_checks(0, octo);
-          old_nodes[0]         = src;
+          letter_type const octo = p.alphabet_v4().size() - 1;
+          index_type const  src  = trie.traverse_no_checks(0, octo);
+          old_nodes[0]           = src;
           new_nodes.emplace(src, 0);
         } else {
           old_nodes[0] = 0;
@@ -818,9 +816,8 @@ namespace libsemigroups {
         if (kind() != congruence_kind::twosided
             && !internal_generating_pairs().empty()) {
           auto const& p    = internal_presentation();
-          auto        octo = p.alphabet_v4().index_no_checks(
-              p.alphabet_v4().letters().back());
-          auto src = _gilman_graph.target_no_checks(0, octo);
+          auto const  octo = p.alphabet_v4().size() - 1;
+          auto        src  = _gilman_graph.target_no_checks(0, octo);
           LIBSEMIGROUPS_ASSERT(src != UNDEFINED);
           _gilman_graph.remove_label_no_checks(octo);
           auto nodes = word_graph::nodes_reachable_from(_gilman_graph, src);
