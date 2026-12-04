@@ -35,13 +35,16 @@
 
 namespace libsemigroups {
   using StaticVector = detail::StaticVector1<uint16_t, 64>;
+  using literals::     operator""_w;
+  using std::literals::operator""s;
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Alphabet",
                                    "000",
                                    "constructors",
                                    "[quick]",
                                    word_type,
-                                   std::string) {
+                                   std::string,
+                                   StaticVector) {
     using W = TestType;
 
     Alphabet<W> a;
@@ -81,7 +84,8 @@ namespace libsemigroups {
                                    "letters",
                                    "[quick]",
                                    word_type,
-                                   std::string) {
+                                   std::string,
+                                   StaticVector) {
     using W = TestType;
 
     Alphabet<W> a(W({0, 1, 2}));
@@ -112,7 +116,8 @@ namespace libsemigroups {
                                    "init by size",
                                    "[quick]",
                                    word_type,
-                                   std::string) {
+                                   std::string,
+                                   StaticVector) {
     using W = TestType;
 
     Alphabet<W> a(4);
@@ -149,19 +154,26 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Alphabet", "004", "duplicate letters", "[quick]") {
-    Alphabet<word_type> a(word_type({0, 1, 2}));
+    Alphabet a(word_type({0, 1, 2}));
     REQUIRE_EXCEPTION_MSG(
         a.init(word_type({0, 1, 0})),
         "invalid alphabet [0, 1, 0], duplicate letter 0 found in position 2, "
         "first occurrence in position 0");
     REQUIRE(a.letters() == word_type({0, 1, 2}));
 
-    Alphabet<std::string> b("abc");
+    Alphabet b("abc"s);
     REQUIRE_EXCEPTION_MSG(
         b.init("aba"),
         "invalid alphabet \"aba\", duplicate letter 'a' found in position 2, "
         "first occurrence in position 0");
     REQUIRE(b.letters() == "abc");
+
+    Alphabet c(StaticVector({0, 1, 2}));
+    REQUIRE_EXCEPTION_MSG(
+        c.init(StaticVector({0, 1, 0})),
+        "invalid alphabet [0, 1, 0], duplicate letter 0 found in position 2, "
+        "first occurrence in position 0");
+    REQUIRE(c.letters() == StaticVector({0, 1, 2}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Alphabet", "005", "letter validation", "[quick]") {
@@ -218,6 +230,41 @@ namespace libsemigroups {
                           "invalid letter 99, valid letters are [0, 1]");
     REQUIRE_EXCEPTION_MSG(c.throw_if_letter_not_in_alphabet(109),
                           "invalid letter 109, valid letters are [0, 1]");
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet",
+                          "026",
+                          "meaningful exception messages (std::string)",
+                          "[quick]") {
+    Alphabet alphabet(std::string({0, 1}));
+    REQUIRE_EXCEPTION_MSG(alphabet.init(257),
+                          "expected a value in the range [0, 257), found 257");
+    REQUIRE_EXCEPTION_MSG(
+        alphabet.init("aba"s),
+        "invalid alphabet \"aba\", duplicate letter 'a' found in position "
+        "2, first occurrence in position 0");
+    REQUIRE_EXCEPTION_MSG(
+        alphabet.init(std::string({0, 1, 0})),
+        "invalid alphabet (char values) [0, 1, 0], duplicate letter (char "
+        "with value) 0 found in position 2, first occurrence in position 0");
+  }
+
+  LIBSEMIGROUPS_TEST_CASE(
+      "Alphabet",
+      "027",
+      "meaningful exception messages (std::vector<uint8_t>)",
+      "[quick]") {
+    Alphabet<std::vector<uint8_t>> alphabet;
+    alphabet.init(2);
+    REQUIRE_EXCEPTION_MSG(alphabet.init(257),
+                          "expected a value in the range [0, 257), found 257");
+    REQUIRE(alphabet.size() == 2);
+    REQUIRE_EXCEPTION_MSG(std::ignore = alphabet.letter(3),
+                          "expected a value in [0, 2), found 3");
+    REQUIRE_EXCEPTION_MSG(
+        alphabet.init(std::vector<uint8_t>({0, 1, 0})),
+        "invalid alphabet [0, 1, 0], duplicate letter 0 found in position 2, "
+        "first occurrence in position 0");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Alphabet",
@@ -410,9 +457,9 @@ namespace libsemigroups {
     Alphabet<W> alphabet(5);
     REQUIRE(to_input_string(alphabet) == "Alphabet({0, 1, 2, 3, 4})");
     REQUIRE(to_input_string(alphabet, "[]") == "Alphabet([0, 1, 2, 3, 4])");
-    REQUIRE_EXCEPTION_MSG(
-        std::ignore = to_input_string(alphabet, ""),
-        "the 2nd argument (braces) must have length 2, but found  of length 0");
+    REQUIRE_EXCEPTION_MSG(std::ignore = to_input_string(alphabet, ""),
+                          "the 2nd argument (braces) must have length 2, but "
+                          "found  of length 0");
     std::ostringstream ss;
     ss << alphabet;
     REQUIRE(ss.str() == to_input_string(alphabet));
@@ -469,5 +516,237 @@ namespace libsemigroups {
     REQUIRE(to<Alphabet<std::string>>(alphabet) == alphabet);
     REQUIRE(to<Alphabet<word_type>>(to<Alphabet<word_type>>(alphabet))
             == to<Alphabet<word_type>>(alphabet));
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Alphabet",
+                                   "018",
+                                   "in_alphabet",
+                                   "[quick]",
+                                   word_type,
+                                   std::string,
+                                   StaticVector) {
+    using W = TestType;
+
+    Alphabet<W> alphabet;
+
+    // Alphabet not set, so everything false
+    REQUIRE(!alphabet.contains(0));
+    REQUIRE(!alphabet.contains(1));
+    REQUIRE(!alphabet.contains(2));
+    REQUIRE(!alphabet.contains(3));
+    REQUIRE(!alphabet.contains(42));
+
+    alphabet.init({0, 1, 2});
+    REQUIRE(alphabet.contains(0));
+    REQUIRE(alphabet.contains(1));
+    REQUIRE(alphabet.contains(2));
+    REQUIRE(!alphabet.contains(3));
+    REQUIRE(!alphabet.contains(42));
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet",
+                          "019",
+                          "first_unused_letter/letter",
+                          "[quick]") {
+    using words::human_readable_letter;
+    Alphabet alphabet("ab"s);
+
+    REQUIRE(alphabet::first_unused_letter(alphabet) == 'c');
+    alphabet.init("abcdefghijklmnopq"s);
+    REQUIRE(alphabet::first_unused_letter(alphabet) == 'r');
+    alphabet.init("abcdefghijklmnopqrstuvwxyz"s);
+    REQUIRE(alphabet::first_unused_letter(alphabet) == 'A');
+    alphabet.init("abcdefgijklmnopqrstuvwxyz"s);
+    REQUIRE(alphabet::first_unused_letter(alphabet) == 'h');
+    alphabet.init("abcdefghijklmnopqrstuvwxyzABCD"
+                  "EFGHIJKLMNOPQRSTUVWXYZ"s);
+    REQUIRE(alphabet::first_unused_letter(alphabet) == '0');
+    alphabet.init("abcdefghijklmnopqrstuvwxyzABCD"
+                  "EFGHIJKLMNOPQRSTUVWXYZ02"s);
+    REQUIRE(alphabet::first_unused_letter(alphabet) == '1');
+    std::string const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHI"
+                                "JKLMNOPQRSTUVWXYZ0123456789";
+    std::unordered_set<letter_type> set;
+    for (size_t i = 0; i < letters.size(); ++i) {
+      REQUIRE(letters[i] == human_readable_letter(i));
+      REQUIRE(set.insert(letters[i]).second);
+    }
+    for (size_t i = letters.size(); i < 256; ++i) {
+      REQUIRE(set.insert(human_readable_letter(i)).second);
+    }
+    REQUIRE_THROWS_AS(human_readable_letter(256), LibsemigroupsException);
+    alphabet.init(256);
+    REQUIRE_THROWS_AS(alphabet::first_unused_letter(alphabet),
+                      LibsemigroupsException);
+    REQUIRE_THROWS_AS(alphabet.init(257), LibsemigroupsException);
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet",
+                          "020",
+                          "add_letter(std::string)",
+                          "[quick]") {
+    using literals::operator""_w;
+
+    {
+      Alphabet alphabet("ab"s);
+      alphabet::add_letter(alphabet);
+      REQUIRE(alphabet.letters() == "abc");
+    }
+    {
+      Alphabet alphabet("ac"s);
+      alphabet::add_letter(alphabet);
+      REQUIRE(alphabet.letters() == "acb");
+    }
+    {
+      Alphabet alphabet("ac"s);
+      alphabet.add_letter('b');
+      REQUIRE(alphabet.letters() == "acb");
+    }
+    {
+      Alphabet alphabet("ac"s);
+      REQUIRE_EXCEPTION_MSG(alphabet.add_letter('c'),
+                            "the argument 'c' already belongs to the alphabet "
+                            "\"ac\", expected an unused letter");
+    }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet",
+                          "021",
+                          "add_letter (word_type)",
+                          "[quick]") {
+    {
+      Alphabet alphabet(01_w);
+      alphabet::add_letter(alphabet);
+      REQUIRE(alphabet.letters() == 012_w);
+    }
+    {
+      Alphabet alphabet(02_w);
+      alphabet::add_letter(alphabet);
+      REQUIRE(alphabet.letters() == 021_w);
+    }
+    {
+      Alphabet alphabet(02_w);
+      alphabet.add_letter(1);
+      REQUIRE(alphabet.letters() == 021_w);
+    }
+    {
+      Alphabet alphabet(02_w);
+      REQUIRE_EXCEPTION_MSG(alphabet.add_letter(2),
+                            "the argument 2 already belongs to the alphabet "
+                            "[0, 2], expected an unused letter");
+    }
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Alphabet",
+                                   "022",
+                                   "remove_letter",
+                                   "[quick]",
+                                   std::string,
+                                   word_type,
+                                   StaticVector) {
+    using W = TestType;
+    using words::human_readable_letter;
+
+    Alphabet<W> alphabet;
+    alphabet.init(10)
+        .remove_letter_no_checks(human_readable_letter<W>(4))
+        .remove_letter(human_readable_letter<W>(7))
+        .remove_letter_no_checks(human_readable_letter<W>(9));
+    if constexpr (std::is_same_v<W, std::string>) {
+      REQUIRE(alphabet.letters() == "abcdfgi");
+    } else {
+      REQUIRE(alphabet.letters() == W({0, 1, 2, 3, 5, 6, 8}));
+    }
+    REQUIRE(alphabet.index(human_readable_letter<W>(0)) == 0);
+    REQUIRE(alphabet.index(human_readable_letter<W>(1)) == 1);
+    REQUIRE(alphabet.index(human_readable_letter<W>(2)) == 2);
+    REQUIRE(alphabet.index(human_readable_letter<W>(3)) == 3);
+    REQUIRE_THROWS_AS(alphabet.index(human_readable_letter<W>(4)),
+                      LibsemigroupsException);
+    REQUIRE(alphabet.index(human_readable_letter<W>(5)) == 4);
+    REQUIRE(alphabet.index(human_readable_letter<W>(6)) == 5);
+    REQUIRE_THROWS_AS(alphabet.index(human_readable_letter<W>(7)),
+                      LibsemigroupsException);
+    REQUIRE(alphabet.index(human_readable_letter<W>(8)) == 6);
+    REQUIRE_THROWS_AS(alphabet.index(human_readable_letter<W>(9)),
+                      LibsemigroupsException);
+    REQUIRE(alphabet.letter(0) == human_readable_letter<W>(0));
+    REQUIRE(alphabet.letter(1) == human_readable_letter<W>(1));
+    REQUIRE(alphabet.letter(2) == human_readable_letter<W>(2));
+    REQUIRE(alphabet.letter(3) == human_readable_letter<W>(3));
+    REQUIRE(alphabet.letter(4) == human_readable_letter<W>(5));
+    REQUIRE(alphabet.letter(5) == human_readable_letter<W>(6));
+    REQUIRE(alphabet.letter(6) == human_readable_letter<W>(8));
+
+    REQUIRE_THROWS_AS(alphabet.remove_letter(human_readable_letter<W>(11)),
+                      LibsemigroupsException);
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Alphabet",
+                                   "023",
+                                   "throw_if_not_normalized",
+                                   "[quick]",
+                                   std::string,
+                                   word_type,
+                                   StaticVector) {
+    Alphabet alphabet(TestType({0, 1, 2}));
+    REQUIRE_NOTHROW(alphabet::throw_if_not_normalized(alphabet));
+    alphabet.init(TestType({0, 2, 1}));
+    REQUIRE_THROWS_AS(alphabet::throw_if_not_normalized(alphabet),
+                      LibsemigroupsException);
+    alphabet.init(TestType({10, 11, 12}));
+    REQUIRE_THROWS_AS(alphabet::throw_if_not_normalized(alphabet),
+                      LibsemigroupsException);
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet", "024", "is_normalized", "[quick]") {
+    Alphabet<std::string> alphabet;
+    REQUIRE(alphabet::is_normalized(alphabet));
+    REQUIRE_NOTHROW(alphabet::throw_if_not_normalized(alphabet));
+
+    alphabet.init(std::string{2, 1, 0});
+    REQUIRE(!alphabet::is_normalized(alphabet));
+    REQUIRE_EXCEPTION_MSG(alphabet::throw_if_not_normalized(alphabet),
+                          "the 1st argument (presentation) must have sorted "
+                          "alphabet, found (char values) [2, 1, 0]");
+
+    alphabet.init(std::string{0, 1, 4});
+    REQUIRE(!alphabet::is_normalized(alphabet));
+    REQUIRE_EXCEPTION_MSG(
+        alphabet::throw_if_not_normalized(alphabet),
+        "the 1st argument (presentation) has invalid "
+        "alphabet, expected [0, ..., 2] found (char values) [0, 1, 4]");
+
+    alphabet.init(std::string{0, 1, 2});
+    REQUIRE(alphabet::is_normalized(alphabet));
+    REQUIRE_NOTHROW(alphabet::throw_if_not_normalized(alphabet));
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet",
+                          "025",
+                          "set alphabet from Alphabet",
+                          "[quick]") {
+    Alphabet<std::string> alphabet;
+
+    Alphabet const copy_alphabet("ab"s);
+
+    alphabet = copy_alphabet;
+
+    REQUIRE(alphabet.letters() == "ab");
+    REQUIRE(copy_alphabet.letters() == "ab");
+
+    Alphabet move_alphabet("xyz"s);
+    alphabet = std::move(move_alphabet);
+
+    REQUIRE(alphabet.letters() == "xyz");
+
+    Alphabet invalid_alphabet("ab"s);
+#ifndef LIBSEMIGROUPS_DEBUG
+    // If debug mode is enabled, then the next line triggers an assertion,
+    // which means we can't really run this in debug mode.
+    invalid_alphabet.add_letter_no_checks('a');
+    REQUIRE_THROWS_AS(validate(invalid_alphabet), LibsemigroupsException);
+    REQUIRE(alphabet.letters() == "xyz");
+#endif
   }
 }  // namespace libsemigroups

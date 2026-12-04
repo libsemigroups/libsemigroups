@@ -16,6 +16,9 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+// TODO split this file into test-word-range-class.cpp and
+// test-words-helpers.cpp
+
 #include <algorithm>  // for find, is_sorted, sort
 #include <cstddef>    // for size_t
 #include <iterator>   // for distance
@@ -1655,6 +1658,40 @@ namespace libsemigroups {
                                         {2, 0},
                                         {0, 0}});
     }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("WordsHelpers",
+                          "053",
+                          "human_readable_letter",
+                          "[quick]") {
+    using words::human_readable_letter;
+    REQUIRE_THROWS_AS(human_readable_letter<std::vector<uint16_t>>(65536),
+                      LibsemigroupsException);
+    REQUIRE(human_readable_letter<std::vector<uint16_t>>(10) == 10);
+    REQUIRE(human_readable_letter(0) == 'a');
+    REQUIRE(human_readable_letter(10) == 'k');
+
+    for (size_t i = 0; i < 1000; ++i) {
+      REQUIRE(human_readable_letter<word_type>(i) == i);
+    }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("WordsHelpers", "054", "to_word", "[quick]") {
+    v4::ToWord to_word("ab");
+    REQUIRE(to_word("aaabbbab") == word_type({0, 0, 0, 1, 1, 1, 0, 1}));
+
+    word_type output({1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1});
+    to_word(output, "ababab");
+    REQUIRE(output == word_type({0, 1, 0, 1, 0, 1}));
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("WordsHelpers", "055", "to_string", "[quick]") {
+    ToString to_string("ab"s);
+    REQUIRE(to_string(word_type({0, 0, 0, 1, 1, 1, 0, 1})) == "aaabbbab");
+
+    std::string output("sample");
+    to_string(output, word_type({0, 1, 1, 0}));
+    REQUIRE(output == "abba");
   }
 
 }  // namespace libsemigroups
