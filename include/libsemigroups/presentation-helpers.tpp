@@ -1027,7 +1027,7 @@ namespace libsemigroups {
                                     Iterator            first,
                                     Iterator            last) {
       auto x = alphabet::add_letter(p.alphabet_v4());
-      LIBSEMIGROUPS_ASSERT(p.alphabet_v4().back() == x);
+      LIBSEMIGROUPS_ASSERT(p.alphabet_v4().letters().back() == x);
       auto x_first = p.alphabet_v4().letters().end() - 1;
       auto x_last  = x_first + 1;
 

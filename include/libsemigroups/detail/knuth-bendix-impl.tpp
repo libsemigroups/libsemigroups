@@ -183,7 +183,7 @@ namespace libsemigroups {
                                            Args&&... args) {
       // TODO(1) assert that the alphabet + rules are good
       // validate(p);
-      LIBSEMIGROUPS_ASSERT(presentation::is_normalized(p));
+      LIBSEMIGROUPS_ASSERT(alphabet::is_normalized(p.alphabet_v4()));
       init();
       kind(knd);
       _rewriting_system.order().init(std::forward<Args>(args)...);

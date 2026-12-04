@@ -308,7 +308,7 @@ namespace libsemigroups {
     }
 
     // We provide non-const access also, so that we can do things like
-    // add_generator etc.
+    // add_letter etc.
     [[nodiscard]] Alphabet<native_word_type>& alphabet_v4() noexcept {
       return _alphabet;
     }
