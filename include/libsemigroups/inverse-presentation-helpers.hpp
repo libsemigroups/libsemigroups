@@ -99,7 +99,7 @@ namespace libsemigroups {
     //!
     //! \sa inverse_alphabet
     template <typename Word>
-    Word inverse_alphabet(InversePresentation<Word> const& p);
+    [[nodiscard]] Word inverse_alphabet(InversePresentation<Word> const& p);
 
     //! \brief Return an inverse semigroup generating set.
     //!
@@ -116,7 +116,8 @@ namespace libsemigroups {
     //!
     //! \sa inverse_alphabet
     template <typename Word>
-    Word inverse_alphabet_no_checks(InversePresentation<Word> const& p);
+    [[nodiscard]] Word
+    inverse_alphabet_no_checks(InversePresentation<Word> const& p);
 
     //! \brief Convert a monoid presentation to a semigroup presentation.
     //!
@@ -180,8 +181,8 @@ namespace libsemigroups {
   //! \complexity
   //! At worst linear in the sum of the alphabet sizes and numbers of rules.
   template <typename Word>
-  bool operator!=(InversePresentation<Word> const& lhop,
-                  InversePresentation<Word> const& rhop) {
+  [[nodiscard]] bool operator!=(InversePresentation<Word> const& lhop,
+                                InversePresentation<Word> const& rhop) {
     return !(lhop == rhop);
   }
 
@@ -205,8 +206,8 @@ namespace libsemigroups {
   //! At worst linear in the sum of the alphabet sizes and numbers of rules.
   // TODO(later) also we could do a more sophisticated version of this
   template <typename Word>
-  bool operator==(InversePresentation<Word> const& lhop,
-                  InversePresentation<Word> const& rhop) {
+  [[nodiscard]] bool operator==(InversePresentation<Word> const& lhop,
+                                InversePresentation<Word> const& rhop) {
     return lhop.alphabet_v4() == rhop.alphabet_v4() && lhop.rules == rhop.rules
            && lhop.inverses_v4() == rhop.inverses_v4();
   }
@@ -223,7 +224,8 @@ namespace libsemigroups {
   //! \exceptions
   //! \no_libsemigroups_except
   template <typename Word>
-  std::string to_human_readable_repr(InversePresentation<Word> const& p);
+  [[nodiscard]] std::string
+  to_human_readable_repr(InversePresentation<Word> const& p);
 
   // NOTE: This stuff is in the v4 namespace because it used to be in
   // to-presentation.hpp but due to header include difficulties, we decided to
@@ -234,7 +236,8 @@ namespace libsemigroups {
     ////////////////////////////////////////////////////////////////////////
 
     template <typename Result, typename Word, typename Func>
-    auto to(InversePresentation<Word> const& ip, Func&& f) -> std::enable_if_t<
+    [[nodiscard]] auto
+    to(InversePresentation<Word> const& ip, Func&& f) -> std::enable_if_t<
         std::is_same_v<InversePresentation<typename Result::native_word_type>,
                        Result>,
         Result>;
@@ -244,7 +247,8 @@ namespace libsemigroups {
     ////////////////////////////////////////////////////////////////////////
 
     template <typename Result, typename Word>
-    auto to(InversePresentation<Word> const& ip) -> std::enable_if_t<
+    [[nodiscard]] auto
+    to(InversePresentation<Word> const& ip) -> std::enable_if_t<
         std::is_same_v<InversePresentation<typename Result::native_word_type>,
                        Result>
             && !std::is_same_v<Word, typename Result::native_word_type>,
@@ -259,7 +263,7 @@ namespace libsemigroups {
     // This function is documented above because Doxygen conflates these two
     // functions.
     template <typename Result, typename Word>
-    auto to(InversePresentation<Word> const& ip) noexcept
+    [[nodiscard]] auto to(InversePresentation<Word> const& ip) noexcept
         -> std::enable_if_t<std::is_same_v<InversePresentation<Word>, Result>,
                             Result const&> {
       return ip;
@@ -270,7 +274,7 @@ namespace libsemigroups {
     ////////////////////////////////////////////////////////////////////////
 
     template <template <typename...> typename Thing, typename Word>
-    auto to(Presentation<Word> const& p) -> std::enable_if_t<
+    [[nodiscard]] auto to(Presentation<Word> const& p) -> std::enable_if_t<
         std::is_same_v<InversePresentation<Word>, Thing<Word>>,
         InversePresentation<Word>>;
   }  // namespace v4
