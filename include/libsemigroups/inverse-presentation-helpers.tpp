@@ -51,12 +51,12 @@ namespace libsemigroups {
           [&p, &new_alphabet](auto& letter) {
             letter = new_alphabet[p.alphabet_v4().index_no_checks(letter)];
           });
-
+      // Create new alphabet first, in case it throws, so that we haven't
+      // changed the alphabet or rules in this case. Strong guarantee.
+      Alphabet<Word> new_inverse_alphabet(std::move(new_inverses));
       change_alphabet_no_checks(static_cast<Presentation<Word>&>(p),
                                 std::move(new_alphabet));
-      // TODO(v4) really init should do no checks, since we know we're good
-      // here.
-      p.inverses_v4().init(std::move(new_inverses));
+      p.inverses_v4() = std::move(new_inverse_alphabet);
     }
 
     template <typename Word>
