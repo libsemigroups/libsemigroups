@@ -57,6 +57,7 @@
 #include "hpcombi.hpp"
 #include "inverse-presentation-class.hpp"
 #include "inverse-presentation-deprecated.hpp"
+#include "inverse-presentation-helpers-deprecated.hpp"
 #include "inverse-presentation-helpers.hpp"
 #include "inverse-presentation.hpp"
 #include "is-matrix.hpp"
