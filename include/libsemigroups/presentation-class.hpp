@@ -227,8 +227,8 @@ namespace libsemigroups {
     //! * \ref presentation::change_alphabet
     //! * \ref validate(Presentation<Word> const&)
     Presentation& alphabet_no_checks(Alphabet<Word>&& new_alphabet) {
-      // TODO what if new_alphabet is the same as _alphabet? same in lots of
-      // places presumably
+      // TODO(later) what if new_alphabet is the same as _alphabet? same in lots
+      // of places presumably
       _alphabet = std::move(new_alphabet);
       return *this;
     }

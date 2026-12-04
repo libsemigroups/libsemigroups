@@ -2958,7 +2958,7 @@ namespace libsemigroups {
     presentation::add_cyclic_conjugates(p, {97, 98, 99});
     presentation::add_cyclic_conjugates(p, {97, 97, 97});
 
-    // TODO fix the duplicates here!
+    // TODO(later) fix the duplicates here!
     REQUIRE(p.rules
             == std::vector<Word>({{97, 98, 99},
                                   {},

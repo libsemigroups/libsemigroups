@@ -99,7 +99,7 @@ namespace libsemigroups {
     //! Default copy assignment operator.
     //!
     //! \returns A reference to \c *this.
-    // TODO check for self assignment
+    // TODO(later) check for self assignment
     Alphabet& operator=(Alphabet const&);
 
     //! \brief Default move assignment operator.
@@ -107,7 +107,7 @@ namespace libsemigroups {
     //! Default move assignment operator.
     //!
     //! \returns A reference to \c *this.
-    // TODO check for self assignment
+    // TODO(later) check for self assignment
     Alphabet& operator=(Alphabet&&);
 
     //! \brief Default destructor.

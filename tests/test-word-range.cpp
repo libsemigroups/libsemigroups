@@ -16,7 +16,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-// TODO split this file into test-word-range-class.cpp and
+// TODO(later) split this file into test-word-range-class.cpp and
 // test-words-helpers.cpp
 
 #include <algorithm>  // for find, is_sorted, sort

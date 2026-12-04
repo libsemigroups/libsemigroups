@@ -972,7 +972,8 @@ namespace libsemigroups {
       ////////////////////////////////////////////////////////////////////////
 
       operator view_of_type() const {
-        // TODO this shouldn't be "" or append!!
+        // TODO(later) this shouldn't be "" or append, since those are string
+        // specific, i.e. this isn't even remotely generic
         view_of_type result = "";
         for (size_t i = 0; i < _container.number_of_views(); ++i) {
           result.append(_container.begin(i), _container.end(i));
