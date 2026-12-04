@@ -228,10 +228,11 @@ namespace libsemigroups {
 
     template <typename Result, typename Word>
     auto to(InversePresentation<Word> const& ip) -> std::enable_if_t<
-        std::is_same_v<InversePresentation<typename Result::word_type>, Result>
-            && !std::is_same_v<Word, typename Result::word_type>,
+        std::is_same_v<InversePresentation<typename Result::native_word_type>,
+                       Result>
+            && !std::is_same_v<Word, typename Result::native_word_type>,
         Result> {
-      using WordOutput = typename Result::word_type;
+      using WordOutput = typename Result::native_word_type;
       return v4::to<InversePresentation<WordOutput>>(ip, [&ip](auto val) {
         return words::human_readable_letter<WordOutput>(
             ip.alphabet_v4().index(val));

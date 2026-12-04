@@ -20,14 +20,14 @@ namespace libsemigroups {
 
   template <typename Word>
   InversePresentation<Word>&
-  InversePresentation<Word>::inverses_no_checks(word_type const& w) {
+  InversePresentation<Word>::inverses_no_checks(native_word_type const& w) {
     _inverses = w;
     return *this;
   }
 
   template <typename Word>
   InversePresentation<Word>&
-  InversePresentation<Word>::inverses_no_checks(word_type&& w) {
+  InversePresentation<Word>::inverses_no_checks(native_word_type&& w) {
     _inverses = std::move(w);
     return *this;
   }

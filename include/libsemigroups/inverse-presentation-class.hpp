@@ -43,9 +43,12 @@ namespace libsemigroups {
   template <typename Word>
   class InversePresentation : public Presentation<Word> {
    public:
+    using word_type [[deprecated("Use native_word_type instead!")]] =
+        typename Presentation<Word>::native_word_type;
+
     //! \brief Type of the words in the rules of an InversePresentation
     //! object.
-    using word_type = typename Presentation<Word>::native_word_type;
+    using native_word_type = typename Presentation<Word>::native_word_type;
 
     //! \brief Type of the letters in the words that constitute the rules of
     //! an InversePresentation object.
@@ -61,7 +64,7 @@ namespace libsemigroups {
     using size_type = typename Presentation<Word>::size_type;
 
    private:
-    word_type _inverses;
+    native_word_type _inverses;
 
    public:
     ////////////////////////////////////////////////////////////////////////
@@ -124,7 +127,8 @@ namespace libsemigroups {
     using Presentation<Word>::contains_empty_word;
 
     //! \copydoc Presentation<Word>::alphabet() const
-    [[deprecated]] [[nodiscard]] word_type const& alphabet() const noexcept {
+    [[deprecated]] [[nodiscard]] native_word_type const&
+    alphabet() const noexcept {
       return Presentation<Word>::alphabet();
     }
 
@@ -149,14 +153,14 @@ namespace libsemigroups {
     explicit InversePresentation(Word&& alphabet)
         : InversePresentation(Alphabet(std::move(alphabet))) {}
 
-    //! \copydoc Presentation<Word>::alphabet(word_type const&)
-    InversePresentation& alphabet(word_type const& lphbt) {
+    //! \copydoc Presentation<Word>::alphabet(native_word_type const&)
+    InversePresentation& alphabet(native_word_type const& lphbt) {
       Presentation<Word>::alphabet(lphbt);
       return *this;
     }
 
-    //! \copydoc Presentation<Word>::alphabet(word_type&&)
-    InversePresentation& alphabet(word_type&& lphbt) {
+    //! \copydoc Presentation<Word>::alphabet(native_word_type&&)
+    InversePresentation& alphabet(native_word_type&& lphbt) {
       Presentation<Word>::alphabet(std::move(lphbt));
       return *this;
     }
@@ -237,10 +241,10 @@ namespace libsemigroups {
     //! This function does no checks on its argument. In particular, it does not
     //! check that the letters in \p w belong to the alphabet, nor does it add
     //! new letters to the alphabet.
-    InversePresentation& inverses_no_checks(word_type const& w);
+    InversePresentation& inverses_no_checks(native_word_type const& w);
 
-    //! \copydoc inverses_no_checks(word_type const&)
-    InversePresentation& inverses_no_checks(word_type&& w);
+    //! \copydoc inverses_no_checks(native_word_type const&)
+    InversePresentation& inverses_no_checks(native_word_type&& w);
 
     //! \brief Set the inverse of each letter in the alphabet.
     //!
@@ -263,7 +267,7 @@ namespace libsemigroups {
     //! \sa
     //! * \ref Alphabet::throw_if_duplicate_letters
     //! * \ref presentation::throw_if_bad_inverses
-    InversePresentation& inverses(word_type const& w) {
+    InversePresentation& inverses(native_word_type const& w) {
       this->alphabet_v4().throw_if_duplicate_letters();
       presentation::throw_if_bad_inverses(*this, w);
       return inverses_no_checks(w);
@@ -273,11 +277,11 @@ namespace libsemigroups {
     //!
     //! Returns the inverse of each letter in the alphabet.
     //!
-    //! \returns A value of type \ref word_type.
+    //! \returns A value of type \ref native_word_type.
     //!
     //! \exceptions
     //! \noexcept
-    word_type const& inverses() const noexcept {
+    native_word_type const& inverses() const noexcept {
       return _inverses;
     }
 
