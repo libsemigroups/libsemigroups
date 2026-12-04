@@ -435,7 +435,25 @@ namespace libsemigroups {
     }
   };  // class InversePresentation
 
-  // TODO doc
+  //! \ingroup presentations_group
+  //!
+  //! \brief Check if an InversePresentation is valid.
+  //!
+  //! This function checks whether if the InversePresentation object \p p is
+  //! valid, meaning that the alphabet is valid, the inverses are valid, there
+  //! are an even number of rules in `p.rules`, no rule contains a letter that
+  //! doesn't belong to the alphabet.
+  //!
+  //! \tparam Word the type of the words in \p p.
+  //!
+  //! \param p the presentation to validate.
+  //!
+  //! \throws LibsemigroupsException if:
+  //! * `validate(p.alphabet_v4())` throws;
+  //! * the inverses are invalid;
+  //! * `p.rules.size()` is odd;
+  //! * any rule in `p.rules` contains a letter not in `p.alphabet_v4()`; or
+  //! * any rule is empty and `p.contains_empty_word()` is \c false.
   template <typename Word>
   void validate(InversePresentation<Word> const& p);
 
