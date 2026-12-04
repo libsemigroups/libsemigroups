@@ -589,10 +589,7 @@ namespace libsemigroups {
     //! exists to encourage adding rules with both sides defined at the same
     //! time.
     //!
-    //! \tparam Iterator1 the type of the first two parameters (iterators, or
-    //! pointers).
-    //! \tparam Iterator2 the type of the second two parameters (iterators,
-    //! or pointers).
+    //! \tparam Iterator the type of the first two parameters (iterators).
     //!
     //! \param lhs_begin an iterator pointing to the first letter of the
     //! left-hand side of the rule to be added.
@@ -617,13 +614,23 @@ namespace libsemigroups {
     //!
     //! \sa
     //! * \ref add_rule
-    // Not currently possible to remove Iterator1/2 and replace with a single
-    // template type.
+    template <typename Iterator>
+    Presentation& add_rule_no_checks(Iterator lhs_begin,
+                                     Iterator lhs_end,
+                                     Iterator rhs_begin,
+                                     Iterator rhs_end) {
+      rules.emplace_back(lhs_begin, lhs_end);
+      rules.emplace_back(rhs_begin, rhs_end);
+      return *this;
+    }
+
     template <typename Iterator1, typename Iterator2>
-    Presentation& add_rule_no_checks(Iterator1 lhs_begin,
-                                     Iterator1 lhs_end,
-                                     Iterator2 rhs_begin,
-                                     Iterator2 rhs_end) {
+    [[deprecated("Use the version with a single template parameter Iterator "
+                 "instead!")]] Presentation&
+    add_rule_no_checks(Iterator1 lhs_begin,
+                       Iterator1 lhs_end,
+                       Iterator2 rhs_begin,
+                       Iterator2 rhs_end) {
       rules.emplace_back(lhs_begin, lhs_end);
       rules.emplace_back(rhs_begin, rhs_end);
       return *this;
