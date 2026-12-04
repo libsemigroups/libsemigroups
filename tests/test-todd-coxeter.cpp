@@ -5805,4 +5805,38 @@ namespace libsemigroups {
             == std::vector(
                 {word_type(), 0_w, 00_w, 000_w, 0000_w, 00000_w, 000000_w}));
   }
+
+  LIBSEMIGROUPS_TEST_CASE("ToddCoxeter",
+                          "143",
+                          "normal_forms respects alphabet order",
+                          "[todd-coxeter][quick]") {
+    Presentation p(
+        LIBSEMIGROUPS_GENERATE(test::prefix("alphabet = "), 0123_w, 3210_w));
+    presentation::add_rule(p, 00_w, 0_w);
+    presentation::add_rule(p, 10_w, 1_w);
+    presentation::add_rule(p, 01_w, 1_w);
+    presentation::add_rule(p, 20_w, 2_w);
+    presentation::add_rule(p, 02_w, 2_w);
+    presentation::add_rule(p, 30_w, 3_w);
+    presentation::add_rule(p, 03_w, 3_w);
+    presentation::add_rule(p, 11_w, 0_w);
+    presentation::add_rule(p, 23_w, 0_w);
+    presentation::add_rule(p, 222_w, 0_w);
+    presentation::add_rule(p, 12121212121212_w, 0_w);
+    presentation::add_rule(p, 12131213121312131213121312131213_w, 0_w);
+
+    ToddCoxeter tc(twosided, p);
+    REQUIRE(tc.number_of_classes() == 10'752);
+
+    tc.standardize(Order::lenlex);
+    REQUIRE(is_sorted(normal_forms(tc), LenLexCmp{p.alphabet_v4()}));
+
+    std::vector<word_type> expected;
+    if (tc.presentation().alphabet_v4().letters() == 0123_w) {
+      expected = {0_w, 1_w, 2_w, 3_w, 12_w, 13_w, 21_w, 31_w, 121_w, 131_w};
+    } else {
+      expected = {3_w, 2_w, 1_w, 0_w, 31_w, 21_w, 13_w, 12_w, 313_w, 312_w};
+    }
+    REQUIRE((normal_forms(tc) | take(10) | to_vector()) == expected);
+  }
 }  // namespace libsemigroups

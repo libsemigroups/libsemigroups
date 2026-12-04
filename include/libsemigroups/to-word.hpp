@@ -411,6 +411,14 @@ namespace libsemigroups {
       [[nodiscard]] constexpr size_t count() const noexcept {
         return _input.count();
       }
+
+      [[nodiscard]] constexpr auto begin() const noexcept {
+        return rx::begin(*this);
+      }
+
+      [[nodiscard]] constexpr auto end() const noexcept {
+        return rx::end(*this);
+      }
     };
 
     //! \ingroup words_group

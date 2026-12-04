@@ -127,10 +127,14 @@ namespace libsemigroups {
         tc.standardize(Order::lenlex);
       }
       if constexpr (std::is_same_v<Word, word_type>) {
-        // TODO is this correct if the presentation().alphabet_v4().letters() !=
-        // internal_presentation().alphabet_v4().letters()?
+        // TODO(later) if the alphabet of tc.presentation() is normalized, then
+        // the ToWord part of the next expression isn't necessary. It's included
+        // because otherwise the return type of the function can't be deduced.
+        // Presumably this is circumventable somehow but didn't have time to
+        // think about.
         auto result = forest::PathsFromRoots(
-            tc.current_word_graph().current_spanning_tree());
+                          tc.current_word_graph().current_spanning_tree())
+                      | v4::ToWord(tc.presentation().alphabet_v4().letters());
         if (!tc.presentation().contains_empty_word()) {
           result = result | rx::skip_n(1);
         }
