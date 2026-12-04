@@ -74,13 +74,11 @@ namespace libsemigroups {
     // Constructors + initializers
     ////////////////////////////////////////////////////////////////////////
 
-    InversePresentation()                                      = default;
-    InversePresentation(InversePresentation const&)            = default;
-    InversePresentation(InversePresentation&&)                 = default;
-    InversePresentation& operator=(InversePresentation const&) = default;
-    InversePresentation& operator=(InversePresentation&&)      = default;
-
-    ~InversePresentation() = default;
+    //! \brief Default constructor.
+    //!
+    //! Constructs an empty inverse presentation with no rules, no alphabet,
+    //! and no inverses.
+    InversePresentation() = default;
 
     //! \brief Remove the alphabet, rules, and inverses.
     //!
@@ -98,6 +96,58 @@ namespace libsemigroups {
       return *this;
     }
 
+    //! \brief Default copy constructor.
+    //!
+    //! Default copy constructor.
+    InversePresentation(InversePresentation const&) = default;
+
+    //! \brief Default move constructor.
+    //!
+    //! Default move constructor.
+    InversePresentation(InversePresentation&&) = default;
+
+    //! \brief Default copy assignment operator.
+    //!
+    //! Default copy assignment operator.
+    InversePresentation& operator=(InversePresentation const&) = default;
+
+    //! \brief Default move assignment operator.
+    //!
+    //! Default move assignment operator.
+    InversePresentation& operator=(InversePresentation&&) = default;
+
+    //! \brief Construct from an alphabet.
+    //!
+    //! This function constructs a Presentation object from an \ref Alphabet.
+    //!
+    //! \param alphabet the alphabet
+    //!
+    //! \warning This function does no checks on its argument whatsoever. In
+    //! particular, it does not check whether or not \p alphabet is itself
+    //! valid.
+    explicit InversePresentation(Alphabet<Word> const& alphabet)
+        : Presentation<Word>(alphabet) {}
+
+    //! \copydoc Presentation(Alphabet<Word> const&)
+    explicit InversePresentation(Alphabet<Word>&& alphabet)
+        : Presentation<Word>(std::move(alphabet)) {}
+
+    //! \brief Construct from an alphabet.
+    //!
+    //! This function constructs a Presentation object from a
+    //! \ref Word. The argument \p alphabet is used to construct an
+    //! Alphabet object, and then constructs a Presentation from that.
+    //!
+    //! \param alphabet the alphabet.
+    //!
+    //! \warning This function does no checks on its argument whatsoever.
+    explicit InversePresentation(Word const& alphabet)
+        : InversePresentation(Alphabet(alphabet)) {}
+
+    //! \copydoc Presentation(Word const&)
+    explicit InversePresentation(Word&& alphabet)
+        : InversePresentation(Alphabet(std::move(alphabet))) {}
+
     //! \brief Construct an InversePresentation from a Presentation reference.
     //!
     //! Construct an InversePresentation, initially with empty inverses, from a
@@ -112,52 +162,84 @@ namespace libsemigroups {
     //! reference.
     //!
     //! Construct an InversePresentation, initially with empty inverses, from a
-    //! Presentation rvalue reference
+    //! Presentation rvalue reference.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p an rvalue reference to the Presentation to construct from.
     explicit InversePresentation(Presentation<Word>&& p)
-        : Presentation<Word>(p), _inverses() {}
+        : Presentation<Word>(std::move(p)), _inverses() {}
+
+    ~InversePresentation() = default;
 
     ////////////////////////////////////////////////////////////////////////
     // Overrides of Presentation mem fns
     ////////////////////////////////////////////////////////////////////////
 
-    // The following mostly exist so that the return type of the mem fns is
-    // correct, even though they do nothing special here.
+    // The following exist so that the return type of the mem fns is
+    // correct, even though they do nothing special here. Since these new
+    // functions hide the Presentation version versions, we must also explicitly
+    // include an alias for every function declared here; if it has more than
+    // one overload and there's no analogue here.
+    //
+    // Functions deprecated in Presentation should also be marked deprecated
+    // here, to facilitate their removal in v4.
 
+    using Presentation<Word>::alphabet;
     using Presentation<Word>::add_generator;
     using Presentation<Word>::contains_empty_word;
 
-    //! \copydoc Presentation<Word>::alphabet() const
-    [[deprecated]] [[nodiscard]] native_word_type const&
-    alphabet() const noexcept {
-      return Presentation<Word>::alphabet();
+    //! \copydoc Presentation<Word>::alphabet_no_checks(Alphabet<Word>&&)
+    InversePresentation& alphabet_no_checks(Alphabet<Word>&& new_alphabet) {
+      Presentation<Word>::alphabet_no_checks(std::move(new_alphabet));
+      return *this;
     }
 
-    //! \copydoc Presentation<Word>::alphabet(size_type)
-    InversePresentation& alphabet(size_type n) {
+    //! \copydoc Presentation<Word>::alphabet(Alphabet<Word>&&)
+    InversePresentation& alphabet(Alphabet<Word>&& new_alphabet) {
+      Presentation<Word>::alphabet(std::move(new_alphabet));
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::alphabet_no_checks(Alphabet<Word> const&)
+    InversePresentation&
+    alphabet_no_checks(Alphabet<Word> const& new_alphabet) {
+      Presentation<Word>::alphabet_no_checks(new_alphabet);
+      return *this;
+    }
+
+    //! \copydoc Presentation<Word>::alphabet(Alphabet<Word> const&)
+    InversePresentation& alphabet(Alphabet<Word> const& new_alphabet) {
+      Presentation<Word>::alphabet(new_alphabet);
+      return *this;
+    }
+
+    //! \copydoc Presentation::alphabet(size_type)
+    [[deprecated("Use alphabet_v4().init(n) instead!")]] InversePresentation&
+    alphabet(size_type n) {
       Presentation<Word>::alphabet(n);
       return *this;
     }
-    // TODO doc
-    explicit InversePresentation(Alphabet<Word> const& alphabet)
-        : Presentation<Word>(alphabet) {}
 
-    // TODO doc
-    explicit InversePresentation(Alphabet<Word>&& alphabet)
-        : Presentation<Word>(std::move(alphabet)) {}
+    //! \copydoc Presentation::alphabet_no_checks(native_word_type const&)
+    [[deprecated(
+        "Use alphabet_v4().init(new_alphabet) instead")]] InversePresentation&
+    alphabet_no_checks(native_word_type const& new_alphabet) {
+      Presentation<Word>::alphabet_no_checks(new_alphabet);
+      return *this;
+    }
 
-    // TODO doc
-    explicit InversePresentation(Word const& alphabet)
-        : InversePresentation(Alphabet(alphabet)) {}
+    //! \copydoc Presentation::alphabet_no_checks(native_word_type const&)
+    [[deprecated(
+        "Use alphabet_v4().init(new_alphabet) instead")]] InversePresentation&
+    alphabet_no_checks(native_word_type&& new_alphabet) {
+      Presentation<Word>::alphabet_no_checks(std::move(new_alphabet));
+      return *this;
+    }
 
-    // TODO doc
-    explicit InversePresentation(Word&& alphabet)
-        : InversePresentation(Alphabet(std::move(alphabet))) {}
-
-    //! \copydoc Presentation<Word>::alphabet(native_word_type const&)
-    InversePresentation& alphabet(native_word_type const& lphbt) {
+    //! \copydoc Presentation::alphabet(native_word_type const&)
+    [[deprecated(
+        "Use alphabet_v4().init(new_alphabet) instead")]] InversePresentation&
+    alphabet(native_word_type const& lphbt) {
       Presentation<Word>::alphabet(lphbt);
       return *this;
     }
@@ -175,46 +257,77 @@ namespace libsemigroups {
     }
 
     //! \copydoc Presentation<Word>::add_rule_no_checks
+    template <typename Iterator>
+    InversePresentation& add_rule_no_checks(Iterator lhs_begin,
+                                            Iterator lhs_end,
+                                            Iterator rhs_begin,
+                                            Iterator rhs_end) {
+      Presentation<Word>::add_rule_no_checks(
+          lhs_begin, lhs_end, rhs_begin, rhs_end);
+      return *this;
+    }
+
     template <typename Iterator1, typename Iterator2>
-    InversePresentation& add_rule_no_checks(Iterator1 lhs_begin,
-                                            Iterator1 lhs_end,
-                                            Iterator2 rhs_begin,
-                                            Iterator2 rhs_end) {
+    [[deprecated("Use the version with a single template parameter Iterator "
+                 "instead!")]] InversePresentation&
+    add_rule_no_checks(Iterator1 lhs_begin,
+                       Iterator1 lhs_end,
+                       Iterator2 rhs_begin,
+                       Iterator2 rhs_end) {
       Presentation<Word>::add_rule_no_checks(
           lhs_begin, lhs_end, rhs_begin, rhs_end);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::add_rule
+    template <typename Iterator>
+    InversePresentation& add_rule(Iterator lhs_begin,
+                                  Iterator lhs_end,
+                                  Iterator rhs_begin,
+                                  Iterator rhs_end) {
+      Presentation<Word>::add_rule(lhs_begin, lhs_end, rhs_begin, rhs_end);
+      return *this;
+    }
+
     template <typename Iterator1, typename Iterator2>
-    InversePresentation& add_rule(Iterator1 lhs_begin,
-                                  Iterator1 lhs_end,
-                                  Iterator2 rhs_begin,
-                                  Iterator2 rhs_end) {
+    [[deprecated("Use the version with a single template parameter Iterator "
+                 "instead!")]] InversePresentation&
+    add_rule(Iterator1 lhs_begin,
+             Iterator1 lhs_end,
+             Iterator2 rhs_begin,
+             Iterator2 rhs_end) {
       Presentation<Word>::add_rule(lhs_begin, lhs_end, rhs_begin, rhs_end);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::add_generator_no_checks
-    InversePresentation& add_generator_no_checks(native_letter_type x) {
+    [[deprecated("Use alphabet_v4().add_letter_no_checks() "
+                 "instead!")]] InversePresentation&
+    add_generator_no_checks(native_letter_type x) {
       Presentation<Word>::add_generator_no_checks(x);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::add_generator(native_letter_type)
-    InversePresentation& add_generator(native_letter_type x) {
+    [[deprecated(
+        "Use alphabet_v4().add_letter() instead!")]] InversePresentation&
+    add_generator(native_letter_type x) {
       Presentation<Word>::add_generator(x);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::remove_generator_no_checks
-    InversePresentation& remove_generator_no_checks(native_letter_type x) {
+    [[deprecated("Use alphabet_v4().remove_letter_no_checks() "
+                 "instead!")]] InversePresentation&
+    remove_generator_no_checks(native_letter_type x) {
       Presentation<Word>::remove_generator_no_checks(x);
       return *this;
     }
 
     //! \copydoc Presentation<Word>::remove_generator
-    InversePresentation& remove_generator(native_letter_type x) {
+    [[deprecated(
+        "Use alphabet_v4().remove_letter() instead!")]] InversePresentation&
+    remove_generator(native_letter_type x) {
       Presentation<Word>::remove_generator(x);
       return *this;
     }
@@ -271,7 +384,7 @@ namespace libsemigroups {
     //! * \ref Alphabet::throw_if_duplicate_letters
     //! * \ref presentation::throw_if_bad_inverses
     InversePresentation& inverses(native_word_type const& w) {
-      this->alphabet_v4().throw_if_duplicate_letters();
+      Presentation<Word>::alphabet_v4().throw_if_duplicate_letters();
       presentation::throw_if_bad_inverses(*this, w);
       return inverses_no_checks(w);
     }
@@ -315,13 +428,14 @@ namespace libsemigroups {
     //! \sa
     //! * \ref validate(Presentation<Word> const&)
     //! * \ref presentation::throw_if_bad_inverses
-    // TODO remove
-    void throw_if_bad_alphabet_rules_or_inverses() const {
+    [[deprecated("Use validate(*this) instead!")]] void
+    throw_if_bad_alphabet_rules_or_inverses() const {
       validate(static_cast<Presentation<Word> const&>(*this));
       presentation::throw_if_bad_inverses(*this, inverses());
     }
   };  // class InversePresentation
 
+  // TODO doc
   template <typename Word>
   void validate(InversePresentation<Word> const& p);
 

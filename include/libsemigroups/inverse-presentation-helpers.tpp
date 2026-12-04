@@ -90,7 +90,7 @@ namespace libsemigroups {
 
     template <typename Word>
     void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet) {
-      p.throw_if_bad_alphabet_rules_or_inverses();
+      validate(p);
 
       if (new_alphabet.size() != p.alphabet_v4().size()) {
         LIBSEMIGROUPS_EXCEPTION("expected an alphabet of size {}, found {}",

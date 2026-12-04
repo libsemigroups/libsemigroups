@@ -66,32 +66,31 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(ip, W({0, 0, 0}), W({0}));
     REQUIRE(ip.rules.size() == 2);
     presentation::add_rule(ip, W({0, 0, 0}), W({0}));
-    REQUIRE_THROWS_AS(ip.throw_if_bad_alphabet_rules_or_inverses(),
-                      LibsemigroupsException);
+    REQUIRE_THROWS_AS(validate(ip), LibsemigroupsException);
     REQUIRE_EXCEPTION_MSG(ip.inverse(0), "no inverses have been defined");
     ip.inverses_no_checks(W({2, 1, 0}));
-    ip.throw_if_bad_alphabet_rules_or_inverses();
-    ip.throw_if_bad_alphabet_rules_or_inverses();
+    validate(ip);
+    validate(ip);
     InversePresentation<W> pp(ip);
-    pp.throw_if_bad_alphabet_rules_or_inverses();
+    validate(pp);
     REQUIRE(pp.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(pp.rules == ip.rules);
     REQUIRE(pp.inverses() == ip.inverses());
 
     InversePresentation<W> q(std::move(ip));
-    q.throw_if_bad_alphabet_rules_or_inverses();
+    validate(q);
     REQUIRE(q.alphabet_v4().letters() == pp.alphabet_v4().letters());
     REQUIRE(q.rules == pp.rules);
     REQUIRE(q.inverses() == pp.inverses());
 
     ip = q;
-    ip.throw_if_bad_alphabet_rules_or_inverses();
+    validate(ip);
     REQUIRE(q.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(q.rules == ip.rules);
     REQUIRE(q.inverses() == ip.inverses());
 
     ip = std::move(q);
-    ip.throw_if_bad_alphabet_rules_or_inverses();
+    validate(ip);
     REQUIRE(pp.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(pp.rules == ip.rules);
     REQUIRE(pp.inverses() == ip.inverses());
@@ -133,15 +132,13 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, W({0, 0, 0}), W({0}));
     presentation::add_rule(p, W({0, 0, 0}), W({0}));
     InversePresentation ip(p);
-    REQUIRE_THROWS_AS(ip.throw_if_bad_alphabet_rules_or_inverses(),
-                      LibsemigroupsException);
+    REQUIRE_THROWS_AS(validate(ip), LibsemigroupsException);
     REQUIRE(ip.alphabet_v4().letters() == p.alphabet_v4().letters());
     REQUIRE(ip.rules == ip.rules);
     REQUIRE(ip.inverses() == W({}));
 
     InversePresentation ip2(std::move(p));
-    REQUIRE_THROWS_AS(ip2.throw_if_bad_alphabet_rules_or_inverses(),
-                      LibsemigroupsException);
+    REQUIRE_THROWS_AS(validate(ip2), LibsemigroupsException);
     REQUIRE(ip2.alphabet_v4().letters() == ip.alphabet_v4().letters());
     REQUIRE(ip2.rules == ip.rules);
     REQUIRE(ip2.inverses() == W({}));
@@ -149,7 +146,7 @@ namespace libsemigroups {
 
     ip.inverses_no_checks({2, 1, 0});
     REQUIRE(ip != ip2);
-    ip.throw_if_bad_alphabet_rules_or_inverses();
+    validate(ip);
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE(
@@ -165,8 +162,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(ip, W({0, 0, 0}), W({0}));
     presentation::add_rule(ip, W({0, 0, 0}), W({0}));
     ip.inverses_no_checks({0, 0, 0});
-    REQUIRE_THROWS_AS(ip.throw_if_bad_alphabet_rules_or_inverses(),
-                      LibsemigroupsException);
+    REQUIRE_THROWS_AS(validate(ip), LibsemigroupsException);
     REQUIRE_THROWS_AS(ip.inverses({1, 2, 0}), LibsemigroupsException);
     REQUIRE_THROWS_AS(ip.inverses({0, 0, 0}), LibsemigroupsException);
     REQUIRE_THROWS_AS(ip.inverses({0, 1, 2, 0}), LibsemigroupsException);
@@ -176,7 +172,7 @@ namespace libsemigroups {
     REQUIRE(ip.inverse(0) == 2);
     REQUIRE(ip.inverse(1) == 1);
     REQUIRE(ip.inverse(2) == 0);
-    ip.throw_if_bad_alphabet_rules_or_inverses();
+    validate(ip);
   }
 
   LIBSEMIGROUPS_TEST_CASE("InversePresentation",
@@ -236,14 +232,14 @@ namespace libsemigroups {
     REQUIRE(p.alphabet_v4().letters() == "012345");
     REQUIRE(p.rules == std::vector({"012"s, "345"s}));
     REQUIRE(p.inverses() == "103254");
-    REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
+    REQUIRE_NOTHROW(validate(p));
 
     presentation::change_alphabet(p, "abcdef"s);
 
     REQUIRE(p.alphabet_v4().letters() == "abcdef");
     REQUIRE(p.rules == std::vector({"abc"s, "def"s}));
     REQUIRE(p.inverses() == "badcfe");
-    REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
+    REQUIRE_NOTHROW(validate(p));
 
     presentation::change_alphabet(p, "abcdef"s);
     REQUIRE(p.alphabet_v4().letters() == "abcdef");
@@ -338,7 +334,7 @@ namespace libsemigroups {
     REQUIRE(p.alphabet_v4().letters() == word_type({0, 1, 2, 3}));
     REQUIRE(p.rules == std::vector<word_type>({{0, 2, 1}, {3, 0}}));
     REQUIRE(p.inverses() == word_type({1, 0, 3, 2}));
-    REQUIRE_NOTHROW(p.throw_if_bad_alphabet_rules_or_inverses());
+    REQUIRE_NOTHROW(validate(p));
   }
 
   LIBSEMIGROUPS_TEST_CASE("InversePresentation",
