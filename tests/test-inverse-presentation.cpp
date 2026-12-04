@@ -406,4 +406,56 @@ namespace libsemigroups {
     REQUIRE_NOTHROW(validate(p));
   }
 
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "108",
+                          "invert",
+                          "[quick][presentation]") {
+    InversePresentation p("abAB"s, "ABab"s);
+    p.contains_empty_word(true);
+
+    std::string const input    = "BBaaBaAABA";
+    std::string const expected = "abaaAbAAbb";
+    std::string       word     = input;
+
+    presentation::invert_inplace_no_checks(p, word);
+    REQUIRE(word == expected);
+
+    word = input;
+    presentation::invert_inplace(p, word);
+    REQUIRE(word == expected);
+
+    REQUIRE(presentation::invert_no_checks(p, input) == expected);
+    REQUIRE(input == "BBaaBaAABA");
+    REQUIRE(presentation::invert(p, input) == expected);
+    REQUIRE(presentation::invert(p, expected) == input);
+    REQUIRE(presentation::invert(p, ""s).empty());
+
+    InversePresentation q(0123_w, 2301_w);
+    word_type const     input_w    = 3300302232_w;
+    word_type const     expected_w = 0100212211_w;
+    word_type           word_w     = input_w;
+
+    presentation::invert_inplace_no_checks(q, word_w);
+    REQUIRE(word_w == expected_w);
+    REQUIRE(presentation::invert_no_checks(q, input_w) == expected_w);
+
+    word_w = input_w;
+    presentation::invert_inplace(q, word_w);
+    REQUIRE(word_w == expected_w);
+    REQUIRE(presentation::invert(q, input_w) == expected_w);
+
+    word = "aBx";
+    REQUIRE_THROWS_AS(presentation::invert_inplace(p, word),
+                      LibsemigroupsException);
+    REQUIRE(word == "aBx");
+    REQUIRE_THROWS_AS(presentation::invert(p, word), LibsemigroupsException);
+
+    InversePresentation invalid("abAB"s, "ABax"s);
+    word = input;
+    REQUIRE_THROWS_AS(presentation::invert_inplace(invalid, word),
+                      LibsemigroupsException);
+    REQUIRE(word == input);
+    REQUIRE_THROWS_AS(presentation::invert(invalid, word),
+                      LibsemigroupsException);
+  }
 }  // namespace libsemigroups
