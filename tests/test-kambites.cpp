@@ -126,7 +126,9 @@ namespace libsemigroups {
 
           kb1.init(congruence_kind::twosided, p);
 
-          std::reverse(p.alphabet_v4().begin(), p.alphabet_v4().end());
+          std::string rev(p.alphabet_v4().letters());
+          std::reverse(rev.begin(), rev.end());
+          p.alphabet_v4().init(rev);
           kb2.init(congruence_kind::twosided, p);
 
           kb1.run_for(std::chrono::milliseconds(1));

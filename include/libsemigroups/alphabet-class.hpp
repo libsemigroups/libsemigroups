@@ -276,43 +276,49 @@ namespace libsemigroups {
       return _letters.empty();
     }
 
-    // TODO doc
-    // TODO noexcept correct?
-    [[nodiscard]] auto begin() const noexcept {
+    //! \brief Iterator pointing at the first letter in the alphabet.
+    //!
+    //! This function returns an iterator pointing at the first letter in the
+    //! alphabet (if any).
+    //!
+    //! \returns A `native_word_type::const_iterator`.
+    //!
+    //! \exceptions
+    //! This function is \c noexcept if and only if `native_word_type::begin` is
+    //! \c noexcept.
+    //!
+    //! \complexity
+    //! Constant.
+    [[nodiscard]] auto begin() const noexcept(noexcept(_letters.begin())) {
       return _letters.begin();
     }
 
-    // TODO doc
-    // TODO noexcept correct?
-    [[nodiscard]] auto begin() noexcept {
-      return _letters.begin();
-    }
-
-    // TODO doc
-    // TODO noexcept correct?
-    [[nodiscard]] auto cbegin() const noexcept {
+    //! \copydoc begin()
+    [[nodiscard]] auto cbegin() const noexcept(noexcept(_letters.begin())) {
       return _letters.cbegin();
     }
 
-    // TODO doc
-    // TODO noexcept correct?
-    [[nodiscard]] auto end() const noexcept {
+    //! \brief Iterator pointing one beyond the last letter in the alphabet.
+    //!
+    //! This function returns an iterator pointing one beyond the last letter in
+    //! the alphabet (if any).
+    //!
+    //! \returns A `native_word_type::const_iterator`.
+    //!
+    //! \exceptions
+    //! This function is \c noexcept if and only if `native_word_type::end` is
+    //! \c noexcept.
+    //!
+    //! \complexity
+    //! Constant.
+    [[nodiscard]] auto end() const noexcept(noexcept(_letters.end())) {
       return _letters.end();
     }
 
-    // TODO doc
-    // TODO noexcept correct?
-    [[nodiscard]] auto end() noexcept {
-      return _letters.end();
-    }
-
-    // TODO doc
-    // TODO noexcept correct?
-    [[nodiscard]] auto cend() const noexcept {
+    //! \copydoc end()
+    [[nodiscard]] auto cend() const noexcept(noexcept(_letters.end())) {
       return _letters.cend();
     }
-
-    // TODO begin, end?
 
     ////////////////////////////////////////////////////////////////////////
     // Alphabet attributes
