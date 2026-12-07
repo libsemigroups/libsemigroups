@@ -19,6 +19,17 @@
 namespace libsemigroups {
 
   template <typename Word>
+  InversePresentation<Word>& InversePresentation<Word>::alphabet_from_rules() {
+    if (!inverses_v4().empty()) {
+      LIBSEMIGROUPS_EXCEPTION(
+          "some inverses have been specified explicitly, please "
+          "explicitly set the alphabet too");
+    }
+    return *this;
+  }
+
+  // TODO(v4) rm
+  template <typename Word>
   InversePresentation<Word>&
   InversePresentation<Word>::inverses_no_checks(native_word_type const& w) {
     // This is now stupid, but will be deprecated so don't care.
@@ -29,6 +40,7 @@ namespace libsemigroups {
     return *this;
   }
 
+  // TODO(v4) rm
   template <typename Word>
   InversePresentation<Word>&
   InversePresentation<Word>::inverses_no_checks(native_word_type&& w) {

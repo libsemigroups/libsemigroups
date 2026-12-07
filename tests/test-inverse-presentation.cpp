@@ -550,11 +550,26 @@ namespace libsemigroups {
     p.rules = {{0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1}, {}};
 
     presentation::greedy_reduce_length_and_number_of_gens(p);
-    // REQUIRE(p.rules
-    //         == std::vector<TestType>({{2, 2, 2, 2, 2}, {}, {2}, {0, 1}}));
     REQUIRE_NOTHROW(validate(p));
 
     REQUIRE(p.alphabet_v4().size() == 4);
     REQUIRE(p.inverses_v4().size() == 4);
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("InversePresentation",
+                                   "005",
+                                   "alphabet_from_rules",
+                                   "[quick][presentation]",
+                                   word_type,
+                                   std::string) {
+    InversePresentation p("abc"s, "bac"s);
+    p.rules = {"bac", "cab"};
+    REQUIRE_NOTHROW(validate(p));
+    REQUIRE_EXCEPTION_MSG(
+        p.alphabet_from_rules(),
+        "some inverses have been specified explicitly, please "
+        "explicitly set the alphabet too");
+    REQUIRE(p.alphabet_v4().letters() == "abc");
+    REQUIRE(p.inverses_v4().letters() == "bac");
   }
 }  // namespace libsemigroups

@@ -283,10 +283,9 @@ namespace libsemigroups {
     }
 
     //! \copydoc Presentation<Word>::alphabet_from_rules
-    InversePresentation& alphabet_from_rules() {
-      Presentation<Word>::alphabet_from_rules();
-      return *this;
-    }
+    //!
+    //! \throws LibsemigroupsException if \ref inverses_v4 is not empty.
+    InversePresentation& alphabet_from_rules();
 
     //! \copydoc Presentation<Word>::add_rule_no_checks
     template <typename Iterator>
