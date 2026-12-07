@@ -462,7 +462,8 @@ namespace libsemigroups {
 
     //! \brief Set the alphabet to be the letters in the rules.
     //!
-    //! Sets the alphabet to be the letters in \ref rules.
+    //! Sets the alphabet to be the letters in \ref rules. If the empty word is
+    //! a rule, then \ref contains_empty_word is set to \c true.
     //!
     //! \returns A reference to \c *this.
     //!
