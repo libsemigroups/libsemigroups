@@ -389,6 +389,8 @@ namespace libsemigroups {
   //! \tparam Word the type of the words in the InversePresentation.
   //! \param p the InversePresentation.
   //!
+  //! \returns A string containing a human readable representation.
+  //!
   //! \exceptions
   //! \no_libsemigroups_except
   template <typename Word>
