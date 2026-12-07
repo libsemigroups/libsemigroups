@@ -2227,7 +2227,8 @@ namespace libsemigroups {
   //! \no_libsemigroups_except
   //!
   //! \complexity
-  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
+  //! At worst linear in the sum of the alphabet size, and
+  //! \ref presentation::length of \p lhop and/or \p rhop.
   // TODO(later) also we could do a more sophisticated version of this
   template <typename Word>
   [[nodiscard]] bool operator==(Presentation<Word> const& lhop,
@@ -2253,7 +2254,8 @@ namespace libsemigroups {
   //! \no_libsemigroups_except
   //!
   //! \complexity
-  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
+  //! At worst linear in the sum of the alphabet size, and
+  //! \ref presentation::length of \p lhop and/or \p rhop.
   template <typename Word>
   [[nodiscard]] bool operator!=(Presentation<Word> const& lhop,
                                 Presentation<Word> const& rhop) {

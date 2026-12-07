@@ -335,7 +335,7 @@ namespace libsemigroups {
   //! \brief Compare for inequality.
   //!
   //! Returns \c true if \p lhop does not equal \p rhop by comparing the
-  //! the alphabets and the rules.
+  //! the alphabets, inverses, and rules.
   //!
   //! \tparam Word the type of the words in the inverse presentations.
   //! \param lhop an inverse presentation that is to be compared.
@@ -347,7 +347,8 @@ namespace libsemigroups {
   //! \no_libsemigroups_except
   //!
   //! \complexity
-  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
+  //! At worst linear in the sum of the alphabet size, and
+  //! \ref presentation::length of \p lhop and/or \p rhop.
   template <typename Word>
   [[nodiscard]] bool operator!=(InversePresentation<Word> const& lhop,
                                 InversePresentation<Word> const& rhop) {
@@ -359,7 +360,7 @@ namespace libsemigroups {
   //! \brief Compare for equality.
   //!
   //! Returns \c true if \p lhop equals \p rhop by comparing the
-  //! the alphabets and the rules.
+  //! the alphabets, inverses, and rules.
   //!
   //! \tparam Word the type of the words in the inverse presentations.
   //! \param lhop an inverse presentation that is to be compared.
@@ -371,7 +372,8 @@ namespace libsemigroups {
   //! \no_libsemigroups_except
   //!
   //! \complexity
-  //! At worst linear in the sum of the alphabet sizes and numbers of rules.
+  //! At worst linear in the sum of the alphabet size, and
+  //! \ref presentation::length of \p lhop and/or \p rhop.
   // TODO(later) also we could do a more sophisticated version of this
   template <typename Word>
   [[nodiscard]] bool operator==(InversePresentation<Word> const& lhop,
