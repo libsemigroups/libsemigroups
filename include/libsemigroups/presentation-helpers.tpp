@@ -16,8 +16,51 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+// TODO remove presentation:: in namespace presentation
+
 namespace libsemigroups {
+  // The next two forward decls are required to allow greedy_reduce_length +
+  // greedy_reduce_length_and_number_of_gens in detail to work.
+
+  // Forward decl
+  template <typename Word>
+  class InversePresentation;
+
+  namespace presentation {
+    // Forward decl
+    template <typename Word>
+    auto replace_word_with_new_generator(InversePresentation<Word>& p,
+                                         Word const&                w);
+  }  // namespace presentation
+
   namespace detail {
+
+    // The next two functions are declared here so that we can use them in
+    // inverse-presentation-helpers.hpp too, where
+    // replace_word_with_new_generator and "auto copy(p);" do different things.
+    template <typename P>
+    void greedy_reduce_length(P& p) {
+      auto w = presentation::longest_subword_reducing_length(p);
+      while (!w.empty()) {
+        presentation::replace_word_with_new_generator(p, w);
+        w = presentation::longest_subword_reducing_length(p);
+      }
+    }
+
+    template <typename P>
+    void greedy_reduce_length_and_number_of_gens(P& p) {
+      auto w = presentation::longest_subword_reducing_length(p);
+      while (!w.empty()) {
+        P copy(p);
+        presentation::replace_word_with_new_generator(p, w);
+        w = presentation::longest_subword_reducing_length(p);
+        if (presentation::length(p) + p.alphabet_v4().size()
+            >= presentation::length(copy) + copy.alphabet_v4().size()) {
+          std::swap(copy, p);
+          break;
+        }
+      }
+    }
 
     template <typename Word>
     void throw_if_alphabet_is_rule(Presentation<Word> const& p,
@@ -653,26 +696,12 @@ namespace libsemigroups {
 
     template <typename Word>
     void greedy_reduce_length(Presentation<Word>& p) {
-      auto w = longest_subword_reducing_length(p);
-      while (!w.empty()) {
-        replace_word_with_new_generator(p, w);
-        w = longest_subword_reducing_length(p);
-      }
+      detail::greedy_reduce_length(p);
     }
 
     template <typename Word>
     void greedy_reduce_length_and_number_of_gens(Presentation<Word>& p) {
-      auto w = longest_subword_reducing_length(p);
-      while (!w.empty()) {
-        auto copy = p;
-        replace_word_with_new_generator(p, w);
-        w = longest_subword_reducing_length(p);
-        if (presentation::length(p) + p.alphabet_v4().size()
-            >= presentation::length(copy) + copy.alphabet_v4().size()) {
-          std::swap(copy, p);
-          break;
-        }
-      }
+      detail::greedy_reduce_length_and_number_of_gens(p);
     }
 
     template <typename Word>

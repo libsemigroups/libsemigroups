@@ -517,4 +517,44 @@ namespace libsemigroups {
         presentation::replace_word_with_new_generator(p, TestType({})),
         "the arguments must not describe the empty word");
   }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("InversePresentation",
+                                   "003",
+                                   "greedy_reduce_length",
+                                   "[quick][presentation]",
+                                   std::vector<uint8_t>,
+                                   std::string) {
+    InversePresentation p(TestType({0, 1}), TestType({1, 0}));
+    p.contains_empty_word(true);
+
+    p.rules = {{0, 1, 0, 1, 0, 1, 0, 1, 0, 1}, {}};
+
+    presentation::greedy_reduce_length(p);
+    // REQUIRE(p.rules
+    //         == std::vector<TestType>({{2, 2, 2, 2, 2}, {}, {2}, {0, 1}}));
+    REQUIRE_NOTHROW(validate(p));
+
+    REQUIRE(p.alphabet_v4().size() == 4);
+    REQUIRE(p.inverses_v4().size() == 4);
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("InversePresentation",
+                                   "004",
+                                   "reduce_length_and_number_of_gens",
+                                   "[quick][presentation]",
+                                   word_type,
+                                   std::string) {
+    InversePresentation p(TestType({0, 1}), TestType({1, 0}));
+    p.contains_empty_word(true);
+
+    p.rules = {{0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1}, {}};
+
+    presentation::greedy_reduce_length_and_number_of_gens(p);
+    // REQUIRE(p.rules
+    //         == std::vector<TestType>({{2, 2, 2, 2, 2}, {}, {2}, {0, 1}}));
+    REQUIRE_NOTHROW(validate(p));
+
+    REQUIRE(p.alphabet_v4().size() == 4);
+    REQUIRE(p.inverses_v4().size() == 4);
+  }
 }  // namespace libsemigroups

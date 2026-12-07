@@ -86,6 +86,18 @@ namespace libsemigroups {
       change_alphabet_no_checks(p, Word(new_alphabet));
     }
 
+    //! \copydoc greedy_reduce_length(Presentation<Word>&)
+    template <typename Word>
+    void greedy_reduce_length(InversePresentation<Word>& p) {
+      detail::greedy_reduce_length(p);
+    }
+
+    //! \copydoc greedy_reduce_length_and_number_of_gens(Presentation<Word>&)
+    template <typename Word>
+    void greedy_reduce_length_and_number_of_gens(InversePresentation<Word>& p) {
+      detail::greedy_reduce_length_and_number_of_gens(p);
+    }
+
     //! \brief Return an inverse semigroup generating set.
     //!
     //! This function returns an inverse semigroup generating set of the
@@ -283,6 +295,8 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if `first == last`.
     // TODO(later) complexity
     // Not nodiscard we sometimes don't want the return value
+    // TODO if the word we are adding is self-inverse (maybe idempotent is the
+    // best we can check), then don't add an inverse letter?
     template <typename Word, typename Iterator>
     auto replace_word_with_new_generator(InversePresentation<Word>& p,
                                          Iterator                   first,
