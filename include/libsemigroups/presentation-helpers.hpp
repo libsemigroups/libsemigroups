@@ -1505,6 +1505,12 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if
     //! \ref validate(Presentation<Word> const&) throws on the initial
     //! presentation.
+    //!
+    //! \throws LibsemigroupsException if any value \f$m\f$ such that
+    //! \f$0\leq m < n\f$ cannot be represented by
+    //! \ref Presentation::native_letter_type. For example, if \f$n = 129\f$,
+    //! then \f$m = 128\f$ cannot be represented as an \c int8_t, since it
+    //! overflows and becomes \f$-128\f$.
     template <typename Word>
     void normalize_alphabet(Presentation<Word>& p);
 
