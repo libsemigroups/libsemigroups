@@ -332,6 +332,25 @@ namespace libsemigroups {
       return _letters.cend();
     }
 
+    //! \brief Returns the maximum size that an alphabet over
+    //! \ref native_word_type can have.
+    //!
+    //! This function returns the maximum size that an alphabet over
+    //! \ref native_word_type can have. This is the minimum of the size of the
+    //! range of values supported by \ref native_letter_type and the maximum
+    //! size of \ref native_word_type.
+    //!
+    //! \returns The maximum size of an alphabet over \ref native_word_type.
+    //!
+    //! \exceptions
+    //! \noexcept
+    //!
+    //! \complexity
+    //! Constant.
+    [[nodiscard]] size_t max_size() const noexcept {
+      return std::min(max_size_constexpr(), _letters.max_size());
+    }
+
     ////////////////////////////////////////////////////////////////////////
     // Alphabet attributes
     ////////////////////////////////////////////////////////////////////////
@@ -503,6 +522,11 @@ namespace libsemigroups {
     void try_set_letters(decltype(_letters_map)& letters_map,
                          native_word_type&       old_letters);
     void throw_if_duplicate_letters(decltype(_letters_map)& letters_map) const;
+
+    // TODO(v4) in C++20 native_word_type::max_size() is constexpr, so we can
+    // remove the max_size function below, move the std::min from there to here,
+    // and rename this max_size
+    [[nodiscard]] constexpr static size_t max_size_constexpr() noexcept;
   };  // class Alphabet
 
   //! \relates Alphabet

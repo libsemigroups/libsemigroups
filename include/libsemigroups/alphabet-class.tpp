@@ -270,6 +270,19 @@ namespace libsemigroups {
     }
   }
 
+  template <typename Word>
+  constexpr size_t Alphabet<Word>::max_size_constexpr() noexcept {
+    constexpr size_t bits
+        = std::numeric_limits<native_letter_type>::digits
+          + std::numeric_limits<native_letter_type>::is_signed;
+
+    if constexpr (bits < std::numeric_limits<size_t>::digits) {
+      return size_t(1) << bits;
+    } else {
+      return std::numeric_limits<size_t>::max();
+    }
+  }
+
   ////////////////////////////////////////////////////////////////////////
   // String representations
   ////////////////////////////////////////////////////////////////////////

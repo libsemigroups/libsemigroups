@@ -759,4 +759,13 @@ namespace libsemigroups {
     REQUIRE(alphabet.letters() == "xyz");
 #endif
   }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet", "028", "max_size", "[quick]") {
+    REQUIRE(Alphabet<std::string>().max_size() == 256);
+    REQUIRE(Alphabet<std::vector<uint8_t>>().max_size() == 256);
+    REQUIRE(Alphabet<detail::StaticVector1<uint8_t, 64>>().max_size() == 64);
+    REQUIRE(Alphabet<detail::StaticVector1<uint8_t, 300>>().max_size() == 256);
+    REQUIRE(Alphabet<std::vector<uint16_t>>().max_size() == 65536);
+    REQUIRE(Alphabet<std::vector<int16_t>>().max_size() == 65536);
+  }
 }  // namespace libsemigroups

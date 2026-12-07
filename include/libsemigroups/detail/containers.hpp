@@ -1033,6 +1033,10 @@ namespace libsemigroups {
         return insert(pos, &value, &value + 1);
       }
 
+      [[nodiscard]] constexpr static size_t max_size() noexcept {
+        return N;
+      }
+
      private:
       std::array<T, N> _array;
       size_t           _size;
