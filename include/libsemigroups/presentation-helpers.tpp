@@ -16,8 +16,6 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-// TODO remove presentation:: in namespace presentation
-
 namespace libsemigroups {
   // The next two forward decls are required to allow greedy_reduce_length +
   // greedy_reduce_length_and_number_of_gens in detail to work.
@@ -310,11 +308,11 @@ namespace libsemigroups {
       for (auto a : *shorter) {
         for (auto b : *longer) {
           if (a != b && seen.emplace(std::min(a, b), std::max(a, b)).second) {
-            presentation::add_rule_no_checks(q, Word{a, b}, Word{b, a});
+            add_rule_no_checks(q, Word{a, b}, Word{b, a});
           }
         }
       }
-      presentation::add_rules_no_checks(p, q);
+      add_rules_no_checks(p, q);
     }
 
     template <typename Word>
@@ -329,11 +327,11 @@ namespace libsemigroups {
         Word u = {a};
         for (auto const& v : words) {
           if (u != v) {
-            presentation::add_rule_no_checks(q, u + v, v + u);
+            add_rule_no_checks(q, u + v, v + u);
           }
         }
       }
-      presentation::add_rules_no_checks(p, q);
+      add_rules_no_checks(p, q);
     }
 
     template <typename Word>
@@ -359,7 +357,7 @@ namespace libsemigroups {
       for (size_t i = 0; i <= relator.size(); ++i) {
         Word copy(relator);
         std::rotate(copy.begin(), copy.begin() + i, copy.end());
-        presentation::add_rule_no_checks(p, copy, Word());
+        add_rule_no_checks(p, copy, Word());
       }
     }
 
@@ -506,7 +504,7 @@ namespace libsemigroups {
                            Word const&         inverses) {
       // TODO(later) check args (including that p.contains_empty_word)
       // So that longer relations are on the lhs
-      presentation::sort_each_rule(p);
+      sort_each_rule(p);
 
       std::unordered_map<typename Word::value_type, size_t> map;
 
@@ -800,8 +798,8 @@ namespace libsemigroups {
       }
 
       p.alphabet_v4().add_letter_no_checks(e);
-      presentation::replace_word(p, {}, {e});
-      presentation::add_identity_rules(p, e);
+      replace_word(p, {}, {e});
+      add_identity_rules(p, e);
       p.contains_empty_word(false);
       return e;
     }
