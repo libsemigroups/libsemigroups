@@ -566,7 +566,8 @@ namespace libsemigroups {
     auto l = 010001100_w;
     auto r = 10001_w;
 
-    auto        p = presentation::reverse(to<Presentation<word_type>>(S));
+    auto p(to<Presentation<word_type>>(S));
+    presentation::reverse(p);
     KnuthBendix kb(onesided, p);
     add_generating_pair(kb, reverse(l), reverse(r));
     REQUIRE(kb.number_of_classes() == 69);

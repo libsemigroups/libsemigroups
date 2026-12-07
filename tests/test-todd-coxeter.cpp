@@ -742,8 +742,10 @@ namespace libsemigroups {
     REQUIRE(S.number_of_rules() == 18);
 
     SECTION("construction from presentation") {
-      ToddCoxeter tc(onesided,
-                     presentation::reverse(to<Presentation<word_type>>(S)));
+      auto p(to<Presentation<word_type>>(S));
+      presentation::reverse(p);
+
+      ToddCoxeter tc(onesided, std::move(p));
       todd_coxeter::add_generating_pair(
           tc,
           reverse(
@@ -774,9 +776,10 @@ namespace libsemigroups {
       test_case_010(tc, S);
     }
     SECTION("default construction + move from presentation") {
+      auto p(to<Presentation<word_type>>(S));
+      presentation::reverse(p);
       ToddCoxeter<word_type> tc;
-      tc = ToddCoxeter(onesided,
-                       presentation::reverse(to<Presentation<word_type>>(S)));
+      tc = ToddCoxeter(onesided, std::move(p));
       todd_coxeter::add_generating_pair(
           tc,
           reverse(

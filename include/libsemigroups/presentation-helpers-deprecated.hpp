@@ -563,6 +563,27 @@ namespace libsemigroups {
     replace_word_with_new_generator(Presentation<std::string>& p,
                                     char const*                w);
 
+    //! \brief Reverse every rule.
+    //!
+    //! Reverse every rule.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p an rvalue reference for a presentation.
+    //!
+    //! \returns An rvalue reference to the reversed presentation.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    template <typename Word>
+    [[deprecated("Use the overload taking an lvalue "
+                 "instead!")]] [[nodiscard]] Presentation<Word>&&
+    reverse(Presentation<Word>&& p) {
+      for (auto& rule : p.rules) {
+        std::reverse(rule.begin(), rule.end());
+      }
+      return std::move(p);
+    }
+
     //! \brief Throws an exception if \p inverses fails the inverse consistency
     //! checks for \p alphabet.
     //!
