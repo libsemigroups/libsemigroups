@@ -26,6 +26,8 @@
 #include "presentation-helpers.hpp"        // for to
 #include "words-helpers.hpp"               // for human_readable_letter
 
+// TODO function called freely_reduce or something
+
 namespace libsemigroups {
 
   namespace presentation {
@@ -261,6 +263,53 @@ namespace libsemigroups {
     template <typename Word>
     void remove_redundant_generators(InversePresentation<Word>& p);
 
+    //! \brief Replace non-overlapping instances of a subword via iterators.
+    //!
+    //! If \f$w=\f$`[first, last)` is a word, then this function replaces
+    //! every non-overlapping instance of \f$w\f$ in every rule, adds a new
+    //! generator \f$z\f$ and an inverse for \f$z\f$, and the rule \f$w =
+    //! z\f$. The new generator and rule are added even if \f$w\f$ is not a
+    //! subword of any rule.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \tparam Iterator the type of the 2nd and 3rd parameters (iterators).
+    //! \param p the presentation.
+    //! \param first the start of the subword to replace.
+    //! \param last one beyond the end of the subword to replace.
+    //!
+    //! \returns a std::pair where `first` is the new generator added and
+    //! `second` is its inverse.
+    //!
+    //! \throws LibsemigroupsException if `first == last`.
+    // TODO(later) complexity
+    // Not nodiscard we sometimes don't want the return value
+    template <typename Word, typename Iterator>
+    auto replace_word_with_new_generator(InversePresentation<Word>& p,
+                                         Iterator                   first,
+                                         Iterator                   last);
+
+    //! \brief Replace non-overlapping instances of a word with a new
+    //! generator via const reference.
+    //!
+    //! If \p w is a word, then this function replaces
+    //! every non-overlapping instance of \p w in every rule, adds a new
+    //! generator \f$z\f$ and an inverse for \f$z\f$, and the rule \f$w =
+    //! z\f$. The new generator and rule are added even if \p w is not a
+    //! subword of any rule.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //!
+    //! \param p the presentation.
+    //! \param w the subword to replace.
+    //!
+    //! \returns The new generator added.
+    //!
+    //! \throws LibsemigroupsException if \p w is empty.
+    // Not nodiscard we sometimes don't want the return value
+    // TODO(later) complexity
+    template <typename Word>
+    auto replace_word_with_new_generator(InversePresentation<Word>& p,
+                                         Word const&                w);
   }  // namespace presentation
 
   ////////////////////////////////////////////////////////////////////////

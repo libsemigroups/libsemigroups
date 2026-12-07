@@ -452,4 +452,37 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS(presentation::invert(invalid, word),
                       LibsemigroupsException);
   }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("InversePresentation",
+                                   "001",
+                                   "replace_word_with_new_generator",
+                                   "[quick]",
+                                   std::string,
+                                   word_type,
+                                   StaticVector) {
+    InversePresentation p(TestType({0, 1}), TestType({1, 0}));
+    p.contains_empty_word(true);
+
+    p.rules = {{0, 1, 0, 1, 0, 1, 0, 1, 0, 1}, {}};
+
+    auto [x, X]
+        = presentation::replace_word_with_new_generator(p, TestType({0, 1}));
+
+    REQUIRE_NOTHROW(validate(p));
+
+    REQUIRE(p.inverse(x) == X);
+    REQUIRE(p.inverse(X) == x);
+
+    TestType w({1, 0});
+    REQUIRE(presentation::invert(p, TestType({1, 0})) == TestType({1, 0}));
+
+    REQUIRE(p.alphabet_v4().size() == 4);
+    REQUIRE(p.inverses_v4().size() == 4);
+
+    REQUIRE(p.rules
+            == std::vector({TestType({x, x, x, x, x}),
+                            TestType({}),
+                            TestType({x}),
+                            TestType({0, 1})}));
+  }
 }  // namespace libsemigroups

@@ -190,6 +190,24 @@ namespace libsemigroups {
       }
       remove_trivial_rules(p);
     }
+
+    template <typename Word, typename Iterator>
+    auto replace_word_with_new_generator(InversePresentation<Word>& p,
+                                         Iterator                   first,
+                                         Iterator                   last) {
+      auto x = replace_word_with_new_generator(
+          static_cast<Presentation<Word>&>(p), first, last);
+      auto inv_x = alphabet::add_letter(p.alphabet_v4());
+      p.inverses_v4().add_letter_no_checks(inv_x);
+      p.inverses_v4().add_letter_no_checks(x);
+      return std::pair(x, inv_x);
+    }
+
+    template <typename Word>
+    auto replace_word_with_new_generator(InversePresentation<Word>& p,
+                                         Word const&                w) {
+      return replace_word_with_new_generator(p, w.cbegin(), w.cend());
+    }
   }  // namespace presentation
 
   template <typename Word>
