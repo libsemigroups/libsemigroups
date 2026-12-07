@@ -111,7 +111,7 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if `validate(p)` throws.
     //!
-    //! \sa inverse_alphabet
+    //! \sa inverse_alphabet_no_checks
     template <typename Word>
     [[nodiscard]] Word inverse_alphabet(InversePresentation<Word> const& p);
 
