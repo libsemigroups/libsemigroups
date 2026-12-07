@@ -64,6 +64,16 @@ namespace libsemigroups {
       }
     }
 
+    template <typename Iterator>
+    void throw_if_empty_word_not_allowed(Iterator         first,
+                                         Iterator         last,
+                                         std::string_view msg = "") {
+      if (first == last) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the {}arguments must not describe the empty word", msg);
+      }
+    }
+
     class GreedyReduceHelper {
      private:
       size_t              _best;
@@ -969,12 +979,8 @@ namespace libsemigroups {
                          Iterator            last_existing,
                          Iterator            first_replacement,
                          Iterator            last_replacement) {
-      if (first_existing == last_existing) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "cannot replace the empty word with a new subword, but the 2nd "
-            "and 3rd arguments (iterators) are equal and represent the empty "
-            "word");
-      }
+      detail::throw_if_empty_word_not_allowed(first_existing, last_existing);
+
       size_t const M = std::distance(first_existing, last_existing);
       size_t const N = std::distance(first_replacement, last_replacement);
 
@@ -1025,18 +1031,46 @@ namespace libsemigroups {
       std::for_each(p.rules.begin(), p.rules.end(), rplc_wrd);
     }
 
+    // TODO shouldn't this be no_checks?
     template <typename Word, typename Iterator>
     typename Presentation<Word>::native_letter_type
     replace_word_with_new_generator(Presentation<Word>& p,
                                     Iterator            first,
                                     Iterator            last) {
+      // Throw here so that we avoid adding the new letter *before*
+      // replace_subword checks whether or not first == last.
+      detail::throw_if_empty_word_not_allowed(first, last);
+
+      // TODO factor this out and use it elsewhere?
+      size_t max_alphabet = p.alphabet_v4().max_size();
+
+      if (p.alphabet_v4().size() + 1 > max_alphabet) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "there are currently {} letters in the alphabet, adding a new "
+            "letter would exceed the capacity of "
+            "Presentation<Word>::native_letter_type, which is {}",
+            p.alphabet_v4().size(),
+            max_alphabet);
+      }
+
+      // We take a copy here to avoid the situation where we pass in iterators
+      // pointing at one of the rules, which then messes everything up below.
+      // AND:
+      // copy before add_letter, in case, first and last point into
+      // p.alphabet_v4(), sigh
+      Word copy(first, last);
+
       auto x = alphabet::add_letter(p.alphabet_v4());
       LIBSEMIGROUPS_ASSERT(p.alphabet_v4().letters().back() == x);
+
+      // Take iterators here so that the last 4 params of replace_subword have
+      // the same type.
       auto x_first = p.alphabet_v4().letters().end() - 1;
       auto x_last  = x_first + 1;
 
-      replace_subword(p, first, last, x_first, x_last);
-      p.add_rule_no_checks(x_first, x_last, first, last);
+      replace_subword(p, copy.cbegin(), copy.cend(), x_first, x_last);
+      p.rules.push_back(Word({x}));
+      p.rules.push_back(std::move(copy));
       return x;
     }
 

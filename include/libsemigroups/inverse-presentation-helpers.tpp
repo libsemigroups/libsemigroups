@@ -191,10 +191,25 @@ namespace libsemigroups {
       remove_trivial_rules(p);
     }
 
+    // TODO this is a mix of checks (first == last, the alphabet size) and
+    // no_checks (the letters in [first, last)).
     template <typename Word, typename Iterator>
     auto replace_word_with_new_generator(InversePresentation<Word>& p,
                                          Iterator                   first,
                                          Iterator                   last) {
+      size_t max_alphabet = p.alphabet_v4().max_size();
+
+      if (p.alphabet_v4().size() + 2 > max_alphabet) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "there are currently {} letters in the alphabet, adding a new "
+            "letter and its inverse would exceed the "
+            "capacity of Presentation<Word>::native_letter_type, which is {}",
+            p.alphabet_v4().size(),
+            max_alphabet);
+      }
+      // replace_word_with_new_generator(Presentation&) throws if first == last
+      // But really we should call the _no_checks version of
+      // replace_word_with_new_generator, when it exists TODO
       auto x = replace_word_with_new_generator(
           static_cast<Presentation<Word>&>(p), first, last);
       auto inv_x = alphabet::add_letter(p.alphabet_v4());

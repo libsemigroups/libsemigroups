@@ -455,7 +455,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("InversePresentation",
                                    "001",
-                                   "replace_word_with_new_generator",
+                                   "replace_word_with_new_generator x1",
                                    "[quick]",
                                    std::string,
                                    word_type,
@@ -484,5 +484,37 @@ namespace libsemigroups {
                             TestType({}),
                             TestType({x}),
                             TestType({0, 1})}));
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("InversePresentation",
+                                   "002",
+                                   "Tietze x2",
+                                   "[quick][presentation]",
+                                   std::vector<uint8_t>,
+                                   std::string) {
+    using Letter = typename TestType::value_type;
+
+    size_t max_alphabet = std::numeric_limits<Letter>::max()
+                          - std::numeric_limits<Letter>::min() + 1;
+
+    InversePresentation<TestType> p;
+    p.alphabet_v4().init(max_alphabet - 2);
+    p.rules = {{0, 1}, {0}};
+
+    REQUIRE_NOTHROW(
+        presentation::replace_word_with_new_generator(p, TestType({0})));
+    REQUIRE(p.alphabet_v4().size() == max_alphabet);
+    p.alphabet_v4().init(max_alphabet - 1);
+    REQUIRE_EXCEPTION_MSG(
+        presentation::replace_word_with_new_generator(p, {1}),
+        "there are currently 255 letters in the alphabet, adding a new letter "
+        "and its inverse would exceed the capacity of "
+        "Presentation<Word>::native_letter_type, which is 256");
+    REQUIRE(p.alphabet_v4().size() == max_alphabet - 1);
+
+    p.alphabet_v4().init(max_alphabet - 2);
+    REQUIRE_EXCEPTION_MSG(
+        presentation::replace_word_with_new_generator(p, TestType({})),
+        "the arguments must not describe the empty word");
   }
 }  // namespace libsemigroups

@@ -3763,4 +3763,44 @@ End;)xxx");
       REQUIRE(p.contains_empty_word() == original.contains_empty_word());
     }
   }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "042",
+                          "replace_word_with_new_generator x1",
+                          "[quick][presentation]") {
+    Presentation p("ab"s);
+    presentation::add_rule(p, "ba"s, "abaaabaa"s);
+    // Check that using one of the rules doesn't mess up the presentation
+    presentation::replace_word_with_new_generator(p, p.rules[0]);
+    REQUIRE(p.rules == std::vector({"c"s, "acaaca"s, "c"s, "ba"s}));
+  }
+
+  // TODO renumber the tests in this file
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "044",
+                                   "replace_word_with_new_generator x2",
+                                   "[quick][presentation]",
+                                   std::vector<uint8_t>,
+                                   std::string) {
+    using Letter = typename TestType::value_type;
+
+    size_t max_alphabet = std::numeric_limits<Letter>::max()
+                          - std::numeric_limits<Letter>::min() + 1;
+
+    Presentation<TestType> p;
+    p.alphabet_v4().init(max_alphabet - 1);
+    p.rules = {{0, 1}, {0}};
+
+    REQUIRE_NOTHROW(
+        presentation::replace_word_with_new_generator(p, TestType({0})));
+    REQUIRE(p.alphabet_v4().size() == max_alphabet);
+    REQUIRE_EXCEPTION_MSG(
+        presentation::replace_word_with_new_generator(p, {1}),
+        "there are currently 256 letters in the alphabet, adding a new letter "
+        "would exceed the capacity of Presentation<Word>::native_letter_type, "
+        "which is 256");
+    REQUIRE_EXCEPTION_MSG(
+        presentation::replace_word_with_new_generator(p, TestType({})),
+        "the arguments must not describe the empty word");
+  }
 }  // namespace libsemigroups
