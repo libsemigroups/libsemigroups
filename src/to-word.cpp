@@ -42,6 +42,8 @@ namespace libsemigroups {
   ToString::~ToString()                          = default;
 
   ToString& ToString::init(std::string const& alphabet) {
+    // TODO(v4) if ToString uses an Alphabet or Alphabet::max_size is constexpr,
+    // then replace the 256 here with that.
     if (alphabet.size() > 256) {
       LIBSEMIGROUPS_EXCEPTION(
           "The argument (alphabet) is too big, expected at most 256, found {}",

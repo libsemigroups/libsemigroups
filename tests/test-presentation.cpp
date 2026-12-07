@@ -3796,11 +3796,74 @@ End;)xxx");
     REQUIRE(p.alphabet_v4().size() == max_alphabet);
     REQUIRE_EXCEPTION_MSG(
         presentation::replace_word_with_new_generator(p, {1}),
-        "there are currently 256 letters in the alphabet, adding a new letter "
-        "would exceed the capacity of Presentation<Word>::native_letter_type, "
-        "which is 256");
+        "there are currently 256 letters in the alphabet, adding 1 new letter "
+        "would exceed the max_size() (== 256) of the alphabet");
     REQUIRE_EXCEPTION_MSG(
         presentation::replace_word_with_new_generator(p, TestType({})),
         "the arguments must not describe the empty word");
   }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "055",
+                          "alphabet_from_letters when there are too many",
+                          "[quick][presentation]") {
+    using Word   = StaticVector;
+    using Letter = typename StaticVector::value_type;
+    Presentation<StaticVector> p;
+    p.contains_empty_word(true);
+
+    for (Letter i = 0; i < 65; ++i) {
+      presentation::add_rule_no_checks(
+          p, Word({i, static_cast<Letter>(i + 1)}), Word({}));
+    }
+    REQUIRE_EXCEPTION_MSG(
+        p.alphabet_from_rules(),
+        "there are currently 64 letters in the alphabet, adding 1 new letter "
+        "would exceed the max_size() (== 64) of the alphabet");
+    // Strong guarantee
+    REQUIRE(p.alphabet_v4().empty());
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "056",
+                          "make_semigroup when there are too many letters",
+                          "[quick][presentation]") {
+    Presentation<StaticVector> p;
+    p.alphabet_v4().init(StaticVector::max_size());
+    p.contains_empty_word(true);
+
+    REQUIRE_EXCEPTION_MSG(
+        std::ignore = presentation::make_semigroup(p),
+        "there are currently 64 letters in the alphabet, adding 1 new letter "
+        "would exceed the max_size() (== 64) of the alphabet");
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "057",
+                          "to-func when narrowing and too many letters",
+                          "[quick][presentation]") {
+    Presentation<std::vector<uint16_t>> p;
+    p.alphabet_v4().init(257);
+
+    REQUIRE_EXCEPTION_MSG(
+        std::ignore = v4::to<Presentation<std::vector<uint8_t>>>(p),
+        "the size of the alphabet of the argument is too large for the Result "
+        "type, expected a value in the range [0, 256), but found 257");
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "059",
+                          "strongly_compress when too many letters",
+                          "[quick][presentation]") {
+    Presentation<detail::StaticVector1<uint16_t, 4>> p;
+    p.alphabet_v4().init(3);
+    p.rules = {{0, 1, 2, 0}, {0, 2, 1, 0}};
+
+    REQUIRE_EXCEPTION_MSG(
+        std::ignore = presentation::strongly_compress(p),
+        "there are currently 3 letters in the alphabet, "
+        "strong compression would add at least 2 new letters "
+        "which would exceed the max_size() (== 4) of the alphabet");
+  }
+
 }  // namespace libsemigroups

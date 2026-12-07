@@ -138,8 +138,9 @@ namespace libsemigroups {
       // Aliases
       ////////////////////////////////////////////////////////////////////////
 
-      using native_word_type = typename RewritingSystem::native_word_type;
-      using rule_type        = std::pair<native_word_type, native_word_type>;
+      using native_word_type   = typename RewritingSystem::native_word_type;
+      using native_letter_type = typename RewritingSystem::native_letter_type;
+      using rule_type          = std::pair<native_word_type, native_word_type>;
       using rule_const_reference =
           typename RewritingSystem::rule_const_reference;
       using rewriting_system_type = RewritingSystem;

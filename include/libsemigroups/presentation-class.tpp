@@ -92,18 +92,23 @@ namespace libsemigroups {
 
   template <typename Word>
   Presentation<Word>& Presentation<Word>::alphabet_from_rules() {
-    _alphabet.init();
+    // Must make a new alphabet here in case the code below throws.
+    Alphabet<Word> new_alphabet;
+
+    new_alphabet.init();
     for (auto const& rel : rules) {
       if (rel.empty()) {
         contains_empty_word(true);
       } else {
         for (auto letter : rel) {
-          if (!_alphabet.contains(letter)) {
-            _alphabet.add_letter_no_checks(letter);
+          if (!new_alphabet.contains(letter)) {
+            // The next line will throw if there are too many letters
+            new_alphabet.add_letter(letter);
           }
         }
       }
     }
+    _alphabet = std::move(new_alphabet);
     return *this;
   }
 

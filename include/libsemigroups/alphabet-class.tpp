@@ -58,20 +58,11 @@ namespace libsemigroups {
 
   template <typename Word>
   Alphabet<Word>& Alphabet<Word>::init(size_type n) {
-    // This checks that there are enough distinct Word::value_types to construct
-    // an alphabet of size n. If the size of Word::value_type is the same as the
-    // size of size_t, then one cannot specify the size of an alphabet large
-    // enough for which there are not enough distinct letters to be contained
-    // within it.
-    if constexpr (sizeof(typename Word::value_type) < sizeof(size_t)) {
-      if (n > 1 + std::numeric_limits<native_letter_type>::max()
-                  - std::numeric_limits<native_letter_type>::min()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "expected a value in the range [0, {}), found {}",
-            std::numeric_limits<native_letter_type>::max()
-                - std::numeric_limits<native_letter_type>::min() + 2,
-            n);
-      }
+    if (n > max_size()) {
+      LIBSEMIGROUPS_EXCEPTION("the size of the alphabet is too large, expected "
+                              "a value in the range [0, {}), but found {}",
+                              max_size() + 1,
+                              n);
     }
     native_word_type lphbt(n, 0);
 
@@ -172,6 +163,19 @@ namespace libsemigroups {
     }
   }
 
+  template <typename Word>
+  void Alphabet<Word>::throw_if_cannot_add_letters(size_type n) const {
+    if (n > max_size() - size()) {
+      LIBSEMIGROUPS_EXCEPTION(
+          "there are currently {} letters in the alphabet, adding {} new "
+          "letter{} would exceed the max_size() (== {}) of the alphabet",
+          size(),
+          n,
+          n == 1 ? "" : "s",
+          max_size());
+    }
+  }
+
   ////////////////////////////////////////////////////////////////////////
   // Alphabet attributes
   ////////////////////////////////////////////////////////////////////////
@@ -208,6 +212,7 @@ namespace libsemigroups {
   Alphabet<Word>&
   Alphabet<Word>::add_letter(typename Alphabet<Word>::native_letter_type x) {
     throw_if_letter_in_alphabet(x);
+    throw_if_cannot_add_letters(1);
     return add_letter_no_checks(x);
   }
 
@@ -267,19 +272,6 @@ namespace libsemigroups {
                               detail::to_printable(*it),
                               std::distance(_letters.cbegin(), it),
                               pos);
-    }
-  }
-
-  template <typename Word>
-  constexpr size_t Alphabet<Word>::max_size_constexpr() noexcept {
-    constexpr size_t bits
-        = std::numeric_limits<native_letter_type>::digits
-          + std::numeric_limits<native_letter_type>::is_signed;
-
-    if constexpr (bits < std::numeric_limits<size_t>::digits) {
-      return size_t(1) << bits;
-    } else {
-      return std::numeric_limits<size_t>::max();
     }
   }
 

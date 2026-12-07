@@ -65,7 +65,6 @@ namespace libsemigroups {
     //! \endcode
     // TODO (later) a version that takes a word_type, so that we can permute the
     // letters in a word
-    // TODO(0) remove default template param
     template <typename From>
     class ToWord {
      private:

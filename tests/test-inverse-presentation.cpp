@@ -572,4 +572,29 @@ namespace libsemigroups {
     REQUIRE(p.alphabet_v4().letters() == "abc");
     REQUIRE(p.inverses_v4().letters() == "bac");
   }
+
+  LIBSEMIGROUPS_TEST_CASE("InversePresentation",
+                          "006",
+                          "to-func when narrowing and too many letters",
+                          "[quick][presentation]") {
+    {
+      Presentation<std::vector<uint8_t>> p;
+      p.alphabet_v4().init(130);
+
+      REQUIRE_EXCEPTION_MSG(
+          std::ignore = v4::to<InversePresentation>(p),
+          "the alphabet of the argument (a presentation) is too large to "
+          "permit the returned presentation to have a normalized alphabet, "
+          "expected size at most 128, but found 130");
+    }
+    {
+      Presentation<StaticVector> p;
+      p.alphabet_v4().init(33);
+
+      REQUIRE_EXCEPTION_MSG(
+          std::ignore = v4::to<InversePresentation>(p),
+          "the size of the alphabet of the argument is too large for the "
+          "Result type, expected a value in the range [0, 33), but found 33");
+    }
+  }
 }  // namespace libsemigroups

@@ -21,6 +21,37 @@
 
 namespace libsemigroups {
   namespace words {
+    template <typename Word>
+    typename Word::value_type human_readable_letter(size_t i) {
+      constexpr size_t count = detail::number_of_letter_values<Word>();
+      // The maximum value of a size_t is i = 2 ^ 64 - 1, so if Word =
+      // std::vector<size_t>, then
+      // count = std::numeric_limits<size_t>::max() = 2 ^ 64 - 1.
+      // The value of count should be 2 ^ 64, but there's no way to represent
+      // that using a size_t. If this is the case, then (i >= count) is true,
+      // and an exception is thrown, even though we should return 2 ^ 64 - 1.
+      //
+      // On the other hand, if Word = std::vector<uint8_t>, for example, then
+      // count = number_of_letter_values() = 256, so the max possible value of i
+      // is 255, hence i >= 256 should throw.
+      if constexpr (count != std::numeric_limits<size_t>::max()) {
+        if (i >= count) {
+          LIBSEMIGROUPS_EXCEPTION(
+              "expected the argument to be in the range [0, {}), found {}",
+              count,
+              i);
+        }
+      }
+      if constexpr (!std::is_same_v<Word, std::string>) {
+        return static_cast<typename Word::value_type>(i);
+      } else {
+        // Choose visible characters a-zA-Z0-9 first before anything else
+        // The ascii ranges for these characters are: [97, 123), [65, 91),
+        // [48, 58) so the remaining range of chars that are appended to the end
+        // after these chars are [0,48), [58, 65), [91, 97), [123, 255]
+        return detail::chars_in_human_readable_order()[i];
+      }
+    }
     ////////////////////////////////////////////////////////////////////////
     // pow
     ////////////////////////////////////////////////////////////////////////

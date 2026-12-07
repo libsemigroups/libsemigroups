@@ -45,7 +45,8 @@ namespace libsemigroups {
      public:
       enum class State : uint8_t { active = 0, inactive = 1, pending = 2 };
 
-      using native_word_type = std::string;
+      using native_word_type   = std::string;
+      using native_letter_type = std::string::value_type;
 
      private:
       native_word_type _lhs;

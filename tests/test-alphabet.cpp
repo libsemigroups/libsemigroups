@@ -17,6 +17,7 @@
 //
 
 #include <cstdint>        // for uint8_t
+#include <limits>         // for numeric_limits
 #include <string>         // for basic_string, operator==
 #include <type_traits>    // for is_unsigned_v
 #include <unordered_set>  // for unordered_set
@@ -149,7 +150,8 @@ namespace libsemigroups {
     Alphabet<std::string> a(256);
     REQUIRE(a.size() == 256);
     REQUIRE_EXCEPTION_MSG(a.init(257),
-                          "expected a value in the range [0, 257), found 257");
+                          "the size of the alphabet is too large, expected a "
+                          "value in the range [0, 257), but found 257");
     REQUIRE(a.size() == 256);
   }
 
@@ -248,7 +250,8 @@ namespace libsemigroups {
                           "[quick]") {
     Alphabet alphabet(std::string({0, 1}));
     REQUIRE_EXCEPTION_MSG(alphabet.init(257),
-                          "expected a value in the range [0, 257), found 257");
+                          "the size of the alphabet is too large, expected a "
+                          "value in the range [0, 257), but found 257");
     REQUIRE_EXCEPTION_MSG(
         alphabet.init("aba"s),
         "invalid alphabet \"aba\", duplicate letter 'a' found in position "
@@ -267,7 +270,8 @@ namespace libsemigroups {
     Alphabet<std::vector<uint8_t>> alphabet;
     alphabet.init(2);
     REQUIRE_EXCEPTION_MSG(alphabet.init(257),
-                          "expected a value in the range [0, 257), found 257");
+                          "the size of the alphabet is too large, expected a "
+                          "value in the range [0, 257), but found 257");
     REQUIRE(alphabet.size() == 2);
     REQUIRE_EXCEPTION_MSG(std::ignore = alphabet.letter(3),
                           "expected a value in [0, 2), found 3");
@@ -339,6 +343,7 @@ namespace libsemigroups {
     using literals::operator""_w;
 
     {
+      // TODO rm <std::string>
       Alphabet<std::string> alphabet("ab");
       alphabet::add_letter(alphabet);
       REQUIRE(alphabet.letters() == "abc");
@@ -386,6 +391,23 @@ namespace libsemigroups {
                             "the argument 2 already belongs to the alphabet "
                             "[0, 2], expected an unused letter");
     }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet",
+                          "029",
+                          "add_letter (StaticVector)",
+                          "[quick]") {
+    Alphabet<StaticVector> alphabet(64);
+    REQUIRE_EXCEPTION_MSG(
+        alphabet.add_letter(65),
+        "there are currently 64 letters in the alphabet, adding 1 new letter "
+        "would exceed the max_size() (== 64) of the alphabet");
+
+    REQUIRE(alphabet::first_unused_letter(alphabet) == 64);
+    REQUIRE_EXCEPTION_MSG(
+        alphabet::add_letter(alphabet),
+        "there are currently 64 letters in the alphabet, adding 1 new letter "
+        "would exceed the max_size() (== 64) of the alphabet");
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Alphabet",
@@ -767,5 +789,38 @@ namespace libsemigroups {
     REQUIRE(Alphabet<detail::StaticVector1<uint8_t, 300>>().max_size() == 256);
     REQUIRE(Alphabet<std::vector<uint16_t>>().max_size() == 65536);
     REQUIRE(Alphabet<std::vector<int16_t>>().max_size() == 65536);
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Alphabet", "030", "letter value limits", "[quick]") {
+    using words::human_readable_letter;
+
+    SECTION("all 256 byte values are usable") {
+      using Word = std::vector<uint8_t>;
+      REQUIRE(human_readable_letter<Word>(255) == 255);
+      REQUIRE_EXCEPTION_MSG(human_readable_letter<Word>(256),
+                            "expected the argument to be in the range "
+                            "[0, 256), found 256");
+      Alphabet<Word> alphabet(256);
+      REQUIRE_EXCEPTION_MSG(alphabet::first_unused_letter(alphabet),
+                            "the argument (Alphabet) already has the maximum "
+                            "size of 256, there are no unused letters");
+    }
+
+    SECTION("counting signed 32-bit letters does not overflow") {
+      using Word = std::vector<int32_t>;
+      REQUIRE(alphabet::first_unused_letter(Alphabet<Word>{}) == 0);
+      if constexpr (std::numeric_limits<size_t>::digits > 32) {
+        constexpr auto count = Alphabet<Word>::number_of_letter_values();
+        REQUIRE(count == (uint64_t{1} << 32));
+        REQUIRE_EXCEPTION_MSG(human_readable_letter<Word>(count),
+                              "expected the argument to be in the range "
+                              "[0, 4294967296), found 4294967296");
+      }
+    }
+
+    SECTION("the largest size_t is a valid letter index") {
+      constexpr auto max = std::numeric_limits<size_t>::max();
+      REQUIRE(human_readable_letter<std::vector<size_t>>(max) == max);
+    }
   }
 }  // namespace libsemigroups

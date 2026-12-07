@@ -467,8 +467,10 @@ namespace libsemigroups {
     //!
     //! \returns A reference to \c *this.
     //!
-    //! \exceptions
-    //! \no_libsemigroups_except
+    //! \throws LibsemigroupsException if the number of distinct letters in the
+    //! rules exceeds \ref Alphabet<Word>::max_size.
+    //!
+    //! \strong_guarantee
     //!
     //! \complexity
     //! At most \f$O(mn)\f$ where \f$m\f$ is the number of rules, and \f$n\f$ is

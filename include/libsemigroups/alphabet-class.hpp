@@ -253,6 +253,21 @@ namespace libsemigroups {
     //! Constant on average, worst case linear in the size of the alphabet.
     void throw_if_letter_in_alphabet(native_letter_type x) const;
 
+    //! Check if it's possible to add a given number of letters.
+    //!
+    //! This function checks if the type \p Word is sufficiently wide to
+    //! contains an additional \p n letters, and throws if it is not.
+    //!
+    //! \param n the number of letters to be added.
+    //!
+    //! \throws LibsemigroupsException if `n > max_size() - size()`.
+    //!
+    //! \complexity
+    //! Constant.
+    //!
+    //! \sa \ref max_size, \ref number_of_letter_values, \ref size.
+    void throw_if_cannot_add_letters(size_type n) const;
+
     ////////////////////////////////////////////////////////////////////////
     // Container type attributes
     ////////////////////////////////////////////////////////////////////////
@@ -336,9 +351,8 @@ namespace libsemigroups {
     //! \ref native_word_type can have.
     //!
     //! This function returns the maximum size that an alphabet over
-    //! \ref native_word_type can have. This is the minimum of the size of the
-    //! range of values supported by \ref native_letter_type and the maximum
-    //! size of \ref native_word_type.
+    //! \ref native_word_type can have. This is the minimum of
+    //! \ref number_of_letter_values and `native_word_type::max_size()`.
     //!
     //! \returns The maximum size of an alphabet over \ref native_word_type.
     //!
@@ -347,8 +361,28 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! Constant.
+    // TODO(v4) in C++20 native_word_type::max_size() is constexpr, make this
+    // constexpr
     [[nodiscard]] size_t max_size() const noexcept {
-      return std::min(max_size_constexpr(), _letters.max_size());
+      return std::min(number_of_letter_values(), _letters.max_size());
+    }
+
+    //! \brief Returns the number of distinct values \ref native_letter_type
+    //! can have.
+    //!
+    //! This function returns the number of distinct values that
+    //! \ref native_letter_type can have.
+    //!
+    //! \returns The number of distinct values supported by
+    //! \ref native_letter_type.
+    //!
+    //! \exceptions
+    //! \noexcept
+    //!
+    //! \complexity
+    //! Constant.
+    [[nodiscard]] constexpr static size_t number_of_letter_values() noexcept {
+      return detail::number_of_letter_values<Word>();
     }
 
     ////////////////////////////////////////////////////////////////////////
@@ -522,11 +556,6 @@ namespace libsemigroups {
     void try_set_letters(decltype(_letters_map)& letters_map,
                          native_word_type&       old_letters);
     void throw_if_duplicate_letters(decltype(_letters_map)& letters_map) const;
-
-    // TODO(v4) in C++20 native_word_type::max_size() is constexpr, so we can
-    // remove the max_size function below, move the std::min from there to here,
-    // and rename this max_size
-    [[nodiscard]] constexpr static size_t max_size_constexpr() noexcept;
   };  // class Alphabet
 
   //! \relates Alphabet

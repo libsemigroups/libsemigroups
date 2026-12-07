@@ -789,6 +789,8 @@ namespace libsemigroups {
         return UNDEFINED;
       }
 
+      p.alphabet_v4().throw_if_cannot_add_letters(1);
+
       auto e = alphabet::first_unused_letter(p.alphabet_v4());
       if (e == UNDEFINED) {
         auto occupied = p.alphabet_v4();
@@ -1068,17 +1070,7 @@ namespace libsemigroups {
       // replace_subword checks whether or not first == last.
       detail::throw_if_empty_word_not_allowed(first, last);
 
-      // TODO factor this out and use it elsewhere?
-      size_t max_alphabet = p.alphabet_v4().max_size();
-
-      if (p.alphabet_v4().size() + 1 > max_alphabet) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "there are currently {} letters in the alphabet, adding a new "
-            "letter would exceed the capacity of "
-            "Presentation<Word>::native_letter_type, which is {}",
-            p.alphabet_v4().size(),
-            max_alphabet);
-      }
+      p.alphabet_v4().throw_if_cannot_add_letters(1);
 
       // We take a copy here to avoid the situation where we pass in iterators
       // pointing at one of the rules, which then messes everything up below.
@@ -1193,6 +1185,10 @@ namespace libsemigroups {
         return false;
       }
 
+      auto const orig_num_gens = p.alphabet_v4().size();
+      // TODO(v4) make constexpr when Alphabet::max_size is constexpr
+      auto const alphabet_max_size = p.alphabet_v4().max_size();
+
       auto const& u = p.rules[0];
       auto const& v = p.rules[1];
 
@@ -1205,18 +1201,28 @@ namespace libsemigroups {
                  + 1;
 
       std::unordered_map<Word, size_t, Hash<Word>, EqualTo<Word>> map;
-      auto word_to_num = [&map](auto first, auto last) {
-        auto result
-            = map.try_emplace(Word(first, last), map.size()).first->second;
-        if (result > std::numeric_limits<Letter>::max()) {
+      auto word_to_num = [&](auto first, auto last) {
+        auto const& [word, num]
+            = *map.try_emplace(Word(first, last), map.size()).first;
+        if (num > std::numeric_limits<Letter>::max()) {
           LIBSEMIGROUPS_EXCEPTION(
               "exceeded the capacity of "
               "Presentation<Word>::native_letter_type, which is {}, convert "
               "your presentation using the \"to\" function with a wider letter "
               "type, and try again!",
               std::numeric_limits<Letter>::max());
+        } else if (map.size() > alphabet_max_size) {
+          auto const gens_added = map.size() - orig_num_gens;
+          LIBSEMIGROUPS_EXCEPTION(
+              "there are currently {} letters in the alphabet, strong "
+              "compression would add at least {} new letter{} which would "
+              "exceed the max_size() (== {}) of the alphabet",
+              orig_num_gens,
+              gens_added,
+              gens_added == 1 ? "" : "s",
+              alphabet_max_size);
         }
-        return result;
+        return num;
       };
 
       auto compress_word = [&k, &word_to_num](Word const& word) {
@@ -1376,13 +1382,24 @@ namespace libsemigroups {
       // Must call validate(p) otherwise f(val) may
       // segfault if val is not in the alphabet
       validate(p);
+      // TODO(v4) move this further done, and use Result::max_size()
+      Result result;
+
+      if (p.alphabet_v4().size() > result.alphabet_v4().max_size()) {
+        LIBSEMIGROUPS_EXCEPTION("the size of the alphabet of the argument is "
+                                "too large for the Result type, expected a "
+                                "value in the range [0, {}), but found {}",
+                                result.alphabet_v4().max_size(),
+                                p.alphabet_v4().size());
+      }
+
       WordOutput new_alphabet;
       new_alphabet.resize(p.alphabet_v4().size());
       std::transform(p.alphabet_v4().letters().cbegin(),
                      p.alphabet_v4().letters().cend(),
                      new_alphabet.begin(),
                      f);
-      Result result(std::move(new_alphabet));
+      result.alphabet_v4().init(std::move(new_alphabet));
       result.contains_empty_word(p.contains_empty_word());
 
       WordOutput rel;

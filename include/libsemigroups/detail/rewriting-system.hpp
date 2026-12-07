@@ -346,6 +346,7 @@ namespace libsemigroups {
       ////////////////////////////////////////////////////////////////////////
 
       using native_word_type     = Rule::native_word_type;
+      using native_letter_type   = Rule::native_letter_type;
       using reduction_order      = ReductionOrder<Default, false>;
       using rule_const_reference = RewritingSystemBase::rule_const_reference;
 
@@ -461,6 +462,7 @@ namespace libsemigroups {
       ////////////////////////////////////////////////////////////////////////
 
       using native_word_type     = Rule::native_word_type;
+      using native_letter_type   = Rule::native_letter_type;
       using rule_const_reference = RewritingSystemBase::rule_const_reference;
       using reduction_order      = ReductionOrder<Default, false>;
 

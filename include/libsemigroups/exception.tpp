@@ -94,5 +94,22 @@ namespace libsemigroups {
         }
       }
     }
+
+    template <typename Word>
+    constexpr size_t number_of_letter_values() noexcept {
+      using Letter          = typename Word::value_type;
+      constexpr size_t bits = std::numeric_limits<Letter>::digits
+                              + std::numeric_limits<Letter>::is_signed;
+
+      if constexpr (bits < std::numeric_limits<size_t>::digits) {
+        // This is the "correct" answer
+        return size_t(1) << bits;
+      } else {
+        // This answer is the ("correct" answer - 1), since we cannot represent
+        // the "correct" answer 2 ^ 64 using a size_t.
+        return std::numeric_limits<size_t>::max();
+      }
+    }
+
   }  // namespace detail
 }  // namespace libsemigroups

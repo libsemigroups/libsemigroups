@@ -15,9 +15,10 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-#include <cstddef>  // for size_t
-#include <utility>  // for move
-#include <vector>   // for vector
+#include <cstddef>      // for size_t
+#include <type_traits>  // for is_signed_v
+#include <utility>      // for move
+#include <vector>       // for vector
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEMPLATE_TEST_CASE
 
@@ -31,7 +32,8 @@
 #include "libsemigroups/word-range.hpp"             // for operator""_w
 #include "libsemigroups/words-helpers.hpp"          // for WordRange
 
-#include "libsemigroups/detail/report.hpp"  // for ReportGuard
+#include "libsemigroups/detail/containers.hpp"  // for StaticVector1
+#include "libsemigroups/detail/report.hpp"      // for ReportGuard
 
 namespace libsemigroups {
 
@@ -492,6 +494,52 @@ namespace libsemigroups {
       KnuthBendix<word_type, TestType> kbq(twosided, q);
       REQUIRE_THROWS_AS(knuth_bendix::non_trivial_classes(kbq, kbp),
                         LibsemigroupsException);
+    }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
+                          "057",
+                          "one-sided generating pair alphabet limits",
+                          "[quick][knuth-bendix]") {
+    SECTION("the public alphabet is full") {
+      Presentation<detail::StaticVector1<size_t, 2>> p;
+      p.alphabet_v4().init(2);
+      KnuthBendix kb(congruence_kind::onesided, p);
+      REQUIRE_EXCEPTION_MSG(
+          knuth_bendix::add_generating_pair(kb, {0}, {1}),
+          "it is not possible to add generating pairs to a 1-sided "
+          "KnuthBendix over a presentation with 2 generators because an "
+          "additional generator is required, making the number of generators "
+          "exceed the max_size() (== 2) of the alphabet in presentation()");
+    }
+
+    // With signed char the internal index runs out first. With unsigned char
+    // all 256 internal letters can be used before the extra one is requested.
+    Presentation<word_type> p;
+    if constexpr (std::is_signed_v<char>) {
+      SECTION("the extra internal index exceeds the largest letter") {
+        p.alphabet_v4().init(128);
+        KnuthBendix kb(congruence_kind::onesided, p);
+        REQUIRE_EXCEPTION_MSG(
+            knuth_bendix::add_generating_pair(kb, {0}, {1}),
+            "it is not possible to add generating pairs to a 1-sided "
+            "KnuthBendix over a presentation with 128 generators because an "
+            "additional generator is required, in internal_presentation() this "
+            "generator would have index 128, but the largest representable "
+            "internal letter is 127");
+      }
+    } else {
+      SECTION("the internal alphabet is full") {
+        p.alphabet_v4().init(256);
+        KnuthBendix kb(congruence_kind::onesided, p);
+        REQUIRE_EXCEPTION_MSG(
+            knuth_bendix::add_generating_pair(kb, {0}, {1}),
+            "it is not possible to add generating pairs to a 1-sided "
+            "KnuthBendix over a presentation with 256 generators because an "
+            "additional generator is required, making the number of "
+            "generators exceed the max_size() (== 256) of the alphabet in "
+            "internal_presentation()");
+      }
     }
   }
 

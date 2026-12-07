@@ -264,31 +264,7 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p i exceeds the number of characters.
     template <typename Word = std::string>
-    typename Word::value_type human_readable_letter(size_t i) {
-      // This check ensures that i is not too large to be converted to a
-      // Word::value_type. This is check is only needed if the number of
-      // distinct Word::value objects is less than the number of distinct size_t
-      // objects.
-      if constexpr (sizeof(typename Word::value_type) < sizeof(size_t)) {
-        if (i > std::numeric_limits<typename Word::value_type>::max()
-                    - std::numeric_limits<typename Word::value_type>::min()) {
-          LIBSEMIGROUPS_EXCEPTION(
-              "expected the argument to be in the range [0, {}), found {}",
-              1 + std::numeric_limits<typename Word::value_type>::max()
-                  - std::numeric_limits<typename Word::value_type>::min(),
-              i);
-        }
-      }
-      if constexpr (!std::is_same_v<Word, std::string>) {
-        return static_cast<typename Word::value_type>(i);
-      } else {
-        // Choose visible characters a-zA-Z0-9 first before anything else
-        // The ascii ranges for these characters are: [97, 123), [65, 91),
-        // [48, 58) so the remaining range of chars that are appended to the end
-        // after these chars are [0,48), [58, 65), [91, 97), [123, 255]
-        return detail::chars_in_human_readable_order()[i];
-      }
-    }
+    [[nodiscard]] typename Word::value_type human_readable_letter(size_t i);
 
     ////////////////////////////////////////////////////////////////////////
     // operator+

@@ -932,10 +932,20 @@ namespace libsemigroups {
         return _array[_size - 1];
       }
 
+      T const& front() const {
+        LIBSEMIGROUPS_ASSERT(_size != 0);
+        return _array[0];
+      }
+
       // Not noexcept because std::array::operator[] isn't
       T& back() {
         LIBSEMIGROUPS_ASSERT(_size != 0);
         return _array[_size - 1];
+      }
+
+      T& front() {
+        LIBSEMIGROUPS_ASSERT(_size != 0);
+        return _array[0];
       }
 
       using iterator       = typename std::array<T, N>::iterator;

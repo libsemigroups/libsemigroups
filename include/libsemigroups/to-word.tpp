@@ -43,7 +43,8 @@ namespace libsemigroups {
     template <typename From>
     ToWord<From>& ToWord<From>::init(From const& alphabet) {
       if (alphabet.size() > 256) {
-        // TODO replace 256 with numeric_limits::max - numeric_limits::min
+        // TODO(v4) if ToString uses an Alphabet or Alphabet::max_size is
+        // constexpr, then replace the 256 here with that.
         LIBSEMIGROUPS_EXCEPTION("The argument (alphabet) is too big, expected "
                                 "at most 256, found {}",
                                 alphabet.size());

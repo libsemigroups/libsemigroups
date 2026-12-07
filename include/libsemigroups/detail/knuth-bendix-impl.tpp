@@ -419,11 +419,13 @@ namespace libsemigroups {
       auto& pairs = internal_generating_pairs();
 
       if (kind() == congruence_kind::onesided && !pairs.empty()) {
-        LIBSEMIGROUPS_ASSERT(
-            p.alphabet_v4().size()
-            < std::numeric_limits<typename native_word_type::value_type>::max()
-                  - std::numeric_limits<
-                      typename native_word_type::value_type>::min());
+        // Required so that we can store all the letters including the new one
+        // in the underlying alphabet
+        LIBSEMIGROUPS_ASSERT(p.alphabet_v4().size()
+                             < p.alphabet_v4().max_size());
+        // Required so that the alphabet can be normalized.
+        LIBSEMIGROUPS_ASSERT(p.alphabet_v4().size()
+                             <= std::numeric_limits<native_letter_type>::max());
         p.alphabet_v4().init(
             p.alphabet_v4().letters()
             + static_cast<typename native_word_type::value_type>(

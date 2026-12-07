@@ -255,6 +255,7 @@ namespace libsemigroups {
         //
         // We could "throw_if_bad_inverses" here instead, but there's no need
         // because nothing actually goes wrong below if there are no inverses.
+        // TODO remove the next line?
         ip.throw_if_empty_word_not_allowed(ip.inverses_v4().begin(),
                                            ip.inverses_v4().end());
         ip.alphabet_v4().throw_if_letter_not_in_alphabet(
@@ -288,24 +289,37 @@ namespace libsemigroups {
         InversePresentation<Word>> {
       using Letter = typename Word::value_type;
 
+      size_t const   n = p.alphabet_v4().size();
       constexpr auto max_letter
           = static_cast<size_t>(std::numeric_limits<Letter>::max() / 2 + 1);
 
-      if (p.alphabet_v4().size() > max_letter) {
+      if (n > max_letter) {
         // If we have signed chars, for example, then we cannot do {0, ...,
         // 128}, since 128 cannot be represented, it equals -128
+        // This is required because the doc promises that the output is
+        // normalized.
         LIBSEMIGROUPS_EXCEPTION(
-            "the alphabet of the argument (a presentation) is too large, "
-            "expected at most {}, but found {}",
+            "the alphabet of the argument (a presentation) is too large to "
+            "permit the returned presentation to have a normalized alphabet, "
+            "expected size at most {}, but found {}",
             max_letter,
             p.alphabet_v4().size());
+      }
+
+      size_t const max_size = p.alphabet_v4().max_size() / 2;
+      if (n > max_size) {
+        LIBSEMIGROUPS_EXCEPTION("the size of the alphabet of the argument is "
+                                "too large for the Result type, expected a "
+                                "value in the range [0, {}), but found {}",
+                                max_size + 1,
+                                n);
       }
 
       InversePresentation<Word> result(p);
       presentation::normalize_alphabet(
           static_cast<Presentation<Word>&>(result));  // calls validate(p)
 
-      Word new_alphabet(2 * result.alphabet_v4().size(), 0);
+      Word new_alphabet(2 * n, 0);
       std::iota(new_alphabet.begin(),
                 new_alphabet.end(),
                 typename Word::value_type(0));

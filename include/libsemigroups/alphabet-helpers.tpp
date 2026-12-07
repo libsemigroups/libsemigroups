@@ -40,41 +40,22 @@ namespace libsemigroups::alphabet {
   template <typename Word>
   typename Alphabet<Word>::native_letter_type
   first_unused_letter(Alphabet<Word> const& alphabet) {
-    using native_letter_type = typename Alphabet<Word>::native_letter_type;
-    using size_type          = typename Word::size_type;
-
-    auto const max_letter = static_cast<size_type>(
-        std::numeric_limits<native_letter_type>::max()
-        - std::numeric_limits<native_letter_type>::min());
-
-    // If the size of native_letter_type is the same as the size of size_t,
-    // then the largest possible alphabet [0, max] has size one larger than
-    // max. To prevent alphabet.size() overflowing, we don't allow this.
-    if constexpr (sizeof(native_letter_type) >= sizeof(size_type)) {
-      if (alphabet.size() == max_letter) {
-        // This is untestable at present, can't construct an alphabet with
-        // such a large number of letters.
+    constexpr size_t count = detail::number_of_letter_values<Word>();
+    if constexpr (count != std::numeric_limits<size_t>::max()) {
+      if (alphabet.size() >= count) {
         LIBSEMIGROUPS_EXCEPTION(
-            "the alphabet of the 1st argument already has the maximum size "
-            "of {}, there are no unused letters",
-            max_letter);
-      }
-    } else {
-      if (alphabet.size() == max_letter + 1) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the alphabet of the 1st argument already has the maximum size "
-            "of {}, there are no unused letters",
-            std::numeric_limits<native_letter_type>::max()
-                - std::numeric_limits<native_letter_type>::min());
+            "the argument (Alphabet) already has the maximum size of "
+            "{}, there are no unused letters",
+            alphabet.number_of_letter_values());
       }
     }
-
     return first_unused_letter_no_checks(alphabet);
   }
 
   template <typename Word>
   typename Alphabet<Word>::native_letter_type
   add_letter(Alphabet<Word>& alphabet) {
+    alphabet.throw_if_cannot_add_letters(1);
     auto result = first_unused_letter(alphabet);
     alphabet.add_letter_no_checks(result);
     return result;

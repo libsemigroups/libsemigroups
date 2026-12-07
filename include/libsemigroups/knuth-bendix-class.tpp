@@ -16,6 +16,8 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+#include "libsemigroups/detail/cong-common-class.hpp"
+#include <limits>
 namespace libsemigroups {
   template <typename Word,
             typename RewritingSystem,
@@ -150,8 +152,7 @@ namespace libsemigroups {
             "congruences KnuthBendix requires an additional letter in "
             "the alphabet of its presentation, in this case {}, which "
             "belongs to presentation().alphabet_v4().letters() but cannot "
-            "belong to the "
-            "input for any of its member functions)",
+            "belong to the input for any of its member functions)",
             detail::to_printable(*it),
             detail::to_printable(alpha_to_print),
             detail::to_printable(alpha.back()));
@@ -200,16 +201,47 @@ namespace libsemigroups {
       Iterator3 first2,
       Iterator4 last2) {
     if (detail::CongruenceCommon::kind() == congruence_kind::onesided) {
-      size_t max_alphabet
-          = std::numeric_limits<std::string::value_type>::max()
-            - std::numeric_limits<std::string::value_type>::min() + 1;
-      if (_presentation.alphabet_v4().size() == max_alphabet) {
+      size_t const num_gens        = _presentation.alphabet_v4().size();
+      size_t const max_size_public = _presentation.alphabet_v4().max_size();
+      using InternalLetter = typename KnuthBendixImpl_::native_letter_type;
+
+      if (num_gens >= max_size_public) {
         LIBSEMIGROUPS_EXCEPTION(
             "it is not possible to add generating pairs to a 1-sided "
-            "KnuthBendix instance over a presentation with {} generators, "
-            "(because an additional letter is required in the alphabet that "
-            "cannot belong to any generating pair)",
-            max_alphabet);
+            "KnuthBendix over a presentation with {} generators because an "
+            "additional generator is required, making the number of generators "
+            "exceed the max_size() (== {}) of the alphabet in presentation()",
+            num_gens,
+            max_size_public);
+      }
+
+      size_t const max_size_internal
+          = KnuthBendixImpl_::internal_presentation().alphabet_v4().max_size();
+      if (num_gens >= max_size_internal) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "it is not possible to add generating pairs to a 1-sided "
+            "KnuthBendix over a presentation with {} generators because an "
+            "additional generator is required, making the number of "
+            "generators exceed the max_size() (== {}) of the alphabet in "
+            "internal_presentation()",
+            num_gens,
+            max_size_internal);
+      }
+
+      // The next check is necessary because KnuthBendixImpl requires a
+      // normalized alphabet, and if the new letter is greater than the max.
+      // then the alphabet cannot be normalized.
+      constexpr size_t max_gen = std::numeric_limits<InternalLetter>::max();
+      if (num_gens > max_gen) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "it is not possible to add generating pairs to a 1-sided "
+            "KnuthBendix over a presentation with {} generators because an "
+            "additional generator is required, in internal_presentation() this "
+            "generator would have index {}, but the largest representable "
+            "internal letter is {}",
+            num_gens,
+            num_gens,
+            max_gen);
       }
     }
     // Call detail::CongruenceCommon version so that we perform bound checks

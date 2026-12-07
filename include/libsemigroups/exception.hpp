@@ -149,6 +149,11 @@ namespace libsemigroups {
       throw_if_any_not_in_range(first, last, 0, upper, prefix);
     }
 
+    // This is required here so that we can use it in alphabet-class.hpp and in
+    // words-helpers.hpp where the latter includes the former.
+    template <typename Word>
+    [[nodiscard]] constexpr size_t number_of_letter_values() noexcept;
+
   }  // namespace detail
 }  // namespace libsemigroups
 
