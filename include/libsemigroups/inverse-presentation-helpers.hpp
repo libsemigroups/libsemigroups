@@ -37,9 +37,9 @@ namespace libsemigroups {
 
     //! \brief Change or re-order the alphabet.
     //!
-    //! This function replaces `p.alphabet()` with \p new_alphabet, where
-    //! possible, and re-writes the rules and inverses in the presentation using
-    //! the new alphabet.
+    //! This function replaces `p.alphabet_v4().letters()` with \p new_alphabet,
+    //! where possible, and re-writes the rules and inverses in the presentation
+    //! using the new alphabet.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the inverse presentation.
@@ -48,7 +48,8 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if:
     //! * \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses
     //!   throws on the initial presentation;
-    //! * the size of `p.alphabet()` and \p new_alphabet do not agree;
+    //! * the size of `p.alphabet_v4().letters()` and \p new_alphabet do not
+    //! agree;
     //! * \p new_alphabet contains duplicate letters; or
     //! * \p new_alphabet is passed as an rvalue and refers to an element of
     //!   `p.rules`.
@@ -60,8 +61,8 @@ namespace libsemigroups {
 
     //! \brief Change or re-order the alphabet without checking.
     //!
-    //! This function replaces `p.alphabet()` with \p new_alphabet and
-    //! re-writes the rules and inverses in \p p using the new alphabet.
+    //! This function replaces `p.alphabet_v4().letters()` with \p new_alphabet
+    //! and re-writes the rules and inverses in \p p using the new alphabet.
     //!
     //! \tparam Word the type of the words in the inverse presentation.
     //! \param p the inverse presentation.
@@ -108,8 +109,7 @@ namespace libsemigroups {
     //! \param p the InversePresentation
     //! \returns the inverse semigroup generating set.
     //!
-    //! \throws LibsemigroupsException if
-    //! `p.throw_if_bad_alphabet_rules_or_inverses()` throws.
+    //! \throws LibsemigroupsException if `validate(p)` throws.
     //!
     //! \sa inverse_alphabet
     template <typename Word>
