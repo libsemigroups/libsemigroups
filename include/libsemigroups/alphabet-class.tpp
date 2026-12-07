@@ -155,6 +155,23 @@ namespace libsemigroups {
     }
   }
 
+  template <typename Word>
+  void Alphabet<Word>::throw_if_letter_in_alphabet(native_letter_type c) const {
+    if (contains(c)) {
+      auto msg = fmt::format("the argument {} already belongs to the alphabet "
+                             "{}, expected an unused letter",
+                             detail::to_printable(c),
+                             detail::to_printable(letters()));
+      if constexpr (std::is_same_v<native_letter_type, char>) {
+        if (!std::isprint(c) && detail::isprint(_letters)) {
+          msg += fmt::format(
+              " == {}", std::vector<int>(_letters.begin(), _letters.end()));
+        }
+      }
+      LIBSEMIGROUPS_EXCEPTION(msg);
+    }
+  }
+
   ////////////////////////////////////////////////////////////////////////
   // Alphabet attributes
   ////////////////////////////////////////////////////////////////////////
@@ -190,13 +207,35 @@ namespace libsemigroups {
   template <typename Word>
   Alphabet<Word>&
   Alphabet<Word>::add_letter(typename Alphabet<Word>::native_letter_type x) {
+    throw_if_letter_in_alphabet(x);
+    return add_letter_no_checks(x);
+  }
+
+  template <typename Word>
+  Alphabet<Word>& Alphabet<Word>::remove_letter_no_checks(
+      typename Alphabet<Word>::native_letter_type x) {
+    size_t const index = _letters_map[x];
+    _letters_map.erase(x);
+    auto const start = _letters.begin() + index;
+    for (auto it = start + 1; it != _letters.end(); ++it) {
+      --_letters_map[*it];
+    }
+    _letters.erase(start, start + 1);
+    return *this;
+  }
+
+  template <typename Word>
+  Alphabet<Word>&
+  Alphabet<Word>::remove_letter(typename Alphabet<Word>::native_letter_type x) {
     if (contains(x)) {
-      LIBSEMIGROUPS_EXCEPTION("the argument {} already belongs to the alphabet "
-                              "{}, expected an unused letter",
+      remove_letter_no_checks(x);
+    } else {
+      LIBSEMIGROUPS_EXCEPTION("the argument {} does not belong to the alphabet "
+                              "{}, expected an existing letter",
                               detail::to_printable(x),
                               detail::to_printable(letters()));
     }
-    return add_letter_no_checks(x);
+    return *this;
   }
 
   ////////////////////////////////////////////////////////////////////////
@@ -229,33 +268,6 @@ namespace libsemigroups {
                               std::distance(_letters.cbegin(), it),
                               pos);
     }
-  }
-
-  template <typename Word>
-  Alphabet<Word>& Alphabet<Word>::remove_letter_no_checks(
-      typename Alphabet<Word>::native_letter_type x) {
-    size_t const index = _letters_map[x];
-    _letters_map.erase(x);
-    auto const start = _letters.begin() + index;
-    for (auto it = start + 1; it != _letters.end(); ++it) {
-      --_letters_map[*it];
-    }
-    _letters.erase(start, start + 1);
-    return *this;
-  }
-
-  template <typename Word>
-  Alphabet<Word>&
-  Alphabet<Word>::remove_letter(typename Alphabet<Word>::native_letter_type x) {
-    if (contains(x)) {
-      remove_letter_no_checks(x);
-    } else {
-      LIBSEMIGROUPS_EXCEPTION("the argument {} does not belong to the alphabet "
-                              "{}, expected an existing letter",
-                              detail::to_printable(x),
-                              detail::to_printable(letters()));
-    }
-    return *this;
   }
 
   ////////////////////////////////////////////////////////////////////////

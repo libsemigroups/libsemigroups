@@ -241,6 +241,18 @@ namespace libsemigroups {
       throw_if_duplicate_letters(letters_map);
     }
 
+    //! \brief Check that a letter does not belong to the alphabet.
+    //!
+    //! Checks whether \p x belongs to the alphabet and throws if it does.
+    //!
+    //! \param x the letter to check.
+    //!
+    //! \throws LibsemigroupsException if \p x belongs to the alphabet.
+    //!
+    //! \complexity
+    //! Constant on average, worst case linear in the size of the alphabet.
+    void throw_if_letter_in_alphabet(native_letter_type x) const;
+
     ////////////////////////////////////////////////////////////////////////
     // Container type attributes
     ////////////////////////////////////////////////////////////////////////

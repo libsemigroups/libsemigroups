@@ -221,6 +221,16 @@ namespace libsemigroups {
     REQUIRE_NOTHROW(b.throw_if_letter_not_in_alphabet(1));
     REQUIRE_EXCEPTION_MSG(b.throw_if_letter_not_in_alphabet(2),
                           "invalid letter 2, valid letters are [0, 1]");
+    REQUIRE_EXCEPTION_MSG(b.throw_if_letter_in_alphabet(1),
+                          "the argument 1 already belongs to the alphabet "
+                          "[0, 1], expected an unused letter");
+    REQUIRE_NOTHROW(b.throw_if_letter_in_alphabet(2));
+
+    a.init("ab");
+    REQUIRE_EXCEPTION_MSG(a.throw_if_letter_in_alphabet('a'),
+                          "the argument 'a' already belongs to the alphabet "
+                          "\"ab\", expected an unused letter");
+    REQUIRE_NOTHROW(a.throw_if_letter_in_alphabet('c'));
 
     word_type w = {0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1};
     REQUIRE_NOTHROW(b.throw_if_letter_not_in_alphabet(w.begin(), w.end()));
