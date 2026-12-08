@@ -1269,6 +1269,7 @@ EXTRA_PROGRAMS += test_paths
 EXTRA_PROGRAMS += test_pbr
 EXTRA_PROGRAMS += test_pool
 EXTRA_PROGRAMS += test_presentation
+EXTRA_PROGRAMS += test_presentation_all
 EXTRA_PROGRAMS += test_presentation_examples
 EXTRA_PROGRAMS += test_race
 EXTRA_PROGRAMS += test_ranges
@@ -1711,6 +1712,13 @@ test_presentation_SOURCES =  tests/test-presentation.cpp
 test_presentation_SOURCES += tests/test-main.cpp
 test_presentation_SOURCES += $(CATCH2_SOURCES)
 test_presentation_LDADD = $(LDADD) $(CATCH2_LIBS) $(CATCH2MAIN_LIBS)
+
+test_presentation_all_SOURCES =  tests/test-inverse-presentation.cpp
+test_presentation_all_SOURCES += tests/test-presentation.cpp
+test_presentation_all_SOURCES += tests/test-to-presentation.cpp
+test_presentation_all_SOURCES += tests/test-main.cpp
+test_presentation_all_SOURCES += $(CATCH2_SOURCES)
+test_presentation_all_LDADD = $(LDADD) $(CATCH2_LIBS) $(CATCH2MAIN_LIBS)
 
 test_presentation_examples_SOURCES =  tests/test-presentation-examples-1.cpp
 test_presentation_examples_SOURCES += tests/test-presentation-examples-2.cpp
