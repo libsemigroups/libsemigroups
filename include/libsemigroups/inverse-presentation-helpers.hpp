@@ -32,10 +32,6 @@
 namespace libsemigroups {
 
   namespace presentation {
-    //! \copydoc change_alphabet(InversePresentation<Word>&, Word const&)
-    template <typename Word>
-    void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet);
-
     //! \brief Change or re-order the alphabet.
     //!
     //! This function replaces `p.alphabet_v4().letters()` with \p new_alphabet,
@@ -54,6 +50,10 @@ namespace libsemigroups {
     //! * \p new_alphabet contains duplicate letters; or
     //! * \p new_alphabet is passed as an rvalue and refers to an element of
     //!   `p.rules`.
+    template <typename Word>
+    void change_alphabet(InversePresentation<Word>& p, Word&& new_alphabet);
+
+    //! \copydoc change_alphabet(InversePresentation<Word>&, Word&&)
     template <typename Word>
     void change_alphabet(InversePresentation<Word>& p,
                          Word const&                new_alphabet) {
@@ -252,6 +252,30 @@ namespace libsemigroups {
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
     //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. See
+    //! \ref normalize_alphabet(InversePresentation<Word>&) for the assumptions
+    //! on the arguments.
+    template <typename Word>
+    void normalize_alphabet_no_checks(InversePresentation<Word>& p) {
+      detail::normalize_alphabet_no_checks(p);
+    }
+
+    //! \brief Normalize the alphabet to \f$\{0, \ldots, n - 1\}\f$.
+    //!
+    //! Modify the presentation in-place so that the alphabet is \f$\{0, \ldots,
+    //! n - 1\}\f$ (or equivalent) and rewrites the inverses and the rules to
+    //! use this alphabet.
+    //!
+    //! If the alphabet is already normalized, then no changes are made to the
+    //! presentation.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation.
+    //!
     //! \throws LibsemigroupsException if
     //! \ref InversePresentation::throw_if_bad_alphabet_rules_or_inverses throws
     //! on the initial presentation.
@@ -262,7 +286,9 @@ namespace libsemigroups {
     //! then \f$m = 128\f$ cannot be represented as an \c int8_t, since it
     //! overflows and becomes \f$-128\f$.
     template <typename Word>
-    void normalize_alphabet(InversePresentation<Word>& p);
+    void normalize_alphabet(InversePresentation<Word>& p) {
+      detail::normalize_alphabet(p);
+    }
 
     //! \brief Remove any trivially redundant generators.
     //!

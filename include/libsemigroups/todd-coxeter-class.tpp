@@ -49,7 +49,7 @@ namespace libsemigroups {
     } else {
       validate(p);
       _presentation = p;  // copy p in to _presentation
-      presentation::normalize_alphabet(p);
+      presentation::normalize_alphabet_no_checks(p);
       ToddCoxeterImpl::init(knd, std::move(p));
     }
     _generating_pairs.clear();
@@ -98,7 +98,7 @@ namespace libsemigroups {
       validate(p);
       _presentation = p;  // copy p in to _presentation
       auto copy     = p;
-      presentation::normalize_alphabet(copy);
+      presentation::normalize_alphabet_no_checks(copy);
       ToddCoxeterImpl::init(knd, copy, wg);
     }
     _generating_pairs.clear();

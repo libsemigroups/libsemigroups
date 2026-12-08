@@ -49,7 +49,7 @@ namespace libsemigroups {
       // InversePresentation<word_type>
       validate(p);
       _presentation = p;  // copy p in to _presentation
-      presentation::normalize_alphabet(p);
+      presentation::normalize_alphabet_no_checks(p);
       StephenImpl_::init(std::move(p));
     }
     _word.clear();

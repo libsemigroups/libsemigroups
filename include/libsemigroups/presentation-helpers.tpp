@@ -17,19 +17,38 @@
 //
 
 namespace libsemigroups {
-  // The next two forward decls are required to allow greedy_reduce_length +
-  // greedy_reduce_length_and_number_of_gens in detail to work.
 
-  // Forward decl
+  ////////////////////////////////////////////////////////////////////////
+  // Forward decls begin
+  ////////////////////////////////////////////////////////////////////////
+
+  // NOTE: The following forward decls are required to allow the completely
+  // generic:
+  // * greedy_reduce_length
+  // * greedy_reduce_length_and_number_of_gens
+  // * normalize_alphabet_no_checks
+  // * normalize_alphabet
+  // in detail to work. The issue being that the correct overloads (i.e. those
+  // for InversePresentation) of these functions need to be selected so they
+  // have to be visible to the compiler here.
+
   template <typename Word>
   class InversePresentation;
 
   namespace presentation {
-    // Forward decl
     template <typename Word>
     auto replace_word_with_new_generator(InversePresentation<Word>& p,
                                          Word const&                w);
+    template <typename Word>
+    void change_alphabet_no_checks(InversePresentation<Word>& p, Word&& w);
   }  // namespace presentation
+
+  template <typename Word>
+  void validate(InversePresentation<Word> const& p);
+
+  ////////////////////////////////////////////////////////////////////////
+  // Forward decls end
+  ////////////////////////////////////////////////////////////////////////
 
   namespace detail {
 
@@ -58,6 +77,35 @@ namespace libsemigroups {
           break;
         }
       }
+    }
+
+    template <typename P>
+    void normalize_alphabet_no_checks(P& p) {
+      typename P::native_word_type new_alphabet(p.alphabet_v4().size(), 0);
+      std::iota(new_alphabet.begin(), new_alphabet.end(), size_t(0));
+      presentation::change_alphabet_no_checks(p, std::move(new_alphabet));
+    }
+
+    template <typename P>
+    void normalize_alphabet(P& p) {
+      using Letter = typename P::native_letter_type;
+
+      auto const     n = p.alphabet_v4().size();
+      constexpr auto max_letter
+          = static_cast<size_t>(std::numeric_limits<Letter>::max());
+      // TODO factor out as throw_if_cannot_normalize
+      if (n != 0 && n - 1 > max_letter) {
+        LIBSEMIGROUPS_EXCEPTION("cannot normalize an alphabet of size {}, the "
+                                "largest representable letter is {}",
+                                n,
+                                max_letter);
+      }
+
+      validate(p);
+      detail::normalize_alphabet_no_checks(p);
+#ifdef LIBSEMIGROUPS_DEBUG
+      validate(p);
+#endif
     }
 
     template <typename Word>
@@ -822,27 +870,13 @@ namespace libsemigroups {
     }
 
     template <typename Word>
+    void normalize_alphabet_no_checks(Presentation<Word>& p) {
+      detail::normalize_alphabet_no_checks(p);
+    }
+
+    template <typename Word>
     void normalize_alphabet(Presentation<Word>& p) {
-      using Letter = typename Word::value_type;
-
-      auto const     n = p.alphabet_v4().size();
-      constexpr auto max_letter
-          = static_cast<size_t>(std::numeric_limits<Letter>::max());
-
-      if (n != 0 && n - 1 > max_letter) {
-        LIBSEMIGROUPS_EXCEPTION("cannot normalize an alphabet of size {}, the "
-                                "largest representable letter is {}",
-                                n,
-                                max_letter);
-      }
-
-      validate(p);
-      Word new_alphabet(p.alphabet_v4().size(), 0);
-      std::iota(new_alphabet.begin(), new_alphabet.end(), size_t(0));
-      change_alphabet_no_checks(p, std::move(new_alphabet));
-#ifdef LIBSEMIGROUPS_DEBUG
-      validate(p);
-#endif
+      detail::normalize_alphabet(p);
     }
 
     // This appears to be non-deterministic (different results with

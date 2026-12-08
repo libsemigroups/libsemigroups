@@ -1525,6 +1525,28 @@ namespace libsemigroups {
     //! \brief Normalize the alphabet to \f$\{0, \ldots, n - 1\}\f$.
     //!
     //! Modify the presentation in-place so that the alphabet is \f$\{0, \ldots,
+    //! n - 1\}\f$ (or equivalent) and rewrites the inverses and the rules to
+    //! use this alphabet.
+    //!
+    //! If the alphabet is already normalized, then no changes are made to the
+    //! presentation.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. See
+    //! \ref normalize_alphabet(Presentation<Word>&) for the assumptions on the
+    //! arguments.
+    template <typename Word>
+    void normalize_alphabet_no_checks(Presentation<Word>& p);
+
+    //! \brief Normalize the alphabet to \f$\{0, \ldots, n - 1\}\f$.
+    //!
+    //! Modify the presentation in-place so that the alphabet is \f$\{0, \ldots,
     //! n - 1\}\f$ (or equivalent) and rewrites the rules to use this alphabet.
     //!
     //! If the alphabet is already normalized, then no changes are made to the

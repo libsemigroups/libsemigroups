@@ -128,31 +128,6 @@ namespace libsemigroups {
     }
 
     template <typename Word>
-    void normalize_alphabet(InversePresentation<Word>& p) {
-      using Letter = typename Word::value_type;
-
-      auto const     n = p.alphabet_v4().size();
-      constexpr auto max_letter
-          = static_cast<size_t>(std::numeric_limits<Letter>::max());
-
-      if (n != 0 && n - 1 > max_letter) {
-        LIBSEMIGROUPS_EXCEPTION("cannot normalize an alphabet of size {}, the "
-                                "largest representable letter is {}",
-                                n,
-                                max_letter);
-      }
-
-      validate(p);
-      Word new_alphabet(p.alphabet_v4().size(), 0);
-      std::iota(new_alphabet.begin(), new_alphabet.end(), size_t(0));
-      change_alphabet_no_checks(p, std::move(new_alphabet));
-
-#ifdef LIBSEMIGROUPS_DEBUG
-      validate(p);
-#endif
-    }
-
-    template <typename Word>
     void remove_redundant_generators(InversePresentation<Word>& p) {
       validate(p);
       remove_trivial_rules(p);
@@ -287,7 +262,7 @@ namespace libsemigroups {
       size_t const   n = p.alphabet_v4().size();
       constexpr auto max_letter
           = static_cast<size_t>(std::numeric_limits<Letter>::max() / 2 + 1);
-
+      // TODO factor out to throw_if_cannot_be_normalized
       if (n > max_letter) {
         // If we have signed chars, for example, then we cannot do {0, ...,
         // 128}, since 128 cannot be represented, it equals -128
