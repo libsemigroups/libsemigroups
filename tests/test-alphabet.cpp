@@ -185,7 +185,7 @@ namespace libsemigroups {
         "invalid letter (char with value) 0, there are no letters in the "
         "alphabet");
 
-    Alphabet<std::string> a("ab");
+    Alphabet a("ab"s);
     REQUIRE_NOTHROW(a.throw_if_letter_not_in_alphabet('a'));
     REQUIRE_NOTHROW(a.throw_if_letter_not_in_alphabet('b'));
     REQUIRE_EXCEPTION_MSG(a.throw_if_letter_not_in_alphabet('c'),
@@ -285,7 +285,7 @@ namespace libsemigroups {
                           "006",
                           "add and remove letters",
                           "[quick]") {
-    Alphabet<std::string> a("ab");
+    Alphabet a("ab"s);
     a.add_letter('c');
     REQUIRE(a.letters() == "abc");
     REQUIRE(a.index('c') == 2);
@@ -304,7 +304,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("Alphabet", "007", "first_unused_letter", "[quick]") {
     using words::human_readable_letter;
-    Alphabet<std::string> alphabet("ab");
+    Alphabet alphabet("ab"s);
 
     REQUIRE(alphabet::first_unused_letter(alphabet) == 'c');
     alphabet.init("abcdefghijklmnopq");
@@ -343,23 +343,22 @@ namespace libsemigroups {
     using literals::operator""_w;
 
     {
-      // TODO rm <std::string>
-      Alphabet<std::string> alphabet("ab");
+      Alphabet alphabet("ab"s);
       alphabet::add_letter(alphabet);
       REQUIRE(alphabet.letters() == "abc");
     }
     {
-      Alphabet<std::string> alphabet("ac");
+      Alphabet alphabet("ac"s);
       alphabet::add_letter(alphabet);
       REQUIRE(alphabet.letters() == "acb");
     }
     {
-      Alphabet<std::string> alphabet("ac");
+      Alphabet alphabet("ac"s);
       alphabet.add_letter('b');
       REQUIRE(alphabet.letters() == "acb");
     }
     {
-      Alphabet<std::string> alphabet("ac");
+      Alphabet alphabet("ac"s);
       REQUIRE_EXCEPTION_MSG(alphabet.add_letter('c'),
                             "the argument 'c' already belongs to the alphabet "
                             "\"ac\", expected an unused letter");
@@ -473,7 +472,7 @@ namespace libsemigroups {
                           "operator==/!= - std::string",
                           "[quick]") {
     Alphabet<std::string> alphabet1(5);
-    Alphabet<std::string> alphabet2("abcde");
+    Alphabet              alphabet2("abcde"s);
     REQUIRE(alphabet1 == alphabet2);
     alphabet2.init("bacde");
     REQUIRE(alphabet1 != alphabet2);
@@ -797,7 +796,7 @@ namespace libsemigroups {
     SECTION("all 256 byte values are usable") {
       using Word = std::vector<uint8_t>;
       REQUIRE(human_readable_letter<Word>(255) == 255);
-      REQUIRE_EXCEPTION_MSG(human_readable_letter<Word>(256),
+      REQUIRE_EXCEPTION_MSG(std::ignore = human_readable_letter<Word>(256),
                             "expected the argument to be in the range "
                             "[0, 256), found 256");
       Alphabet<Word> alphabet(256);
@@ -812,7 +811,7 @@ namespace libsemigroups {
       if constexpr (std::numeric_limits<size_t>::digits > 32) {
         constexpr auto count = Alphabet<Word>::number_of_letter_values();
         REQUIRE(count == (uint64_t{1} << 32));
-        REQUIRE_EXCEPTION_MSG(human_readable_letter<Word>(count),
+        REQUIRE_EXCEPTION_MSG(std::ignore = human_readable_letter<Word>(count),
                               "expected the argument to be in the range "
                               "[0, 4294967296), found 4294967296");
       }
