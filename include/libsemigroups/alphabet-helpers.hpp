@@ -88,6 +88,25 @@ namespace libsemigroups {
     //!
     //! Adds the first letter not in \p alphabet and returns the added letter.
     //! The added letter is the value returned by
+    //! \ref first_unused_letter_no_checks before the alphabet is modified.
+    //!
+    //! \param alphabet the alphabet.
+    //!
+    //! \returns A value of type `Alphabet<Word>::native_letter_type`.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! This function does not check that an unused letter exists.
+    template <typename Word>
+    typename Alphabet<Word>::native_letter_type
+    add_letter_no_checks(Alphabet<Word>& alphabet);
+
+    //! \brief Add a letter.
+    //!
+    //! Adds the first letter not in \p alphabet and returns the added letter.
+    //! The added letter is the value returned by
     //! \ref first_unused_letter before the alphabet is modified.
     //!
     //! \param alphabet the alphabet.

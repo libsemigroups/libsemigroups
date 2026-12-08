@@ -54,11 +54,17 @@ namespace libsemigroups::alphabet {
 
   template <typename Word>
   typename Alphabet<Word>::native_letter_type
-  add_letter(Alphabet<Word>& alphabet) {
-    alphabet.throw_if_cannot_add_letters(1);
-    auto result = first_unused_letter(alphabet);
+  add_letter_no_checks(Alphabet<Word>& alphabet) {
+    auto result = first_unused_letter_no_checks(alphabet);
     alphabet.add_letter_no_checks(result);
     return result;
+  }
+
+  template <typename Word>
+  typename Alphabet<Word>::native_letter_type
+  add_letter(Alphabet<Word>& alphabet) {
+    alphabet.throw_if_cannot_add_letters(1);
+    return add_letter_no_checks(alphabet);
   }
 
   template <typename Word>
