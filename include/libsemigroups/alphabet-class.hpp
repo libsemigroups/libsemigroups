@@ -68,10 +68,13 @@ namespace libsemigroups {
     // Standard constructors + initializers
     ////////////////////////////////////////////////////////////////////////
 
+    // The "= default" are included in the header so that they can be
+    // conditionally noexcept.
+
     //! \brief Default constructor.
     //!
     //! Constructs an empty alphabet.
-    Alphabet();
+    Alphabet() = default;
 
     //! \brief Remove all letters in the alphabet.
     //!
@@ -87,12 +90,12 @@ namespace libsemigroups {
     //! \brief Default copy constructor.
     //!
     //! Default copy constructor.
-    Alphabet(Alphabet const&);
+    Alphabet(Alphabet const&) = default;
 
     //! \brief Default move constructor.
     //!
     //! Default move constructor.
-    Alphabet(Alphabet&&);
+    Alphabet(Alphabet&&) = default;
 
     //! \brief Default copy assignment operator.
     //!
@@ -100,7 +103,7 @@ namespace libsemigroups {
     //!
     //! \returns A reference to \c *this.
     // TODO(later) check for self assignment
-    Alphabet& operator=(Alphabet const&);
+    Alphabet& operator=(Alphabet const&) = default;
 
     //! \brief Default move assignment operator.
     //!
@@ -108,7 +111,7 @@ namespace libsemigroups {
     //!
     //! \returns A reference to \c *this.
     // TODO(later) check for self assignment
-    Alphabet& operator=(Alphabet&&);
+    Alphabet& operator=(Alphabet&&) = default;
 
     //! \brief Default destructor.
     //!

@@ -23,26 +23,11 @@ namespace libsemigroups {
   ////////////////////////////////////////////////////////////////////////
 
   template <typename Word>
-  Alphabet<Word>::Alphabet() = default;
-
-  template <typename Word>
   Alphabet<Word>& Alphabet<Word>::init() {
     _letters.clear();
     _letters_map.clear();
     return *this;
   }
-
-  template <typename Word>
-  Alphabet<Word>::Alphabet(Alphabet const&) = default;
-
-  template <typename Word>
-  Alphabet<Word>::Alphabet(Alphabet&&) = default;
-
-  template <typename Word>
-  Alphabet<Word>& Alphabet<Word>::operator=(Alphabet const&) = default;
-
-  template <typename Word>
-  Alphabet<Word>& Alphabet<Word>::operator=(Alphabet&&) = default;
 
   template <typename Word>
   Alphabet<Word>::~Alphabet() = default;
