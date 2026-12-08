@@ -36,6 +36,7 @@
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
+#include "libsemigroups/alphabet-class.hpp"        // for Alphabet
 #include "libsemigroups/bipart.hpp"                // for Bipartition
 #include "libsemigroups/constants.hpp"             // for operator==, operator!=
 #include "libsemigroups/exception.hpp"             // for LibsemigroupsException
@@ -1605,6 +1606,44 @@ namespace libsemigroups {
     p.init();
     REQUIRE(p.alphabet_v4().empty());
     REQUIRE(p.rules.empty());
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "060",
+                                   "init with an alphabet or a word",
+                                   "[quick][presentation]",
+                                   word_type,
+                                   std::string,
+                                   StaticVector) {
+    using W = TestType;
+    Presentation p(W({0, 1}));
+    p.contains_empty_word(true);
+    presentation::add_rule(p, W({0, 1}), W{});
+
+    SECTION("copy from a const alphabet") {
+      Alphabet const alphabet(W({4, 2, 3}));
+      REQUIRE(&p.init(alphabet) == &p);
+      REQUIRE(alphabet.letters() == W({4, 2, 3}));
+    }
+
+    SECTION("move from a temporary alphabet") {
+      REQUIRE(&p.init(Alphabet(W({4, 2, 3}))) == &p);
+    }
+
+    SECTION("copy from a const word") {
+      W const word({4, 2, 3});
+      REQUIRE(&p.init(word) == &p);
+      REQUIRE(word == W({4, 2, 3}));
+    }
+
+    SECTION("move from a temporary word") {
+      REQUIRE(&p.init(W({4, 2, 3})) == &p);
+    }
+
+    REQUIRE(p.alphabet_v4().letters() == W({4, 2, 3}));
+    REQUIRE(p.rules.empty());
+    REQUIRE_FALSE(p.contains_empty_word());
+    REQUIRE_NOTHROW(validate(p));
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",

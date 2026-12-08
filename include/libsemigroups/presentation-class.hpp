@@ -170,27 +170,64 @@ namespace libsemigroups {
       alphabet_no_checks(alphabet);
     }
 
+    //! \brief Re-initialize from alphabet.
+    //!
+    //! This function puts a Presentation object back into the same
+    //! state as if it had been freshly constructed with the same arguments.
+    //!
+    //! \param alphabet the alphabet
+    //!
+    //! \returns A reference to `*this`.
+    //!
+    //! \warning This function does no checks on its argument whatsoever. In
+    //! particular, it does not check whether or not \p alphabet or \p inverses
+    //! are themselves valid or that they are compatible with each other.
+    Presentation& init(Alphabet<native_word_type> const& alphabet) {
+      init();
+      // FIXME(later) this won't work if &alphabet == &_alphabet
+      _alphabet = alphabet;
+      return *this;
+    }
+
     //! \copydoc Presentation(Alphabet<native_word_type> const&)
     explicit Presentation(Alphabet<native_word_type>&& alphabet)
         : Presentation() {
       alphabet_no_checks(std::move(alphabet));
     }
 
-    //! \brief Construct from an alphabet.
-    //!
-    //! This function constructs a Presentation object from a
-    //! \ref native_word_type. The argument \p alphabet is used to construct an
-    //! Alphabet object, and then constructs a Presentation from that.
-    //!
-    //! \param alphabet the alphabet.
-    //!
-    //! \warning This function does no checks on its argument whatsoever.
+    //! \copydoc init(Alphabet<native_word_type> const&)
+    Presentation& init(Alphabet<native_word_type>&& alphabet) {
+      init();
+      // This should be okay if used as init(std::move(p.alphabet_v4()))
+      _alphabet = std::move(alphabet);
+      return *this;
+    }
+
+    //! \copydoc Presentation(Alphabet<native_word_type> const&)
     explicit Presentation(native_word_type const& alphabet)
         : Presentation(Alphabet(alphabet)) {}
 
-    //! \copydoc Presentation(native_word_type const&)
+    //! \copydoc init(Alphabet<native_word_type> const&)
+    Presentation& init(native_word_type const& alphabet) {
+      init();
+      // FIXME(later) this won't work if &alphabet == &_alphabet.letters()
+      alphabet_v4().init(alphabet);
+      return *this;
+    }
+
+    //! \copydoc Presentation(native_word_type&&)
     explicit Presentation(native_word_type&& alphabet)
         : Presentation(Alphabet(std::move(alphabet))) {}
+
+    //! \copydoc init(native_word_type&&)
+    Presentation& init(native_word_type&& alphabet) {
+      // This cannot be used as:
+      // init(std::move(p.alphabet_v4().letters())))
+      // since letters() only provides const access.
+      init();
+      alphabet_v4().init(std::move(alphabet));
+      return *this;
+    }
 
     ~Presentation();
 
