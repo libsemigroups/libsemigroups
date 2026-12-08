@@ -106,9 +106,9 @@ namespace libsemigroups {
     }
 
     template <typename Iterator>
-    void throw_if_empty_word_not_allowed(Iterator         first,
-                                         Iterator         last,
-                                         std::string_view msg = "") {
+    void throw_if_empty(Iterator         first,
+                        Iterator         last,
+                        std::string_view msg = "") {
       if (first == last) {
         LIBSEMIGROUPS_EXCEPTION(
             "the {}arguments must not describe the empty word", msg);
@@ -1043,7 +1043,7 @@ namespace libsemigroups {
                          Iterator            last_existing,
                          Iterator            first_replacement,
                          Iterator            last_replacement) {
-      detail::throw_if_empty_word_not_allowed(first_existing, last_existing);
+      detail::throw_if_empty(first_existing, last_existing);
       replace_subword_no_checks(p,
                                 first_existing,
                                 last_existing,
@@ -1093,8 +1093,7 @@ namespace libsemigroups {
                                     Iterator            last) {
       // Throw here so that we avoid adding the new letter *before*
       // replace_subword checks whether or not first == last.
-      detail::throw_if_empty_word_not_allowed(first, last);
-
+      detail::throw_if_empty(first, last);
       p.alphabet_v4().throw_if_cannot_add_letters(1);
 
       // We take a copy here to avoid the situation where we pass in iterators
