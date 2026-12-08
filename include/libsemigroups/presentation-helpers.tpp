@@ -991,26 +991,15 @@ namespace libsemigroups {
       p.rules.resize(write);
     }
 
-    template <typename Word>
-    void replace_subword(Presentation<Word>& p,
-                         Word const&         existing,
-                         Word const&         replacement) {
-      replace_subword(p,
-                      existing.cbegin(),
-                      existing.cend(),
-                      replacement.cbegin(),
-                      replacement.cend());
-    }
-
     template <typename Word, typename Iterator>
-    void replace_subword(Presentation<Word>& p,
-                         Iterator            first_existing,
-                         Iterator            last_existing,
-                         Iterator            first_replacement,
-                         Iterator            last_replacement) {
-      detail::throw_if_empty_word_not_allowed(first_existing, last_existing);
-
+    void replace_subword_no_checks(Presentation<Word>& p,
+                                   Iterator            first_existing,
+                                   Iterator            last_existing,
+                                   Iterator            first_replacement,
+                                   Iterator            last_replacement) {
       size_t const M = std::distance(first_existing, last_existing);
+      LIBSEMIGROUPS_ASSERT(M != 0);
+
       size_t const N = std::distance(first_replacement, last_replacement);
 
       for (auto& word : p.rules) {
@@ -1046,6 +1035,42 @@ namespace libsemigroups {
           word = std::move(result);
         }
       }
+    }
+
+    template <typename Word, typename Iterator>
+    void replace_subword(Presentation<Word>& p,
+                         Iterator            first_existing,
+                         Iterator            last_existing,
+                         Iterator            first_replacement,
+                         Iterator            last_replacement) {
+      detail::throw_if_empty_word_not_allowed(first_existing, last_existing);
+      replace_subword_no_checks(p,
+                                first_existing,
+                                last_existing,
+                                first_replacement,
+                                last_replacement);
+    }
+
+    template <typename Word>
+    void replace_subword_no_checks(Presentation<Word>& p,
+                                   Word const&         existing,
+                                   Word const&         replacement) {
+      replace_subwork_no_checks(p,
+                                existing.cbegin(),
+                                existing.cend(),
+                                replacement.cbegin(),
+                                replacement.cend());
+    }
+
+    template <typename Word>
+    void replace_subword(Presentation<Word>& p,
+                         Word const&         existing,
+                         Word const&         replacement) {
+      replace_subword(p,
+                      existing.cbegin(),
+                      existing.cend(),
+                      replacement.cbegin(),
+                      replacement.cend());
     }
 
     template <typename Word>

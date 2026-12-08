@@ -1624,8 +1624,36 @@ namespace libsemigroups {
     //! If \p existing and \p replacement are words, then this function
     //! replaces every non-overlapping instance of \p existing in every rule
     //! by \p replacement. The presentation \p p is changed in-place.
+    //! The only pre-conditions on the arguments are that \p existing is not
+    //! empty, but this is not checked.
     //!
     //! \tparam Word the type of the words in the presentation.
+    //!
+    //! \param p the presentation.
+    //! \param existing the word to be replaced.
+    //! \param replacement the replacement word.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. In particular, \p existing
+    //! must be non-empty, but this is not checked.
+    template <typename Word>
+    void replace_subword_no_checks(Presentation<Word>& p,
+                                   Word const&         existing,
+                                   Word const&         replacement);
+
+    //! \brief Replace non-overlapping instances of a subword by another word.
+    //!
+    //! If \p existing and \p replacement are words, then this function
+    //! replaces every non-overlapping instance of \p existing in every rule
+    //! by \p replacement. The presentation \p p is changed in-place.
+    //! The only pre-conditions on the arguments are that `existing` is not
+    //! empty.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //!
     //! \param p the presentation.
     //! \param existing the word to be replaced.
     //! \param replacement the replacement word.
@@ -1641,9 +1669,46 @@ namespace libsemigroups {
     //!
     //! Replaces every non-overlapping instance of
     //! `[first_existing, last_existing)` in every rule by
-    //! `[first_replacement, last_replacement)`. The presentation \p p  is
-    //! changed in-place
+    //! `[first_replacement, last_replacement)`. The presentation \p p is
+    //! changed in-place. The only pre-conditions on the arguments are that
+    //! `first_existing != last_existing`.
     //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \tparam Iterator the type of the last 4 parameters (iterators).
+    //!
+    //! \param p the presentation.
+    //! \param first_existing an iterator pointing to the first letter of the
+    //! existing subword to be replaced.
+    //! \param last_existing an iterator pointing one past the last letter of
+    //! the existing subword to be replaced.
+    //! \param first_replacement an iterator pointing to the first letter of
+    //! the replacement word.
+    //! \param last_replacement an iterator pointing one past the last letter
+    //! of the replacement word.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. In particular,
+    //! \p first_existing must not equal \p last_existing, but this is not
+    //! checked.
+    template <typename Word, typename Iterator>
+    void replace_subword_no_checks(Presentation<Word>& p,
+                                   Iterator            first_existing,
+                                   Iterator            last_existing,
+                                   Iterator            first_replacement,
+                                   Iterator            last_replacement);
+
+    //! \brief Replace non-overlapping instances of a subword by another word.
+    //!
+    //! Replaces every non-overlapping instance of
+    //! `[first_existing, last_existing)` in every rule by
+    //! `[first_replacement, last_replacement)`. The presentation \p p is
+    //! changed in-place. The only pre-conditions on the arguments are that
+    //! `first_existing != last_existing`.
+    //!
+    //! \tparam Word the type of the words in the presentation.
     //! \tparam Iterator the type of the last 4 parameters (iterators).
     //!
     //! \param p the presentation.
@@ -1709,13 +1774,14 @@ namespace libsemigroups {
                                     Iterator            first,
                                     Iterator            last);
 
-    //! \brief Replace non-overlapping instances of a word with a new generator
-    //! via const reference.
+    //! \brief Replace non-overlapping instances of a word with a new
+    //! generator via const reference.
     //!
     //! This function replaces every non-overlapping instance (from left to
-    //! right) of \p w in every rule, adds a new generator \f$z\f$, and the rule
-    //! \f$w = z\f$. The new generator and rule are added even if \p w  is not a
-    //! subword of any rule.
+    //! right) of \p w in every rule, adds a new generator \f$z\f$, and the
+    //! rule
+    //! \f$w = z\f$. The new generator and rule are added even if \p w  is not
+    //! a subword of any rule.
     //!
     //! \tparam Word the type of the words in the presentation.
     //!
@@ -1932,13 +1998,14 @@ namespace libsemigroups {
     //!
     //! This function checks if the values in \p inverses are valid semigroup
     //! inverses for `p.alphabet_v4().letters()`. Specifically, it checks that
-    //! the \f$i\f$th value in \p inverses is an inverse for the \f$i\f$th value
-    //! in `p.alphabet_v4().letters()`.
+    //! the \f$i\f$th value in \p inverses is an inverse for the \f$i\f$th
+    //! value in `p.alphabet_v4().letters()`.
     //!
     //! Let \f$x_i\f$ be the \f$i\f$th letter in `p.alphabet_v4().letters()`,
     //! and let \f$y_i\f$ be the \f$i\f$th letter in \p inverses. Then this
     //! function checks that:
-    //! * `p.alphabet_v4().letters()` and \p inverses contain the same letters;
+    //! * `p.alphabet_v4().letters()` and \p inverses contain the same
+    //! letters;
     //! * \p inverses are duplicate-free;
     //! * if \f$x_i = y_j\f$, then \f$x_j = y_i\f$ and therefore that
     //! \f$(x_i^{-1})^{-1} = x_i\f$.
@@ -1963,8 +2030,8 @@ namespace libsemigroups {
     //! \f$i\f$th value in `letters`.
     //!
     //! Let \f$x_i\f$ be the \f$i\f$th letter in \p letters, and
-    //! let \f$y_i\f$ be the \f$i\f$th letter in \p inverses. Then this function
-    //! checks that:
+    //! let \f$y_i\f$ be the \f$i\f$th letter in \p inverses. Then this
+    //! function checks that:
     //! * every letter in \p letters belongs to `p.alphabet_v4().letters()`;
     //! * \p letters and \p inverses contain the same letters;
     //! * \p letters and \p inverses are duplicate-free;
@@ -1986,8 +2053,8 @@ namespace libsemigroups {
 
     //! \brief Check rules against the alphabet of \p p.
     //!
-    //! Check if every rule of in `[first, last)` consists of letters belonging
-    //! to the alphabet of \p p.
+    //! Check if every rule of in `[first, last)` consists of letters
+    //! belonging to the alphabet of \p p.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \tparam Iterator the type of the second and third arguments.
@@ -2009,8 +2076,8 @@ namespace libsemigroups {
       detail::throw_if_bad_rules(p, first, last);
     }
 
-    //! \brief Return the code that would create a presentation to be used with
-    //! ACE.
+    //! \brief Return the code that would create a presentation to be used
+    //! with ACE.
     //!
     //! This function returns the string of ACE input that could be used to
     //! create an object with the same alphabet and rules as \p p.
@@ -2021,24 +2088,25 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if
     //! `p.alphabet_v4().throw_if_duplicate_letters()` throws.
-    //! \throws LibsemigroupsException if any of the letters in the alphabet of
+    //! \throws LibsemigroupsException if any of the letters in the alphabet
+    //! of
     //! \p p are not lowercase.
     //!
-    //! \note ACE assumes that presentations are group presentations, where the
-    //! the alphabet consists of lowercase letters, and inverses correspond to
-    //! the equivalent uppercase letters. Therefore, a valid ACE presentation
-    //! may not be a valid libsemigroups presentation; for example, it is
-    //! possible for relations in an ACE presentation to contain uppercase
-    //! letters that are not explicitly named as generators, as long as their
-    //! lowercase counterparts are listed as generators.
+    //! \note ACE assumes that presentations are group presentations, where
+    //! the the alphabet consists of lowercase letters, and inverses
+    //! correspond to the equivalent uppercase letters. Therefore, a valid ACE
+    //! presentation may not be a valid libsemigroups presentation; for
+    //! example, it is possible for relations in an ACE presentation to
+    //! contain uppercase letters that are not explicitly named as generators,
+    //! as long as their lowercase counterparts are listed as generators.
     [[nodiscard]] std::string to_ace_string(Presentation<std::string> const& p);
 
-    //! \brief Return the code that would create a presentation to be used with
-    //! ACE.
+    //! \brief Return the code that would create a presentation to be used
+    //! with ACE.
     //!
     //! This function returns the string of ACE input that could be used to
-    //! create an object with the same alphabet and rules as \p p. The words in
-    //! the relations of \p are converted into strings using
+    //! create an object with the same alphabet and rules as \p p. The words
+    //! in the relations of \p are converted into strings using
     //! \ref words::human_readable_letter.
     //!
     //! \param p the presentation.
@@ -2048,13 +2116,13 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if
     //! `to_ace_string(to<Presentation<std::string>>(p))` would throw.
     //!
-    //! \note ACE assumes that presentations are group presentations, where the
-    //! the alphabet consists of lowercase letters, and inverses correspond to
-    //! the equivalent uppercase letters. Therefore, a valid ACE presentation
-    //! may not be a valid libsemigroups presentation; for example, it is
-    //! possible for relations in an ACE presentation to contain uppercase
-    //! letters that are not explicitly named as generators, as long as their
-    //! lowercase counterparts are listed as generators.
+    //! \note ACE assumes that presentations are group presentations, where
+    //! the the alphabet consists of lowercase letters, and inverses
+    //! correspond to the equivalent uppercase letters. Therefore, a valid ACE
+    //! presentation may not be a valid libsemigroups presentation; for
+    //! example, it is possible for relations in an ACE presentation to
+    //! contain uppercase letters that are not explicitly named as generators,
+    //! as long as their lowercase counterparts are listed as generators.
     //! words::human_readable_letter
     [[nodiscard]] std::string to_ace_string(Presentation<word_type> const& p);
 
@@ -2062,11 +2130,12 @@ namespace libsemigroups {
     //!
     //! This function returns the string of GAP code that could be used to
     //! create an object with the same alphabet and rules as \p p in GAP.
-    //! Presentations in GAP are created by taking quotients of free semigroups
-    //! or monoids.
+    //! Presentations in GAP are created by taking quotients of free
+    //! semigroups or monoids.
     //!
     //! \param p the presentation.
-    //! \param var_name the name of the variable to be used in GAP (defaults to
+    //! \param var_name the name of the variable to be used in GAP (defaults
+    //! to
     //! `"S"`).
     //!
     //! \returns A string containing GAP input.
@@ -2077,11 +2146,12 @@ namespace libsemigroups {
     //!
     //! This function returns the string of GAP code that could be used to
     //! create an object with the same alphabet and rules as \p p in GAP.
-    //! Presentations in GAP are created by taking quotients of free semigroups
-    //! or monoids.
+    //! Presentations in GAP are created by taking quotients of free
+    //! semigroups or monoids.
     //!
     //! \param p the presentation.
-    //! \param var_name the name of the variable to be used in GAP (defaults to
+    //! \param var_name the name of the variable to be used in GAP (defaults
+    //! to
     //! `"S"`).
     //!
     //! \returns A string containing GAP input.
@@ -2119,8 +2189,8 @@ namespace libsemigroups {
     //!
     //! This function tries to deduce group theoretic inverses defined by the
     //! rules of the presentation \p p as following: the rules of the
-    //! presentation where one side has length 2 and the other has length 0 are
-    //! detected. For any such rule we remember that the first letter is a
+    //! presentation where one side has length 2 and the other has length 0
+    //! are detected. For any such rule we remember that the first letter is a
     //! possible inverse of the second. If rules of the form `ab=1` and `ba=1`
     //! are detected, then \c a has inverse \c b and vice versa. If there are
     //! multiple different such rules and we deduce conflicting values for the
