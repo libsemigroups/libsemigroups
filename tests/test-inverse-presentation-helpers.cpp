@@ -349,9 +349,8 @@ namespace libsemigroups {
     p.alphabet_v4().init(max_alphabet - 1);
     REQUIRE_EXCEPTION_MSG(
         presentation::replace_word_with_new_generator(p, {1}),
-        "there are currently 255 letters in the alphabet, adding a new letter "
-        "and its inverse would exceed the capacity of "
-        "Presentation<Word>::native_letter_type, which is 256");
+        "there are currently 255 letters in the alphabet, adding 2 new letters "
+        "would exceed the max_size() (== 256) of the alphabet");
     REQUIRE(p.alphabet_v4().size() == max_alphabet - 1);
 
     p.alphabet_v4().init(max_alphabet - 2);

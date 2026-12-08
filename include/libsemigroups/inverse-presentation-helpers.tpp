@@ -191,31 +191,33 @@ namespace libsemigroups {
       remove_trivial_rules(p);
     }
 
-    // TODO this is a mix of checks (first == last, the alphabet size) and
-    // no_checks (the letters in [first, last)).
+    template <typename Word, typename Iterator>
+    auto replace_word_with_new_generator_no_checks(InversePresentation<Word>& p,
+                                                   Iterator first,
+                                                   Iterator last) {
+      auto x = replace_word_with_new_generator_no_checks(
+          static_cast<Presentation<Word>&>(p), first, last);
+      auto inv_x = alphabet::add_letter_no_checks(p.alphabet_v4());
+      p.inverses_v4().add_letter_no_checks(inv_x);
+      p.inverses_v4().add_letter_no_checks(x);
+      return std::pair(x, inv_x);
+    }
+
     template <typename Word, typename Iterator>
     auto replace_word_with_new_generator(InversePresentation<Word>& p,
                                          Iterator                   first,
                                          Iterator                   last) {
-      size_t max_alphabet = p.alphabet_v4().max_size();
+      detail::throw_if_empty(first, last);
+      p.alphabet_v4().throw_if_cannot_add_letters(2);
+      p.alphabet_v4().throw_if_letter_not_in_alphabet(first, last);
 
-      if (p.alphabet_v4().size() + 2 > max_alphabet) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "there are currently {} letters in the alphabet, adding a new "
-            "letter and its inverse would exceed the "
-            "capacity of Presentation<Word>::native_letter_type, which is {}",
-            p.alphabet_v4().size(),
-            max_alphabet);
-      }
-      // replace_word_with_new_generator(Presentation&) throws if first == last
-      // But really we should call the _no_checks version of
-      // replace_word_with_new_generator, when it exists TODO
-      auto x = replace_word_with_new_generator(
-          static_cast<Presentation<Word>&>(p), first, last);
-      auto inv_x = alphabet::add_letter(p.alphabet_v4());
-      p.inverses_v4().add_letter_no_checks(inv_x);
-      p.inverses_v4().add_letter_no_checks(x);
-      return std::pair(x, inv_x);
+      return replace_word_with_new_generator_no_checks(p, first, last);
+    }
+
+    template <typename Word>
+    auto replace_word_with_new_generator_no_checks(InversePresentation<Word>& p,
+                                                   Word const& w) {
+      return replace_word_with_new_generator_no_checks(p, w.cbegin(), w.cend());
     }
 
     template <typename Word>

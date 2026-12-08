@@ -286,9 +286,74 @@ namespace libsemigroups {
     //!
     //! If \f$w=\f$`[first, last)` is a word, then this function replaces
     //! every non-overlapping instance of \f$w\f$ in every rule, adds a new
-    //! generator \f$z\f$ and an inverse for \f$z\f$, and the rule \f$w =
-    //! z\f$. The new generator and rule are added even if \f$w\f$ is not a
-    //! subword of any rule.
+    //! generator \f$z\f$ and an inverse for \f$z\f$, and the rule \f$w = z\f$.
+    //! The new generator and rule are added even if \f$w\f$ is not a subword of
+    //! any rule. The inverses of \p p need not be valid, but if they are then
+    //! they remain valid after calls to this function.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \tparam Iterator the type of \p first and \p last. It must satisfy the
+    //! C++17 forward iterator requirements.
+    //! \param p the presentation.
+    //! \param first the start of the subword to replace.
+    //! \param last one beyond the end of the subword to replace.
+    //!
+    //! \returns a std::pair containing the new generator and new inverse added
+    //! (in that order).
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. See
+    //! \ref replace_word_with_new_generator for the assumptions on the
+    //! arguments.
+    // TODO(later) complexity
+    // Not nodiscard we sometimes don't want the return value
+    // TODO(later) if the word we are adding is self-inverse (maybe idempotent
+    // is the best we can check), then don't add an inverse letter?
+    template <typename Word, typename Iterator>
+    auto replace_word_with_new_generator_no_checks(InversePresentation<Word>& p,
+                                                   Iterator first,
+                                                   Iterator last);
+
+    //! \brief Replace non-overlapping instances of a subword via iterators.
+    //!
+    //! If \f$w=\f$`[first, last)` is a word, then this function replaces
+    //! every non-overlapping instance of \f$w\f$ in every rule, adds a new
+    //! generator \f$z\f$ and an inverse for \f$z\f$, and the rule \f$w = z\f$.
+    //! The new generator and rule are added even if \f$w\f$ is not a subword of
+    //! any rule. The inverses of \p p need not be valid, but if they are then
+    //! they remain valid after calls to this function.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \tparam Iterator the type of \p first and \p last. It must satisfy the
+    //! C++17 forward iterator requirements.
+    //! \param p the presentation.
+    //! \param first the start of the subword to replace.
+    //! \param last one beyond the end of the subword to replace.
+    //!
+    //! \returns a std::pair containing the new generator and new inverse added
+    //! (in that order).
+    //!
+    //! \throws LibsemigroupsException if `first == last`.
+    //! \throws LibsemigroupsException if
+    //! `p.alphabet_v4().throw_if_cannot_add_letters(2)` does.
+    //! \throws LibsemigroupsException if any letter in the range from \p first
+    //! to \p last is out of bounds
+    template <typename Word, typename Iterator>
+    auto replace_word_with_new_generator(InversePresentation<Word>& p,
+                                         Iterator                   first,
+                                         Iterator                   last);
+
+    //! \brief Replace non-overlapping instances of a subword via iterators.
+    //!
+    //! If \f$w=\f$`[first, last)` is a word, then this function replaces every
+    //! non-overlapping instance of \f$w\f$ in every rule, adds a new generator
+    //! \f$z\f$ and an inverse for \f$z\f$, and the rule \f$w = z\f$. The new
+    //! generator and rule are added even if \f$w\f$ is not a subword of any
+    //! rule. The inverses of \p p need not be valid, but if they are then they
+    //! remain valid after calls to this function.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \tparam Iterator the type of the 2nd and 3rd parameters (iterators).
@@ -296,38 +361,44 @@ namespace libsemigroups {
     //! \param first the start of the subword to replace.
     //! \param last one beyond the end of the subword to replace.
     //!
-    //! \returns a std::pair where `first` is the new generator added and
-    //! `second` is its inverse.
+    //! \returns a std::pair containing the new generator and new inverse added
+    //! (in that order).
     //!
-    //! \throws LibsemigroupsException if `first == last`.
-    // TODO(later) complexity
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. See
+    //! \ref replace_word_with_new_generator for the assumptions on the
+    //! arguments.
     // Not nodiscard we sometimes don't want the return value
-    // TODO(later) if the word we are adding is self-inverse (maybe idempotent
-    // is the best we can check), then don't add an inverse letter?
-    template <typename Word, typename Iterator>
-    auto replace_word_with_new_generator(InversePresentation<Word>& p,
-                                         Iterator                   first,
-                                         Iterator                   last);
+    template <typename Word>
+    auto replace_word_with_new_generator_no_checks(InversePresentation<Word>& p,
+                                                   Word const& w);
 
     //! \brief Replace non-overlapping instances of a word with a new
     //! generator via const reference.
     //!
-    //! If \p w is a word, then this function replaces
-    //! every non-overlapping instance of \p w in every rule, adds a new
-    //! generator \f$z\f$ and an inverse for \f$z\f$, and the rule \f$w =
-    //! z\f$. The new generator and rule are added even if \p w is not a
-    //! subword of any rule.
+    //! If \p w is a word, then this function replaces every non-overlapping
+    //! instance of \p w in every rule, adds a new generator \f$z\f$ and an
+    //! inverse for \f$z\f$, and the rule \f$w = z\f$. The new generator and
+    //! rule are added even if \p w is not a subword of any rule. The inverses
+    //! of \p p need not be valid, but if they are then they remain valid after
+    //! calls to this function.
     //!
     //! \tparam Word the type of the words in the presentation.
     //!
     //! \param p the presentation.
     //! \param w the subword to replace.
     //!
-    //! \returns The new generator added.
+    //! \returns a std::pair containing the new generator and new inverse added
+    //! (in that order).
     //!
     //! \throws LibsemigroupsException if \p w is empty.
+    //! \throws LibsemigroupsException if
+    //! `p.alphabet_v4().throw_if_cannot_add_letters(2)` does.
+    //! \throws LibsemigroupsException if any letter in \p w is out of bounds
     // Not nodiscard we sometimes don't want the return value
-    // TODO(later) complexity
     template <typename Word>
     auto replace_word_with_new_generator(InversePresentation<Word>& p,
                                          Word const&                w);
