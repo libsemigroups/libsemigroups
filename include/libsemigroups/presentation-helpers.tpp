@@ -395,21 +395,11 @@ namespace libsemigroups {
         }
       }
     }
-
     template <typename Word>
-    void add_inverse_rules(Presentation<Word>&                             p,
-                           Word const&                                     vals,
-                           typename Presentation<Word>::native_letter_type id) {
-      throw_if_bad_inverses(p, vals);
-      for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
-        if (p.alphabet_v4().letter_no_checks(i) == id && vals[i] != id) {
-          LIBSEMIGROUPS_EXCEPTION(
-              "invalid inverses, the identity is {}, but {} ^ -1 = {}",
-              detail::to_printable(p.alphabet_v4().letter_no_checks(i)),
-              detail::to_printable(p.alphabet_v4().letter_no_checks(i)),
-              detail::to_printable(vals[i]));
-        }
-      }
+    void add_inverse_rules_no_checks(
+        Presentation<Word>&                             p,
+        Word const&                                     vals,
+        typename Presentation<Word>::native_letter_type id) {
       Word rhs = (id == UNDEFINED ? Word({}) : Word({id}));
 
       for (size_t i = 0; i < p.alphabet_v4().size(); ++i) {
@@ -418,6 +408,31 @@ namespace libsemigroups {
           add_rule_no_checks(p, lhs, rhs);
         }
       }
+    }
+
+    template <typename Word>
+    void add_inverse_rules(Presentation<Word>&                             p,
+                           Word const&                                     vals,
+                           typename Presentation<Word>::native_letter_type id) {
+      throw_if_bad_inverses(p, vals);
+      if (id != UNDEFINED) {
+        p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
+        auto const i = p.alphabet_v4().index_no_checks(id);
+        if (vals[i] != id) {
+          LIBSEMIGROUPS_EXCEPTION(
+              "invalid inverses, the identity is {}, but {} ^ -1 = {}",
+              detail::to_printable(id),
+              detail::to_printable(id),
+              detail::to_printable(vals[i]));
+        }
+      } else if (!p.contains_empty_word()) {
+        // The identity will be the empty word
+        LIBSEMIGROUPS_EXCEPTION(
+            "when no identity element is specified the presentation must "
+            "contain the empty word, did you mean to call "
+            "contains_empty_word(true) first?");
+      }
+      add_inverse_rules_no_checks(p, vals, id);
     }
 
     template <typename Word>

@@ -478,16 +478,47 @@ namespace libsemigroups {
     //! \param e the identity element (defaults to \ref UNDEFINED, meaning use
     //! the empty word).
     //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \complexity
+    //! \f$O(n^2)\f$ where \f$n\f$ is `p.alphabet_v4().size()`.
+    //!
+    //! \warning
+    //! No checks that the arguments describe words over the alphabet of \p p
+    //! are performed. See \ref add_identity_rules for details of the
+    //! pre-conditions on the arguments.
+    template <typename Word>
+    void add_inverse_rules_no_checks(
+        Presentation<Word>&                             p,
+        Word const&                                     vals,
+        typename Presentation<Word>::native_letter_type e = UNDEFINED);
+
+    //! \brief Add rules for inverses.
+    //!
+    //! The letter \c a with index \c i in \p vals is the inverse of the
+    //! letter in `alphabet_v4().letters()` with index \c i. The rules added are
+    //! \f$a_ib_i = e\f$ where the alphabet is \f$\{a_1, \ldots, a_n\}\f$; the
+    //! 2nd parameter \p vals is \f$\{b_1, \ldots, b_n\}\f$; and \f$e\f$ is the
+    //! 3rd parameter.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation to add rules to.
+    //! \param vals the inverses.
+    //! \param e the identity element (defaults to \ref UNDEFINED, meaning use
+    //! the empty word).
+    //!
     //! \throws LibsemigroupsException if any of the following apply:
     //! * the length of \p vals is not equal to `alphabet_v4().size()`;
     //! * the letters in \p vals are not exactly those in `alphabet_v4()`
     //! (perhaps in a different order);
     //! * \f$(a_i ^ {-1}) ^ {-1} = a_i\f$ does not hold for some \f$i\f$;
-    //! * \f$e ^ {-1} = e\f$ does not hold
+    //! * if \p e is \ref UNDEFINED and `p.contains_empty_word()` is \c false;
+    //! * if \p e is not \ref UNDEFINED and  \f$e ^ {-1} = e\f$ does not hold.
     //!
     //! \complexity
     //! \f$O(n^2)\f$ where \f$n\f$ is `p.alphabet_v4().size()`.
-    // TODO(v4): split into two overloads one with "e" and one without
+    // TODO the O(n^2) comes from the terrible throw_if_bad_inverses
     template <typename Word>
     void add_inverse_rules(Presentation<Word>&                             p,
                            Word const&                                     vals,

@@ -3742,4 +3742,47 @@ End;)xxx");
     REQUIRE(p.contains_empty_word() == original.contains_empty_word());
   }
 
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "102",
+                          "add_inverse_rules exceptions",
+                          "[quick][presentation-helpers]") {
+    Presentation p("aAe"s);
+    auto const   inverses = "Aae"s;
+
+    SECTION("invalid inverse or identity") {
+      REQUIRE_EXCEPTION_MSG(presentation::add_inverse_rules(p, "Axe"s, 'e'),
+                            "invalid letter 'x', valid letters are \"aAe\"");
+      REQUIRE_EXCEPTION_MSG(presentation::add_inverse_rules(p, inverses, 'x'),
+                            "invalid letter 'x', valid letters are \"aAe\"");
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_inverse_rules(p, inverses),
+          "when no identity element is specified the presentation must "
+          "contain the empty word, did you mean to call "
+          "contains_empty_word(true) first?");
+      REQUIRE(p.rules.empty());
+    }
+
+    SECTION("explicit identity with an empty alphabet") {
+      Presentation<std::string> empty;
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_inverse_rules(empty, ""s, 'e'),
+          "invalid letter 'e', there are no letters in the alphabet");
+    }
+
+    SECTION("invalid existing rules") {
+      p.rules = {"a"};
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_inverse_rules(p, inverses, 'e'),
+          "expected even number of words in \"rules\", found 1");
+      p.rules = {"a", "x"};
+      REQUIRE_EXCEPTION_MSG(presentation::add_inverse_rules(p, inverses, 'e'),
+                            "invalid letter 'x', valid letters are \"aAe\"");
+      p.rules = {"a", ""};
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_inverse_rules(p, inverses, 'e'),
+          "the presentation does not contain the empty word, did you mean to "
+          "call contains_empty_word(true) first?");
+    }
+  }
+
 }  // namespace libsemigroups
