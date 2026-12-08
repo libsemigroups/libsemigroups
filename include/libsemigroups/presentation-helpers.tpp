@@ -723,9 +723,10 @@ namespace libsemigroups {
     }
 
     template <typename Word>
-    bool contains_rule(Presentation<Word>& p,
-                       Word const&         lhs,
-                       Word const&         rhs) {
+    bool contains_rule(Presentation<Word> const& p,
+                       Word const&               lhs,
+                       Word const&               rhs) {
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
       for (auto it = p.rules.cbegin(); it != p.rules.cend(); it += 2) {
         if ((*it == lhs && *(it + 1) == rhs)
             || (*it == rhs && *(it + 1) == lhs)) {

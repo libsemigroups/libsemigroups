@@ -1107,17 +1107,16 @@ namespace libsemigroups {
     //!
     //! \returns A value of type `bool`.
     //!
-    //! \exceptions
-    //! \no_libsemigroups_except
+    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
     //!
     //! \complexity
     //! Linear in the number of rules.
     //!
     //! \sa \ref is_rule
     template <typename Word>
-    [[nodiscard]] bool contains_rule(Presentation<Word>& p,
-                                     Word const&         lhs,
-                                     Word const&         rhs);
+    [[nodiscard]] bool contains_rule(Presentation<Word> const& p,
+                                     Word const&               lhs,
+                                     Word const&               rhs);
 
     //! \brief Find a rule.
     //!
