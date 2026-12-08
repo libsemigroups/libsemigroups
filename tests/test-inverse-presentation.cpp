@@ -98,6 +98,50 @@ namespace libsemigroups {
     REQUIRE(pp.inverses_v4().letters() == ip.inverses_v4().letters());
   }
 
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("InversePresentation",
+                                   "007",
+                                   "init with an alphabet and inverses",
+                                   "[quick][inverse-presentation]",
+                                   word_type,
+                                   std::string,
+                                   StaticVector) {
+    using W = TestType;
+
+    InversePresentation p(W({'a', 'A'}), W({'A', 'a'}));
+    p.contains_empty_word(true);
+    presentation::add_rule(p, W({'a', 'A'}), W{});
+
+    W const letters({'x', 'y', 'Y'});
+    W const inverse_letters({'x', 'Y', 'y'});
+
+    SECTION("copy from const alphabets") {
+      Alphabet const alphabet(letters);
+      Alphabet const inverses(inverse_letters);
+      REQUIRE(&p.init(alphabet, inverses) == &p);
+      REQUIRE(alphabet.letters() == letters);
+      REQUIRE(inverses.letters() == inverse_letters);
+    }
+
+    SECTION("move from temporary alphabets") {
+      REQUIRE(&p.init(Alphabet(letters), Alphabet(inverse_letters)) == &p);
+    }
+
+    SECTION("copy from const words") {
+      REQUIRE(&p.init(letters, inverse_letters) == &p);
+    }
+
+    SECTION("move from temporary words") {
+      REQUIRE(&p.init(W(letters), W(inverse_letters)) == &p);
+    }
+
+    REQUIRE(p.alphabet_v4().letters() == letters);
+    REQUIRE(p.inverses_v4().letters() == inverse_letters);
+    REQUIRE(p.inverse('y') == 'Y');
+    REQUIRE(p.rules.empty());
+    REQUIRE_FALSE(p.contains_empty_word());
+    REQUIRE_NOTHROW(validate(p));
+  }
+
   LIBSEMIGROUPS_TEST_CASE("InversePresentation",
                           "063",
                           "constructed from Presentation",

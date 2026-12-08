@@ -118,7 +118,8 @@ namespace libsemigroups {
 
     //! \brief Construct from an alphabet.
     //!
-    //! This function constructs a Presentation object from an \ref Alphabet.
+    //! This function constructs a InversePresentation object from an
+    //! \ref Alphabet.
     //!
     //! \param alphabet the alphabet
     //!
@@ -130,29 +131,69 @@ namespace libsemigroups {
                                                                alphabet)
         : Presentation<Word>(alphabet) {}
 
-    //! \copydoc Presentation(Alphabet<Word> const&)
+    //! \copydoc InversePresentation(Alphabet<Word> const&)
     [[deprecated(
         "Use the two argument constructor "
         "instead")]] explicit InversePresentation(Alphabet<Word>&& alphabet)
         : Presentation<Word>(std::move(alphabet)) {}
 
-    // TODO doc
-    // TODO analogous init
+    //! \brief Construct from alphabet and inverses.
+    //!
+    //! This function constructs an InversePresentation object from two
+    //! \ref Alphabet objects \p alphabet and \p inverses, where \p alphabet
+    //! defines the generators and \p inverses their inverses.
+    //!
+    //! \param alphabet the alphabet
+    //! \param inverses the inverses
+    //!
+    //! \warning This function does no checks on its argument whatsoever. In
+    //! particular, it does not check whether or not \p alphabet or \p inverses
+    //! are themselves valid or that they are compatible with each other.
     InversePresentation(Alphabet<Word> const& alphabet,
                         Alphabet<Word> const& inverses)
         : Presentation<Word>(alphabet), _inverses(inverses) {}
 
-    // TODO doc
-    // TODO analogous init
+    //! \brief Re-initialize from alphabet and inverses.
+    //!
+    //! This function puts an InversePresentation object back into the same
+    //! state as if it had been freshly constructed with the same arguments.
+    //!
+    //! \param alphabet the alphabet
+    //! \param inverses the inverses
+    //!
+    //! \warning This function does no checks on its argument whatsoever. In
+    //! particular, it does not check whether or not \p alphabet or \p inverses
+    //! are themselves valid or that they are compatible with each other.
+    InversePresentation& init(Alphabet<Word> const& alphabet,
+                              Alphabet<Word> const& inverses) {
+      // It's okay if alphabet and inverses are the same object here because
+      // it'd be copied twice.
+      Presentation<Word>::init(alphabet);
+      _inverses = inverses;
+      return *this;
+    }
+
+    //! \copydoc InversePresentation(Alphabet<Word> const&, Alphabet<Word>
+    //! const&)
     InversePresentation(Alphabet<Word>&& alphabet, Alphabet<Word>&& inverses)
         : Presentation<Word>(std::move(alphabet)),
           _inverses(std::move(inverses)) {}
 
+    //! \copydoc init(Alphabet<Word> const&, Alphabet<Word> const&)
+    InversePresentation& init(Alphabet<Word>&& alphabet,
+                              Alphabet<Word>&& inverses) {
+      // I don't think it'd be possible for alphabet and inverses to be the
+      // same object
+      Presentation<Word>::init(std::move(alphabet));
+      _inverses = std::move(inverses);
+      return *this;
+    }
+
     //! \brief Construct from an alphabet.
     //!
-    //! This function constructs a Presentation object from a
+    //! This function constructs a InversePresentation object from a
     //! \ref Word. The argument \p alphabet is used to construct an
-    //! Alphabet object, and then constructs a Presentation from that.
+    //! Alphabet object, and then constructs a InversePresentation from that.
     //!
     //! \param alphabet the alphabet.
     //!
@@ -162,21 +203,34 @@ namespace libsemigroups {
                  "instead")]] explicit InversePresentation(Word const& alphabet)
         : InversePresentation(Alphabet(alphabet)) {}
 
-    //! \copydoc Presentation(Word const&)
+    //! \copydoc InversePresentation(Word const&)
     [[deprecated("Use the two argument constructor "
                  "instead")]] explicit InversePresentation(Word&& alphabet)
         : InversePresentation(Alphabet(std::move(alphabet))) {}
 
-    // TODO doc
-    // TODO analogous init
+    //! \copydoc InversePresentation(Alphabet<Word> const&, Alphabet<Word>
+    //! const&)
     explicit InversePresentation(Word const& alphabet, Word const& inverses)
         : InversePresentation(Alphabet(alphabet), Alphabet(inverses)) {}
 
-    // TODO doc
-    // TODO analogous init
+    //! \copydoc init(Alphabet<Word> const&, Alphabet<Word> const&)
+    InversePresentation& init(Word const& alphabet, Word const& inverses) {
+      Presentation<Word>::init(alphabet);
+      _inverses.init(inverses);
+      return *this;
+    }
+
+    //! \copydoc InversePresentation(Alphabet<Word> &&, Alphabet<Word> &&)
     explicit InversePresentation(Word&& alphabet, Word&& inverses)
         : InversePresentation(Alphabet(std::move(alphabet)),
                               Alphabet(std::move(inverses))) {}
+
+    //! \copydoc init(Alphabet<Word> &&, Alphabet<Word> &&)
+    InversePresentation& init(Word&& alphabet, Word&& inverses) {
+      Presentation<Word>::init(std::move(alphabet));
+      _inverses.init(std::move(inverses));
+      return *this;
+    }
 
     //! \brief Construct an InversePresentation from a Presentation reference.
     //!
