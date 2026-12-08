@@ -19,6 +19,8 @@
 namespace libsemigroups {
 
   namespace detail {
+    // TODO(v4) rename to throw_if_odd_distance, move to exception.hpp, and also
+    // use it in place of pbr::throw_if_not_even_length
     template <typename Iterator>
     void throw_if_odd_number_of_rules(Iterator first, Iterator last) {
       if ((std::distance(first, last) % 2) == 1) {
