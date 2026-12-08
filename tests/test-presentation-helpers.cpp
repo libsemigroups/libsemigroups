@@ -3724,4 +3724,22 @@ End;)xxx");
         "which would exceed the max_size() (== 4) of the alphabet");
   }
 
+  LIBSEMIGROUPS_TEST_CASE(
+      "Presentation",
+      "101",
+      "replace_word_with_new_generator rejects an unknown letter",
+      "[quick][presentation-helpers]") {
+    Presentation p("ab"s);
+    p.contains_empty_word(true);
+    presentation::add_rule(p, "ab"s, ""s);
+    auto const original = p;
+
+    // 'c' would be the next generator added to this alphabet.
+    REQUIRE_EXCEPTION_MSG(
+        presentation::replace_word_with_new_generator(p, "ac"s),
+        "invalid letter 'c', valid letters are \"ab\"");
+    REQUIRE(p == original);
+    REQUIRE(p.contains_empty_word() == original.contains_empty_word());
+  }
+
 }  // namespace libsemigroups

@@ -1758,7 +1758,37 @@ namespace libsemigroups {
     //! rule are added even if \f$w\f$ is not a subword of any rule.
     //!
     //! \tparam Word the type of the words in the presentation.
-    //! \tparam Iterator the type of the 2nd and 3rd parameters (iterators).
+    //! \tparam Iterator the type of \p first and \p last. It must satisfy the
+    //! C++17 forward iterator requirements.
+    //! \param p the presentation.
+    //! \param first the start of the subword to replace.
+    //! \param last one beyond the end of the subword to replace.
+    //!
+    //! \returns the new generator added.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. See
+    //! \ref replace_word_with_new_generator for the assumptions on the
+    //! arguments.
+    template <typename Word, typename Iterator>
+    typename Presentation<Word>::native_letter_type
+    replace_word_with_new_generator_no_checks(Presentation<Word>& p,
+                                              Iterator            first,
+                                              Iterator            last);
+
+    //! \brief Replace non-overlapping instances of a subword via iterators.
+    //!
+    //! If \f$w=\f$`[first, last)` is a word, then this function replaces
+    //! every non-overlapping instance of \f$w\f$ in every rule, adds a new
+    //! generator \f$z\f$, and the rule \f$w = z\f$. The new generator and
+    //! rule are added even if \f$w\f$ is not a subword of any rule.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \tparam Iterator the type of \p first and \p last. It must satisfy the
+    //! C++17 forward iterator requirements.
     //! \param p the presentation.
     //! \param first the start of the subword to replace.
     //! \param last one beyond the end of the subword to replace.
@@ -1766,6 +1796,10 @@ namespace libsemigroups {
     //! \returns the new generator added.
     //!
     //! \throws LibsemigroupsException if `first == last`.
+    //! \throws LibsemigroupsException if
+    //! `p.alphabet_v4().throw_if_cannot_add_letters(1)` does.
+    //! \throws LibsemigroupsException if any letter in the range from \p first
+    //! to \p last is out of bounds
     // TODO(later) complexity
     // Not nodiscard we sometimes don't want the return value
     template <typename Word, typename Iterator>

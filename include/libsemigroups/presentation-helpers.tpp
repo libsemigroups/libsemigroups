@@ -1085,17 +1085,11 @@ namespace libsemigroups {
       std::for_each(p.rules.begin(), p.rules.end(), rplc_wrd);
     }
 
-    // TODO shouldn't this be no_checks?
     template <typename Word, typename Iterator>
     typename Presentation<Word>::native_letter_type
-    replace_word_with_new_generator(Presentation<Word>& p,
-                                    Iterator            first,
-                                    Iterator            last) {
-      // Throw here so that we avoid adding the new letter *before*
-      // replace_subword checks whether or not first == last.
-      detail::throw_if_empty(first, last);
-      p.alphabet_v4().throw_if_cannot_add_letters(1);
-
+    replace_word_with_new_generator_no_checks(Presentation<Word>& p,
+                                              Iterator            first,
+                                              Iterator            last) {
       // We take a copy here to avoid the situation where we pass in iterators
       // pointing at one of the rules, which then messes everything up below.
       // AND:
@@ -1103,7 +1097,7 @@ namespace libsemigroups {
       // p.alphabet_v4(), sigh
       Word copy(first, last);
 
-      auto x = alphabet::add_letter(p.alphabet_v4());
+      auto x = alphabet::add_letter_no_checks(p.alphabet_v4());
       LIBSEMIGROUPS_ASSERT(p.alphabet_v4().letters().back() == x);
 
       // Take iterators here so that the last 4 params of replace_subword have
@@ -1111,10 +1105,21 @@ namespace libsemigroups {
       auto x_first = p.alphabet_v4().letters().end() - 1;
       auto x_last  = x_first + 1;
 
-      replace_subword(p, copy.cbegin(), copy.cend(), x_first, x_last);
+      replace_subword_no_checks(p, copy.cbegin(), copy.cend(), x_first, x_last);
       p.rules.push_back(Word({x}));
       p.rules.push_back(std::move(copy));
       return x;
+    }
+
+    template <typename Word, typename Iterator>
+    typename Presentation<Word>::native_letter_type
+    replace_word_with_new_generator(Presentation<Word>& p,
+                                    Iterator            first,
+                                    Iterator            last) {
+      detail::throw_if_empty(first, last);
+      p.alphabet_v4().throw_if_cannot_add_letters(1);
+      p.alphabet_v4().throw_if_letter_not_in_alphabet(first, last);
+      return replace_word_with_new_generator_no_checks(p, first, last);
     }
 
     template <typename Iterator>
