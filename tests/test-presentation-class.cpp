@@ -214,4 +214,24 @@ namespace libsemigroups {
     REQUIRE(p.alphabet_v4().empty());
   }
 
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "103",
+                          "oversized alphabet in constructor and init",
+                          "[quick][presentation-class]") {
+    using P            = Presentation<StaticVector>;
+    auto const message = "the size of the alphabet is too large, expected a "
+                         "value in the range [0, 65), but found 65";
+    REQUIRE_EXCEPTION_MSG(P(65), message);
+
+    P p(StaticVector({7, 3}));
+    p.contains_empty_word(true);
+    presentation::add_rule(p, StaticVector({7, 3}), StaticVector{});
+    auto const original = p;
+
+    REQUIRE_EXCEPTION_MSG(p.init(65), message);
+    REQUIRE(p == original);
+    REQUIRE(p.contains_empty_word() == original.contains_empty_word());
+    REQUIRE(p.alphabet_v4().index(3) == 1);
+  }
+
 }  // namespace libsemigroups

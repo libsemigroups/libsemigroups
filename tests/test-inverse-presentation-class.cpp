@@ -268,4 +268,25 @@ namespace libsemigroups {
     REQUIRE(p.inverses_v4().letters() == "bac");
   }
 
+  LIBSEMIGROUPS_TEST_CASE("InversePresentation",
+                          "022",
+                          "oversized alphabet in constructor and init",
+                          "[quick][inverse-presentation-class]") {
+    using W            = std::vector<uint8_t>;
+    using P            = InversePresentation<W>;
+    auto const message = "the size of the alphabet is too large, expected a "
+                         "value in the range [0, 257), but found 257";
+    REQUIRE_EXCEPTION_MSG(P(257), message);
+
+    P p(W({7, 3}), W({3, 7}));
+    p.contains_empty_word(true);
+    presentation::add_rule(p, W({7, 3}), W{});
+    auto const original = p;
+
+    REQUIRE_EXCEPTION_MSG(p.init(257), message);
+    REQUIRE(p == original);
+    REQUIRE(p.contains_empty_word() == original.contains_empty_word());
+    REQUIRE(p.inverse(3) == 7);
+  }
+
 }  // namespace libsemigroups

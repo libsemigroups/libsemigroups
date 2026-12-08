@@ -136,6 +136,35 @@ namespace libsemigroups {
     //! \no_libsemigroups_except
     Presentation& init();
 
+    //! \brief Construct a presentation by size of alphabet.
+    //!
+    //!  This function constructs a Presentation object where with alphabet
+    //!  `Alphabet<Word>(n)`.
+    //!
+    //! \param n the size of the alphabet.
+    //!
+    //! \throws LibsemigroupsException if the value of \p n is greater than the
+    //! maximum number of letters supported by \ref native_letter_type.
+    explicit Presentation(size_type n) : Presentation() {
+      _alphabet.init(n);
+    }
+
+    //! \brief Re-initialize the presentation by size of alphabet.
+    //!
+    //! This function replaces re-initializes a Presentation object so that it
+    //! is in the same state as if it had been freshly constructed with the same
+    //! arguments.
+    //!
+    //! \param n the size of the alphabet.
+    //!
+    //! \returns A reference to \c *this.
+    //!
+    //! \strong_guarantee
+    //!
+    //! \throws LibsemigroupsException if the value of \p n is greater than the
+    //! maximum number of letters supported by \ref native_letter_type.
+    Presentation& init(size_type n);
+
     //! \brief Default copy constructor.
     //!
     //! Default copy constructor.
@@ -179,9 +208,12 @@ namespace libsemigroups {
     //!
     //! \returns A reference to `*this`.
     //!
+    //! \strong_guarantee
+    //!
     //! \warning This function does no checks on its argument whatsoever. In
     //! particular, it does not check whether or not \p alphabet or \p inverses
-    //! are themselves valid or that they are compatible with each other.
+    //! are themselves valid or that the inverses and alphabet are compatible
+    //! with each other.
     Presentation& init(Alphabet<native_word_type> const& alphabet) {
       init();
       // FIXME(later) this won't work if &alphabet == &_alphabet
@@ -198,7 +230,8 @@ namespace libsemigroups {
     //! \copydoc init(Alphabet<native_word_type> const&)
     Presentation& init(Alphabet<native_word_type>&& alphabet) {
       init();
-      // This should be okay if used as init(std::move(p.alphabet_v4()))
+      // Self-init is okay. Also offers the strong guarantee, since
+      // Alphabet::operator=(Alphabet&&) is probably noexcept
       _alphabet = std::move(alphabet);
       return *this;
     }
@@ -208,26 +241,14 @@ namespace libsemigroups {
         : Presentation(Alphabet(alphabet)) {}
 
     //! \copydoc init(Alphabet<native_word_type> const&)
-    Presentation& init(native_word_type const& alphabet) {
-      init();
-      // FIXME(later) this won't work if &alphabet == &_alphabet.letters()
-      alphabet_v4().init(alphabet);
-      return *this;
-    }
+    Presentation& init(native_word_type const& alphabet);
 
     //! \copydoc Presentation(native_word_type&&)
     explicit Presentation(native_word_type&& alphabet)
         : Presentation(Alphabet(std::move(alphabet))) {}
 
     //! \copydoc init(native_word_type&&)
-    Presentation& init(native_word_type&& alphabet) {
-      // This cannot be used as:
-      // init(std::move(p.alphabet_v4().letters())))
-      // since letters() only provides const access.
-      init();
-      alphabet_v4().init(std::move(alphabet));
-      return *this;
-    }
+    Presentation& init(native_word_type&& alphabet);
 
     ~Presentation();
 

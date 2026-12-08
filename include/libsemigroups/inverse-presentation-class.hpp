@@ -80,6 +80,36 @@ namespace libsemigroups {
     //! and no inverses.
     InversePresentation() = default;
 
+    //! \brief Construct a presentation by size of alphabet.
+    //!
+    //! This function constructs a InversePresentation object where with
+    //! alphabet `Alphabet<Word>(n)`, and no inverses.
+    //!
+    //! \param n the size of the alphabet.
+    //!
+    //! \throws LibsemigroupsException if the value of \p n is greater than the
+    //! maximum number of letters supported by \ref native_letter_type.
+    explicit InversePresentation(size_type n)
+        : Presentation<Word>(n), _inverses() {}
+
+    //! \brief Re-initialize the presentation by size of alphabet.
+    //!
+    //! This function replaces re-initializes a InversePresentation object so
+    //! that it is in the same state as if it had been freshly constructed with
+    //! the same arguments.
+    //!
+    //! \param n the size of the alphabet.
+    //!
+    //! \returns A reference to \c *this.
+    //!
+    //! \throws LibsemigroupsException if the value of \p n is greater than the
+    //! maximum number of letters supported by \ref native_letter_type.
+    InversePresentation& init(size_type n) {
+      Presentation<Word>::init(n);
+      _inverses.init();
+      return *this;
+    }
+
     //! \brief Remove the alphabet, rules, and inverses.
     //!
     //! This function clears the alphabet, rules, and inverses, putting the

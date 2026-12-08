@@ -68,6 +68,40 @@ namespace libsemigroups {
   template <typename Word>
   Presentation<Word>::~Presentation() = default;
 
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::init(size_type n) {
+    // Do the following so that if constructing the Alphabet throws we
+    // haven't modified this.
+    Alphabet<Word> new_alphabet(n);
+    init();
+    _alphabet = std::move(new_alphabet);
+    return *this;
+  }
+
+  template <typename Word>
+  Presentation<Word>&
+  Presentation<Word>::init(native_word_type const& alphabet) {
+    // Do the following so that if constructing the Alphabet throws we
+    // haven't modified this. Also makes self-init okay.
+    Alphabet<Word> new_alphabet(alphabet);
+    init();
+    _alphabet = std::move(new_alphabet);
+    return *this;
+  }
+
+  template <typename Word>
+  Presentation<Word>& Presentation<Word>::init(native_word_type&& alphabet) {
+    // This cannot be used as:
+    // init(std::move(p.alphabet_v4().letters())))
+    // since letters() only provides const access, and so self-init is okay.
+    // Do the following so that if constructing the Alphabet throws we
+    // haven't modified this.
+    Alphabet<Word> new_alphabet(std::move(alphabet));
+    init();
+    _alphabet = std::move(new_alphabet);
+    return *this;
+  }
+
   // TODO(v4) deprecated
   template <typename Word>
   Presentation<Word>& Presentation<Word>::alphabet(size_type n) {

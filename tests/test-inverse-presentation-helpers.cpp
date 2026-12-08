@@ -339,21 +339,20 @@ namespace libsemigroups {
     size_t max_alphabet = std::numeric_limits<Letter>::max()
                           - std::numeric_limits<Letter>::min() + 1;
 
-    InversePresentation<TestType> p;
-    p.alphabet_v4().init(max_alphabet - 2);
+    InversePresentation<TestType> p(max_alphabet - 2);
     p.rules = {{0, 1}, {0}};
 
     REQUIRE_NOTHROW(
         presentation::replace_word_with_new_generator(p, TestType({0})));
     REQUIRE(p.alphabet_v4().size() == max_alphabet);
-    p.alphabet_v4().init(max_alphabet - 1);
+    p.init(max_alphabet - 1);
     REQUIRE_EXCEPTION_MSG(
         presentation::replace_word_with_new_generator(p, {1}),
         "there are currently 255 letters in the alphabet, adding 2 new letters "
         "would exceed the max_size() (== 256) of the alphabet");
     REQUIRE(p.alphabet_v4().size() == max_alphabet - 1);
 
-    p.alphabet_v4().init(max_alphabet - 2);
+    p.init(max_alphabet - 2);
     REQUIRE_EXCEPTION_MSG(
         presentation::replace_word_with_new_generator(p, TestType({})),
         "the arguments must not describe the empty word");
@@ -405,8 +404,7 @@ namespace libsemigroups {
       "to-func when narrowing and too many letters",
       "[quick][presentation][inverse-presentation-helpers]") {
     {
-      Presentation<std::vector<uint8_t>> p;
-      p.alphabet_v4().init(130);
+      Presentation<std::vector<uint8_t>> p(130);
 
       REQUIRE_EXCEPTION_MSG(
           std::ignore = v4::to<InversePresentation>(p),
@@ -415,8 +413,7 @@ namespace libsemigroups {
           "expected size at most 128, but found 130");
     }
     {
-      Presentation<StaticVector> p;
-      p.alphabet_v4().init(33);
+      Presentation<StaticVector> p(33);
 
       REQUIRE_EXCEPTION_MSG(
           std::ignore = v4::to<InversePresentation>(p),
