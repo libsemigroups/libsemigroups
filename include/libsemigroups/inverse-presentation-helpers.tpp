@@ -248,19 +248,12 @@ namespace libsemigroups {
                     typename InversePresentation<Word>::native_letter_type>);
       using WordOutput = typename Result::native_word_type;
 
-      if (!ip.inverses_v4().empty()) {
-        // If ip.contains_empty_word() is false, and the inverses are not set
-        // (i.e. empty), then the next line throws, and the message is hard to
-        // understand (as it is completely out of context).
-        //
-        // We could "throw_if_bad_inverses" here instead, but there's no need
-        // because nothing actually goes wrong below if there are no inverses.
-        // TODO remove the next line?
-        ip.throw_if_empty_word_not_allowed(ip.inverses_v4().begin(),
-                                           ip.inverses_v4().end());
-        ip.alphabet_v4().throw_if_letter_not_in_alphabet(
-            ip.inverses_v4().begin(), ip.inverses_v4().end());
-      }
+      // We only check that letters in ip.inverses_v4() belong to alphabet_v4()
+      // but nothing else because o/w std::transform below could be malformed.
+      // Otherwise, it is possible to convert an invalid InversePresentation to
+      // an another invalid InversePresentation.
+      ip.alphabet_v4().throw_if_letter_not_in_alphabet(ip.inverses_v4().begin(),
+                                                       ip.inverses_v4().end());
       InversePresentation<WordOutput> result(
           std::move(v4::to<Presentation<WordOutput>>(ip, f)));
 

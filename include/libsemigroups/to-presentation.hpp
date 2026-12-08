@@ -530,8 +530,8 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `InversePresentation<WordOutput>`.
   //!
-  //! \throws LibsemigroupsException if `validate(p)`
-  //! throws.
+  //! \throws LibsemigroupsException if any letter in \ref inverses_v4 does not
+  //! belong to \ref alphabet_v4.
   //!
   //! \note \c Func must be a function type that is invocable with values of
   //! `Presentation<Word>::letter_type`. If this is not true, then template
@@ -668,8 +668,8 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `InversePresentation<WordOutput>`.
   //!
-  //! \throws LibsemigroupsException if `validate(p)`
-  //! throws.
+  //! \throws LibsemigroupsException if any letter in \ref inverses_v4 does not
+  //! belong to \ref alphabet_v4.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
   //! to `presentation.hpp` in v4 of libsemigroups.
