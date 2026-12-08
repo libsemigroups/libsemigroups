@@ -26,7 +26,8 @@
 #include "presentation-helpers.hpp"        // for to
 #include "words-helpers.hpp"               // for human_readable_letter
 
-// TODO function called freely_reduce or something
+// TODO(later) function called freely_reduce or something, using Stephen, to
+// reduce every rule to a normal_form
 
 namespace libsemigroups {
 
@@ -301,8 +302,8 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if `first == last`.
     // TODO(later) complexity
     // Not nodiscard we sometimes don't want the return value
-    // TODO if the word we are adding is self-inverse (maybe idempotent is the
-    // best we can check), then don't add an inverse letter?
+    // TODO(later) if the word we are adding is self-inverse (maybe idempotent
+    // is the best we can check), then don't add an inverse letter?
     template <typename Word, typename Iterator>
     auto replace_word_with_new_generator(InversePresentation<Word>& p,
                                          Iterator                   first,
