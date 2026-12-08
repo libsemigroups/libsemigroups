@@ -505,6 +505,16 @@ namespace libsemigroups {
     }
 
     template <typename Word>
+    void add_rules(Presentation<Word>& p, Presentation<Word> const& q) {
+      if (&p == &q) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "cannot add the rules of the presentation to itself, expected "
+            "distinct presentations as arguments");
+      }
+      add_rules(p, q.rules.cbegin(), q.rules.cend());
+    }
+
+    template <typename Word>
     void add_zero_rules(Presentation<Word>&                             p,
                         typename Presentation<Word>::native_letter_type z) {
       p.alphabet_v4().throw_if_letter_not_in_alphabet(z);

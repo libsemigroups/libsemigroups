@@ -618,8 +618,14 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if any rule contains any letters not
     //! belonging to `p.alphabet_v4().letters()`.
+    //!
+    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
+    //!
+    //! \warning The iterators \p first and \p last must not
+    //! point into `p.rules`.
     template <typename Word, typename Iterator>
     void add_rules(Presentation<Word>& p, Iterator first, Iterator last) {
+      detail::throw_if_odd_number_of_rules(first, last);
       for (auto it = first; it != last; it += 2) {
         add_rule(p, *it, *(it + 1));
       }
@@ -639,12 +645,16 @@ namespace libsemigroups {
     //! \param p the presentation to add rules to.
     //! \param q the presentation with the rules to add.
     //!
+    //! \basic_guarantee
+    //!
     //! \throws LibsemigroupsException if any rule contains any letters not
     //! belonging to `p.alphabet_v4().letters()`.
+    //!
+    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
+    //!
+    //! \throws LibsemigroupException if \p p and \p q are the same object.
     template <typename Word>
-    void add_rules(Presentation<Word>& p, Presentation<Word> const& q) {
-      add_rules(p, q.rules.cbegin(), q.rules.cend());
-    }
+    void add_rules(Presentation<Word>& p, Presentation<Word> const& q);
 
     //! \brief Add the rules stored in the range `[first, last)`.
     //!
@@ -663,13 +673,13 @@ namespace libsemigroups {
     //! \warning
     //! No checks that the arguments describe words over the alphabet of the
     //! presentation are performed.
+    //! The iterators \p first and \p last must not
+    //! point into `p.rules`.
     template <typename Word, typename Iterator>
     void add_rules_no_checks(Presentation<Word>& p,
                              Iterator            first,
                              Iterator            last) {
-      for (auto it = first; it != last; it += 2) {
-        add_rule_no_checks(p, *it, *(it + 1));
-      }
+      p.rules.insert(p.rules.end(), first, last);
     }
 
     //! \brief Add the rules of \p q to \p p.
@@ -690,6 +700,7 @@ namespace libsemigroups {
     template <typename Word>
     void add_rules_no_checks(Presentation<Word>&       p,
                              Presentation<Word> const& q) {
+      LIBSEMIGROUPS_ASSERT(&p != &q);
       add_rules_no_checks(p, q.rules.cbegin(), q.rules.cend());
     }
 

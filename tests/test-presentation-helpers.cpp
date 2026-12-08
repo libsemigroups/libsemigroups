@@ -3774,4 +3774,54 @@ End;)xxx");
     }
   }
 
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "104",
+                          "add_rules exceptions",
+                          "[quick][presentation-helpers]") {
+    Presentation p("ab"s);
+    p.rules             = {"aa", "a"};
+    auto const original = p.rules;
+
+    SECTION("cannot add a presentation to itself") {
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_rules(p, p),
+          "cannot add the rules of the presentation to itself, expected "
+          "distinct presentations as arguments");
+      REQUIRE(p.rules == original);
+    }
+
+    SECTION("odd number of input words") {
+      Presentation q("ab"s);
+      q.rules = {"ab", "ba", "bb", "b"};
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_rules(p, q.rules.cbegin(), q.rules.cend() - 1),
+          "expected even number of words in \"rules\", found 3");
+      REQUIRE(p.rules == original);
+
+      q.rules.pop_back();
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_rules(p, q),
+          "expected even number of words in \"rules\", found 3");
+      REQUIRE(p.rules == original);
+    }
+
+    SECTION("a later rule contains a letter outside the destination alphabet") {
+      Presentation q("abc"s);
+      q.rules = {"ab", "ba", "a", "c"};
+      REQUIRE_THROWS_AS(presentation::add_rules(p, q), LibsemigroupsException);
+      REQUIRE(p.rules == std::vector({"aa"s, "a"s, "ab"s, "ba"s}));
+    }
+
+    SECTION("the destination forbids the empty word") {
+      Presentation q("ab"s);
+      q.contains_empty_word(true);
+      q.rules = {"a", ""};
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_rules(p, q),
+          "the presentation does not contain the empty word, did you mean to "
+          "call contains_empty_word(true) first?");
+      REQUIRE(p.rules == original);
+    }
+  }
+
 }  // namespace libsemigroups
