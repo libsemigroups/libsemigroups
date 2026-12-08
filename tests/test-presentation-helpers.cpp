@@ -36,19 +36,19 @@
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
-#include "libsemigroups/alphabet-class.hpp"        // for Alphabet
 #include "libsemigroups/bipart.hpp"                // for Bipartition
 #include "libsemigroups/constants.hpp"             // for operator==, operator!=
 #include "libsemigroups/exception.hpp"             // for LibsemigroupsException
 #include "libsemigroups/froidure-pin.hpp"          // for FroidurePin
 #include "libsemigroups/knuth-bendix-helpers.hpp"  // for redundant_rule
 #include "libsemigroups/order.hpp"                 // for LenLexCmp, shor...
-#include "libsemigroups/presentation.hpp"     // for Presentation, human_r...
-#include "libsemigroups/ranges.hpp"           // for chain, lenlex_cmp
-#include "libsemigroups/to-presentation.hpp"  // for to<Presentation>
-#include "libsemigroups/to-word.hpp"          // for ToWord
-#include "libsemigroups/types.hpp"            // for word_type, letter_type
-#include "libsemigroups/words-helpers.hpp"    // for operator+=, operator""_w
+#include "libsemigroups/presentation-class.hpp"    // for Presentation
+#include "libsemigroups/presentation-helpers.hpp"  // for presentation helpers
+#include "libsemigroups/ranges.hpp"                // for chain, lenlex_cmp
+#include "libsemigroups/to-presentation.hpp"       // for to<Presentation>
+#include "libsemigroups/to-word.hpp"               // for ToWord
+#include "libsemigroups/types.hpp"                 // for word_type, letter_type
+#include "libsemigroups/words-helpers.hpp"  // for operator+=, operator""_w
 
 #include "libsemigroups/detail/containers.hpp"  // for StaticVector, operat...
 #include "libsemigroups/detail/report.hpp"      // for ReportGuard
@@ -63,9 +63,9 @@ namespace libsemigroups {
   using std::literals::operator""s;
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "000",
+                          "007",
                           "vectors of ints",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p(012_w);
     presentation::add_rule_no_checks(p, 000_w, 0_w);
     REQUIRE(std::distance(p.rules.cbegin(), p.rules.cend()) == 2);
@@ -79,9 +79,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "001",
+                          "008",
                           "strings",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     presentation::add_rule_no_checks(p, "aaa"s, "a"s);
     REQUIRE(std::distance(p.rules.cbegin(), p.rules.cend()) == 2);
@@ -94,116 +94,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "002",
-                                   "constructors",
-                                   "[quick][presentation]",
-                                   word_type,
-                                   std::string,
-                                   StaticVector) {
-    using W = TestType;
-
-    Presentation p(W({0, 1, 2}));
-    presentation::add_rule_no_checks(p, W({0, 0, 0}), W({0}));
-    REQUIRE(p.rules.size() == 2);
-    presentation::add_rule(p, W({0, 0, 0}), W({0}));
-    validate(p);
-    Presentation<W> pp(p);
-    validate(pp);
-    REQUIRE(pp.alphabet_v4().letters() == p.alphabet_v4().letters());
-    REQUIRE(pp.rules == p.rules);
-
-    Presentation<W> q(std::move(p));
-    validate(q);
-    REQUIRE(q.alphabet_v4().letters() == pp.alphabet_v4().letters());
-    REQUIRE(q.rules == pp.rules);
-
-    p = q;
-    validate(p);
-    REQUIRE(q.alphabet_v4().letters() == p.alphabet_v4().letters());
-    REQUIRE(q.rules == p.rules);
-
-    p = std::move(q);
-    validate(p);
-    REQUIRE(pp.alphabet_v4().letters() == p.alphabet_v4().letters());
-    REQUIRE(pp.rules == p.rules);
-  }
-
-  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "005",
-                                   "alphabet + letters",
-                                   "[quick][presentation]",
-                                   word_type,
-                                   std::string,
-                                   StaticVector) {
-    using W = TestType;
-
-    Presentation p(W({0, 1, 2, 3}));  // Intentional!
-
-    presentation::add_rule_no_checks(p, W({0, 1, 2, 1}), W({0, 0}));
-    presentation::add_rule_no_checks(p, W({4, 1}), W({0, 5}));
-    presentation::add_rule_no_checks(
-        p, W({4, 1}), W({0, 1, 1, 1, 1, 1, 1, 1, 1, 1}));
-    p.alphabet_from_rules();
-    validate(p);
-    REQUIRE(p.alphabet_v4().letters() == W({0, 1, 2, 4, 5}));
-    REQUIRE(p.alphabet_v4().index(0) == 0);
-    REQUIRE(p.alphabet_v4().index(1) == 1);
-    REQUIRE(p.alphabet_v4().index(2) == 2);
-    REQUIRE(p.alphabet_v4().index(4) == 3);
-    REQUIRE(p.alphabet_v4().index(5) == 4);
-
-    REQUIRE(!p.contains_empty_word());
-    presentation::add_rule_no_checks(p, W({4, 1}), W({}));
-    p.alphabet_from_rules();
-    REQUIRE(p.contains_empty_word());
-  }
-
-  LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "006",
-                          "alphabet + letters x 2 - std::string",
-                          "[quick][presentation]") {
-    Presentation<std::string> p;
-
-    presentation::add_rule_no_checks(p, "abca"s, "aa"s);
-    presentation::add_rule_no_checks(p, "eb"s, "af"s);
-    presentation::add_rule_no_checks(p, "eb"s, "abbbbbb"s);
-    p.alphabet_from_rules();
-    validate(p);
-    REQUIRE(p.alphabet_v4().letters() == "abcef");
-    REQUIRE(p.alphabet_v4().index('a') == 0);
-    REQUIRE(p.alphabet_v4().index('b') == 1);
-    REQUIRE(p.alphabet_v4().index('c') == 2);
-    REQUIRE(p.alphabet_v4().index('e') == 3);
-    REQUIRE(p.alphabet_v4().index('f') == 4);
-  }
-
-  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "007",
-                                   "contains_empty_word",
-                                   "[quick][presentation]",
-                                   word_type,
-                                   StaticVector,
-                                   std::string) {
-    using W = TestType;
-    Presentation<W> p;
-    W               empty;
-    REQUIRE_EXCEPTION_MSG(
-        p.throw_if_empty_word_not_allowed(empty.cbegin(), empty.cend()),
-        "the presentation does not contain the empty word, did you mean to "
-        "call contains_empty_word(true) first?");
-    REQUIRE(!p.contains_empty_word());
-    p.contains_empty_word(true);
-    REQUIRE_NOTHROW(
-        p.throw_if_empty_word_not_allowed(empty.cbegin(), empty.cend()));
-    REQUIRE(p.contains_empty_word());
-    p.contains_empty_word(false);
-    REQUIRE(!p.contains_empty_word());
-  }
-
-  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "008",
+                                   "009",
                                    "contains_rule",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    word_type,
                                    StaticVector,
                                    std::string) {
@@ -222,7 +115,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "010",
                                    "helpers add_rule(s)",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    word_type,
                                    StaticVector,
                                    std::string) {
@@ -269,7 +162,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "011",
                           "helpers add_rule(s) (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     presentation::add_rule_no_checks(p, "abcb"s, "aa"s);
     Presentation<std::string> q;
@@ -316,7 +209,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "012",
                                    "helpers add_identity_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    word_type,
                                    StaticVector) {
     using W = TestType;
@@ -344,7 +237,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "013",
                                    "helpers add_zero_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    word_type,
                                    StaticVector) {
     using W = TestType;
@@ -372,7 +265,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "014",
                           "helpers add_identity_rules (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     presentation::add_rule_no_checks(p, "abcb"s, "aa"s);
     REQUIRE_THROWS_AS(presentation::add_identity_rules(p, 'a'),
@@ -397,7 +290,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "015",
                           "helpers add_zero_rules (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     presentation::add_rule_no_checks(p, "abcb"s, "aa"s);
     REQUIRE_THROWS_AS(presentation::add_zero_rules(p, '0'),
@@ -428,7 +321,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "016",
                                    "helpers add_commutes_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type) {
     using W = TestType;
@@ -491,7 +384,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "017",
                                    "helpers add_idempotent_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -510,7 +403,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "018",
                                    "helpers add_involution_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -533,7 +426,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "019",
                                    "helpers add_inverse_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -578,7 +471,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "020",
                           "helpers add_inverse_rules (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("aAbBcCe"s);
     p.contains_empty_word(false);
 
@@ -617,7 +510,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "021",
                                    "helpers remove_duplicate_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -637,7 +530,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "022",
                                    "helpers reduce_complements",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -668,9 +561,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "003",
+                          "023",
                           "helpers reduce_complements - std::string",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     using words::human_readable_letter;
 
     Presentation<std::string> p;
@@ -705,9 +598,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "023",
+                                   "024",
                                    "helpers balance_no_checks (3 args)",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type) {
     // TODO(1) Add StaticVector.
@@ -813,9 +706,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "086",
+                                   "025",
                                    "helpers balance_no_checks (2 args)",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type) {
     // TODO(1) Add StaticVector.
@@ -832,9 +725,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "084",
+                          "026",
                           "helpers balance (3 args, word_type)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<word_type> p;
     p.alphabet_v4().init(2);
     p.contains_empty_word(true);
@@ -857,9 +750,9 @@ namespace libsemigroups {
 
   // Separate test because exception messages are different
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "085",
+                          "027",
                           "helpers balance (3 args, std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p(std::string({0, 1}));
     p.contains_empty_word(true);
     presentation::add_rule(
@@ -887,9 +780,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "087",
+                          "028",
                           "helpers balance (2 args, std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     p.contains_empty_word(true);
 
@@ -922,9 +815,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "088",
+                          "029",
                           "helpers balance (1 arg)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
 
@@ -1009,10 +902,10 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "024",
+                          "030",
                           "helpers balance_no_checks "
                           "(std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     p.contains_empty_word(true);
     presentation::add_rule_no_checks(p, "aaaaaaaa"s, ""s);
@@ -1045,9 +938,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "025",
+                                   "031",
                                    "helpers sort_each_rule",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1078,9 +971,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "026",
+                                   "032",
                                    "helpers sort_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1110,9 +1003,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "027",
+                                   "033",
                                    "helper longest_subword_reducing_length",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1174,9 +1067,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "028",
+                                   "034",
                                    "helpers redundant_rule",
-                                   "[quick][presentation][no-valgrind]",
+                                   "[quick][presentation-helpers][no-valgrind]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1218,9 +1111,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "029",
+                                   "035",
                                    "helpers remove_trivial_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1251,9 +1144,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "030",
+                                   "036",
                                    "helpers replace_subword",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1340,9 +1233,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "031",
+                          "037",
                           "helpers replace_subword (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     presentation::add_rule_no_checks(p, "abababab"s, "bbaabb"s);
     presentation::replace_subword(p, "ab"s, "c"s);
@@ -1350,9 +1243,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "032",
+                                   "038",
                                    "helpers replace_word",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1389,9 +1282,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "033",
+                                   "039",
                                    "helpers longest_rule",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1421,9 +1314,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "009",
+                                   "040",
                                    "longest_rule corner case",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1435,9 +1328,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "034",
+                                   "041",
                                    "helpers longest_rule_length",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -1469,9 +1362,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "035",
+                                   "042",
                                    "helpers remove_redundant_generators",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    word_type,
                                    std::string,
                                    StaticVector) {
@@ -1534,9 +1427,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "036",
+                          "043",
                           "helpers remove_redundant_generators",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abcdefghi"s);
     presentation::add_rule(p, "d"s, "ffg"s);
     presentation::add_rule(p, "bcbc"s, "cc"s);
@@ -1556,9 +1449,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "037",
+                                   "044",
                                    "helpers reverse",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    word_type,
                                    std::string,
                                    StaticVector) {
@@ -1582,9 +1475,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "039",
+                          "045",
                           "replace_subword with empty word",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     p.alphabet_v4().init(2);
     p.contains_empty_word(true);
@@ -1595,61 +1488,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "040",
-                          "clear",
-                          "[quick][presentation]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init(2);
-    p.contains_empty_word(true);
-    presentation::add_rule_no_checks(p, "aaa"s, ""s);
-    validate(p);
-    p.init();
-    REQUIRE(p.alphabet_v4().empty());
-    REQUIRE(p.rules.empty());
-  }
-
-  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "060",
-                                   "init with an alphabet or a word",
-                                   "[quick][presentation]",
-                                   word_type,
-                                   std::string,
-                                   StaticVector) {
-    using W = TestType;
-    Presentation p(W({0, 1}));
-    p.contains_empty_word(true);
-    presentation::add_rule(p, W({0, 1}), W{});
-
-    SECTION("copy from a const alphabet") {
-      Alphabet const alphabet(W({4, 2, 3}));
-      REQUIRE(&p.init(alphabet) == &p);
-      REQUIRE(alphabet.letters() == W({4, 2, 3}));
-    }
-
-    SECTION("move from a temporary alphabet") {
-      REQUIRE(&p.init(Alphabet(W({4, 2, 3}))) == &p);
-    }
-
-    SECTION("copy from a const word") {
-      W const word({4, 2, 3});
-      REQUIRE(&p.init(word) == &p);
-      REQUIRE(word == W({4, 2, 3}));
-    }
-
-    SECTION("move from a temporary word") {
-      REQUIRE(&p.init(W({4, 2, 3})) == &p);
-    }
-
-    REQUIRE(p.alphabet_v4().letters() == W({4, 2, 3}));
-    REQUIRE(p.rules.empty());
-    REQUIRE_FALSE(p.contains_empty_word());
-    REQUIRE_NOTHROW(validate(p));
-  }
-
-  LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "041",
+                          "046",
                           "change_alphabet",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "ba"s, "abaaabaa"s);
     presentation::replace_word_with_new_generator(p, "ba"s);
@@ -1732,9 +1573,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "043",
+                          "047",
                           "normalize_alphabet",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("axy"s);
     presentation::normalize_alphabet(p);
     REQUIRE(p.alphabet_v4().letters() == std::string({0, 1, 2}));
@@ -1744,9 +1585,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "045",
+                          "048",
                           "longest_subword_reducing_length issue",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("a"s);
     presentation::add_rule(p, "aaaaaaaaaaaaaaaaaaa"s, "a"s);
     REQUIRE(presentation::longest_subword_reducing_length(p) == "aaaaaa");
@@ -1800,9 +1641,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "046",
+                                   "049",
                                    "make_semigroup",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    word_type,
                                    std::string,
                                    StaticVector) {
@@ -1852,9 +1693,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "047",
+                          "050",
                           "greedy_reduce_length",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     p.rules.clear();
     presentation::add_rule(p, "aaaaaaaaaaaaaaaa"s, "a"s);
@@ -1878,9 +1719,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "048",
+                          "051",
                           "greedy_reduce_length_and_number_of_gens",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p1("ab"s);
     p1.rules.clear();
     presentation::add_rule(p1, "aaaaaa"s, "a"s);
@@ -1913,9 +1754,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "049",
+                          "052",
                           "aaaaaaaab = aaaaaaaaab strong compression",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "aaaaaaaab"s, "aaaaaaaaab"s);
     REQUIRE(presentation::strongly_compress(p));
@@ -1940,10 +1781,10 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "050",
+                          "053",
                           "case where strong compression doesn't "
                           "work",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "abaaaabab"s, "abbabaaaab"s);
     REQUIRE(presentation::strongly_compress(p));
@@ -1965,9 +1806,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "051",
+                          "054",
                           "proof that",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "aabb"s, "aaabaaab"s);
     REQUIRE(presentation::strongly_compress(p));
@@ -2007,9 +1848,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "052",
+                          "055",
                           "decompression",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     p.rules = {"aabb", "aaabaab"};
     REQUIRE(presentation::strongly_compress(p));
@@ -2025,9 +1866,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "053",
+                          "056",
                           "sort_rules bug",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     std::string prefix1 = "dabd", suffix1 = "cbb", prefix2 = "abbaba",
                 suffix2 = "c";
 
@@ -2571,9 +2412,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "054",
+                          "057",
                           "meaningful exception messages",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     using literals::operator""_w;
     {
       Presentation p(std::string({0, 1}));
@@ -2688,7 +2529,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "058",
                           "to_human_readble_repr",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     {
       Presentation<std::string> p;
       presentation::add_rule_no_checks(p, "abcb"s, "aa"s);
@@ -2730,9 +2571,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "061",
+                          "059",
                           "to_gap_string",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
 
     p.alphabet_v4().init(50);
@@ -2770,9 +2611,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "004",
+                          "060",
                           "to_gap_string",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<word_type> p;
     p.alphabet_v4().init(3);
     std::string var_name("my_var");
@@ -2804,9 +2645,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "067",
+                          "061",
                           "longest_subword_reducing_length #01",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
     p.alphabet_v4().init(4);
@@ -2817,9 +2658,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "068",
+                          "062",
                           "longest_subword_reducing_length #02",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "aaaaa"s, "bbb"s);
     presentation::add_rule(p, "ababa"s, "aaabaabaaabaa"s);
@@ -2827,9 +2668,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "069",
+                          "063",
                           "longest_subword_reducing_length #03",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aaaaa"s, "bbb"s);
@@ -2839,9 +2680,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "070",
+                          "064",
                           "longest_subword_reducing_length #04",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
     p.alphabet_v4().init(4);
@@ -2856,9 +2697,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "071",
+                          "065",
                           "longest_subword_reducing_length #05",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
     p.alphabet_v4().init(5);
@@ -2875,9 +2716,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "072",
+                          "066",
                           "longest_subword_reducing_length #06",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     using literals::        operator""_w;
     Presentation<word_type> p;
     p.alphabet_v4().init(6);
@@ -2894,9 +2735,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "073",
+                          "067",
                           "longest_subword_reducing_length #07",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aaaaaaaaaaaaaa"s, "bbbbbbbbbbbbbb"s);
@@ -2912,9 +2753,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "074",
+                          "068",
                           "longest_subword_reducing_length #08",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abcd"s);
     presentation::add_rule(p, "aaaaaaaaaaaaaa"s, "bbbbbbbbbbbbbb"s);
     presentation::add_rule(p, "ddddcc"s, "aaaaba"s);
@@ -2928,9 +2769,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "075",
+                          "069",
                           "longest_subword_reducing_length #09",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"s, "bbb"s);
     presentation::add_rule(
@@ -2940,9 +2781,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "076",
+                          "070",
                           "longest_subword_reducing_length #10",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abcABC"s);
     p.contains_empty_word(true);
     presentation::add_rule(p, "aBCbac"s, "bACbaacA"s);
@@ -2952,9 +2793,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "077",
+                          "071",
                           "greedy_reduce_length",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     // Want to go over the number 127, in case char's are signed, to check that
     // this works properly.
@@ -2983,9 +2824,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "078",
+                                   "072",
                                    "add_cyclic_conjugates",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
                                    StaticVector) {
@@ -3024,9 +2865,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "080",
+                          "073",
                           "add_cyclic_conjugates(std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_cyclic_conjugates(p, "bca"s);
@@ -3056,9 +2897,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "081",
+                          "074",
                           "to_report_string",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::string> p;
     REQUIRE(presentation::to_report_string(p)
             == "|A| = 0, |R| = 0, |u| + |v| ∈ "
@@ -3067,9 +2908,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "082",
+                          "075",
                           "throw_if_bad_inverses 2 args",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     REQUIRE_EXCEPTION_MSG(presentation::throw_if_bad_inverses(p, "adc"s),
                           "invalid letter 'd', valid letters are \"abc\"");
@@ -3089,9 +2930,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "083",
+                          "076",
                           "throw_if_bad_inverses 3 args",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     REQUIRE_NOTHROW(presentation::throw_if_bad_inverses(p, "ab"s, "ab"s));
     REQUIRE_NOTHROW(presentation::throw_if_bad_inverses(p, "ab"s, "ba"s));
@@ -3112,9 +2953,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "089",
+                          "077",
                           "is_rule (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
     p.rules = {"aaa", "", "ba", "", "ba", "ab"};
@@ -3131,9 +2972,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "090",
+                          "078",
                           "find_rule (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
     p.rules = {"aaa", "", "ba", "", "ba", "ab"};
@@ -3153,9 +2994,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "091",
+                          "079",
                           "index_rule (std::string)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
     p.rules = {"aaa", "", "ba", "", "ba", "ab"};
@@ -3171,9 +3012,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "092",
+                          "080",
                           "index_rule (word_type)",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<word_type> p;
     p.alphabet_v4().init(3);
     p.contains_empty_word(true);
@@ -3187,9 +3028,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "093",
+                                   "081",
                                    "commutator",
-                                   "[quick]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type) {
     using W = TestType;
@@ -3246,9 +3087,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "094",
+                          "082",
                           "commutator exceptions (string)",
-                          "[quick]") {
+                          "[quick][presentation-helpers]") {
     using W = std::string;
     SECTION("alphabet specified, inverses specified ") {
       REQUIRE_EXCEPTION_MSG(
@@ -3376,9 +3217,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "095",
+                                   "083",
                                    "add_commutator_rules",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::string,
                                    word_type) {
     using W = TestType;
@@ -3422,9 +3263,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "038",
+                          "084",
                           "empty letter + inverses intersection",
-                          "[quick]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abxy"s);
     p.contains_empty_word(true);
     REQUIRE_EXCEPTION_MSG(
@@ -3433,9 +3274,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "096",
+                          "085",
                           "add_commutator_rule exceptions (string)",
-                          "[quick]") {
+                          "[quick][presentation-helpers]") {
     using W = std::string;
     Presentation<W> p;
     SECTION("alphabet specified, inverses specified ") {
@@ -3604,9 +3445,9 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "097",
+                          "086",
                           "to_ace_string",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abc"s);
     p.contains_empty_word(true);
     presentation::add_rule_no_checks(p, "aBCbac"s, ""s);
@@ -3620,9 +3461,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "098",
+                          "087",
                           "Higman-Sims to_ace_string",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     p.contains_empty_word(true);
     using literals::operator""_p;
@@ -3654,9 +3495,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "099",
+                          "088",
                           "Mathieu M11 to_ace_string",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     p.contains_empty_word(true);
     using literals::operator""_p;
@@ -3675,9 +3516,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "100",
+                          "089",
                           "to_ace_string exceptions",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abAB"s);
     REQUIRE_EXCEPTION_MSG(std::ignore = presentation::to_ace_string(p),
                           "expected alphabet to consist only of lowercase "
@@ -3685,9 +3526,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "101",
+                          "090",
                           "to_ace_string word_type",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<word_type> p;
     p.alphabet_v4().init(2);
     p.contains_empty_word(true);
@@ -3703,9 +3544,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "108",
+                          "091",
                           "remove_trivial_rules perf",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     p.contains_empty_word(true);
     std::vector rules(50'000, ""s);
@@ -3724,9 +3565,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "109",
+                          "092",
                           "replace_subword perf",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     p.contains_empty_word(true);
     p.rules = random_strings("ab"s, 2'000'000, 8, 9) | rx::to_vector();
@@ -3741,9 +3582,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "062",
+                          "093",
                           "try_detect_group_inverses requires both products",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p(01_w);
     p.contains_empty_word(true);
     presentation::add_rule(p, 01_w, word_type{});
@@ -3761,9 +3602,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "063",
+                          "094",
                           "strong_compress bug",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("abd"s);  // codespell:ignore
     p.rules = {"ada", "aba"};
 
@@ -3772,9 +3613,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "064",
+                          "095",
                           "strongly_compress at the uint8_t letter limit",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     using Word = std::vector<uint8_t>;
 
     // The left side has 255 distinct adjacent pairs: (0, 1), ..., (254, 0).
@@ -3804,9 +3645,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "042",
+                          "096",
                           "replace_word_with_new_generator x1",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation p("ab"s);
     presentation::add_rule(p, "ba"s, "abaaabaa"s);
     // Check that using one of the rules doesn't mess up the presentation
@@ -3814,11 +3655,10 @@ End;)xxx");
     REQUIRE(p.rules == std::vector({"c"s, "acaaca"s, "c"s, "ba"s}));
   }
 
-  // TODO renumber the tests in this file
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "044",
+                                   "097",
                                    "replace_word_with_new_generator x2",
-                                   "[quick][presentation]",
+                                   "[quick][presentation-helpers]",
                                    std::vector<uint8_t>,
                                    std::string) {
     using Letter = typename TestType::value_type;
@@ -3843,30 +3683,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "055",
-                          "alphabet_from_letters when there are too many",
-                          "[quick][presentation]") {
-    using Word   = StaticVector;
-    using Letter = typename StaticVector::value_type;
-    Presentation<StaticVector> p;
-    p.contains_empty_word(true);
-
-    for (Letter i = 0; i < 65; ++i) {
-      presentation::add_rule_no_checks(
-          p, Word({i, static_cast<Letter>(i + 1)}), Word({}));
-    }
-    REQUIRE_EXCEPTION_MSG(
-        p.alphabet_from_rules(),
-        "there are currently 64 letters in the alphabet, adding 1 new letter "
-        "would exceed the max_size() (== 64) of the alphabet");
-    // Strong guarantee
-    REQUIRE(p.alphabet_v4().empty());
-  }
-
-  LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "056",
+                          "098",
                           "make_semigroup when there are too many letters",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<StaticVector> p;
     p.alphabet_v4().init(StaticVector::max_size());
     p.contains_empty_word(true);
@@ -3878,9 +3697,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "057",
+                          "099",
                           "to-func when narrowing and too many letters",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<std::vector<uint16_t>> p;
     p.alphabet_v4().init(257);
 
@@ -3891,9 +3710,9 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
-                          "059",
+                          "100",
                           "strongly_compress when too many letters",
-                          "[quick][presentation]") {
+                          "[quick][presentation-helpers]") {
     Presentation<detail::StaticVector1<uint16_t, 4>> p;
     p.alphabet_v4().init(3);
     p.rules = {{0, 1, 2, 0}, {0, 2, 1, 0}};
