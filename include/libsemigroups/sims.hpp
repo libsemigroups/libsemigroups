@@ -556,7 +556,7 @@ namespace libsemigroups {
     //! time spent processing "long" rules in each node of the search tree, and
     //! to only check them at the leaves.
     //!
-    //! \param pos position of the the left hand side of the first long
+    //! \param pos position of the left hand side of the first long
     //! rule.
     //!
     //! \returns A reference to \c this.

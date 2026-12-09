@@ -465,7 +465,7 @@ namespace libsemigroups {
 
     //! \brief Find the signature of a node (out-of-place).
     //!
-    //! Return the the signature of the node with index \p i. Recall that the
+    //! Return the signature of the node with index \p i. Recall that the
     //! *signature* of a node  \f$n\f$ is the word consisting of the edge labels
     //! of the unique path from the root to \f$n\f$.
     //!

@@ -2059,7 +2059,7 @@ namespace libsemigroups {
   // most 64 with the default traits class, since we cannot know the degree at
   // compile time, only at run time.
   //! Specialization of the adapter LambdaValue for instances of
-  //! Transformation. Note that the the type chosen here limits the Konieczny
+  //! Transformation. Note that the type chosen here limits the Konieczny
   //! algorithm to Transformations of degree at most 64 (or 32 on 32-bit
   //! systems).
   //!
@@ -2250,7 +2250,7 @@ namespace libsemigroups {
   // most 64 with the default traits class, since we cannot know the degree
   // at compile time, only at run time.
   //! Specialization of the adapter LambdaValue for instances of PPerm.
-  //! Note that the the type chosen here limits the Konieczny algorithm to
+  //! Note that the type chosen here limits the Konieczny algorithm to
   //! PPerms of degree at most 64 (or 32 on 32-bit systems).
   //!
   //! \sa LambdaValue.
@@ -2262,7 +2262,7 @@ namespace libsemigroups {
   };
 
   //! Specialization of the adapter RhoValue for instances of PPerm.
-  //! Note that the the type chosen here limits the Konieczny algorithm to
+  //! Note that the type chosen here limits the Konieczny algorithm to
   //! PPerms of degree at most 64 (or 32 on 32-bit systems).
   //!
   //! \sa RhoValue.

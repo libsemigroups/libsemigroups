@@ -1238,7 +1238,7 @@ namespace libsemigroups {
     //! \note
     //! This function performs exactly the same as
     //! `orientation_preserving_monoid_AR00`, and exists as a convenience
-    //! function for when a presentation for the the monoid of
+    //! function for when a presentation for the monoid of
     //! orientation preserving mappings on a finite chain is required,
     //! but the particular relations in the presentation are not important.
     //!

@@ -851,7 +851,7 @@ namespace libsemigroups {
     //! This function assumes that the semigroup defined by \p p is isomorphic
     //! to a group, and that \p inverses are valid. However, this function does
     //! no checks on its arguments. If the previous assumptions do not hold,
-    //! there is no guarantee the the semigroup \f$S\f$ defined by \p p before
+    //! there is no guarantee the semigroup \f$S\f$ defined by \p p before
     //! this function is called will be isomorphic to the semigroup \f$S'\f$
     //! defined by \p p after this function is called.
     template <typename Word>
@@ -876,7 +876,7 @@ namespace libsemigroups {
     //! This function assumes that the semigroup defined by \p p is isomorphic
     //! to a group, and that \p inverses are valid. However, this function does
     //! no checks on its arguments. If the previous assumptions do not hold,
-    //! there is no guarantee the the semigroup \f$S\f$ defined by \p p before
+    //! there is no guarantee the semigroup \f$S\f$ defined by \p p before
     //! this function is called will be isomorphic to the semigroup \f$S'\f$
     //! defined by \p p after this function is called.
     template <typename Word>
@@ -2189,7 +2189,7 @@ namespace libsemigroups {
     //! of \p p are not lowercase.
     //!
     //! \note ACE assumes that presentations are group presentations, where
-    //! the the alphabet consists of lowercase letters, and inverses
+    //! the alphabet consists of lowercase letters, and inverses
     //! correspond to the equivalent uppercase letters. Therefore, a valid ACE
     //! presentation may not be a valid libsemigroups presentation; for
     //! example, it is possible for relations in an ACE presentation to
@@ -2213,7 +2213,7 @@ namespace libsemigroups {
     //! `to_ace_string(to<Presentation<std::string>>(p))` would throw.
     //!
     //! \note ACE assumes that presentations are group presentations, where
-    //! the the alphabet consists of lowercase letters, and inverses
+    //! the alphabet consists of lowercase letters, and inverses
     //! correspond to the equivalent uppercase letters. Therefore, a valid ACE
     //! presentation may not be a valid libsemigroups presentation; for
     //! example, it is possible for relations in an ACE presentation to

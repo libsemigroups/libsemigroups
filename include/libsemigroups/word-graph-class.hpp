@@ -661,7 +661,7 @@ namespace libsemigroups {
 
     //! \brief Get the target of the edge with given source node and label.
     //!
-    //! This function returns the the target of the edge with source node \p s
+    //! This function returns the target of the edge with source node \p s
     //! and label \p a.
     //!
     //! \param s the node.

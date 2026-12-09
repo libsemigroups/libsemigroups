@@ -153,7 +153,7 @@ namespace libsemigroups {
   //! Specialization of the LambdaValue adapter for \ref BMat
   //!
   //! \note
-  //! The the type chosen here limits the Konieczny algorithm to BMats of degree
+  //! The type chosen here limits the Konieczny algorithm to BMats of degree
   //! at most 64 (or 32 on 32-bit systems).
   //!
   //! \warning
@@ -188,7 +188,7 @@ namespace libsemigroups {
   //! Specialization of the RhoValue adapter for \ref BMat.
   //!
   //! \note
-  //! The the type chosen here limits the Konieczny algorithm to BMats of degree
+  //! The type chosen here limits the Konieczny algorithm to BMats of degree
   //! at most 64 (or 32 on 32-bit systems).
   //!
   //! \warning

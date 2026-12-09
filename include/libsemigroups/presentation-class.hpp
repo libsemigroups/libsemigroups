@@ -604,7 +604,7 @@ namespace libsemigroups {
 
     //! \brief Return the index of a letter in the alphabet.
     //!
-    //! After checking that \p val is in the the alphabet, this function
+    //! After checking that \p val is in the alphabet, this function
     //! performs the same as `index_no_checks(native_letter_type val) const`.
     //!
     //! \throws LibsemigroupsException if \p val does not belong to the
