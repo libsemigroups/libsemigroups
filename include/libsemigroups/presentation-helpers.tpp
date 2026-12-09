@@ -188,19 +188,19 @@ namespace libsemigroups {
 
       throw_if_duplicates(inverses.begin(), inverses.end(), "inverse");
 
+      Alphabet alphabet_obj(alphabet);
+
       // Check that (x ^ - 1) ^ -1 = x
-      for (size_t i = 0; i < alphabet.size(); ++i) {
-        for (size_t j = 0; j < alphabet.size(); ++j) {
-          if (alphabet[j] == inverses[i]) {
-            if (inverses[j] != alphabet[i]) {
-              LIBSEMIGROUPS_EXCEPTION(
-                  "invalid inverses, {} ^ -1 = {} but {} ^ -1 = {}",
-                  to_printable(alphabet[i]),
-                  to_printable(inverses[i]),
-                  to_printable(alphabet[j]),
-                  to_printable(inverses[j]));
-            }
-            break;
+      for (size_t i = 0; i < inverses.size(); ++i) {
+        if (alphabet_obj.contains(inverses[i])) {
+          size_t j = alphabet_obj.index(inverses[i]);
+          if (inverses[j] != alphabet[i]) {
+            LIBSEMIGROUPS_EXCEPTION(
+                "invalid inverses, {} ^ -1 = {} but {} ^ -1 = {}",
+                to_printable(alphabet[i]),
+                to_printable(inverses[i]),
+                to_printable(alphabet[j]),
+                to_printable(inverses[j]));
           }
         }
       }
@@ -1401,7 +1401,6 @@ namespace libsemigroups {
 
       if (&letters != &p.alphabet_v4().letters()
           && letters != p.alphabet_v4().letters()) {
-        p.throw_if_empty_word_not_allowed(letters.begin(), letters.end());
         p.alphabet_v4().throw_if_letter_not_in_alphabet(letters.begin(),
                                                         letters.end());
         Alphabet subset(letters);

@@ -502,7 +502,7 @@ namespace libsemigroups {
     //! \no_libsemigroups_except
     //!
     //! \complexity
-    //! \f$O(n^2)\f$ where \f$n\f$ is `p.alphabet_v4().size()`.
+    //! Amortized linear time in the size of the alphabet of \p p.
     //!
     //! \warning
     //! No checks that the arguments describe words over the alphabet of \p p
@@ -537,8 +537,10 @@ namespace libsemigroups {
     //! * if \p e is not \ref UNDEFINED and  \f$e ^ {-1} = e\f$ does not hold.
     //!
     //! \complexity
-    //! \f$O(n^2)\f$ where \f$n\f$ is `p.alphabet_v4().size()`.
-    // TODO the O(n^2) comes from the terrible throw_if_bad_inverses
+    //! In addition to the cost of `validate(p)` amortized linear time in the
+    //! maximum of the size of \p vals.
+    //!
+    //! \sa \ref validate(Presentation<Word> const&)
     template <typename Word>
     void add_inverse_rules(Presentation<Word>&                             p,
                            Word const&                                     vals,
@@ -2194,6 +2196,9 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if any of the conditions listed above
     //! do not hold.
+    //!
+    //! \complexity Linear in the length of \p inverses on average, worst case
+    //! quadratic.
     template <typename Word>
     void throw_if_bad_inverses(Presentation<Word> const& p,
                                Word const&               inverses);
@@ -2202,9 +2207,8 @@ namespace libsemigroups {
     //! valid inverses for \p letters.
     //!
     //! This function checks if the values in \p inverses are valid semigroup
-    //! inverses for \p letters. Specifically, it
-    //! checks that the \f$i\f$th value in \p inverses is an inverse for the
-    //! \f$i\f$th value in `letters`.
+    //! inverses for \p letters. Specifically, it checks that the \f$i\f$th
+    //! value in \p inverses is an inverse for the \f$i\f$th value in `letters`.
     //!
     //! Let \f$x_i\f$ be the \f$i\f$th letter in \p letters, and
     //! let \f$y_i\f$ be the \f$i\f$th letter in \p inverses. Then this
@@ -2223,6 +2227,9 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if any of the conditions listed above
     //! do not hold.
+    //!
+    //! \complexity Linear in the length of \p inverses on average, worst case
+    //! quadratic.
     template <typename Word>
     void throw_if_bad_inverses(Presentation<Word> const& p,
                                Word const&               letters,
