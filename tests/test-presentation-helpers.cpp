@@ -1406,6 +1406,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, W({1, 1, 2, 1}), W({1, 1}));
     presentation::add_rule_no_checks(p, W({0}), W({1}));
     presentation::add_rule_no_checks(p, W({1, 2, 1}), W({0}));
+    p.alphabet_from_rules();
     presentation::remove_redundant_generators(p);
     REQUIRE(
         p.rules
@@ -1417,6 +1418,7 @@ namespace libsemigroups {
     presentation::add_rule_no_checks(p, W({1, 1, 2, 1}), W({1, 1}));
     presentation::add_rule_no_checks(p, W({1}), W({0}));
     presentation::add_rule_no_checks(p, W({1, 2, 1}), W({0}));
+    p.alphabet_from_rules();
     presentation::remove_redundant_generators(p);
     REQUIRE(
         p.rules

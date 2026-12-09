@@ -1033,8 +1033,10 @@ namespace libsemigroups {
     template <typename Word>
     void remove_redundant_generators(Presentation<Word>& p) {
       using Letter = typename Presentation<Word>::native_letter_type;
-      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
-
+      // We must validate "p" so that we can use remove_letter_no_checks below.
+      // We could just use remove_letter instead, but then we'd have to worry
+      // about the exception guarantee.
+      validate(p);
       remove_trivial_rules(p);
 
       auto not_in = [](Letter a, Word const& w) {
@@ -1048,10 +1050,10 @@ namespace libsemigroups {
           if (rhs.size() == 1 && lhs[0] < rhs[0]) {
             std::swap(lhs, rhs);
           }
-          replace_subword(p, lhs, rhs);
+          replace_subword_no_checks(p, lhs, rhs);
           p.alphabet_v4().remove_letter_no_checks(lhs[0]);
         } else if (rhs.size() == 1 && not_in(rhs[0], lhs)) {
-          replace_subword(p, rhs, lhs);
+          replace_subword_no_checks(p, rhs, lhs);
           p.alphabet_v4().remove_letter_no_checks(rhs[0]);
         }
       }
@@ -1144,7 +1146,7 @@ namespace libsemigroups {
     void replace_subword_no_checks(Presentation<Word>& p,
                                    Word const&         existing,
                                    Word const&         replacement) {
-      replace_subwork_no_checks(p,
+      replace_subword_no_checks(p,
                                 existing.cbegin(),
                                 existing.cend(),
                                 replacement.cbegin(),

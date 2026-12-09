@@ -304,7 +304,9 @@ namespace libsemigroups {
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation.
     //!
-    //! \throws LibsemigroupsException if `p.rules.size()` is odd.
+    //! \throws LibsemigroupsException if `validate(p)` throws.
+    //!
+    //! \sa \ref validate(Presentation<Word> const&)
     template <typename Word>
     void remove_redundant_generators(InversePresentation<Word>& p);
 
