@@ -552,6 +552,23 @@ namespace libsemigroups {
     // TODO(v4) make a helper
     native_letter_type inverse(native_letter_type x) const;
 
+    //! \brief Return the inverse of a letter in the alphabet.
+    //!
+    //! Returns the inverse of the letter \p x.
+    //!
+    //! \param x the letter whose index is sought.
+    //!
+    //! \returns A value of type \ref native_letter_type.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning This function does no checks on its argument whatsoever. In
+    //! particular, it does not check whether or not \p x belongs to the
+    //! alphabet.
+    // TODO(v4) make a helper
+    native_letter_type inverse_no_checks(native_letter_type x) const;
+
     //! \brief Check if the InversePresentation is valid.
     //!
     //! Check if the InversePresentation is valid. Specifically, check that the

@@ -50,6 +50,13 @@ namespace libsemigroups {
 
   template <typename Word>
   typename InversePresentation<Word>::native_letter_type
+  InversePresentation<Word>::inverse_no_checks(native_letter_type x) const {
+    return _inverses.letter_no_checks(
+        Presentation<Word>::alphabet_v4().index_no_checks(x));
+  }
+
+  template <typename Word>
+  typename InversePresentation<Word>::native_letter_type
   InversePresentation<Word>::inverse(native_letter_type x) const {
     if (_inverses.empty()) {
       LIBSEMIGROUPS_EXCEPTION("no inverses have been defined")
