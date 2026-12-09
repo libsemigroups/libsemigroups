@@ -90,9 +90,7 @@ namespace libsemigroups {
                                   Word&                            word) {
       std::reverse(word.begin(), word.end());
       std::for_each(word.begin(), word.end(), [&p](auto& letter) {
-        // There's no inverse_no_checks, because we need to know the index of
-        // "letter" to know its inverse.
-        letter = p.inverse(letter);
+        letter = p.inverse_no_checks(letter);
       });
     }
 

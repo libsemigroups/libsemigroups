@@ -239,7 +239,7 @@ namespace libsemigroups {
                   && std::find(alphabet.begin(), alphabet.end(), letter)
                          == alphabet.end()) {
                 size_t pos = std::distance(label.begin(), it);
-                *it        = to_print(p.inverse(letter));
+                *it        = to_print(p.inverse_no_checks(letter));
                 // Stupid cygwin is not standard compliant, and label.insert has
                 // return type void, so we can't just use it = label.insert(...)
                 // below like normal people. Hence the shenanigans with "pos"

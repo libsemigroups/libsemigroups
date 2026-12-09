@@ -48,14 +48,7 @@ namespace libsemigroups {
         NodeManagedGraph_::target_no_checks(from, letter, to);
         if constexpr (is_specialization_of_v<presentation_type,
                                              InversePresentation>) {
-          // convert l (which is an index)
-          // -> actual letter
-          // -> inverse of letter
-          // -> index of inverse of letter
-          // There's no inverse_no_checks, so can't call that in the next line
-          // :-)
-          auto ll = p.alphabet_v4().index_no_checks(
-              p.inverse(p.alphabet_v4().letter_no_checks(letter)));
+          auto ll             = p.inverse_no_checks(letter);
           auto inverse_target = target_no_checks(to, ll);
           if (inverse_target != UNDEFINED) {
             if (inverse_target != from) {
