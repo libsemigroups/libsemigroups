@@ -146,6 +146,7 @@
 #include "detail/node-manager.hpp"
 #include "detail/path-iterators.hpp"
 #include "detail/pool.hpp"
+#include "detail/presentation-helpers.hpp"
 #include "detail/print.hpp"
 #include "detail/race.hpp"
 #include "detail/report.hpp"

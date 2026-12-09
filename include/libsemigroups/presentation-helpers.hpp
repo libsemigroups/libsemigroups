@@ -2534,6 +2534,8 @@ namespace libsemigroups {
   }  // namespace v4
 }  // namespace libsemigroups
 
+// Must include this header here!!
+#include "detail/presentation-helpers.hpp"
 #include "presentation-helpers.tpp"
 
 #endif  // LIBSEMIGROUPS_PRESENTATION_HELPERS_HPP_
