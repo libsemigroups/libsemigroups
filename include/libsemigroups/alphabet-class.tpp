@@ -204,8 +204,11 @@ namespace libsemigroups {
   template <typename Word>
   Alphabet<Word>& Alphabet<Word>::remove_letter_no_checks(
       typename Alphabet<Word>::native_letter_type x) {
-    size_t const index = _letters_map[x];
-    _letters_map.erase(x);
+    auto itx = _letters_map.find(x);
+    LIBSEMIGROUPS_ASSERT(itx != _letters_map.end());
+    size_t const index = itx->second;
+    _letters_map.erase(itx);
+
     auto const start = _letters.begin() + index;
     for (auto it = start + 1; it != _letters.end(); ++it) {
       --_letters_map[*it];
