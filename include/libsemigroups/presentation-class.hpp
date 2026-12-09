@@ -143,8 +143,8 @@ namespace libsemigroups {
     //!
     //! \param n the size of the alphabet.
     //!
-    //! \throws LibsemigroupsException if the value of \p n is greater than the
-    //! maximum number of letters supported by \ref native_letter_type.
+    //! \throws LibsemigroupsException if the value of \p n is greater than
+    //! Alphabet<Word>::max_size.
     explicit Presentation(size_type n) : Presentation() {
       _alphabet.init(n);
     }
@@ -161,8 +161,8 @@ namespace libsemigroups {
     //!
     //! \strong_guarantee
     //!
-    //! \throws LibsemigroupsException if the value of \p n is greater than the
-    //! maximum number of letters supported by \ref native_letter_type.
+    //! \throws LibsemigroupsException if the value of \p n is greater than
+    //! Alphabet<Word>::max_size.
     Presentation& init(size_type n);
 
     //! \brief Default copy constructor.
@@ -211,15 +211,8 @@ namespace libsemigroups {
     //! \strong_guarantee
     //!
     //! \warning This function does no checks on its argument whatsoever. In
-    //! particular, it does not check whether or not \p alphabet or \p inverses
-    //! are themselves valid or that the inverses and alphabet are compatible
-    //! with each other.
-    Presentation& init(Alphabet<native_word_type> const& alphabet) {
-      init();
-      // FIXME(later) this won't work if &alphabet == &_alphabet
-      _alphabet = alphabet;
-      return *this;
-    }
+    //! particular, it does not check whether or not \p alphabet is valid.
+    Presentation& init(Alphabet<native_word_type> const& alphabet);
 
     //! \copydoc Presentation(Alphabet<native_word_type> const&)
     explicit Presentation(Alphabet<native_word_type>&& alphabet)
@@ -236,19 +229,38 @@ namespace libsemigroups {
       return *this;
     }
 
-    //! \copydoc Presentation(Alphabet<native_word_type> const&)
-    explicit Presentation(native_word_type const& alphabet)
-        : Presentation(Alphabet(alphabet)) {}
+    //! \brief Construct from letters.
+    //!
+    //! This function constructs a Presentation object from \p letters.
+    //!
+    //! \param letters the letters of the alphabet.
+    //!
+    //! \throws LibsemigroupsException if the constructor of Alphabet with
+    //! argument \p letters throws, i.e. if there are duplicates in \p letters
+    //! or \p inverses.
+    explicit Presentation(native_word_type const& letters)
+        : Presentation(Alphabet(letters)) {}
 
-    //! \copydoc init(Alphabet<native_word_type> const&)
-    Presentation& init(native_word_type const& alphabet);
+    //! \brief Re-initialize from letters.
+    //!
+    //! This function puts a Presentation object back into the same
+    //! state as if it had been freshly constructed with the same arguments.
+    //!
+    //! \param letters the letters of the alphabet.
+    //!
+    //! \returns A reference to `*this`.
+    //!
+    //! \throws LibsemigroupsException if the constructor of Alphabet with
+    //! argument \p letters throws, i.e. if there are duplicates in \p letters
+    //! or \p inverses.
+    Presentation& init(native_word_type const& letters);
 
-    //! \copydoc Presentation(native_word_type&&)
-    explicit Presentation(native_word_type&& alphabet)
-        : Presentation(Alphabet(std::move(alphabet))) {}
+    //! \copydoc Presentation(native_word_type const&)
+    explicit Presentation(native_word_type&& letters)
+        : Presentation(Alphabet(std::move(letters))) {}
 
-    //! \copydoc init(native_word_type&&)
-    Presentation& init(native_word_type&& alphabet);
+    //! \copydoc init(native_word_type const&)
+    Presentation& init(native_word_type&& letters);
 
     ~Presentation();
 
@@ -359,18 +371,42 @@ namespace libsemigroups {
       return alphabet_no_checks(new_alphabet);
     }
 
-#ifndef LIBSEMIGROUPS_PARSED_BY_DOXYGEN
+    //! \brief Access the alphabet of generators.
+    //!
+    //! Use \ref Alphabet::letters to read the generators in alphabet order.
+    //!
+    //! \returns A const reference to the presentation's \ref Alphabet.
+    //!
+    //! \exceptions
+    //! \noexcept
+    //!
+    //! \complexity
+    //! Constant.
     [[nodiscard]] Alphabet<native_word_type> const&
     alphabet_v4() const noexcept {
       return _alphabet;
     }
 
-    // We provide non-const access also, so that we can do things like
-    // add_letter etc.
+    //! \brief Access the alphabet of generators for modification.
+    //!
+    //! The alphabet and the rules can be edited independently. Removing a
+    //! letter used in a rule makes the presentation invalid. To rename
+    //! generators throughout the rules, use \ref presentation::change_alphabet.
+    //! For an InversePresentation, the inverse table must also agree with the
+    //! new alphabet order.
+    //!
+    //! \returns A mutable reference to the presentation's \ref Alphabet.
+    //!
+    //! \exceptions
+    //! \noexcept
+    //!
+    //! \complexity
+    //! Constant.
+    //!
+    //! \sa \ref validate(Presentation<Word> const&)
     [[nodiscard]] Alphabet<native_word_type>& alphabet_v4() noexcept {
       return _alphabet;
     }
-#endif
 
     //! \brief Set the alphabet by size.
     //!
@@ -780,9 +816,9 @@ namespace libsemigroups {
     //!
     //! \throws LibsemigroupsException if \p x is in `p.alphabet()`.
     //!
-    //! \deprecated_warning{function} Use `alphabet_v4().add_letter(val)`
+    //! \deprecated_warning{function} Use `alphabet_v4().add_letter(x)`
     //! instead.
-    [[deprecated("Use alphabet_v4().add_letter() instead!")]] Presentation&
+    [[deprecated("Use alphabet_v4().add_letter(x) instead!")]] Presentation&
     add_generator(native_letter_type x) {
       _alphabet.add_letter(x);
       return *this;

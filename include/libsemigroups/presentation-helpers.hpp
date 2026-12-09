@@ -83,12 +83,20 @@ namespace libsemigroups {
     //! \param inverses the inverses of the letters in \p alphabet.
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
-    //! \throws LibsemigroupsException if \p alphabet, \p inverses, \p x, \p y,
-    //! or \p id contains a letter not belonging to `p.alphabet_v4().letters()`;
-    //! if
-    //! \p alphabet contains duplicates; if \p inverses are not valid inverses
-    //! for \p alphabet; or if \p x or \p y contains a letter not belonging to
-    //! \p alphabet.
+    //! \throws LibsemigroupsException if \p alphabet or \p inverses contains,
+    //! or \p id is, a letter not belonging to `p.alphabet_v4().letters()`;
+    //! \throws LibsemigroupsException if  \p x or \p y contains a letter
+    //! not belonging to \p alphabet;
+    //! \throws LibsemigroupsException if \p alphabet contains duplicates;
+    //! \throws LibsemigroupsException if \p inverses are not valid inverses for
+    //! \p alphabet;
+    //! \throws LibsemigroupsException if \ref contains_empty_word returns
+    //! \c false and either:
+    //! * \p id is \ref UNDEFINED; or
+    //! * both \p x and \p y are empty.
+    //! \throws LibsemigroupsException if the generated commutator cannot be
+    //! stored in a \c Word (i.e. `2 * (x.size() + y.size()) >
+    //! Word{}.max_size()`).
     //!
     //! \sa
     //! \ref throw_if_bad_inverses
@@ -119,9 +127,19 @@ namespace libsemigroups {
     //! `p.alphabet_v4().letters()`.
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
-    //! \throws LibsemigroupsException if \p inverses, \p x, \p y, or \p id
-    //! contains a letter not belonging to `p.alphabet_v4().letters()`, or if
-    //! \p inverses are not valid inverses for `p.alphabet_v4().letters()`.
+    //! \throws LibsemigroupsException if \p inverses contains,
+    //! or \p id is, a letter not belonging to `p.alphabet_v4().letters()`;
+    //! \throws LibsemigroupsException if  \p x or \p y contains a letter
+    //! not belonging to \p alphabet;
+    //! \throws LibsemigroupsException if \p inverses are not valid inverses for
+    //! \ref alphabet_v4;
+    //! \throws LibsemigroupsException if \ref contains_empty_word returns
+    //! \c false and either:
+    //! * \p id is \ref UNDEFINED; or
+    //! * both \p x and \p y are empty.
+    //! \throws LibsemigroupsException if the generated commutator cannot be
+    //! stored in a \c Word (i.e. `2 * (x.size() + y.size()) >
+    //! Word{}.max_size()`).
     //!
     //! \sa
     //! \ref throw_if_bad_inverses and
@@ -148,10 +166,18 @@ namespace libsemigroups {
     //! \param y the second word in the commutator.
     //! \param id the identity letter, or \ref UNDEFINED for the empty word.
     //!
-    //! \throws LibsemigroupsException if \p x, \p y, or \p id contains a
-    //! letter not belonging to `p.alphabet_v4().letters()`, if
+    //! \throws LibsemigroupsException if \p x or \p y contains, or \p id is. a
+    //! letter not belonging to `p.alphabet_v4().letters()`;
+    //! \throws LibsemigroupsException if
     //! \ref try_detect_group_inverses throws, or if \p x or \p y contains a
     //! letter for which no inverse was detected.
+    //! \throws LibsemigroupsException if \ref contains_empty_word returns
+    //! \c false and either:
+    //! * \p id is \ref UNDEFINED; or
+    //! * both \p x and \p y are empty.
+    //! \throws LibsemigroupsException if the generated commutator cannot be
+    //! stored in a \c Word (i.e. `2 * (x.size() + y.size()) >
+    //! Word{}.max_size()`).
     //!
     //! \sa
     //! \ref Presentation::throw_if_letter_not_in_alphabet,
@@ -641,10 +667,11 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if any rule contains any letters not
     //! belonging to `p.alphabet_v4().letters()`.
     //!
-    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
+    //! \throws LibsemigroupsException if the length distance from \p first to
+    //! \p last is odd.
     //!
-    //! \warning The iterators \p first and \p last must not
-    //! point into `p.rules`.
+    //! \warning The iterators \p first and \p last must not point into
+    //! `p.rules`.
     template <typename Word, typename Iterator>
     void add_rules(Presentation<Word>& p, Iterator first, Iterator last) {
       detail::throw_if_odd_number_of_rules(first, last);
@@ -672,7 +699,7 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if any rule contains any letters not
     //! belonging to `p.alphabet_v4().letters()`.
     //!
-    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
+    //! \throws LibsemigroupsException if the length of \p q.rules is odd.
     //!
     //! \throws LibsemigroupException if \p p and \p q are the same object.
     template <typename Word>
@@ -1575,8 +1602,11 @@ namespace libsemigroups {
     //!
     //! \returns The new generator added, if any, and \ref UNDEFINED if not.
     //!
-    //! \throws LibsemigroupsException if `replace_word` or
-    //!  `add_identity_rules` does.
+    //! \throws LibsemigroupsException if \ref replace_word or
+    //! \ref add_identity_rules does.
+    //! \throws LibsemigroupsException if it is not possible to add an identity
+    //! distinct from \ref UNDEFINED (if for example the number of generators
+    //! is close to `Word{}.max_size()`).
     template <typename Word>
     [[nodiscard]] typename Presentation<Word>::native_letter_type
     make_semigroup(Presentation<Word>& p);
@@ -2163,11 +2193,12 @@ namespace libsemigroups {
     //!
     //! \returns A value of type `bool`.
     //!
-    //! \exceptions
-    //! \no_libsemigroups_except
+    //! \throws LibsemigroupsException if a generated letter exceeds the maximum
+    //! value that can be stored in a \ref native_letter_type.
+    //! \throws LibsemigroupsException if the new alphabet exceeds
+    //! `Word{}.max_size()`.
     //!
-    //! \sa
-    //! * \ref is_strongly_compressible
+    //! \sa \ref is_strongly_compressible
     // not noexcept because is_strongly_compressible isn't
     template <typename Word>
     [[nodiscard]] bool strongly_compress(Presentation<Word>& p);

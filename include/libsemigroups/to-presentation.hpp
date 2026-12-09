@@ -487,10 +487,14 @@ namespace libsemigroups {
   //! \returns A value of type `Result`.
   //!
   //! \throws LibsemigroupsException if `validate(p)` throws.
+  //! \throws LibsemigroupsException if the number of letters in \p p
+  //! exceeds the maximum size of the output alphabet.
+  //! \throws LibsemigroupsException if any word in `p.rules` has size
+  //! exceeding `Result::native_word_type{}.max_size()`.
   //!
   //! \note \c Func must be a function type that is invocable with values of
-  //! `Presentation<Word>::letter_type`. If this is not true, then template
-  //! substitution will fail.
+  //! `Presentation<Word>::native_letter_type`. If this is not true, then
+  //! template substitution will fail.
   //!
   //! \note This function will be moved from the header
   //! `to-presentation.hpp` to `presentation.hpp` in v4 of libsemigroups.
@@ -540,10 +544,14 @@ namespace libsemigroups {
   //!
   //! \throws LibsemigroupsException if any letter in \ref inverses_v4 does not
   //! belong to \ref alphabet_v4.
+  //! \throws LibsemigroupsException if the number of letters in \p ip
+  //! exceeds the maximum size of the output alphabet.
+  //! \throws LibsemigroupsException if any word in `ip.rules` has size
+  //! exceeding `Result::native_word_type{}.max_size()`.
   //!
   //! \note \c Func must be a function type that is invocable with values of
-  //! `Presentation<Word>::letter_type`. If this is not true, then template
-  //! substitution will fail.
+  //! `Presentation<Word>::native_letter_type`. If this is not true, then
+  //! template substitution will fail.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
   //! to `presentation.hpp` in v4 of libsemigroups.
@@ -590,8 +598,11 @@ namespace libsemigroups {
   //!
   //! \returns A value of type `Result`.
   //!
-  //! \throws LibsemigroupsException if `validate(p)`
-  //! throws.
+  //! \throws LibsemigroupsException if `validate(p)` throws.
+  //! \throws LibsemigroupsException if the number of letters in \p p
+  //! exceeds the maximum size of the output alphabet.
+  //! \throws LibsemigroupsException if any word in `p.rules` has size
+  //! exceeding `Result::native_word_type{}.max_size()`.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
   //! to `presentation.hpp` in v4 of libsemigroups.
@@ -633,6 +644,7 @@ namespace libsemigroups {
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
   //! to `presentation.hpp` in v4 of libsemigroups.
+  // TODO(later) update the note here and elsewhere
   template <typename Result, typename Word>
   [[deprecated]] auto to(Presentation<Word> const& p) noexcept
       -> std::enable_if_t<std::is_same_v<Presentation<Word>, Result>,
@@ -678,6 +690,10 @@ namespace libsemigroups {
   //!
   //! \throws LibsemigroupsException if any letter in \ref inverses_v4 does not
   //! belong to \ref alphabet_v4.
+  //! \throws LibsemigroupsException if the number of letters in \p ip
+  //! exceeds the maximum size of the output alphabet.
+  //! \throws LibsemigroupsException if any word in `ip.rules` has size
+  //! exceeding `Result::native_word_type{}.max_size()`.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
   //! to `presentation.hpp` in v4 of libsemigroups.
@@ -753,6 +769,8 @@ namespace libsemigroups {
   //! alphabet of the returned inverse presentation will be
   //! \f$\{0, 1, \dots, n-1, n, \dots, 2n-1\}\f$, where the inverse of letter
   //! \f$i\f$ is the letter \f$i + n\, (\text{mod }2n)\f$.
+  //! For a nonempty alphabet, `Word::value_type` must represent every index
+  //! from \f$0\f$ through \f$2n-1\f$.
   //!
   //! \tparam Thing used for SFINAE, must be InversePresentation.
   //! \tparam Word the type of the words in the input presentation.
@@ -761,6 +779,8 @@ namespace libsemigroups {
   //! \returns A value of type `InversePresentation<Word>`.
   //!
   //! \throws LibsemigroupsException if `validate(p)` throws.
+  //! \throws LibsemigroupsException if the doubled alphabet size \f$2n\f$
+  //! exceeds `p.alphabet_v4().max_size()`.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp` to
   //! `presentation.hpp` in v4 of libsemigroups.

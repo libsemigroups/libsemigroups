@@ -136,7 +136,7 @@ namespace libsemigroups {
           continue;
         }
 
-        if (lhs.size() != 1 || (rhs.size() == 1 && lenlex_cmp(rhs, lhs))) {
+        if (lhs.size() != 1 || (rhs.size() == 1 && lhs[0] < rhs[0])) {
           std::swap(lhs, rhs);
         }
 
@@ -182,6 +182,9 @@ namespace libsemigroups {
                                          Iterator                   last) {
       detail::throw_if_empty(first, last);
       p.alphabet_v4().throw_if_cannot_add_letters(2);
+      // Inverses and alphabet do not need to be in sync at this point, so we
+      // must also perform the next check
+      p.inverses_v4().throw_if_cannot_add_letters(2);
       p.alphabet_v4().throw_if_letter_not_in_alphabet(first, last);
 
       return replace_word_with_new_generator_no_checks(p, first, last);

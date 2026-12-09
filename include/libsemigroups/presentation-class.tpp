@@ -82,6 +82,16 @@ namespace libsemigroups {
 
   template <typename Word>
   Presentation<Word>&
+  Presentation<Word>::init(Alphabet<native_word_type> const& alphabet) {
+    // Copy first for strong guarantee, also so self-init is okay
+    Alphabet new_alphabet(alphabet);
+    init();
+    _alphabet = std::move(alphabet);
+    return *this;
+  }
+
+  template <typename Word>
+  Presentation<Word>&
   Presentation<Word>::init(native_word_type const& alphabet) {
     // Do the following so that if constructing the Alphabet throws we
     // haven't modified this. Also makes self-init okay.

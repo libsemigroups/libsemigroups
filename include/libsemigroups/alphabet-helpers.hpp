@@ -113,9 +113,8 @@ namespace libsemigroups {
     //!
     //! \returns A value of type `Alphabet<Word>::native_letter_type`.
     //!
-    //! \throws LibsemigroupsException if \p alphabet already contains the
-    //! maximum possible number of letters supported by
-    //! `Alphabet<Word>::native_letter_type`.
+    //! \throws LibsemigroupsException if \p alphabet already has size
+    //! Alphabet::max_size.
     template <typename Word>
     typename Alphabet<Word>::native_letter_type
     add_letter(Alphabet<Word>& alphabet);

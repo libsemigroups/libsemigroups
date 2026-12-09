@@ -145,12 +145,13 @@ namespace libsemigroups {
     //! letter.
     //! \param word the word to invert.
     //!
-    //! \throws LibsemigroupsException if
-    //! \ref InversePresentation::inverse throws.
+    //! \exceptions
+    //! \no_libsemigroups_except
     //!
     //! \warning
     //! This function does not validate its arguments. The inverse presentation
-    //! must be valid and every letter in \p word must belong to its alphabet.
+    //! must be valid, every letter in \p word must belong to its alphabet, and
+    //! the inverses of the letters in \p word must also be defined.
     template <typename Word>
     void invert_inplace_no_checks(InversePresentation<Word> const& p,
                                   Word&                            word);
@@ -186,12 +187,13 @@ namespace libsemigroups {
     //!
     //! \returns The inverse of \p word.
     //!
-    //! \throws LibsemigroupsException if
-    //! \ref InversePresentation::inverse throws.
+    //! \exceptions
+    //! \no_libsemigroups_except
     //!
     //! \warning
     //! This function does not validate its arguments. The inverse presentation
-    //! must be valid and every letter in \p word must belong to its alphabet.
+    //! must be valid, every letter in \p word must belong to its alphabet, and
+    //! the inverses of the letters in \p word must also be defined.
     template <typename Word>
     Word invert_no_checks(InversePresentation<Word> const& p,
                           Word const&                      word) {
@@ -234,8 +236,15 @@ namespace libsemigroups {
     //!
     //! \returns The new generator added, if any, and \ref UNDEFINED if not.
     //!
-    //! \throws LibsemigroupsException if `replace_word` or
-    //!  `add_identity_rules` does.
+    //! \throws LibsemigroupsException if \ref replace_word or
+    //! \ref add_identity_rules does.
+    //! \throws LibsemigroupsException if it is not possible to add an identity
+    //! distinct from \ref UNDEFINED (if for example the number of generators
+    //! is close to `Word{}.max_size()`).
+    //! \throws LibsemigroupsException if `p.contains_empty_word()` returns
+    //! \c true and `validate(p)` throws.
+    //!
+    //! \sa validate(InversePresentation<Word> const&)
     template <typename Word>
     [[nodiscard]] typename InversePresentation<Word>::native_letter_type
     make_semigroup(InversePresentation<Word>& p);
@@ -367,6 +376,8 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if `first == last`.
     //! \throws LibsemigroupsException if
     //! `p.alphabet_v4().throw_if_cannot_add_letters(2)` does.
+    //! \throws LibsemigroupsException if
+    //! `p.inverses_v4().throw_if_cannot_add_letters(2)` does.
     //! \throws LibsemigroupsException if any letter in the range from \p first
     //! to \p last is out of bounds
     template <typename Word, typename Iterator>
@@ -384,10 +395,8 @@ namespace libsemigroups {
     //! remain valid after calls to this function.
     //!
     //! \tparam Word the type of the words in the presentation.
-    //! \tparam Iterator the type of the 2nd and 3rd parameters (iterators).
     //! \param p the presentation.
-    //! \param first the start of the subword to replace.
-    //! \param last one beyond the end of the subword to replace.
+    //! \param w the word to replace.
     //!
     //! \returns a std::pair containing the new generator and new inverse added
     //! (in that order).
@@ -425,6 +434,8 @@ namespace libsemigroups {
     //! \throws LibsemigroupsException if \p w is empty.
     //! \throws LibsemigroupsException if
     //! `p.alphabet_v4().throw_if_cannot_add_letters(2)` does.
+    //! \throws LibsemigroupsException if
+    //! `p.inverses_v4().throw_if_cannot_add_letters(2)` does.
     //! \throws LibsemigroupsException if any letter in \p w is out of bounds
     // Not nodiscard we sometimes don't want the return value
     template <typename Word>
