@@ -144,6 +144,33 @@ namespace libsemigroups {
       }
     }
 
+    template <typename Word>
+    void throw_if_bad_args_for_add_commutator(Presentation<Word> const& p,
+                                              Alphabet<Word> const& alphabet,
+                                              Word const&           x,
+                                              Word const&           y,
+                                              typename Word::value_type id) {
+      alphabet.throw_if_letter_not_in_alphabet(std::begin(x), std::end(x));
+      alphabet.throw_if_letter_not_in_alphabet(std::begin(y), std::end(y));
+
+      if (!p.contains_empty_word() && x.empty() && y.empty()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the 2nd and 3rd arguments must not both be empty, since "
+            "contains_empty_word() returns false the added commutator would "
+            "have empty left-hand side");
+      }
+      if (id != UNDEFINED) {
+        p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
+      } else if (!p.contains_empty_word()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the identity was not specified as an argument, "
+            "so the empty word is used by default, but contains_empty_word() "
+            "returns false!")
+      }
+
+      // TODO check that 2*x.size() + 2*y.size() isn't too big for Word
+    }
+
     // Checks involution, and for lack of duplicates, doesn't check that
     // everything in alphabet is also in inverses!!
     template <typename Word>
@@ -213,8 +240,6 @@ namespace libsemigroups {
   }  // namespace detail
 
   namespace presentation {
-    // TODO there's a lot of repetition between the add_commutator_rule
-    // functions
     template <typename Word>
     void
     add_commutator_rule(Presentation<Word>& p,
@@ -223,12 +248,8 @@ namespace libsemigroups {
                         Word const&         alphabet,
                         Word const&         inverses,
                         typename Presentation<Word>::native_letter_type id) {
-      p.throw_if_empty_word_not_allowed(std::begin(alphabet),
-                                        std::end(alphabet));
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(alphabet),
                                                       std::end(alphabet));
-      p.throw_if_empty_word_not_allowed(std::begin(inverses),
-                                        std::end(inverses));
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(inverses),
                                                       std::end(inverses));
       detail::throw_if_duplicates(
@@ -236,25 +257,7 @@ namespace libsemigroups {
       detail::throw_if_bad_inverses(alphabet, inverses);
 
       Alphabet<Word> lphbt(alphabet);
-      lphbt.throw_if_letter_not_in_alphabet(x.cbegin(), x.cend());
-      lphbt.throw_if_letter_not_in_alphabet(y.cbegin(), y.cend());
-      if (!p.contains_empty_word() && x.empty() && y.empty()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the 2nd and 3rd arguments must not both be empty, since "
-            "contains_empty_word() returns false the added commutator would "
-            "have empty left-hand side");
-      }
-
-      if (id != UNDEFINED) {
-        p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
-      } else if (!p.contains_empty_word()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the identity was not specified as an argument, "
-            "so the empty word is used by default, but contains_empty_word() "
-            "returns false!")
-      }
-
-      // TODO check that 2*x.size() + 2*y.size() isn't too big for Word
+      detail::throw_if_bad_args_for_add_commutator(p, lphbt, x, y, id);
 
       add_commutator_rule_no_checks(p, x, y, alphabet, inverses, id);
     }
@@ -266,29 +269,12 @@ namespace libsemigroups {
                         Word const&         y,
                         Word const&         inverses,
                         typename Presentation<Word>::native_letter_type id) {
-      p.throw_if_empty_word_not_allowed(std::begin(inverses),
-                                        std::end(inverses));
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(inverses),
                                                       std::end(inverses));
       throw_if_bad_inverses(p, inverses);
-      p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(x),
-                                                      std::end(x));
-      p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(y),
-                                                      std::end(y));
-      if (!p.contains_empty_word() && x.empty() && y.empty()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the 2nd and 3rd arguments must not both be empty, since "
-            "contains_empty_word() returns false the added commutator would "
-            "have empty left-hand side");
-      }
-      if (id != UNDEFINED) {
-        p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
-      } else if (!p.contains_empty_word()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the identity was not specified as an argument, "
-            "so the empty word is used by default, but contains_empty_word() "
-            "returns false!")
-      }
+
+      detail::throw_if_bad_args_for_add_commutator(
+          p, p.alphabet_v4(), x, y, id);
 
       add_commutator_rule_no_checks(p, x, y, inverses, id);
     }
@@ -299,25 +285,8 @@ namespace libsemigroups {
                         Word const&                                     x,
                         Word const&                                     y,
                         typename Presentation<Word>::native_letter_type id) {
-      p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(x),
-                                                      std::end(x));
-      p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(y),
-                                                      std::end(y));
-
-      if (!p.contains_empty_word() && x.empty() && y.empty()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the 2nd and 3rd arguments must not both be empty, since "
-            "contains_empty_word() returns false the added commutator would "
-            "have empty left-hand side");
-      }
-      if (id != UNDEFINED) {
-        p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
-      } else if (!p.contains_empty_word()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the identity was not specified as an argument, "
-            "so the empty word is used by default, but contains_empty_word() "
-            "returns false!")
-      }
+      detail::throw_if_bad_args_for_add_commutator(
+          p, p.alphabet_v4(), x, y, id);
 
       auto [alphabet, inverses] = try_detect_group_inverses(p);
       Alphabet<Word> lphbt(alphabet);
