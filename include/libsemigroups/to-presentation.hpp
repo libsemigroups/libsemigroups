@@ -497,7 +497,8 @@ namespace libsemigroups {
   //! template substitution will fail.
   //!
   //! \note This function will be moved from the header
-  //! `to-presentation.hpp` to `presentation.hpp` in v4 of libsemigroups.
+  //! `to-presentation.hpp` to `presentation-helpers.hpp` in v4 of
+  //! libsemigroups.
   template <typename Result, typename Word, typename Func>
   [[deprecated]] auto
   to(Presentation<Word> const& p, Func&& f) -> std::enable_if_t<
@@ -554,7 +555,7 @@ namespace libsemigroups {
   //! template substitution will fail.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
-  //! to `presentation.hpp` in v4 of libsemigroups.
+  //! to `presentation-helpers.hpp` in v4 of libsemigroups.
   template <typename Result, typename Word, typename Func>
   [[deprecated]] auto to(InversePresentation<Word> const& ip, Func&& f)
       -> std::enable_if_t<
@@ -605,7 +606,7 @@ namespace libsemigroups {
   //! exceeding `Result::native_word_type{}.max_size()`.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
-  //! to `presentation.hpp` in v4 of libsemigroups.
+  //! to `presentation-helpers.hpp` in v4 of libsemigroups.
   template <typename Result, typename Word>
   [[deprecated]] auto to(Presentation<Word> const& p) -> std::enable_if_t<
       std::is_same_v<Presentation<typename Result::native_word_type>, Result>
@@ -643,7 +644,7 @@ namespace libsemigroups {
   //! \noexcept
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
-  //! to `presentation.hpp` in v4 of libsemigroups.
+  //! to `presentation-helpers.hpp` in v4 of libsemigroups.
   // TODO(later) update the note here and elsewhere
   template <typename Result, typename Word>
   [[deprecated]] auto to(Presentation<Word> const& p) noexcept
@@ -696,7 +697,7 @@ namespace libsemigroups {
   //! exceeding `Result::native_word_type{}.max_size()`.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
-  //! to `presentation.hpp` in v4 of libsemigroups.
+  //! to `presentation-helpers.hpp` in v4 of libsemigroups.
   template <typename Result, typename Word>
   [[deprecated]] auto to(InversePresentation<Word> const& ip)
       -> std::enable_if_t<
@@ -738,7 +739,7 @@ namespace libsemigroups {
   //! \noexcept
   //!
   //! \note This function will be moved from the header `to-presentation.hpp`
-  //! to `presentation.hpp` in v4 of libsemigroups.
+  //! to `presentation-helpers.hpp` in v4 of libsemigroups.
   template <typename Result, typename Word>
   [[deprecated]] auto to(InversePresentation<Word> const& ip) noexcept
       -> std::enable_if_t<std::is_same_v<InversePresentation<Word>, Result>,
@@ -783,7 +784,7 @@ namespace libsemigroups {
   //! exceeds `p.alphabet_v4().max_size()`.
   //!
   //! \note This function will be moved from the header `to-presentation.hpp` to
-  //! `presentation.hpp` in v4 of libsemigroups.
+  //! `presentation-helpers.hpp` in v4 of libsemigroups.
   // \note The parameter \p p must not be an `InversePresentation`, otherwise
   // a compilation error is thrown.
   // NOTE: not sure this is true anymore so just leaving it out
