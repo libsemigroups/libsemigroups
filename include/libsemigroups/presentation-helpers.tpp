@@ -191,7 +191,8 @@ namespace libsemigroups {
   }  // namespace detail
 
   namespace presentation {
-
+    // TODO there's a lot of repetition between the add_commutator_rule
+    // functions
     template <typename Word>
     void
     add_commutator_rule(Presentation<Word>& p,
@@ -215,8 +216,20 @@ namespace libsemigroups {
       Alphabet<Word> lphbt(alphabet);
       lphbt.throw_if_letter_not_in_alphabet(x.cbegin(), x.cend());
       lphbt.throw_if_letter_not_in_alphabet(y.cbegin(), y.cend());
+      if (!p.contains_empty_word() && x.empty() && y.empty()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the 2nd and 3rd arguments must not both be empty, since "
+            "contains_empty_word() returns false the added commutator would "
+            "have empty left-hand side");
+      }
+
       if (id != UNDEFINED) {
         p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
+      } else if (!p.contains_empty_word()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the identity was not specified as an argument, "
+            "so the empty word is used by default, but contains_empty_word() "
+            "returns false!")
       }
 
       add_commutator_rule_no_checks(p, x, y, alphabet, inverses, id);
@@ -234,14 +247,23 @@ namespace libsemigroups {
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(inverses),
                                                       std::end(inverses));
       throw_if_bad_inverses(p, inverses);
-      p.throw_if_empty_word_not_allowed(std::begin(x), std::end(x));
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(x),
                                                       std::end(x));
-      p.throw_if_empty_word_not_allowed(std::begin(y), std::end(y));
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(y),
                                                       std::end(y));
+      if (!p.contains_empty_word() && x.empty() && y.empty()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the 2nd and 3rd arguments must not both be empty, since "
+            "contains_empty_word() returns false the added commutator would "
+            "have empty left-hand side");
+      }
       if (id != UNDEFINED) {
         p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
+      } else if (!p.contains_empty_word()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the identity was not specified as an argument, "
+            "so the empty word is used by default, but contains_empty_word() "
+            "returns false!")
       }
 
       add_commutator_rule_no_checks(p, x, y, inverses, id);
@@ -253,14 +275,24 @@ namespace libsemigroups {
                         Word const&                                     x,
                         Word const&                                     y,
                         typename Presentation<Word>::native_letter_type id) {
-      p.throw_if_empty_word_not_allowed(std::begin(x), std::end(x));
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(x),
                                                       std::end(x));
-      p.throw_if_empty_word_not_allowed(std::begin(y), std::end(y));
       p.alphabet_v4().throw_if_letter_not_in_alphabet(std::begin(y),
                                                       std::end(y));
+
+      if (!p.contains_empty_word() && x.empty() && y.empty()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the 2nd and 3rd arguments must not both be empty, since "
+            "contains_empty_word() returns false the added commutator would "
+            "have empty left-hand side");
+      }
       if (id != UNDEFINED) {
         p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
+      } else if (!p.contains_empty_word()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the identity was not specified as an argument, "
+            "so the empty word is used by default, but contains_empty_word() "
+            "returns false!")
       }
 
       auto [alphabet, inverses] = try_detect_group_inverses(p);
@@ -348,8 +380,8 @@ namespace libsemigroups {
         std::swap(shorter, longer);
         std::swap(m, n);
       }
-      // Use an independent copy here in case letters or words belongs to p (as
-      // a rule or the alphabet).
+      // Use an independent copy here in case letters or words belongs to p
+      // (as a rule or the alphabet).
       Presentation<Word>                   q;
       std::unordered_set<Pair, Hash<Pair>> seen;
 
@@ -368,8 +400,8 @@ namespace libsemigroups {
                                       Word const&              letters,
                                       std::vector<Word> const& words) {
       using words::operator+;
-      // Use an independent copy here in case letters or words belongs to p (as
-      // a rule or the alphabet).
+      // Use an independent copy here in case letters or words belongs to p
+      // (as a rule or the alphabet).
       Presentation<Word> q;
       for (auto a : letters) {
         Word u = {a};
@@ -1297,7 +1329,8 @@ namespace libsemigroups {
           LIBSEMIGROUPS_EXCEPTION(
               "exceeded the capacity of "
               "Presentation<Word>::native_letter_type, which is {}, convert "
-              "your presentation using the \"to\" function with a wider letter "
+              "your presentation using the \"to\" function with a wider "
+              "letter "
               "type, and try again!",
               std::numeric_limits<Letter>::max());
         } else if (map.size() > alphabet_max_size) {
@@ -1385,7 +1418,8 @@ namespace libsemigroups {
       std::unordered_map<value_type, std::pair<value_type, size_t>> map;
 
       for (size_t pos = 0; pos != p.rules.size(); pos += 2) {
-        // We use pointers here so that they can be swapped without changing <p>
+        // We use pointers here so that they can be swapped without changing
+        // <p>
         Word const* lhs = &p.rules[pos];
         Word const* rhs = &p.rules[pos + 1];
         if (lhs->empty() && rhs->size() == 2) {

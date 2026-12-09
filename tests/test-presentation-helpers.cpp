@@ -3225,6 +3225,15 @@ namespace libsemigroups {
 
       REQUIRE(p.rules
               == std::vector<W>({{2, 3, 0, 1}, {}, {2, 0, 3, 2, 0, 1}, {0}}));
+
+      p.rules.clear();
+      p.contains_empty_word(false);
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_commutator_rule(
+              p, W({0}), W({1}), W({0, 1}), W({2, 3})),
+          "the identity was not specified as an argument, so the empty word is "
+          "used by default, but contains_empty_word() returns false!");
+      REQUIRE(p.rules.empty());
     }
     SECTION("alphabet inferred + inverses provided") {
       presentation::add_commutator_rule(p, W({0}), W({1}), W({2, 3, 0, 1}));
@@ -3233,6 +3242,14 @@ namespace libsemigroups {
 
       REQUIRE(p.rules
               == std::vector<W>({{2, 3, 0, 1}, {}, {2, 0, 3, 2, 0, 1}, {0}}));
+
+      p.rules.clear();
+      p.contains_empty_word(false);
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_commutator_rule(p, W({0}), W({1}), W({2, 3, 0, 1})),
+          "the identity was not specified as an argument, so the empty word is "
+          "used by default, but contains_empty_word() returns false!");
+      REQUIRE(p.rules.empty());
     }
     SECTION("alphabet + inverses inferred") {
       presentation::add_rule(p, W({0, 2}), W({}));
@@ -3250,6 +3267,43 @@ namespace libsemigroups {
                                  {},
                                  {2, 0, 2, 2, 0, 0},
                                  {0}}));
+      p.rules.clear();
+      p.contains_empty_word(false);
+
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_commutator_rule(p, W({2, 0}), W({0})),
+          "the identity was not specified as an argument, so the empty word is "
+          "used by default, but contains_empty_word() returns false!");
+      REQUIRE(p.rules.empty());
+    }
+    SECTION("empty commutator with an explicit identity") {
+      auto const& alphabet = p.alphabet_v4().letters();
+      W const     inverses = {1, 0, 2, 3};
+      L const     id       = 3;
+      auto const  message
+          = "the 2nd and 3rd arguments must not both be "
+            "empty, since contains_empty_word() returns false "
+            "the added commutator would have empty left-hand side";
+
+      p.contains_empty_word(false);
+      presentation::add_commutator_rule(p, W{}, W{0}, alphabet, inverses, id);
+      presentation::add_commutator_rule(p, W{1}, W{}, inverses, id);
+      auto const original = p.rules;
+      REQUIRE(original == std::vector<W>({{1, 0}, {3}, {0, 1}, {3}}));
+
+      REQUIRE_EXCEPTION_MSG(presentation::add_commutator_rule(
+                                p, W{}, W{}, alphabet, inverses, id),
+                            message);
+      REQUIRE_EXCEPTION_MSG(
+          presentation::add_commutator_rule(p, W{}, W{}, inverses, id),
+          message);
+      REQUIRE_EXCEPTION_MSG(presentation::add_commutator_rule(p, W{}, W{}, id),
+                            message);
+      REQUIRE(p.rules == original);
+
+      p.contains_empty_word(true);
+      presentation::add_commutator_rule(p, W{}, W{}, id);
+      REQUIRE(p.rules == std::vector<W>({{1, 0}, {3}, {0, 1}, {3}, {}, {3}}));
     }
   }
 
@@ -3328,7 +3382,7 @@ namespace libsemigroups {
 
       // The id is not in the presentation's alphabet
       REQUIRE_EXCEPTION_MSG(presentation::add_commutator_rule(
-                                p, W{}, W{}, W{0, 1, 2}, W{2, 1, 0}, char{4}),
+                                p, W{0}, W{0}, W{0, 1, 2}, W{2, 1, 0}, char{4}),
                             "invalid letter (char with value) 4, valid letters "
                             "are (char values) [0, ..., 2]");
     }
