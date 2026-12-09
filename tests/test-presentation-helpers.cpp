@@ -3945,4 +3945,23 @@ End;)xxx");
     REQUIRE(p.contains_empty_word());
   }
 
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "108",
+                          "balance validates when empty words are forbidden",
+                          "[quick][presentation-helpers]") {
+    Presentation p("a"s);
+    p.contains_empty_word(false);
+
+    p.rules = {"a"};
+    REQUIRE_EXCEPTION_MSG(
+        presentation::balance(p),
+        "expected even number of words in \"rules\", found 1");
+
+    p.rules = {"a", ""};
+    REQUIRE_EXCEPTION_MSG(
+        presentation::balance(p),
+        "the presentation does not contain the empty word, did you mean to "
+        "call contains_empty_word(true) first?");
+  }
+
 }  // namespace libsemigroups

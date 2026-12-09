@@ -597,10 +597,11 @@ namespace libsemigroups {
 
     template <typename Word>
     void balance(Presentation<Word>& p) {
-      validate(p);
       if (!p.contains_empty_word()) {
+        validate(p);
         return;
       }
+      // validate(p) is called by try_detect_inverses
       auto [letters, inverses] = try_detect_group_inverses(p);
       balance_no_checks(p, letters, inverses);
     }
