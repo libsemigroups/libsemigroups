@@ -461,22 +461,31 @@ namespace libsemigroups {
     }
 
     template <typename Word>
+    void add_identity_rules_no_checks(
+        Presentation<Word>&                             p,
+        typename Presentation<Word>::native_letter_type id) {
+      if (!p.alphabet_v4().contains(id)) {
+        p.rules.push_back({id, id});
+        p.rules.push_back({id});
+      }
+      for (auto letter : p.alphabet_v4()) {
+        p.rules.push_back({letter, id});
+        p.rules.push_back({letter});
+        if (letter != id) {
+          p.rules.push_back({id, letter});
+          p.rules.push_back({letter});
+        }
+      }
+    }
+
+    template <typename Word>
     void
     add_identity_rules(Presentation<Word>&                             p,
                        typename Presentation<Word>::native_letter_type id) {
       p.alphabet_v4().throw_if_letter_not_in_alphabet(id);
-      for (auto it = p.alphabet_v4().letters().cbegin();
-           it != p.alphabet_v4().letters().cend();
-           ++it) {
-        Word       lhs = {*it, id};
-        Word const rhs = {*it};
-        add_rule(p, lhs, rhs);
-        if (*it != id) {
-          lhs = {id, *it};
-          add_rule(p, lhs, rhs);
-        }
-      }
+      add_identity_rules_no_checks(p, id);
     }
+
     template <typename Word>
     void add_inverse_rules_no_checks(
         Presentation<Word>&                             p,
@@ -549,20 +558,28 @@ namespace libsemigroups {
     }
 
     template <typename Word>
+    void add_zero_rules_no_checks(
+        Presentation<Word>&                             p,
+        typename Presentation<Word>::native_letter_type z) {
+      if (!p.alphabet_v4().contains(z)) {
+        p.rules.push_back({z, z});
+        p.rules.push_back({z});
+      }
+      for (auto letter : p.alphabet_v4()) {
+        p.rules.push_back({letter, z});
+        p.rules.push_back({z});
+        if (letter != z) {
+          p.rules.push_back({z, letter});
+          p.rules.push_back({z});
+        }
+      }
+    }
+
+    template <typename Word>
     void add_zero_rules(Presentation<Word>&                             p,
                         typename Presentation<Word>::native_letter_type z) {
       p.alphabet_v4().throw_if_letter_not_in_alphabet(z);
-      for (auto it = p.alphabet_v4().letters().cbegin();
-           it != p.alphabet_v4().letters().cend();
-           ++it) {
-        Word       lhs = {*it, z};
-        Word const rhs = {z};
-        add_rule(p, lhs, rhs);
-        if (*it != z) {
-          lhs = {z, *it};
-          add_rule(p, lhs, rhs);
-        }
-      }
+      add_zero_rules_no_checks(p, z);
     }
 
     template <typename Word, typename Compare>

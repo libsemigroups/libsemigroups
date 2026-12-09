@@ -449,7 +449,27 @@ namespace libsemigroups {
     //! \brief Add rules for an identity element.
     //!
     //! Adds rules of the form \f$ae = ea = a\f$ for every letter \f$a\f$ in
-    //! the alphabet of \p p, and where \f$e\f$ is the second parameter.
+    //! the alphabet of \p p, and \f$e ^ 2 = e\f$ where \f$e\f$ is the
+    //! second parameter.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation to add rules to.
+    //! \param e the identity element.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \complexity
+    //! Linear in the number of rules.
+    template <typename Word>
+    void add_identity_rules_no_checks(
+        Presentation<Word>&                             p,
+        typename Presentation<Word>::native_letter_type e);
+
+    //! \brief Add rules for an identity element.
+    //!
+    //! Adds rules of the form \f$ae = ea = a\f$ for every letter \f$a\f$ in
+    //! the alphabet of \p p, where \f$e\f$ is the second parameter.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation to add rules to.
@@ -706,8 +726,28 @@ namespace libsemigroups {
 
     //! \brief Add rules for a zero element.
     //!
+    //! Adds rules of the form \f$az = za = a\f$ for every letter \f$a\f$ in
+    //! the alphabet of \p p, and \f$z ^ 2 = z\f$ where \f$z\f$ is the
+    //! second parameter.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //! \param p the presentation to add rules to.
+    //! \param z the zero element.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \complexity
+    //! Linear in the number of rules.
+    template <typename Word>
+    void
+    add_zero_rules_no_checks(Presentation<Word>&                             p,
+                             typename Presentation<Word>::native_letter_type z);
+
+    //! \brief Add rules for a zero element.
+    //!
     //! Adds rules of the form \f$az = za = z\f$ for every letter \f$a\f$ in
-    //! the alphabet of \p p, and where \f$z\f$ is the second parameter.
+    //! the alphabet of \p p where \f$z\f$ is the second parameter.
     //!
     //! \tparam Word the type of the words in the presentation.
     //! \param p the presentation to add rules to.
