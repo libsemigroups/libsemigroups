@@ -1353,6 +1353,9 @@ namespace libsemigroups {
 
       auto compress_word = [&k, &word_to_num](Word const& word) {
         Word result;
+        if (k > word.size()) {
+          return result;
+        }
         for (auto it = word.cbegin(); it <= word.cend() - k; ++it) {
           result.push_back(word_to_num(it, it + k));
         }

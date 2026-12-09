@@ -3932,4 +3932,17 @@ End;)xxx");
     REQUIRE(p == original);
   }
 
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "107",
+                          "strongly_compress with a = aa",
+                          "[quick][presentation-helpers]") {
+    Presentation p("a"s);
+    presentation::add_rule(p, "a"s, "aa"s);
+
+    REQUIRE(presentation::strongly_compress(p));
+    REQUIRE(p.rules == std::vector({""s, "\0"s}));
+    REQUIRE(p.alphabet_v4().letters() == "\0"s);
+    REQUIRE(p.contains_empty_word());
+  }
+
 }  // namespace libsemigroups
