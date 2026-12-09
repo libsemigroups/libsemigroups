@@ -2187,6 +2187,7 @@ namespace libsemigroups {
     //! `p.alphabet_v4().throw_if_duplicate_letters()` throws.
     //! \throws LibsemigroupsException if any of the letters in the alphabet
     //! of \p p are not lowercase.
+    //! \throws LibsemigroupsException if the length of \p p.rules is odd.
     //!
     //! \note ACE assumes that presentations are group presentations, where
     //! the alphabet consists of lowercase letters, and inverses

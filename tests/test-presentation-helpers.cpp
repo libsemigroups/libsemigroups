@@ -3568,6 +3568,12 @@ End;)xxx");
     REQUIRE_EXCEPTION_MSG(std::ignore = presentation::to_ace_string(p),
                           "expected alphabet to consist only of lowercase "
                           "letters, found \"abAB\"!");
+
+    p.init("ab"s);
+    p.rules = {"aa", "a", "b"};
+    REQUIRE_EXCEPTION_MSG(
+        std::ignore = presentation::to_ace_string(p),
+        "expected even number of words in \"rules\", found 3");
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",

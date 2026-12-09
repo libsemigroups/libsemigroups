@@ -192,6 +192,8 @@ namespace libsemigroups {
                                 p.alphabet_v4().letters());
       }
 
+      detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
+
       // TODO if any of the letters in the alphabet are capitals, then
       // try_detect_inverses and work from there
       std::string result;
