@@ -28,6 +28,7 @@
 #include <utility>      // for move
 #include <vector>       // for vector
 
+#include "exception.hpp"           // for LIBSEMIGROUPS_EXCEPTION
 #include "froidure-pin-base.hpp"   // for FroidurePinBase
 #include "knuth-bendix-class.hpp"  // for KnuthBendix
 #include "presentation.hpp"        // for Presentation
@@ -94,8 +95,9 @@ namespace libsemigroups {
   //!
   //! \returns An object of type \c Presentation<Word>.
   //!
-  //! \exceptions
-  //! \no_libsemigroups_except
+  //! \throws LibsemigroupsException if the output alphabet cannot hold all
+  //! the generators, or if either side of a rule exceeds the maximum size of
+  //! the output word type.
   template <typename Result>
   auto to(FroidurePinBase& fp) -> std::enable_if_t<
       std::is_same_v<Presentation<typename Result::native_word_type>, Result>,
@@ -118,7 +120,9 @@ namespace libsemigroups {
   //! \end_code_no_test
   //!
   //! This function constructs and returns a `Presentation<WordOut>` object
-  //! using the currently active rules of \p kb.
+  //! using the currently active rules of \p kb. Each side of an active rule
+  //! must fit in `WordIn`, since `kb.active_rules()` constructs it in that type
+  //! before conversion.
   //!
   //! No enumeration of the argument \p kb is performed, so it might be the
   //! case that the resulting presentation does not define the same
@@ -139,8 +143,9 @@ namespace libsemigroups {
   //!
   //! \returns An object of type \c Presentation<WordOut>.
   //!
-  //! \exceptions
-  //! \no_libsemigroups_except
+  //! \throws LibsemigroupsException if the output alphabet cannot hold all
+  //! the generators of \p kb, or if either side of an active rule exceeds
+  //! the maximum size of `WordOut`.
   //!
   //! \note
   //! If the word type of the desired presentation is the same as that \p kb,
@@ -181,15 +186,15 @@ namespace libsemigroups {
   //! \tparam Thing used for SFINAE, must be Presentation.
   //! \tparam Word the type of the rules in the presentation of the
   //! \ref_knuth_bendix object \p kb.
-  //! \tparam Rewriter the second template parameter for \ref_knuth_bendix.
+  //! \tparam RewritingSystem the second template parameter for
+  //! \ref_knuth_bendix.
   //! \tparam ReductionOrder the third template parameter for \ref_knuth_bendix.
   //!
   //! \param kb the \ref_knuth_bendix object from which to obtain the rules.
   //!
   //! \returns An object of type \c Presentation<Word>.
   //!
-  //! \exceptions
-  //! \no_libsemigroups_except
+  //! \throws LibsemigroupsException if `to<Presentation<Word>>(kb)` throws.
   template <template <typename...> typename Thing,
             typename Word,
             typename RewritingSystem,

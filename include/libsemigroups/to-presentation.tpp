@@ -17,6 +17,28 @@
 //
 
 namespace libsemigroups {
+  namespace detail {
+    template <typename WordOut, typename Word>
+    void throw_if_rule_too_big(size_t                       index,
+                               std::pair<Word, Word> const& rule,
+                               std::string_view             msg) {
+      std::string_view side = "left";
+      for (auto word : {rule.first, rule.second}) {
+        if (word.size() > WordOut{}.max_size()) {
+          LIBSEMIGROUPS_EXCEPTION(
+              "{} rule with index {} has {}-hand side of "
+              "size {} which exceeds the maximum size {} of "
+              "Result::native_word_type",
+              msg,
+              index,
+              side,
+              word.size(),
+              WordOut{}.max_size());
+        }
+        side = "right";
+      }
+    }
+  }  // namespace detail
 
   ////////////////////////////////////////////////////////////////////////
   // FroidurePin -> Presentation
@@ -26,16 +48,16 @@ namespace libsemigroups {
   auto to(FroidurePinBase& fp) -> std::enable_if_t<
       std::is_same_v<Presentation<typename Result::native_word_type>, Result>,
       Result> {
-    using WordOutput = typename Result::native_word_type;
+    using WordOut = typename Result::native_word_type;
 
-    Result p;
-    p.alphabet_v4().init(fp.number_of_generators());
-    WordOutput lhs, rhs;
-    auto       f = [](auto val) {
-      return words::human_readable_letter<WordOutput>(val);
-    };
+    Result  p(fp.number_of_generators());
+    WordOut lhs, rhs;
+    auto    f
+        = [](auto val) { return words::human_readable_letter<WordOut>(val); };
+    size_t index = 0;
 
-    for (auto it = fp.cbegin_rules(); it != fp.cend_rules(); ++it) {
+    for (auto it = fp.cbegin_rules(); it != fp.cend_rules(); ++it, ++index) {
+      detail::throw_if_rule_too_big<WordOut>(index, *it, "the FroidurePin");
       lhs.resize(it->first.size());
       rhs.resize(it->second.size());
       std::transform(it->first.cbegin(), it->first.cend(), lhs.begin(), f);
@@ -66,10 +88,12 @@ namespace libsemigroups {
     using WordOut                      = typename Result::native_word_type;
     Presentation<WordIn> const& p_orig = kb.presentation();
     Presentation<WordIn>        p;
-    p.alphabet_v4().init(p_orig.alphabet_v4().letters());
+    p.alphabet_v4() = p_orig.alphabet_v4();
     p.contains_empty_word(p_orig.contains_empty_word());
 
-    for (auto const& rule : kb.active_rules()) {
+    for (auto const& [index, rule] : rx::enumerate(kb.active_rules())) {
+      detail::throw_if_rule_too_big<WordOut>(
+          index, rule, "the KnuthBendix active");
       presentation::add_rule(p, rule.first, rule.second);
     }
 

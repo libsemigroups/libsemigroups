@@ -79,6 +79,25 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("to<Presentation>",
+                          "033",
+                          "from FroidurePin with a fixed maximum word length",
+                          "[quick][to_presentation]") {
+    FroidurePin<Bipartition> S;
+    S.add_generator(make<Bipartition>({{1, -2}, {2, -1}}));
+    S.run();
+
+    using Word = StaticVector1<uint16_t, 3>;
+    REQUIRE(to<Presentation<Word>>(S).rules
+            == std::vector<Word>({{0, 0, 0}, {0}}));
+
+    using ShortWord = StaticVector1<uint16_t, 2>;
+    REQUIRE_EXCEPTION_MSG(
+        to<Presentation<ShortWord>>(S),
+        "the FroidurePin rule with index 0 has left-hand side of size 3 which "
+        "exceeds the maximum size 2 of Result::native_word_type");
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("to<Presentation>",
                           "014",
                           "from FroidurePin and alphabet",
                           "[quick][to_presentation]") {
@@ -370,6 +389,27 @@ namespace libsemigroups {
       q.alphabet_v4().init(32769);
       REQUIRE_THROWS(v4::to<InversePresentation>(q));
     }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("to<Presentation>",
+                          "034",
+                          "from KnuthBendix with a fixed maximum word length",
+                          "[quick][to_presentation]") {
+    Presentation p("ab"s);
+    presentation::add_rule(p, "aa"s, "a"s);
+    presentation::add_rule(p, "bb"s, "ab"s);
+    KnuthBendix<std::string> kb(congruence_kind::twosided, p);
+    kb.run();
+
+    using Word = StaticVector1<uint16_t, 3>;
+    auto q     = to<Presentation<Word>>(kb);
+    REQUIRE(presentation::contains_rule(q, Word({1, 0, 1}), Word({0, 1})));
+
+    using ShortWord = StaticVector1<uint16_t, 2>;
+    REQUIRE_EXCEPTION_MSG(
+        to<Presentation<ShortWord>>(kb),
+        "the KnuthBendix active rule with index 2 has left-hand side of "
+        "size 3 which exceeds the maximum size 2 of Result::native_word_type");
   }
 
   LIBSEMIGROUPS_TEST_CASE("to<Presentation<std::string>>",

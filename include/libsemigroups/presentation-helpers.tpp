@@ -122,6 +122,28 @@ namespace libsemigroups {
       }
     }
 
+    template <typename WordOutput, typename Word>
+    void throw_if_rule_too_big(Presentation<Word> const&                  p,
+                               typename std::vector<Word>::const_iterator it) {
+      if (it->size() > WordOutput{}.max_size()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "the rule with index {} has size {} which exceeds the maximum "
+            "size {} of Result::native_word_type",
+            std::distance(p.rules.begin(), it),
+            it->size(),
+            WordOutput{}.max_size());
+      }
+    }
+
+    template <typename WordOutput, typename Word>
+    void throw_if_any_rule_too_big(Presentation<Word> const& p) {
+      if constexpr (!std::is_same_v<WordOutput, Word>) {
+        for (auto it = p.rules.begin(); it != p.rules.end(); ++it) {
+          throw_if_rule_too_big<WordOutput>(p, it);
+        }
+      }
+    }
+
     // Checks involution, and for lack of duplicates, doesn't check that
     // everything in alphabet is also in inverses!!
     template <typename Word>
@@ -231,6 +253,8 @@ namespace libsemigroups {
             "so the empty word is used by default, but contains_empty_word() "
             "returns false!")
       }
+
+      // TODO check that 2*x.size() + 2*y.size() isn't too big for Word
 
       add_commutator_rule_no_checks(p, x, y, alphabet, inverses, id);
     }
@@ -1135,6 +1159,8 @@ namespace libsemigroups {
                          Iterator            first_replacement,
                          Iterator            last_replacement) {
       detail::throw_if_empty(first_existing, last_existing);
+      // TODO(later) check that the word we would obtain by making this
+      // replacement can fit inside a Word, using Word::max_size().
       replace_subword_no_checks(p,
                                 first_existing,
                                 last_existing,
@@ -1501,8 +1527,8 @@ namespace libsemigroups {
           std::is_invocable_v<std::decay_t<Func>,
                               typename Presentation<Word>::native_letter_type>);
 
-      // Must call validate(p) otherwise f(val) may
-      // segfault if val is not in the alphabet
+      // Must call validate(p) otherwise f(val) may segfault if val is not in
+      // the alphabet
       validate(p);
       // TODO(v4) move this further done, and use Result::max_size()
       Result result;
@@ -1514,6 +1540,8 @@ namespace libsemigroups {
                                 result.alphabet_v4().max_size(),
                                 p.alphabet_v4().size());
       }
+
+      detail::throw_if_any_rule_too_big<WordOutput>(p);
 
       WordOutput new_alphabet;
       new_alphabet.resize(p.alphabet_v4().size());

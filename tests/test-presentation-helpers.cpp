@@ -1229,6 +1229,18 @@ namespace libsemigroups {
     check(W(size_t(32), 0), W({0}), W({1, 1}), W(size_t(64), 1));
     check(W(size_t(64), 0), W({1}), W({1, 1}), W(size_t(64), 0));
     check(W({0}), W({0, 0}), W({1, 1, 1}), W({0}));
+    // TODO(later) the below doesn't currently throw.
+    // if constexpr (std::is_same_v<W, StaticVector>) {
+    //   p.init(2);
+    //   presentation::add_rule(p, W(size_t(32), 0), W(size_t(33), 0));
+    //   auto const original_rules = p.rules;
+
+    //   REQUIRE_EXCEPTION_MSG(
+    //       presentation::replace_subword(p, W({0}), W({1, 1})),
+    //       "replacing the subword would exceed the maximum word length of
+    //       64");
+    //   REQUIRE(p.rules == original_rules);
+    // }
   }
 
   LIBSEMIGROUPS_TEST_CASE("Presentation",
@@ -3884,6 +3896,21 @@ End;)xxx");
           "call contains_empty_word(true) first?");
       REQUIRE(p.rules == original);
     }
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "105",
+                          "to with a fixed maximum rule word length",
+                          "[quick][presentation-helpers]") {
+    using Result = Presentation<StaticVector>;
+    Presentation p("a"s);
+    presentation::add_rule(p, "a"s, std::string(StaticVector::max_size(), 'a'));
+    REQUIRE(v4::to<Result>(p).rules.back().size() == StaticVector::max_size());
+
+    p.rules.back().push_back('a');
+    REQUIRE_EXCEPTION_MSG(std::ignore = v4::to<Result>(p),
+                          "the rule with index 1 has size 65 which exceeds the "
+                          "maximum size 64 of Result::native_word_type");
   }
 
 }  // namespace libsemigroups
