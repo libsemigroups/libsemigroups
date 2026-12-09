@@ -122,6 +122,8 @@ namespace libsemigroups {
       }
     }
 
+    // NOTE: this is only used in a single place, maybe not required as a
+    // separate function
     template <typename WordOutput, typename Word>
     void throw_if_rule_too_big(Presentation<Word> const&                  p,
                                typename std::vector<Word>::const_iterator it) {
@@ -135,6 +137,8 @@ namespace libsemigroups {
       }
     }
 
+    // NOTE: this is only used in a single place, maybe not required as a
+    // separate function
     template <typename WordOutput, typename Word>
     void throw_if_any_rule_too_big(Presentation<Word> const& p) {
       if constexpr (!std::is_same_v<WordOutput, Word>) {
@@ -167,8 +171,13 @@ namespace libsemigroups {
             "so the empty word is used by default, but contains_empty_word() "
             "returns false!")
       }
-
-      // TODO check that 2*x.size() + 2*y.size() isn't too big for Word
+      if (2 * (x.size() + y.size()) > Word{}.max_size()) {
+        LIBSEMIGROUPS_EXCEPTION(
+            "adding the commutator would result in a rule of length {} "
+            "which exceeds the maximum size {} of Result::native_word_type",
+            2 * (x.size() + y.size()),
+            Word{}.max_size());
+      }
     }
 
     // Checks involution, and for lack of duplicates, doesn't check that
@@ -734,8 +743,9 @@ namespace libsemigroups {
                               Word const& inverses) {
       Word commutator;
       for (Word const& word : {x, y}) {
-        for (auto letter_it = std::crbegin(word); letter_it != std::crend(word);
-             ++letter_it) {
+        for (auto letter_it = std::cend(word);
+             letter_it != std::cbegin(word);) {
+          --letter_it;
           // Get position of letter in <alphabet>, and push the corresponding
           // inverse
           auto it = std::find(

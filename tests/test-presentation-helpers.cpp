@@ -3913,4 +3913,23 @@ End;)xxx");
                           "maximum size 64 of Result::native_word_type");
   }
 
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "106",
+                          "add_commutator_rule word length limit",
+                          "[quick][presentation-helpers]") {
+    using W = detail::StaticVector1<uint16_t, 4>;
+    Presentation<W> p(3);
+    W const         inverses{1, 0, 2};
+
+    presentation::add_commutator_rule(p, W{0}, W{1}, inverses, 2);
+    REQUIRE(p.rules == std::vector<W>({{1, 0, 0, 1}, {2}}));
+    auto const original = p;
+
+    REQUIRE_EXCEPTION_MSG(
+        presentation::add_commutator_rule(p, W{0}, W({1, 1}), inverses, 2),
+        "adding the commutator would result in a rule of length 6 "
+        "which exceeds the maximum size 4 of Result::native_word_type");
+    REQUIRE(p == original);
+  }
+
 }  // namespace libsemigroups
