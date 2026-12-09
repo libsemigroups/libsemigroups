@@ -908,8 +908,7 @@ namespace libsemigroups {
       // non-overlapping occurrence of [first, last) in p.rules with a new
       // generator "x", and adding "x = [first, last)" as a relation reduces
       // the length of the presentation as much as possible.
-      word_type::const_iterator first, last;
-      std::tie(first, last) = ukkonen::dfs(u, helper);
+      auto [first, last] = ukkonen::dfs(u, helper);
       // It'd be more pleasing to return first and last here, but they point
       // at the word contained in the Ukkonen u, which is destroyed after we
       // exit this function.
@@ -966,10 +965,8 @@ namespace libsemigroups {
         if (i % 2 == 0) {
           duf.unite(i, i + 1);
         }
-        auto const&                      current_word = p.rules[i];
-        typename decltype(map)::iterator it;
-        bool                             inserted;
-        std::tie(it, inserted) = map.emplace(current_word, i);
+        auto const& current_word = p.rules[i];
+        auto [it, inserted]      = map.emplace(current_word, i);
         if (!inserted) {
           duf.unite(it->second, i);
         }
@@ -980,12 +977,10 @@ namespace libsemigroups {
 
       // Find index of minimum length word in every class
       for (auto const& word : p.rules) {
-        auto                              i = map.find(word)->second;
-        auto                              j = duf.find(i);
-        typename decltype(mins)::iterator it;
-        bool                              inserted;
-        std::tie(it, inserted) = mins.emplace(j, word);
-        auto const& min_word   = it->second;
+        auto i               = map.find(word)->second;
+        auto j               = duf.find(i);
+        auto [it, inserted]  = mins.emplace(j, word);
+        auto const& min_word = it->second;
         if (!inserted && lenlex_cmp(word, min_word)) {
           it->second = word;
         }
