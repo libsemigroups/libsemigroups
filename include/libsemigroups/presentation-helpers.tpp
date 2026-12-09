@@ -17,7 +17,8 @@
 //
 
 namespace libsemigroups {
-
+  // TODO split everything at the top of this file (in detail etc into a
+  // separate file)
   ////////////////////////////////////////////////////////////////////////
   // Forward decls begin
   ////////////////////////////////////////////////////////////////////////
@@ -52,13 +53,21 @@ namespace libsemigroups {
 
   namespace detail {
 
+    template <typename Word>
+    void throw_if_cannot_normalize(Presentation<Word> const& p,
+                                   size_t                    max_letter);
+
     // The next two functions are declared here so that we can use them in
     // inverse-presentation-helpers.hpp too, where
     // replace_word_with_new_generator and "auto copy(p);" do different things.
     template <typename P>
     void greedy_reduce_length(P& p) {
+      validate(p);
       auto w = presentation::longest_subword_reducing_length(p);
       while (!w.empty()) {
+        // Don't use replace_word_with_new_generator_no_checks because we want
+        // to make sure it's really possible to add a new generator each time
+        // here (i.e. that the word types are wide enough to accommodate these).
         presentation::replace_word_with_new_generator(p, w);
         w = presentation::longest_subword_reducing_length(p);
       }
@@ -66,9 +75,13 @@ namespace libsemigroups {
 
     template <typename P>
     void greedy_reduce_length_and_number_of_gens(P& p) {
+      validate(p);
       auto w = presentation::longest_subword_reducing_length(p);
       while (!w.empty()) {
         P copy(p);
+        // Don't use replace_word_with_new_generator_no_checks because we want
+        // to make sure it's really possible to add a new generator each time
+        // here (i.e. that the word types are wide enough to accommodate these).
         presentation::replace_word_with_new_generator(p, w);
         w = presentation::longest_subword_reducing_length(p);
         if (presentation::length(p) + p.alphabet_v4().size()
@@ -89,18 +102,8 @@ namespace libsemigroups {
     template <typename P>
     void normalize_alphabet(P& p) {
       using Letter = typename P::native_letter_type;
-
-      auto const     n = p.alphabet_v4().size();
-      constexpr auto max_letter
-          = static_cast<size_t>(std::numeric_limits<Letter>::max());
-      // TODO factor out as throw_if_cannot_normalize
-      if (n != 0 && n - 1 > max_letter) {
-        LIBSEMIGROUPS_EXCEPTION("cannot normalize an alphabet of size {}, the "
-                                "largest representable letter is {}",
-                                n,
-                                max_letter);
-      }
-
+      detail::throw_if_cannot_normalize(
+          p, static_cast<size_t>(std::numeric_limits<Letter>::max()));
       validate(p);
       detail::normalize_alphabet_no_checks(p);
 #ifdef LIBSEMIGROUPS_DEBUG
@@ -125,25 +128,17 @@ namespace libsemigroups {
     // NOTE: this is only used in a single place, maybe not required as a
     // separate function
     template <typename WordOutput, typename Word>
-    void throw_if_rule_too_big(Presentation<Word> const&                  p,
-                               typename std::vector<Word>::const_iterator it) {
-      if (it->size() > WordOutput{}.max_size()) {
-        LIBSEMIGROUPS_EXCEPTION(
-            "the rule with index {} has size {} which exceeds the maximum "
-            "size {} of Result::native_word_type",
-            std::distance(p.rules.begin(), it),
-            it->size(),
-            WordOutput{}.max_size());
-      }
-    }
-
-    // NOTE: this is only used in a single place, maybe not required as a
-    // separate function
-    template <typename WordOutput, typename Word>
     void throw_if_any_rule_too_big(Presentation<Word> const& p) {
       if constexpr (!std::is_same_v<WordOutput, Word>) {
         for (auto it = p.rules.begin(); it != p.rules.end(); ++it) {
-          throw_if_rule_too_big<WordOutput>(p, it);
+          if (it->size() > WordOutput{}.max_size()) {
+            LIBSEMIGROUPS_EXCEPTION(
+                "the rule with index {} has size {} which exceeds the maximum "
+                "size {} of Result::native_word_type",
+                std::distance(p.rules.begin(), it),
+                it->size(),
+                WordOutput{}.max_size());
+          }
         }
       }
     }
@@ -208,6 +203,18 @@ namespace libsemigroups {
             break;
           }
         }
+      }
+    }
+
+    template <typename Word>
+    void throw_if_cannot_normalize(Presentation<Word> const& p,
+                                   size_t                    max_letter) {
+      auto const n = p.alphabet_v4().size();
+      if (n != 0 && n - 1 > max_letter) {
+        LIBSEMIGROUPS_EXCEPTION("cannot normalize an alphabet of size {}, the "
+                                "largest representable letter is {}",
+                                n,
+                                max_letter);
       }
     }
 

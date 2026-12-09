@@ -419,11 +419,9 @@ namespace libsemigroups {
     {
       Presentation<std::vector<uint8_t>> p(130);
 
-      REQUIRE_EXCEPTION_MSG(
-          std::ignore = v4::to<InversePresentation>(p),
-          "the alphabet of the argument (a presentation) is too large to "
-          "permit the returned presentation to have a normalized alphabet, "
-          "expected size at most 128, but found 130");
+      REQUIRE_EXCEPTION_MSG(std::ignore = v4::to<InversePresentation>(p),
+                            "cannot normalize an alphabet of size 130, the "
+                            "largest representable letter is 128");
     }
     {
       Presentation<StaticVector> p(33);

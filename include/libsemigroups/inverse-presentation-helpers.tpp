@@ -262,19 +262,7 @@ namespace libsemigroups {
       size_t const   n = p.alphabet_v4().size();
       constexpr auto max_letter
           = static_cast<size_t>(std::numeric_limits<Letter>::max() / 2 + 1);
-      // TODO factor out to throw_if_cannot_be_normalized
-      if (n > max_letter) {
-        // If we have signed chars, for example, then we cannot do {0, ...,
-        // 128}, since 128 cannot be represented, it equals -128
-        // This is required because the doc promises that the output is
-        // normalized.
-        LIBSEMIGROUPS_EXCEPTION(
-            "the alphabet of the argument (a presentation) is too large to "
-            "permit the returned presentation to have a normalized alphabet, "
-            "expected size at most {}, but found {}",
-            max_letter,
-            p.alphabet_v4().size());
-      }
+      detail::throw_if_cannot_normalize(p, max_letter);
 
       size_t const max_size = p.alphabet_v4().max_size() / 2;
       if (n > max_size) {

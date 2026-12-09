@@ -2802,27 +2802,27 @@ namespace libsemigroups {
                           "071",
                           "greedy_reduce_length",
                           "[quick][presentation-helpers]") {
-    Presentation<std::string> p;
     // Want to go over the number 127, in case char's are signed, to check that
     // this works properly.
-    p.init(127);
+    Presentation<std::string> p(127);
+    p.contains_empty_word(true);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
 
     presentation::greedy_reduce_length_and_number_of_gens(p);
     REQUIRE(p.alphabet_v4().size() == 128);
 
-    p.init(128);
+    p.init(128).contains_empty_word(true);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
 
     presentation::greedy_reduce_length_and_number_of_gens(p);
     REQUIRE(p.alphabet_v4().size() == 129);
 
-    p.init(255);
+    p.init(255).contains_empty_word(true);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
     presentation::greedy_reduce_length_and_number_of_gens(p);
     REQUIRE(p.alphabet_v4().size() == 256);
 
-    p.init(256);
+    p.init(256).contains_empty_word(true);
     p.rules = {"aaaaaaaaaaaaaaaaaaaaaa", ""};
     REQUIRE_THROWS_AS(presentation::greedy_reduce_length_and_number_of_gens(p),
                       LibsemigroupsException);
