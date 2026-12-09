@@ -1032,28 +1032,25 @@ namespace libsemigroups {
 
     template <typename Word>
     void remove_redundant_generators(Presentation<Word>& p) {
-      using letter_type_ = typename Presentation<Word>::native_letter_type;
+      using Letter = typename Presentation<Word>::native_letter_type;
       detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
 
       remove_trivial_rules(p);
+
+      auto not_in = [](Letter a, Word const& w) {
+        return std::none_of(w.begin(), w.end(), [a](auto b) { return a == b; });
+      };
+
       for (size_t i = 0; i != p.rules.size(); i += 2) {
         auto lhs = p.rules[i];
         auto rhs = p.rules[i + 1];
-        if (lhs.size() == 1
-            && std::none_of(
-                rhs.cbegin(), rhs.cend(), [&lhs](letter_type_ const& a) {
-                  return a == lhs[0];
-                })) {
+        if (lhs.size() == 1 && not_in(lhs[0], rhs)) {
           if (rhs.size() == 1 && lhs[0] < rhs[0]) {
             std::swap(lhs, rhs);
           }
           replace_subword(p, lhs, rhs);
           p.alphabet_v4().remove_letter_no_checks(lhs[0]);
-        } else if (rhs.size() == 1
-                   && std::none_of(
-                       lhs.cbegin(), lhs.cend(), [&rhs](letter_type_ const& a) {
-                         return a == rhs[0];
-                       })) {
+        } else if (rhs.size() == 1 && not_in(rhs[0], lhs)) {
           replace_subword(p, rhs, lhs);
           p.alphabet_v4().remove_letter_no_checks(rhs[0]);
         }
