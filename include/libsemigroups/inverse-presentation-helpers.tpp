@@ -138,7 +138,7 @@ namespace libsemigroups {
           continue;
         }
 
-        if (rhs.size() == 1 && lenlex_cmp(rhs, lhs)) {
+        if (lhs.size() != 1 || (rhs.size() == 1 && lenlex_cmp(rhs, lhs))) {
           std::swap(lhs, rhs);
         }
 
@@ -146,7 +146,7 @@ namespace libsemigroups {
         if (std::none_of(rhs.cbegin(), rhs.cend(), [&gen](auto a) {
               return a == gen;
             })) {
-          replace_subword(p, lhs, rhs);
+          replace_subword_no_checks(p, lhs, rhs);
 
           auto inv_gen = p.inverse(gen);
           Word inv_lhs = {inv_gen};
@@ -154,7 +154,7 @@ namespace libsemigroups {
           // lhs for removal later.
           auto inv_rhs = invert_no_checks(p, rhs);
 
-          replace_subword(p, inv_lhs, inv_rhs);
+          replace_subword_no_checks(p, inv_lhs, inv_rhs);
           p.alphabet_v4().remove_letter_no_checks(gen);
           p.inverses_v4().remove_letter_no_checks(gen);
           if (lhs != inv_lhs) {

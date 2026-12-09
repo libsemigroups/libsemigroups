@@ -230,14 +230,27 @@ namespace libsemigroups {
                           "remove_redundant_generators",
                           "[quick][inverse-presentation-helpers]") {
     InversePresentation<std::string> p("abAB"s, "ABab"s);
-    presentation::add_rule(p, "b"s, "aa"s);
-    presentation::add_rule(p, "Ba"s, "aB"s);
+    SECTION("generator equals a nonempty word") {
+      presentation::add_rule(p, "b"s, "aa"s);
+      presentation::add_rule(p, "Ba"s, "aB"s);
 
-    presentation::remove_redundant_generators(p);
+      presentation::remove_redundant_generators(p);
 
-    REQUIRE(p.alphabet_v4().letters() == "aA");
-    REQUIRE(p.rules == std::vector<std::string>({"AAa", "aAA"}));
-    REQUIRE(p.inverses_v4().letters() == "Aa");
+      REQUIRE(p.alphabet_v4().letters() == "aA");
+      REQUIRE(p.rules == std::vector<std::string>({"AAa", "aAA"}));
+      REQUIRE(p.inverses_v4().letters() == "Aa");
+    }
+    SECTION("empty word on the left") {
+      p.contains_empty_word(true);
+      presentation::add_rule(p, ""s, "a"s);
+      presentation::add_rule(p, "abAb"s, "BBB"s);
+
+      presentation::remove_redundant_generators(p);
+
+      REQUIRE(p.alphabet_v4().letters() == "bB");
+      REQUIRE(p.inverses_v4().letters() == "Bb");
+      REQUIRE(p.rules == std::vector<std::string>({"bb", "BBB"}));
+    }
     REQUIRE_NOTHROW(validate(p));
   }
 
