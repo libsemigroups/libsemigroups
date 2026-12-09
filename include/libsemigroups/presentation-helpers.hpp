@@ -1884,6 +1884,37 @@ namespace libsemigroups {
                                               Iterator            first,
                                               Iterator            last);
 
+    //! \brief Replace non-overlapping instances of a word with a new
+    //! generator via const reference.
+    //!
+    //! This function replaces every non-overlapping instance (from left to
+    //! right) of \p w in every rule, adds a new generator \f$z\f$, and the rule
+    //! \f$w = z\f$. The new generator and rule are added even if \p w is not a
+    //! subword of any rule.
+    //!
+    //! \tparam Word the type of the words in the presentation.
+    //!
+    //! \param p the presentation.
+    //! \param w the subword to replace.
+    //!
+    //! \returns The new generator added.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \warning
+    //! No checks are performed on the arguments. See
+    //! \ref replace_word_with_new_generator for the assumptions on the
+    //! arguments.
+    // Not nodiscard we sometimes don't want the return value
+    // TODO(later) complexity
+    template <typename Word>
+    typename Presentation<Word>::native_letter_type
+    replace_word_with_new_generator_no_checks(Presentation<Word>& p,
+                                              Word const&         w) {
+      return replace_word_with_new_generator_no_checks(p, w.cbegin(), w.cend());
+    }
+
     //! \brief Replace non-overlapping instances of a subword via iterators.
     //!
     //! If \f$w=\f$`[first, last)` is a word, then this function replaces
