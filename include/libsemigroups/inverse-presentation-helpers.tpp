@@ -275,6 +275,8 @@ namespace libsemigroups {
       }
 
       InversePresentation<Word> result(p);
+      // We normalize the alphabet here because there are no obvious choices for
+      // the inverses of the generators.
       presentation::normalize_alphabet(
           static_cast<Presentation<Word>&>(result));  // calls validate(p)
 
