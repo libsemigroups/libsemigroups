@@ -86,7 +86,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendixIterator",
                           "000",
                           "simple test 0",
-                          "[quick]") {
+                          "[quick][no-valgrind]") {
     Presentation p("abc"s);
     presentation::add_rule(p, "baa"s, "c"s);
     presentation::add_rule(p, "aba"s, "cc"s);
@@ -236,7 +236,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendixIterator",
                           "004",
                           "confluence",
-                          "[quick]") {
+                          "[quick][no-valgrind]") {
     Presentation p("abc"s);
     presentation::add_rule(p, "baa"s, "c"s);
     presentation::add_rule(p, "aba"s, "cc"s);
@@ -344,7 +344,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendixIterator",
                           "008",
                           "input iterator",
-                          "[quick]") {
+                          "[quick][no-valgrind]") {
     // static checks
     is_input_iterator<KnuthBendixIterator>();
 

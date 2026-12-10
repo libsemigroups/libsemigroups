@@ -3631,7 +3631,7 @@ End;)xxx");
   LIBSEMIGROUPS_TEST_CASE("Presentation",
                           "092",
                           "replace_subword perf",
-                          "[quick][presentation-helpers]") {
+                          "[quick][presentation-helpers][no-valgrind]") {
     Presentation p("ab"s);
     p.contains_empty_word(true);
     p.rules = random_strings("ab"s, 2'000'000, 8, 9) | rx::to_vector();

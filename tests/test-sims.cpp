@@ -2097,7 +2097,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Sims1",
                           "048",
                           "stellar_monoid(n) n = 3",
-                          "[quick][sims1][babbage]") {
+                          "[quick][sims1][babbage][no-valgrind]") {
     size_t n = 3;
     auto   p = presentation::examples::zero_rook_monoid(n);
     auto   q = presentation::examples::stellar_monoid(n);

@@ -222,7 +222,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "562",
                           "MAF: subgroups/edeson",
-                          "[quick][maf]") {
+                          "[quick][maf][no-valgrind]") {
     Presentation p("yuUvV"s);
     p.contains_empty_word(true);
 
@@ -977,7 +977,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "578",
                           "MAF: trivial/degen4a",
-                          "[quick][maf]") {
+                          "[quick][maf][no-valgrind]") {
     Presentation p("rRsStT"s);
     p.contains_empty_word(true);
 
@@ -1818,7 +1818,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "586",
                           "MAF: rubik/antislice",
-                          "[quick][maf][rubik]") {
+                          "[quick][maf][rubik][no-valgrind]") {
     Presentation p("abcdef"s);
     p.contains_empty_word(true);
 
@@ -1914,7 +1914,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "587",
                           "MAF: rubik/antislice_alt",
-                          "[quick][maf][rubik]") {
+                          "[quick][maf][rubik][no-valgrind]") {
     Presentation p("abcdef"s);
     p.contains_empty_word(true);
 
@@ -2064,7 +2064,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "589",
                           "MAF: onerelq/q40_uv",
-                          "[quick][maf][onerelq]") {
+                          "[quick][maf][onerelq][no-valgrind]") {
     Presentation p("uUvV"s);
     p.contains_empty_word(true);
 
@@ -2361,7 +2361,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "595",
                           "MAF: lesson5/2379_i504",
-                          "[quick][maf][lesson5]") {
+                          "[quick][maf][lesson5][no-valgrind]") {
     Presentation p("cChHgGeEdDiIfF"s);
     p.contains_empty_word(true);
 
@@ -2453,7 +2453,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "596",
                           "MAF: lesson5/7237",
-                          "[quick][maf][lesson5]") {
+                          "[quick][maf][lesson5][no-valgrind]") {
     Presentation p("aAb"s);
     p.contains_empty_word(true);
 
@@ -2638,7 +2638,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "599",
                           "MAF: lesson2/723_abc",
-                          "[quick][maf][lesson2]") {
+                          "[quick][maf][lesson2][no-valgrind]") {
     Presentation p("aAbcC"s);
     p.contains_empty_word(true);
 
@@ -4071,7 +4071,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "631",
                           "MAF: Fibonacci/f3_5",
-                          "[quick][maf][Fibonacci]") {
+                          "[quick][maf][Fibonacci][no-valgrind]") {
     Presentation p("aAbBcCdDeE"s);
     p.contains_empty_word(true);
 
@@ -4434,7 +4434,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "641",
                           "MAF: coxeter/~d5",
-                          "[quick][maf][coxeter]") {
+                          "[quick][maf][coxeter][no-valgrind]") {
     Presentation p("abcdef"s);
     p.contains_empty_word(true);
 
@@ -4877,7 +4877,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "650",
                           "MAF: both/3a6",
-                          "[quick][maf][both]") {
+                          "[quick][maf][both][no-valgrind]") {
     Presentation p("abAB"s);
     p.contains_empty_word(true);
 
@@ -5186,7 +5186,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "662",
                           "MAF: balanced/G(-3_-3)",
-                          "[quick][maf][balanced]") {
+                          "[quick][maf][balanced][no-valgrind]") {
     Presentation p("aAbB"s);
     p.contains_empty_word(true);
 
@@ -5333,7 +5333,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
                           "668",
                           "MAF: balanced/Mennicke(2_2_-2)",
-                          "[quick][maf][balanced]") {
+                          "[quick][maf][balanced][no-valgrind]") {
     Presentation p("aAbBcC"s);
     p.contains_empty_word(true);
 

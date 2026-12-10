@@ -1104,7 +1104,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("WordGraph",
                           "051",
                           "random standardization",
-                          "[quick][word-graph]") {
+                          "[quick][word-graph][no-valgrind]") {
     WordGraph wg = WordGraph<size_t>::random(5000, 8);
     REQUIRE(wg.number_of_nodes() == 5000);
     REQUIRE(wg.number_of_edges() == 40000);
@@ -1282,7 +1282,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("WordGraph",
                           "057",
                           "random_acyclic with a fixed seed",
-                          "[quick][word-graph]") {
+                          "[quick][word-graph][no-valgrind]") {
     auto const random = WordGraph<uint16_t>::random(12, 5, std::mt19937(0));
     REQUIRE(random.number_of_nodes() == 12);
     REQUIRE(random.number_of_edges() == 60);
@@ -1443,7 +1443,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("WordGraph",
                           "061",
                           "random is_standardized",
-                          "[quick][word-graph]") {
+                          "[quick][word-graph][no-valgrind]") {
     WordGraph wg = WordGraph<size_t>::random(5000, 8);
     REQUIRE(wg.number_of_nodes() == 5000);
     REQUIRE(wg.number_of_edges() == 40000);

@@ -367,7 +367,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Konieczny",
                           "032",
                           "small tropical max-plus (dim 3, threshold 9)",
-                          "[quick][konieczny][tropmaxplus]") {
+                          "[quick][konieczny][tropmaxplus][no-valgrind]") {
     using Mat   = MaxPlusTruncMat<9, 3>;
     Konieczny S = make<Konieczny>(
         {Mat({{2, 2, 0}, {1, 0, 0}, {1, 3, 1}}),

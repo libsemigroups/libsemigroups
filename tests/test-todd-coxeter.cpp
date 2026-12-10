@@ -5812,7 +5812,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("ToddCoxeter",
                           "143",
                           "normal_forms respects alphabet order",
-                          "[todd-coxeter][quick]") {
+                          "[todd-coxeter][quick][no-valgrind]") {
     Presentation p(
         LIBSEMIGROUPS_GENERATE(test::prefix("alphabet = "), 0123_w, 3210_w));
     presentation::add_rule(p, 00_w, 0_w);

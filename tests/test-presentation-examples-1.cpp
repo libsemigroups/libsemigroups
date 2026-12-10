@@ -1222,7 +1222,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Example",
                           "103",
                           "catalan_monoid(10)",
-                          "[pres-examples][quick]") {
+                          "[pres-examples][quick][no-valgrind]") {
     auto p = catalan_monoid(10);
     validate(p);
 

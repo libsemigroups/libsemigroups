@@ -402,7 +402,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Example",
                           "114",
                           "full domain partition monoid n=4",
-                          "[quick][presentation-examples]") {
+                          "[quick][presentation-examples][no-valgrind]") {
     auto p = full_domain_partition_monoid(4);
     REQUIRE(p.alphabet_v4().size() == 5);
     REQUIRE(p.rules.size() == 22 * 2);

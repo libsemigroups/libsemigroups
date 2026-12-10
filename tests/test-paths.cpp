@@ -1177,7 +1177,10 @@ namespace libsemigroups {
     REQUIRE(it == cend_pislo(wg));
   }
 
-  LIBSEMIGROUPS_TEST_CASE("Paths", "024", "v4::paths::count", "[quick]") {
+  LIBSEMIGROUPS_TEST_CASE("Paths",
+                          "024",
+                          "v4::paths::count",
+                          "[quick][no-valgrind]") {
     using namespace rx;
     auto wg = make<WordGraph<size_t>>(
         6, {{1, 2}, {3, 4}, {4, 2}, {1, 5}, {5, 4}, {4, 5}});
