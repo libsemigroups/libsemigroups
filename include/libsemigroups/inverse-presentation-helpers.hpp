@@ -195,8 +195,8 @@ namespace libsemigroups {
     //! must be valid, every letter in \p word must belong to its alphabet, and
     //! the inverses of the letters in \p word must also be defined.
     template <typename Word>
-    Word invert_no_checks(InversePresentation<Word> const& p,
-                          Word const&                      word) {
+    [[nodiscard]] Word invert_no_checks(InversePresentation<Word> const& p,
+                                        Word const&                      word) {
       Word result(word);
       invert_inplace_no_checks(p, result);
       return result;
@@ -220,7 +220,8 @@ namespace libsemigroups {
     //! throws, or if \p word contains a letter that does not belong to the
     //! alphabet of \p p.
     template <typename Word>
-    Word invert(InversePresentation<Word> const& p, Word const& word);
+    [[nodiscard]] Word invert(InversePresentation<Word> const& p,
+                              Word const&                      word);
 
     //! \brief Convert a monoid presentation to a semigroup presentation.
     //!
