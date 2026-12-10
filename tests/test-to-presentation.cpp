@@ -155,8 +155,7 @@ namespace libsemigroups {
     using W1 = typename TestType::first_type;
     using W2 = typename TestType::second_type;
 
-    Presentation<W1> p;
-    p.alphabet_v4().init(3);
+    Presentation<W1> p(3);
     p.contains_empty_word(true);
     if constexpr (std::is_same_v<W1, std::string>) {
       presentation::add_rule_no_checks(p, "abc"s, "ab"s);
@@ -209,8 +208,7 @@ namespace libsemigroups {
                                    static_vec_static_vec) {
     using W1 = typename TestType::first_type;
     using W2 = typename TestType::second_type;
-    Presentation<W1> p;
-    p.alphabet_v4().init(3);
+    Presentation<W1> p(3);
     p.contains_empty_word(true);
     if constexpr (std::is_same_v<W1, std::string>) {
       presentation::add_rule_no_checks(p, "abc"s, "ab"s);
@@ -301,8 +299,7 @@ namespace libsemigroups {
                                    static_vec_static_vec) {
     using W1 = typename TestType::first_type;
     using W2 = typename TestType::second_type;
-    InversePresentation<W1> ip;
-    ip.alphabet_v4().init(3);
+    InversePresentation<W1> ip(3);
     ip.contains_empty_word(true);
     if constexpr (std::is_same_v<W1, std::string>) {
       presentation::add_rule_no_checks(ip, "abc"s, "ab"s);
@@ -363,8 +360,7 @@ namespace libsemigroups {
                                    std::string,
                                    word_type,
                                    (StaticVector1<uint8_t, 6>) ) {
-    Presentation<TestType> p;
-    p.alphabet_v4().init(3);
+    Presentation<TestType> p(3);
     if constexpr (std::is_same_v<TestType, std::string>) {
       presentation::add_rule_no_checks(p, "abc"s, "ab"s);
       presentation::add_rule_no_checks(p, "acb"s, "c"s);

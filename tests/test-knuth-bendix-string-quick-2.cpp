@@ -1600,8 +1600,7 @@ namespace libsemigroups {
                                    "alphabet limit",
                                    "[knuth-bendix][quick][no-cygwin]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet_v4().init(256);
+    Presentation<std::string> p(256);
     for (auto a : p.alphabet_v4().letters()) {
       for (auto b : p.alphabet_v4().letters()) {
         presentation::add_rule_no_checks(

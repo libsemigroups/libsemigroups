@@ -984,8 +984,7 @@ namespace libsemigroups {
                           "013",
                           "finite fp-semigroup, size 16 x 2",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(11);
+    Presentation<word_type> p(11);
     presentation::add_rule(p, 2_w, 1_w);
     presentation::add_rule(p, 4_w, 3_w);
     presentation::add_rule(p, 5_w, 0_w);
@@ -1330,8 +1329,7 @@ namespace libsemigroups {
                           "022",
                           "quotient ToddCoxeter",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "a"s, "bb"s);
     presentation::reverse(p);
@@ -1356,8 +1354,7 @@ namespace libsemigroups {
                           "023",
                           "from KnuthBendix",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abB"s);
+    Presentation p("abB"s);
     presentation::add_rule_no_checks(p, "bb"s, "B"s);
     presentation::add_rule_no_checks(p, "BaB"s, "aba"s);
 
@@ -1457,8 +1454,7 @@ namespace libsemigroups {
                           "027",
                           "congruence over fp semigroup",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abe"s);
+    Presentation p("abe"s);
     presentation::add_identity_rules(p, 'e');
     presentation::add_rule(p, "abb"s, "bb"s);
     presentation::add_rule(p, "bbb"s, "bb"s);
@@ -1682,8 +1678,7 @@ namespace libsemigroups {
     // Uses detail::CongruenceCommon's generating pairs
     REQUIRE(tc2.number_of_generating_pairs() == 2);
 
-    p.init();
-    p.alphabet_v4().init(1);
+    p.init(1);
 
     ToddCoxeter tc3(twosided, p);
     REQUIRE(is_non_trivial(tc3) == tril::TRUE);
@@ -2158,8 +2153,7 @@ namespace libsemigroups {
                           "add_rule",
                           "[todd-coxeter][quick]") {
     {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("ab"s);
+      Presentation p("ab"s);
       presentation::add_rule(p, "aaa"s, "a"s);
       presentation::add_rule(p, "a"s, "bb"s);
 
@@ -2228,8 +2222,7 @@ namespace libsemigroups {
         REQUIRE(tc.number_of_classes() == 5);
       }
       {
-        Presentation<std::string> q;
-        q.alphabet_v4().init("ab"s);
+        Presentation q("ab"s);
         presentation::add_rule(q, "aaa"s, "a"s);
         presentation::add_rule(q, "a"s, "bb"s);
 
@@ -2253,8 +2246,7 @@ namespace libsemigroups {
                           "058",
                           "from kbmag/standalone/kb_data/s4",
                           "[todd-coxeter][quick][kbmag]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "bb"s, "c"s);
     presentation::add_rule(p, "caca"s, "abab"s);
     presentation::add_rule(p, "bc"s, "d"s);
@@ -2293,8 +2285,7 @@ namespace libsemigroups {
                           "[extreme][todd-coxeter][kbmag][lenlex]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcdef"s);
+    Presentation p("abcdef"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "defabc"s);
     presentation::add_rule(p, "bbdeaecbffdbaeeccefbccefb"s, ""s);
@@ -2381,8 +2372,7 @@ namespace libsemigroups {
                           "061",
                           "Sym(5) from Chapter 3, Proposition 1.1 in NR",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ABabe"s);
+    Presentation p("ABabe"s);
     presentation::add_identity_rules(p, 'e');
     presentation::add_rule(p, "aa"s, "e"s);
     presentation::add_rule(p, "bbbbb"s, "e"s);
@@ -2428,8 +2418,7 @@ namespace libsemigroups {
                           "062",
                           "Chapter 7, Theorem 3.6 in NR (size 243)",
                           "[no-valgrind][todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "a^3"_p, "a"s);
     presentation::add_rule(p, "b^4"_p, "b"s);
     presentation::add_rule(p, "(ab)^5"_p, "aa"s);
@@ -2450,8 +2439,7 @@ namespace libsemigroups {
                           "063",
                           "finite semigroup (size 99)",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "b^4"_p, "b"s);
     presentation::add_rule(p, "(ab)^4"_p, "aa"s);
@@ -2476,8 +2464,7 @@ namespace libsemigroups {
                           "064",
                           "Walker 1",
                           "[todd-coxeter][standard]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcABCDEFGHIXYZ"s);
+    Presentation p("abcABCDEFGHIXYZ"s);
     presentation::add_rule(p, "A"s, "a^14"_p);
     presentation::add_rule(p, "B"s, "b^14"_p);
     presentation::add_rule(p, "C"s, "c^14"_p);
@@ -2558,8 +2545,7 @@ namespace libsemigroups {
                           "065",
                           "Walker 2",
                           "[todd-coxeter][quick][no-coverage][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "a^32"_p, "a"s);
     presentation::add_rule(p, "bbb"s, "b"s);
     presentation::add_rule(p, "ababa"s, "b"s);
@@ -2619,8 +2605,7 @@ namespace libsemigroups {
                           "066",
                           "Walker 3",
                           "[todd-coxeter][standard]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "a^16"_p, "a"s);
     presentation::add_rule(p, "b^16"_p, "b"s);
     presentation::add_rule(p, "abb"s, "baa"s);
@@ -2647,8 +2632,7 @@ namespace libsemigroups {
                           "067",
                           "Walker 4",
                           "[todd-coxeter][standard]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "b^6"_p, "b"s);
     presentation::add_rule(p, "((ab)^2b^3)^7ab^2a"_p, "bb"s);
@@ -2697,9 +2681,8 @@ namespace libsemigroups {
                           "068",
                           "Walker 5",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "b^6"_p, "b"s);
     presentation::add_rule(p, "((ab)^2b^3)^7(ab^2)^2b^3a^2"_p, "bb"s);
@@ -2743,9 +2726,8 @@ namespace libsemigroups {
                           "069",
                           "not Walker 6",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard();
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    auto         rg = ReportGuard();
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "b^9"_p, "b"s);
     presentation::add_rule(p, "((ab)^2b^3)^7(ab^2)^2b^6"_p, "bb"s);
@@ -2791,8 +2773,7 @@ namespace libsemigroups {
                           "070",
                           "Walker 6",
                           "[todd-coxeter][quick][no-valgrind][no-coverage]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "b^9"_p, "b"s);
     presentation::add_rule(p, "((ab)^2b^6)^2(ab^2)^2b^6"_p, "bb"s);
@@ -2840,8 +2821,7 @@ namespace libsemigroups {
       "071",
       "Walker 7",
       "[todd-coxeter][standard][no-valgrind][no-coverage]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcde"s);
+    Presentation p("abcde"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "bbb"s, "b"s);
     presentation::add_rule(p, "ccc"s, "c"s);
@@ -2883,8 +2863,7 @@ namespace libsemigroups {
       "072",
       "Walker 8",
       "[todd-coxeter][standard][no-coverage][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaa"s, "a"s);
     presentation::add_rule(p, "b^23"_p, "b"s);
     presentation::add_rule(p, "ab^11ab^2"_p, "bba"s);
@@ -2923,8 +2902,7 @@ namespace libsemigroups {
                           "073",
                           "KnuthBendix 098",
                           "[todd-coxeter][quick][no-coverage][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("aAbBcCdDyYfFgGe"s);
+    Presentation p("aAbBcCdDyYfFgGe"s);
     p.contains_empty_word(false);
     presentation::add_identity_rules(p, 'e');
     presentation::add_inverse_rules(p, "AaBbCcDdYyFfGge"s, 'e');
@@ -2972,8 +2950,7 @@ namespace libsemigroups {
                           "075",
                           "Holt 3",
                           "[todd-coxeter][standard]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("aAbBcC"s);
+    Presentation p("aAbBcC"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "AaBbCc"s);
 
@@ -2999,9 +2976,8 @@ namespace libsemigroups {
                           "076",
                           "Holt 3 x 2",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard();
-    Presentation<std::string> p;
-    p.alphabet_v4().init("aAbBcC"s);
+    auto         rg = ReportGuard();
+    Presentation p("aAbBcC"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "AaBbCc"s);
 
@@ -3055,8 +3031,7 @@ namespace libsemigroups {
                           "077",
                           "Campbell-Reza 1",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aa"s, "bb"s);
     presentation::add_rule(p, "ba"s, "aaaaaab"s);
 
@@ -3129,8 +3104,7 @@ namespace libsemigroups {
                           "trivial semigroup",
                           "[no-valgrind][todd-coxeter][quick][no-coverage]") {
     for (size_t N = 2; N < 1000; N += 199) {
-      Presentation<std::string> p;
-      p.alphabet_v4().init("eab"s);
+      Presentation p("eab"s);
       presentation::add_identity_rules(p, 'e');
 
       std::string lhs = "a" + std::string(N, 'b');
@@ -3153,8 +3127,7 @@ namespace libsemigroups {
                           "080",
                           "ACE --- 2p17-2p14 - HLT",
                           "[todd-coxeter][standard][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcABC"s);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABCabc"s);
     presentation::add_rule(p, "aBCbac"s, ""s);
@@ -3196,8 +3169,7 @@ namespace libsemigroups {
                           "081",
                           "ACE --- 2p17-2p3 - HLT",
                           "[todd-coxeter][standard][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcABC"s);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABCabc"s);
     presentation::add_rule(p, "aBCbac"s, ""s);
@@ -3226,8 +3198,7 @@ namespace libsemigroups {
                           "082",
                           "ACE --- 2p17-1a - HLT",
                           "[todd-coxeter][standard][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcABC"s);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "ABCabc"s);
@@ -3255,8 +3226,7 @@ namespace libsemigroups {
                           "083",
                           "ACE --- F27",
                           "[todd-coxeter][standard][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcdxyzABCDXYZ"s);
+    Presentation p("abcdxyzABCDXYZ"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "ABCDXYZabcdxyz"s);
@@ -3284,8 +3254,7 @@ namespace libsemigroups {
       "084",
       "ACE --- SL219 - HLT",
       "[todd-coxeter][standard][ace][no-valgrind][no-coverage]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abAB"s);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABab"s);
     presentation::add_rule(p, "aBABAB"s, ""s);
@@ -3331,8 +3300,7 @@ namespace libsemigroups {
                           "085",
                           "ACE --- perf602p5",
                           "[no-valgrind][todd-coxeter][quick][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abstuvdABSTUVD"s);
+    Presentation p("abstuvdABSTUVD"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABSTUVDabstuvd"s);
     presentation::add_rule(p, "aaD"s, ""s);
@@ -3383,8 +3351,7 @@ namespace libsemigroups {
       "086",
       "ACE --- M12",
       "[todd-coxeter][standard][ace][no-coverage][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcABC"s);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABCabc"s);
     presentation::add_rule(p, "a^11"_p, ""s);
@@ -3416,8 +3383,7 @@ namespace libsemigroups {
                           "087",
                           "ACE --- C5",
                           "[todd-coxeter][quick][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abAB"s);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "ABab"s);
@@ -3440,8 +3406,7 @@ namespace libsemigroups {
                           "088",
                           "ACE --- A5-C5",
                           "[todd-coxeter][quick][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abAB"s);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "ABab"s);
@@ -3467,8 +3432,7 @@ namespace libsemigroups {
                           "089",
                           "ACE --- A5",
                           "[todd-coxeter][quick][ace]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abAB"s);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "ABab"s);
@@ -3515,8 +3479,7 @@ namespace libsemigroups {
                           "091",
                           "relation ordering x 2",
                           "[todd-coxeter][quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(10);
+    Presentation<word_type> p(10);
     presentation::add_rule(p, 01_w, 0_w);
     presentation::add_rule(p, 02_w, 0_w);
     presentation::add_rule(p, 03_w, 0_w);
@@ -3624,8 +3587,7 @@ namespace libsemigroups {
                           "092",
                           "short circuit size in obviously infinite",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "a^4"_p, "a"s);
     ToddCoxeter tc(twosided, p);
     REQUIRE(tc.number_of_classes() == POSITIVE_INFINITY);
@@ -3635,8 +3597,7 @@ namespace libsemigroups {
                           "093",
                           "http://brauer.maths.qmul.ac.uk/Atlas/misc/24A8",
                           "[todd-coxeter][standard]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "XYxy"s);
@@ -3666,8 +3627,7 @@ namespace libsemigroups {
                           "094",
                           "http://brauer.maths.qmul.ac.uk/Atlas/spor/M11/",
                           "[todd-coxeter][quick][no-coverage][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "XYxy"s);
@@ -3708,8 +3668,7 @@ namespace libsemigroups {
       "095",
       "http://brauer.maths.qmul.ac.uk/Atlas/spor/M12/",
       "[todd-coxeter][standard][no-valgrind][no-coverage]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "XYxy"s);
@@ -3734,9 +3693,8 @@ namespace libsemigroups {
                           "096",
                           "http://brauer.maths.qmul.ac.uk/Atlas/spor/M22",
                           "[todd-coxeter][extreme]") {
-    ReportGuard               rg(true);
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    ReportGuard  rg(true);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "XYxy"s);
@@ -3760,9 +3718,8 @@ namespace libsemigroups {
                           "097",
                           "http://brauer.maths.qmul.ac.uk/Atlas/spor/M23",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "XYxy"s);
@@ -3836,9 +3793,8 @@ namespace libsemigroups {
                           "098",
                           "http://brauer.maths.qmul.ac.uk/Atlas/clas/S62",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "XYxy"s);
     presentation::add_rule(p, "xx"s, ""s);
@@ -3885,8 +3841,7 @@ namespace libsemigroups {
                           "[todd-coxeter][extreme]") {
     auto rg = ReportGuard(true);
 
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
 
     presentation::add_inverse_rules(p, "XYxy"s);
@@ -3929,8 +3884,7 @@ namespace libsemigroups {
       "100",
       "http://brauer.maths.qmul.ac.uk/Atlas/spor/J1",
       "[todd-coxeter][standard][no-valgrind][no-coverage]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "XYxy"s);
     presentation::add_rule(p, "xx"s, ""s);
@@ -3950,8 +3904,7 @@ namespace libsemigroups {
                           "101",
                           "http://brauer.maths.qmul.ac.uk/Atlas/lin/L34/",
                           "[todd-coxeter][quick][no-coverage][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "XYxy"s);
     presentation::add_rule(p, "xx"s, ""s);
@@ -3979,9 +3932,8 @@ namespace libsemigroups {
                           "102",
                           "http://brauer.maths.qmul.ac.uk/Atlas/clas/S62 x 2",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.alphabet_v4().init("xyXY"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "XYxy"s);
     presentation::add_rule(p, "xx"s, ""s);
@@ -4005,9 +3957,8 @@ namespace libsemigroups {
                           "103",
                           "redundant rule x1",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
+    Presentation p("abcd"s);
     p.contains_empty_word(true);
-    p.alphabet_v4().init("abcd"s);
     presentation::add_rule(p, "aa"s, "a"s);
     presentation::add_rule(p, "ad"s, "d"s);
     presentation::add_rule(p, "bb"s, "b"s);
@@ -4032,8 +3983,7 @@ namespace libsemigroups {
                           "104",
                           "redundant rule x2",
                           "[todd-coxeter][standard]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abc"s);
+    Presentation p("abc"s);
     presentation::add_rule(p, "a"s, "abb"s);
     presentation::add_rule(p, "b"s, "baa"s);
     presentation::add_rule(p, "c"s, "abbabababaaababababab"s);
@@ -4448,8 +4398,7 @@ namespace libsemigroups {
     auto rg = ReportGuard(true);
     using words::pow;
     size_t                  n = 4;
-    Presentation<word_type> p;
-    p.alphabet_v4().init(n);
+    Presentation<word_type> p(n);
     p.contains_empty_word(true);
     for (size_t a = 0; a < n; ++a) {
       presentation::add_rule(p, pow({a}, 3), {a});
@@ -4663,9 +4612,9 @@ namespace libsemigroups {
                           "115",
                           "https://brauer.maths.qmul.ac.uk/Atlas/exc/TF42",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.contains_empty_word(true).alphabet_v4().init("xyXY"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("xyXY"s);
+    p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "XYxy"s);
 
     presentation::add_rule(p, "x^2"_p, ""_p);
@@ -4691,8 +4640,8 @@ namespace libsemigroups {
                           "116",
                           "cyclic groups",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.contains_empty_word(true).alphabet_v4().init("xyz"s);
+    Presentation p("xyz"s);
+    p.contains_empty_word(true);
 
     presentation::add_rule(p, "x^2"_p, "y"_p);
     presentation::add_rule(p, "y^2"_p, "z"_p);
@@ -4707,9 +4656,8 @@ namespace libsemigroups {
                           "117",
                           "Rudvalis group",
                           "[todd-coxeter][extreme]") {
-    auto                      rg = ReportGuard(true);
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abctABCT"s);
+    auto         rg = ReportGuard(true);
+    Presentation p("abctABCT"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABCTabct"s);
     presentation::add_rule(p, "a^7"_p, ""s);
@@ -4746,8 +4694,7 @@ namespace libsemigroups {
                           "118",
                           "alternating group 8",
                           "[todd-coxeter][standard]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcABC"s);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABCabc"s);
     presentation::add_rule(p, "a^7"_p, ""s);
@@ -4849,8 +4796,7 @@ namespace libsemigroups {
                           "120",
                           "check full enum not triggered",
                           "[todd-coxeter][quick][no-valgrind][no-coverage]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcd"s);
+    Presentation p("abcd"s);
     presentation::add_rule(p, "aa"s, "a"s);
     presentation::add_rule(p, "ba"s, "b"s);
     presentation::add_rule(p, "ab"s, "b"s);
@@ -4977,10 +4923,9 @@ namespace libsemigroups {
                           "121",
                           "standardize perf",
                           "[todd-coxeter][extreme]") {
-    ReportGuard               rg(true);
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ba"s);
-    ToddCoxeter tc(twosided, p);
+    ReportGuard  rg(true);
+    Presentation p("ba"s);
+    ToddCoxeter  tc(twosided, p);
     tc.strategy(options::strategy::felsch);
     tc.run_until([&tc]() {
       return tc.current_word_graph().number_of_nodes_active() > 256'000'000;
@@ -4994,8 +4939,7 @@ namespace libsemigroups {
                           "122",
                           "initialisation from ToddCoxeter",
                           "[todd-coxeter][quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
 
     ToddCoxeter tc(twosided, p);
@@ -5187,8 +5131,7 @@ namespace libsemigroups {
                           "127",
                           "perf issue in class_by_index",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "bbbb"s, "b"s);
     presentation::add_rule(p, "bbbb"s, "b"s);
     presentation::add_rule(p, "aaa"s, "a"s);
@@ -5270,9 +5213,8 @@ namespace libsemigroups {
                           "130",
                           "code cov. ToddCoxeterImpl::contains/_no_checks",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
-    ToddCoxeter tc(congruence_kind::twosided, p);
+    Presentation p("ab"s);
+    ToddCoxeter  tc(congruence_kind::twosided, p);
 
     // It might be expected that ToddCoxeter::contains would call
     // ToddCoxeterImpl::contains, but it does not, and so we test it
@@ -5289,9 +5231,8 @@ namespace libsemigroups {
                           "131",
                           "code cov. ToddCoxeter::contains/_no_checks",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
-    ToddCoxeter tc(congruence_kind::twosided, p);
+    Presentation p("ab"s);
+    ToddCoxeter  tc(congruence_kind::twosided, p);
 
     std::string word1 = "ababababba";
     REQUIRE(tc.contains_no_checks(
@@ -5346,8 +5287,7 @@ namespace libsemigroups {
                           "134",
                           "Higman-Sims",
                           "[todd-coxeter][fail]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abAB"s);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
     presentation::add_inverse_rules(p, "ABab"s);
 

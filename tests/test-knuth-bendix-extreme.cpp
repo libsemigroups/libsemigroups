@@ -565,8 +565,7 @@ namespace libsemigroups {
                                    "[extreme][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
     auto                    rg = ReportGuard(true);
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     p.contains_empty_word(true);
 
     v4::WordRange wr;
@@ -592,8 +591,7 @@ namespace libsemigroups {
                                    "[extreme][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
     auto                    rg = ReportGuard(true);
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     p.contains_empty_word(true);
 
     v4::WordRange wr;

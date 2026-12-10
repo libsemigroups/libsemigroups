@@ -248,9 +248,8 @@ namespace libsemigroups {
                           "000",
                           "fp example 1",
                           "[quick][low-index]") {
-    Presentation<word_type> p;
+    Presentation<word_type> p(01_w);
     p.contains_empty_word(true);
-    p.alphabet_v4().init(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 11_w, 1_w);
     presentation::add_rule(p, 0101_w, 0_w);
@@ -335,10 +334,9 @@ namespace libsemigroups {
                           "001",
                           "fp example 2",
                           "[quick][low-index][no-valgrind]") {
-    Presentation<word_type> p;
+    Presentation<word_type> p(012_w);
     p.contains_empty_word(true);
 
-    p.alphabet_v4().init(012_w);
     presentation::add_rule(p, 010_w, 00_w);
     presentation::add_rule(p, 22_w, 00_w);
     presentation::add_rule(p, 000_w, 00_w);
@@ -2497,9 +2495,8 @@ namespace libsemigroups {
     // = {0, 1, 830, 81'762, 7'008'614};
     auto rg = ReportGuard(true);
     for (size_t n = 2; n < 8; ++n) {
-      Presentation<word_type> p;
+      Presentation<word_type> p(n);
       p.contains_empty_word(true);
-      p.alphabet_v4().init(n);
       Sims1 S;
       S.presentation(p);
       REQUIRE(S.number_of_threads(std::thread::hardware_concurrency())
@@ -2901,8 +2898,7 @@ namespace libsemigroups {
 
     // S := ReesMatrixSemigroup(SymmetricGroup(4), [[(1, 2, 3, 4), ()], [(),
     // ()]]);
-    p.init();
-    p.alphabet_v4().init("abc"s);
+    p.init("abc"s);
     presentation::add_rule(p, "cc"s, "c"s);
     presentation::add_rule(p, "abb"s, "a"s);
     presentation::add_rule(p, "aca"s, "a"s);
@@ -2932,8 +2928,7 @@ namespace libsemigroups {
 
     // S := ReesMatrixSemigroup(SymmetricGroup(4), [[(1, 2, 3), ()], [(),
     // ()]]);
-    p.init();
-    p.alphabet_v4().init("abc"s);
+    p.init("abc"s);
     presentation::add_rule(p, "cc"s, "c"s);
     presentation::add_rule(p, "abb"s, "a"s);
     presentation::add_rule(p, "bba"s, "a"s);
@@ -3759,9 +3754,8 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("Sims2", "106", "2-sided example", "[quick][sims1]") {
-    Presentation<word_type> p;
+    Presentation<word_type> p(01_w);
     p.contains_empty_word(true);
-    p.alphabet_v4().init(01_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 11_w, 1_w);
     presentation::add_rule(p, 0101_w, 0_w);
@@ -4081,10 +4075,9 @@ namespace libsemigroups {
                           "117",
                           "1-sided ideals partition monoid, n = 2",
                           "[quick][sims1]") {
-    Presentation<word_type> p;
+    Presentation<word_type> p(012_w);
     p.contains_empty_word(true);
 
-    p.alphabet_v4().init(012_w);
     presentation::add_rule(p, 00_w, ""_w);
     presentation::add_rule(p, 02_w, 2_w);
     presentation::add_rule(p, 11_w, 1_w);
@@ -4234,10 +4227,9 @@ namespace libsemigroups {
                           "121",
                           "partition_monoid(2)",
                           "[quick][sims1]") {
-    Presentation<word_type> p;
+    Presentation<word_type> p(123_w);
     p.contains_empty_word(true);
 
-    p.alphabet_v4().init(123_w);
     presentation::add_rule(p, 11_w, ""_w);
     presentation::add_rule(p, 13_w, 3_w);
     presentation::add_rule(p, 22_w, 2_w);
@@ -4735,9 +4727,7 @@ namespace libsemigroups {
                           "127",
                           "SimsRefinerFaithful test",
                           "[quick][low-index]") {
-    Presentation<word_type> p;
-
-    p.alphabet_v4().init(01_w);
+    Presentation<word_type> p(01_w);
     p.contains_empty_word(true);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 111_w, ""_w);
@@ -4782,11 +4772,10 @@ namespace libsemigroups {
                           "128",
                           "Threading tests",
                           "[quick][low-index]") {
-    Presentation<word_type> p;
-    Sims1                   S;
-
-    p.alphabet_v4().init(012_w);
+    Presentation<word_type> p(012_w);
     p.contains_empty_word(true);
+
+    Sims1 S;
     S.presentation(p);
 
     S.number_of_threads(std::thread::hardware_concurrency() + 1);
@@ -4807,9 +4796,7 @@ namespace libsemigroups {
                           "129",
                           "MinimalRepOrc test",
                           "[quick][low-index]") {
-    Presentation<word_type> p;
-
-    p.alphabet_v4().init(01_w);
+    Presentation<word_type> p(01_w);
     p.contains_empty_word(true);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 111_w, ""_w);
@@ -5123,9 +5110,8 @@ namespace libsemigroups {
                           "135",
                           "Non-contiguous alphabet",
                           "[quick][low-index]") {
-    Presentation<word_type> p;
+    Presentation<word_type> p(02_w);
     p.contains_empty_word(true);
-    p.alphabet_v4().init(02_w);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 22_w, 2_w);
     presentation::add_rule(p, 0202_w, 0_w);

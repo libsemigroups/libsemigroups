@@ -145,8 +145,7 @@ namespace libsemigroups {
                           "004",
                           "clear",
                           "[quick][presentation-class]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init(2);
+    Presentation<std::string> p(2);
     p.contains_empty_word(true);
     presentation::add_rule_no_checks(p, "aaa"s, ""s);
     validate(p);

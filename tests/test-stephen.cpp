@@ -1976,8 +1976,7 @@ namespace libsemigroups {
     InversePresentation p("aA"s, "Aa"s);
     Stephen             S(p);
 
-    p.alphabet_v4().init("bB"s);
-    p.inverses_v4().init("Bb"s);
+    p.init("bB"s, "Bb"s);
     Stephen T(p);
 
     REQUIRE_EXCEPTION_MSG(std::ignore = (S == T),
@@ -2168,8 +2167,7 @@ namespace libsemigroups {
         "ambiguously, expected a printable char or a value <= 9 but found 10 "
         "in position 1");
 
-    p.alphabet_v4().init({12, 1});
-    p.inverses_v4().init({12, 1});
+    p.init({12, 1}, {12, 1});
     Stephen t(p);
     stephen::set_word(t, 1_w).run();
     REQUIRE_EXCEPTION_MSG(

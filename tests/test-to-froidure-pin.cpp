@@ -145,8 +145,7 @@ namespace libsemigroups {
                           "002",
                           "from Kambites (code cov)",
                           "[quick][no-valgrind]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abcdefg"s);
+    Presentation p("abcdefg"s);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
     check_from_ke(p);
@@ -158,8 +157,7 @@ namespace libsemigroups {
                           "003",
                           "from Kambites (exceptions)",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "bababa"s, "aba"s);
     REQUIRE_THROWS_AS(check_from_ke(p), LibsemigroupsException);
     REQUIRE_THROWS_AS(
@@ -190,8 +188,7 @@ namespace libsemigroups {
                           "[quick][no-valgrind]") {
     using literals::operator""_w;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation<word_type> p(4);
     p.rules = {00_w,
                0_w,
                10_w,
@@ -227,8 +224,7 @@ namespace libsemigroups {
                           "006",
                           "from Congruence",
                           "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("abBe"s);
+    Presentation p("abBe"s);
     presentation::add_identity_rules(p, 'e');
     presentation::add_rule(p, "aa"s, "e"s);
     presentation::add_rule(p, "BB"s, "b"s);
@@ -248,8 +244,7 @@ namespace libsemigroups {
                                    "[quick]",
                                    REWRITER_TYPES) {
     using literals::        operator""_w;
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 011111011_w, 110_w);
@@ -271,8 +266,7 @@ namespace libsemigroups {
                           "from ToddCoxeter",
                           "[quick][no-valgrind]") {
     using literals::        operator""_w;
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation<word_type> p(4);
     presentation::add_rule(p, 00_w, 0_w);
     presentation::add_rule(p, 10_w, 1_w);
     presentation::add_rule(p, 01_w, 1_w);
@@ -313,8 +307,7 @@ namespace libsemigroups {
   }
 
   LIBSEMIGROUPS_TEST_CASE("to<FroidurePin>", "010", "exceptions", "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet_v4().init("ab"s);
+    Presentation p("ab"s);
     presentation::add_rule(p, "aaaaaa"s, "aaa"s);
     presentation::add_rule(p, "bbbbbbbb"s, "bb"s);
     presentation::add_rule(p, "ab"s, "ba"s);
@@ -329,8 +322,7 @@ namespace libsemigroups {
                           "011",
                           "from ToddCoxeter",
                           "[quick]") {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     p.contains_empty_word(true);
     p.rules = {{0, 0}, {0}, {1, 1}, {1}, {0, 1, 0}, {1, 0, 1}, {0, 1}, {1, 0}};
     ToddCoxeter tc(congruence_kind::twosided, p);

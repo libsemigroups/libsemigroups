@@ -231,13 +231,13 @@ namespace libsemigroups {
     REQUIRE_FALSE(p.contains_empty_word());
 
     InversePresentation<word_type> q;
+    q.alphabet_v4().init(word_type({0, 1}));
     static_assert(
         std::is_same_v<decltype(alphabet::add_letter(q.alphabet_v4())),
                        InversePresentation<word_type>::native_letter_type>);
     word_type lhs = {0, 0};
     word_type rhs = {1};
 
-    q.alphabet_v4().init(word_type({0, 1}));
     q.alphabet_v4().add_letter(2).remove_letter(2);
     q.alphabet_v4().add_letter_no_checks(2).remove_letter_no_checks(2);
 

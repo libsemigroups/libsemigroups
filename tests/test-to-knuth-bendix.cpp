@@ -77,13 +77,13 @@ namespace libsemigroups {
                                    word_type) {
     Presentation<TestType> p;
     if constexpr (std::is_same_v<TestType, std::string>) {
-      p.alphabet_v4().init("abB"s);
+      p.init("abB"s);
       presentation::add_rule_no_checks(p, "bb"s, "B"s);
       presentation::add_rule_no_checks(p, "BaB"s, "aba"s);
       presentation::add_rule_no_checks(p, "a"s, "b"s);
       presentation::add_rule_no_checks(p, "b"s, "B"s);
     } else if constexpr (std::is_same_v<TestType, word_type>) {
-      p.alphabet_v4().init(012_w);
+      p.init(012_w);
       presentation::add_rule_no_checks(p, 11_w, 2_w);
       presentation::add_rule_no_checks(p, 202_w, 010_w);
       presentation::add_rule_no_checks(p, 0_w, 1_w);
@@ -122,13 +122,13 @@ namespace libsemigroups {
 
     Presentation<Word> p;
     if constexpr (std::is_same_v<Word, std::string>) {
-      p.alphabet_v4().init("abB"s);
+      p.init("abB"s);
       presentation::add_rule_no_checks(p, "bb"s, "B"s);
       presentation::add_rule_no_checks(p, "BaB"s, "aba"s);
       presentation::add_rule_no_checks(p, "a"s, "b"s);
       presentation::add_rule_no_checks(p, "b"s, "B"s);
     } else if constexpr (std::is_same_v<Word, word_type>) {
-      p.alphabet_v4().init(012_w);
+      p.init(012_w);
       presentation::add_rule_no_checks(p, 11_w, 2_w);
       presentation::add_rule_no_checks(p, 202_w, 010_w);
       presentation::add_rule_no_checks(p, 0_w, 1_w);

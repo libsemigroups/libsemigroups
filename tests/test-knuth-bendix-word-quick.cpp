@@ -79,8 +79,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using literals::operator""_w;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(3);
+    Presentation<word_type> p(3);
     presentation::add_rule(p, 0_w, 011_w);
     presentation::add_rule(p, 1_w, 100_w);
     presentation::add_rule(p, 2_w, 011010101000101010101_w);
@@ -103,8 +102,7 @@ namespace libsemigroups {
                                    RevRPOTrie) {
     using order = typename TestType::reduction_order;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation<word_type> p(4);
     presentation::add_rule_no_checks(p, 01_w, 10_w);
     presentation::add_rule_no_checks(p, 02_w, 20_w);
     presentation::add_rule_no_checks(p, 00_w, 0_w);
@@ -142,8 +140,7 @@ namespace libsemigroups {
                                    "non-triv. cong. on infinite fp semigp",
                                    "[quick][knuth-bendix][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(5);
+    Presentation<word_type> p(5);
     presentation::add_rule_no_checks(p, 01_w, 0_w);
     presentation::add_rule_no_checks(p, 10_w, 0_w);
     presentation::add_rule_no_checks(p, 02_w, 0_w);
@@ -214,8 +211,7 @@ namespace libsemigroups {
                                    "non-triv. cong. on infinite fp semigroup",
                                    "[quick][kbp]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(5);
+    Presentation<word_type> p(5);
     presentation::add_rule_no_checks(p, 01_w, 0_w);
     presentation::add_rule_no_checks(p, 10_w, 0_w);
     presentation::add_rule_no_checks(p, 02_w, 0_w);
@@ -257,8 +253,7 @@ namespace libsemigroups {
                                    "triv. cong. on finite fp semigp",
                                    "[quick][kbp]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule_no_checks(p, 001_w, 00_w);
     presentation::add_rule_no_checks(p, 0000_w, 00_w);
     presentation::add_rule_no_checks(p, 0110_w, 00_w);
@@ -286,8 +281,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using order = typename TestType::reduction_order;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule_no_checks(p, 001_w, 00_w);
     presentation::add_rule_no_checks(p, 0000_w, 00_w);
     presentation::add_rule_no_checks(p, 0110_w, 00_w);
@@ -337,8 +331,7 @@ namespace libsemigroups {
                                    "finite fp semigroup, size 16",
                                    "[quick][kbp]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(11);
+    Presentation<word_type> p(11);
     presentation::add_rule_no_checks(p, 2_w, 1_w);
     presentation::add_rule_no_checks(p, 4_w, 3_w);
     presentation::add_rule_no_checks(p, 5_w, 0_w);
@@ -469,13 +462,11 @@ namespace libsemigroups {
                                    "non_trivial_classes exceptions",
                                    "[quick][kbp]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(1);
+    Presentation<word_type>          p(1);
     KnuthBendix<word_type, TestType> kbp(twosided, p);
 
     {
-      Presentation<word_type> q;
-      q.alphabet_v4().init(2);
+      Presentation<word_type>          q(2);
       KnuthBendix<word_type, TestType> kbq(twosided, q);
       REQUIRE_THROWS_AS(knuth_bendix::non_trivial_classes(kbp, kbq),
                         LibsemigroupsException);
@@ -485,8 +476,7 @@ namespace libsemigroups {
       presentation::add_rule_no_checks(p, 0000_w, 00_w);
       kbp.init(twosided, p);
 
-      Presentation<word_type> q;
-      q.alphabet_v4().init(1);
+      Presentation<word_type> q(1);
       presentation::add_rule_no_checks(q, 00_w, 0_w);
 
       // auto kbq = knuth_bendix::make<TestType>(twosided, q);
@@ -502,8 +492,7 @@ namespace libsemigroups {
                           "one-sided generating pair alphabet limits",
                           "[quick][knuth-bendix]") {
     SECTION("the public alphabet is full") {
-      Presentation<detail::StaticVector1<size_t, 2>> p;
-      p.alphabet_v4().init(2);
+      Presentation<detail::StaticVector1<size_t, 2>> p(2);
       KnuthBendix kb(congruence_kind::onesided, p);
       REQUIRE_EXCEPTION_MSG(
           knuth_bendix::add_generating_pair(kb, {0}, {1}),
@@ -518,7 +507,7 @@ namespace libsemigroups {
     Presentation<word_type> p;
     if constexpr (std::is_signed_v<char>) {
       SECTION("the extra internal index exceeds the largest letter") {
-        p.alphabet_v4().init(128);
+        p.init(128);
         KnuthBendix kb(congruence_kind::onesided, p);
         REQUIRE_EXCEPTION_MSG(
             knuth_bendix::add_generating_pair(kb, {0}, {1}),
@@ -530,7 +519,7 @@ namespace libsemigroups {
       }
     } else {
       SECTION("the internal alphabet is full") {
-        p.alphabet_v4().init(256);
+        p.init(256);
         KnuthBendix kb(congruence_kind::onesided, p);
         REQUIRE_EXCEPTION_MSG(
             knuth_bendix::add_generating_pair(kb, {0}, {1}),
@@ -570,8 +559,7 @@ namespace libsemigroups {
                                    "[knuth-bendix][quick][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
     using namespace literals;
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation<word_type> p(4);
     p.contains_empty_word(true);
     presentation::add_rule(p, 00_w, 0_w);
     presentation::add_rule(p, 11_w, 1_w);
@@ -707,8 +695,7 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using literals::operator""_w;
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 11_w);
     presentation::add_rule(p, 001_w, 10_w);
     KnuthBendix<word_type, TestType> kb(congruence_kind::twosided, p);
@@ -760,8 +747,7 @@ namespace libsemigroups {
                                    "Presentation<word_type>",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 0_w, 11_w);
 
@@ -783,8 +769,7 @@ namespace libsemigroups {
                                    "free semigroup congruence (6 classes)",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(5);
+    Presentation<word_type> p(5);
     presentation::add_rule(p, 00_w, 0_w);
     presentation::add_rule(p, 01_w, 1_w);
     presentation::add_rule(p, 10_w, 1_w);
@@ -815,8 +800,7 @@ namespace libsemigroups {
                                    "free semigroup congruence (16 classes)",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation<word_type> p(4);
     presentation::add_rule(p, 3_w, 2_w);
     presentation::add_rule(p, 03_w, 02_w);
     presentation::add_rule(p, 11_w, 1_w);
@@ -851,8 +835,7 @@ namespace libsemigroups {
                                    "free semigroup congruence x 2",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(11);
+    Presentation<word_type> p(11);
     p.rules
         = {{2},          {1},          {4},          {3},          {5},
            {0},          {6},          {3},          {7},          {1},
@@ -893,8 +876,7 @@ namespace libsemigroups {
                                    "free semigroup congruence (240 classes)",
                                    "[no-valgrind][quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 01110_w, 00_w);
@@ -910,8 +892,7 @@ namespace libsemigroups {
                                    "free semigroup congruence x 2",
                                    "[no-valgrind][quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 01110_w, 00_w);
@@ -927,8 +908,7 @@ namespace libsemigroups {
                                    "constructors",
                                    "[quick][knuth-bendix][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 111111111_w, 1_w);
     presentation::add_rule(p, 011111011_w, 110_w);
@@ -949,8 +929,7 @@ namespace libsemigroups {
                                    "number of classes when obv-inf",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(3);
+    Presentation<word_type> p(3);
     presentation::add_rule(p, 01_w, 10_w);
     presentation::add_rule(p, 02_w, 20_w);
     presentation::add_rule(p, 00_w, 0_w);
@@ -1007,18 +986,16 @@ namespace libsemigroups {
                                    REWRITING_SYSTEM_TYPES) {
     using literals::operator""_w;
 
-    Presentation<word_type> p1;
+    Presentation<word_type> p1(4);
     p1.contains_empty_word(true);
-    p1.alphabet_v4().init(4);
     presentation::add_rule(p1, 01_w, {});
     presentation::add_rule(p1, 10_w, {});
     presentation::add_rule(p1, 23_w, {});
     presentation::add_rule(p1, 32_w, {});
     presentation::add_rule(p1, 20_w, 02_w);
 
-    Presentation<word_type> p2;
+    Presentation<word_type> p2(2);
     p2.contains_empty_word(true);
-    p2.alphabet_v4().init(2);
     presentation::add_rule(p2, 000_w, {});
     presentation::add_rule(p2, 111_w, {});
     presentation::add_rule(p2, 010101_w, {});
@@ -1084,8 +1061,7 @@ namespace libsemigroups {
                                    "close to or greater than 255 letters",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(257);
+    Presentation<word_type> p(257);
 
     REQUIRE_THROWS_AS(KnuthBendix(twosided, p), LibsemigroupsException);
   }
@@ -1095,8 +1071,7 @@ namespace libsemigroups {
                                    "process pending rules x2",
                                    "[quick][knuth-bendix][no-valgrind]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     p.contains_empty_word(true);
 
     v4::WordRange wr;

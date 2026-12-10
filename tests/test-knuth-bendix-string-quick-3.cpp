@@ -200,8 +200,7 @@ namespace libsemigroups {
                                    "equal_to free semigroup",
                                    "[quick][knuth-bendix]",
                                    REWRITING_SYSTEM_TYPES) {
-    Presentation<std::string> p;
-    p.alphabet_v4().init(2);
+    Presentation<std::string> p(2);
 
     REQUIRE(p.alphabet_v4().letters() == "ab");
 

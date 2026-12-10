@@ -429,8 +429,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 1, found {}", n);
       }
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n);
+      Presentation<word_type> p(n);
       if (n == 1) {
         return p;
       }
@@ -481,14 +480,12 @@ namespace libsemigroups {
             "expected 1st argument to be at least 1, found {}", n);
       }
 
-      Presentation<word_type> p;
+      Presentation<word_type> p(n - 1);
+      p.contains_empty_word(true);
       if (n == 1) {
-        p.contains_empty_word(true);
         return p;
       }
 
-      p.alphabet_v4().init(n - 1);
-      p.contains_empty_word(true);
       presentation::add_idempotent_rules_no_checks(p, range(0, n - 1));
 
       for (letter_type i = 0; i < n - 2; ++i) {
@@ -512,14 +509,12 @@ namespace libsemigroups {
             "expected 1st argument to be at least 1, found {}", n);
       }
 
-      Presentation<word_type> p;
+      Presentation<word_type> p(n - 1);
+      p.contains_empty_word(true);
       if (n == 1) {
-        p.contains_empty_word(true);
         return p;
       }
 
-      p.alphabet_v4().init(n - 1);
-      p.contains_empty_word(true);
       presentation::add_idempotent_rules_no_checks(p, range(0, n - 1));
       add_coxeter_common(p, n);
 
@@ -549,8 +544,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 1, found {}", n);
       }
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n);
+      Presentation<word_type> p(n);
 
       // (1.3): abdc = adbc for a <= b <= c < d
       for (size_t d = 1; d < n; ++d) {
@@ -778,8 +772,7 @@ namespace libsemigroups {
       }
       auto                    x = alphabet.back();
       auto                    e = ""_w;
-      Presentation<word_type> result;
-      result.alphabet_v4().init(n);
+      Presentation<word_type> result(n);
       result.contains_empty_word(true);
 
       auto s = alphabet.cbegin();
@@ -847,8 +840,7 @@ namespace libsemigroups {
 
       word_type t = {n - 1};
 
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n);
+      Presentation<word_type> p(n);
       p.contains_empty_word(true);
 
       // S in Theorem 3 (same as dual_symmetric_inverse_monoid)
@@ -895,8 +887,6 @@ namespace libsemigroups {
             "the 1st argument (size_t) must be at least 1, found {}", n);
       }
 
-      Presentation<word_type> p;
-
       std::vector<word_type> s(n), r(n), q(n);
       for (size_t i = 0; i < n; ++i) {
         if (i != n - 1) {
@@ -906,7 +896,7 @@ namespace libsemigroups {
         r[i] = {i + 2 * n - 2};
       }
 
-      p.alphabet_v4().init(3 * n - 2);
+      Presentation<word_type> p(3 * n - 2);
       p.contains_empty_word(true);
 
       for (size_t i = 0; i < n - 1; ++i) {
@@ -974,9 +964,7 @@ namespace libsemigroups {
             "the 1st argument (degree) must be at least 4, found {}", n);
       }
 
-      Presentation<word_type> p;
-
-      p.alphabet_v4().init(4);
+      Presentation<word_type> p(4);
       p.contains_empty_word(true);
 
       // V1
@@ -1032,8 +1020,7 @@ namespace libsemigroups {
             "expected 1st argument to be at least 4, found {}", n);
       }
 
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n + 1);
+      Presentation<word_type> p(n + 1);
       p.contains_empty_word(true);
 
       size_t t_index = n - 1;
@@ -1179,8 +1166,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 3, found {}", n);
       }
-      Presentation<word_type> p;
-      p.alphabet_v4().init(2);
+      Presentation<word_type> p(2);
       p.contains_empty_word(true);
 
       presentation::add_rule_no_checks(p, pow(0_w, n), {});
@@ -1205,8 +1191,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 3, found {}", n);
       }
-      Presentation<word_type> p;
-      p.alphabet_v4().init(3);
+      Presentation<word_type> p(3);
       p.contains_empty_word(true);
 
       presentation::add_rule_no_checks(p, pow(0_w, n), {});
@@ -1241,8 +1226,7 @@ namespace libsemigroups {
             "expected 1st argument to be at least 1, found {}", n);
       }
 
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n - 1);
+      Presentation<word_type> p(n - 1);
       p.contains_empty_word(true);
 
       // (I)
@@ -1295,8 +1279,7 @@ namespace libsemigroups {
         t[i] = {i + n - 1};
       }
 
-      Presentation<word_type> p;
-      p.alphabet_v4().init(2 * n - 2);
+      Presentation<word_type> p(2 * n - 2);
       p.contains_empty_word(true);
 
       // E1
@@ -1405,10 +1388,10 @@ namespace libsemigroups {
       }
 
       Presentation<word_type> p;
+      p.contains_empty_word(true);
 
       if (n == 1) {
         p.alphabet_v4().init(1);
-        p.contains_empty_word(true);
         p.rules = {00_w, 0_w};
         return p;
       }
@@ -1517,9 +1500,8 @@ namespace libsemigroups {
         b[i] = {i + m};
       }
 
-      Presentation<word_type> p;
+      Presentation<word_type> p(m + n);
       presentation::add_rule_no_checks(p, a[0], b[0]);
-      p.alphabet_v4().init(m + n);
 
       // (7)
       for (size_t i = 1; i < m; ++i) {
@@ -1764,8 +1746,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION("the 1st argument must be at least 4, found {}",
                                 n);
       }
-      Presentation<word_type> p;
-      p = symmetric_inverse_monoid_Shu60(n);
+      Presentation<word_type> p(symmetric_inverse_monoid_Shu60(n));
       p.alphabet_v4().init(n + 1);
       add_full_transformation_monoid_relations(p, n, 0, n);
       presentation::add_rule_no_checks(p, {n, 0, n - 1, 0}, {n});
@@ -1781,8 +1762,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION("the 1st argument must be at least 2, found {}",
                                 n);
       }
-      Presentation<word_type> p;
-      p = symmetric_group_Moo97_a(n);
+      Presentation<word_type> p(symmetric_group_Moo97_a(n));
       p.alphabet_v4().init(n);
       presentation::add_idempotent_rules_no_checks(p, {n - 1});
       add_rook_monoid_common(p, n);
@@ -1864,8 +1844,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 2, found {}", n);
       }
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n);
+      Presentation<word_type> p(n);
       p.contains_empty_word(true);
       for (size_t a = 0; a < n; a++) {
         for (size_t b = a; b < n; b++) {
@@ -1958,9 +1937,8 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 3, found {}", n);
       }
-      Presentation<word_type> p;
+      Presentation<word_type> p(n + 1);
       p.contains_empty_word(true);
-      p.alphabet_v4().init(n + 1);
 
       // R1
       presentation::add_rule_no_checks(p, pow(0_w, n), {});
@@ -1989,9 +1967,8 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 3, found {}", n);
       }
-      Presentation<word_type> p;
+      Presentation<word_type> p(2);
       p.contains_empty_word(true);
-      p.alphabet_v4().init(2);
 
       presentation::add_rule_no_checks(p, pow(0_w, n), ""_w);  // relation Q1
       presentation::add_rule_no_checks(p, 11_w, 1_w);          // relation Q2
@@ -2020,8 +1997,7 @@ namespace libsemigroups {
             "expected 1st argument to be at least 3, found {}", n);
       }
 
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n);
+      Presentation<word_type> p(n);
       p.contains_empty_word(true);
 
       word_type e = range(2, n);
@@ -2067,9 +2043,8 @@ namespace libsemigroups {
             "expected 1st argument to be at least 3, found {}", n);
       }
 
-      Presentation<word_type> p;
+      Presentation<word_type> p(3);
       p.contains_empty_word(true);
-      p.alphabet_v4().init(3);
 
       // Q1
       presentation::add_rule_no_checks(p, pow(0_w, n), {});
@@ -2116,8 +2091,7 @@ namespace libsemigroups {
             "expected 1st argument to be at least 4, found {}", n);
       }
 
-      Presentation<word_type> p;
-      p.alphabet_v4().init(n - 1);
+      Presentation<word_type> p(n - 1);
       p.contains_empty_word(true);
 
       for (size_t i = 0; i <= n - 2; ++i) {
@@ -2154,8 +2128,7 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION(
             "expected 1st argument to be at least 3, found {}", q);
       }
-      Presentation<word_type> p;
-      p.alphabet_v4().init(4);
+      Presentation<word_type> p(4);
       p.contains_empty_word(true);
       presentation::add_inverse_rules(p, 1032_w);
       presentation::add_rule(p, 00_w + pow(31_w, 3), {});
@@ -2361,10 +2334,9 @@ namespace libsemigroups {
         LIBSEMIGROUPS_EXCEPTION("the argument must be at least 3, found {}", n);
       }
 
-      Presentation<word_type> p;
-      p.alphabet_v4().init(2 * n - 2);
+      Presentation<word_type> p(2 * n - 2);
       p.contains_empty_word(true);
-      auto s = p.alphabet_v4().letters();
+      auto const& s = p.alphabet_v4().letters();
       // add inverse rules
       for (size_t i = 0; i < n - 1; ++i) {
         presentation::add_rule(p,

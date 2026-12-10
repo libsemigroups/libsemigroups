@@ -128,12 +128,10 @@ namespace libsemigroups {
     InversePresentation p(0123_w, 2301_w);
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "01"_w);
 
-    p.alphabet_v4().init(0213_w);
-    p.inverses_v4().init(2031_w);
+    p.init(0213_w, 2031_w);
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "01"_w);
 
-    p.alphabet_v4().init(0213_w);
-    p.inverses_v4().init(2013_w);
+    p.init(0213_w, 2013_w);
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "013"_w);
   }
 
@@ -145,12 +143,10 @@ namespace libsemigroups {
 
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "ab");
 
-    p.alphabet_v4().init("aAbB");
-    p.inverses_v4().init("AaBb");
+    p.init("aAbB"s, "AaBb"s);
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "ab");
 
-    p.alphabet_v4().init("aAbB");
-    p.inverses_v4().init("AabB");
+    p.init("aAbB"s, "AabB"s);
     REQUIRE(presentation::inverse_alphabet_no_checks(p) == "abB");
   }
 

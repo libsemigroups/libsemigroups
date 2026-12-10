@@ -87,8 +87,7 @@ namespace libsemigroups {
                                    KnuthBendix<word_type>) {
     // Kambites doesn't work in this example
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 0101_w, 00_w);
@@ -120,8 +119,7 @@ namespace libsemigroups {
     REQUIRE(!cong.finished());
     REQUIRE(!cong.started());
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
     presentation::add_rule(p, 000_w, 0_w);
     presentation::add_rule(p, 1111_w, 1_w);
     presentation::add_rule(p, 0101_w, 00_w);
@@ -146,8 +144,7 @@ namespace libsemigroups {
     REQUIRE(!is_obviously_infinite(cong));
     // So far cong is not-defined, and hence not finite or infinite
 
-    Presentation<word_type> p;
-    p.alphabet_v4().init(2);
+    Presentation<word_type> p(2);
 
     cong.init(twosided, p);
 
@@ -258,8 +255,7 @@ namespace libsemigroups {
                                    Congruence<word_type>,
                                    KnuthBendix<word_type>,
                                    Kambites<word_type>) {
-    Presentation<word_type> p;
-    p.alphabet_v4().init(4);
+    Presentation<word_type> p(4);
 
     TestType cong(twosided, p);
 
@@ -346,8 +342,7 @@ namespace libsemigroups {
     REQUIRE(cong.number_of_classes() == 12);
     REQUIRE(to<FroidurePin>(cong)->size() == 12);
 
-    p.init();
-    p.alphabet_v4().init("abcdefg"s);
+    p.init("abcdefg"s);
     p.contains_empty_word(false);
     presentation::add_rule(p, "abcd"s, "aaaeaa"s);
     presentation::add_rule(p, "ef"s, "dg"s);
