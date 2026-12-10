@@ -90,7 +90,7 @@ jobs:
       - name: Setup ccache . . .
         uses: Chocobo1/setup-ccache-action@v1
         with:
-          update_packager_index: false
+          update_packager_index: true
           install_ccache: true
       - name: Install conda environment from environment.yml . . .
         uses: mamba-org/setup-micromamba@v3
