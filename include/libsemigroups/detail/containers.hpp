@@ -830,6 +830,10 @@ namespace libsemigroups {
     // TODO(later) add tests specifically targeting this class
     template <typename T, size_t N>
     class StaticVector1 {
+     private:
+      std::array<T, N> _array;
+      size_t           _size;
+
       static_assert(std::is_default_constructible<T>::value,
                     "StaticVector1<T> requires T to be default-constructible");
 
@@ -874,13 +878,13 @@ namespace libsemigroups {
       }
 
       // not noexcept because std::equal may not be
-      bool operator==(StaticVector1 const& that) const {
+      [[nodiscard]] bool operator==(StaticVector1 const& that) const {
         return size() == that.size()
                && std::equal(cbegin(), cend(), that.cbegin());
       }
 
       // not noexcept because == is not
-      bool operator!=(StaticVector1 const& that) const {
+      [[nodiscard]] bool operator!=(StaticVector1 const& that) const {
         return !(*this == that);
       }
 
@@ -912,11 +916,11 @@ namespace libsemigroups {
         _size++;
       }
 
-      size_t size() const noexcept {
+      [[nodiscard]] size_t size() const noexcept {
         return _size;
       }
 
-      size_t empty() const noexcept {
+      [[nodiscard]] size_t empty() const noexcept {
         return size() == 0;
       }
 
@@ -927,23 +931,23 @@ namespace libsemigroups {
       }
 
       // Not noexcept because std::array::operator[] isn't
-      T const& back() const {
+      [[nodiscard]] T const& back() const {
         LIBSEMIGROUPS_ASSERT(_size != 0);
         return _array[_size - 1];
       }
 
-      T const& front() const {
+      [[nodiscard]] T const& front() const {
         LIBSEMIGROUPS_ASSERT(_size != 0);
         return _array[0];
       }
 
       // Not noexcept because std::array::operator[] isn't
-      T& back() {
+      [[nodiscard]] T& back() {
         LIBSEMIGROUPS_ASSERT(_size != 0);
         return _array[_size - 1];
       }
 
-      T& front() {
+      [[nodiscard]] T& front() {
         LIBSEMIGROUPS_ASSERT(_size != 0);
         return _array[0];
       }
@@ -954,44 +958,45 @@ namespace libsemigroups {
           typename std::array<T, N>::const_reverse_iterator;
 
       // noexcept because std::array::cbegin is noexcept
-      inline const_iterator cbegin() const noexcept {
+      [[nodiscard]] inline const_iterator cbegin() const noexcept {
         return _array.cbegin();
       }
 
-      inline const_reverse_iterator crbegin() const noexcept {
+      [[nodiscard]] inline const_reverse_iterator crbegin() const noexcept {
         return _array.crbegin() + (N - size());
       }
 
       // noexcept because std::array::cbegin is noexcept
-      inline const_iterator cend() const noexcept {
+      [[nodiscard]] inline const_iterator cend() const noexcept {
         return _array.cbegin() + _size;
       }
 
-      inline const_reverse_iterator crend() const noexcept {
+      [[nodiscard]] inline const_reverse_iterator crend() const noexcept {
         return _array.crend();
       }
 
       // noexcept because std::array::begin is noexcept
-      inline iterator begin() noexcept {
+      [[nodiscard]] inline iterator begin() noexcept {
         return _array.begin();
       }
 
       // noexcept because std::array::begin is noexcept
-      inline iterator end() noexcept {
+      [[nodiscard]] inline iterator end() noexcept {
         return _array.begin() + _size;
       }
 
       // noexcept because std::array::cbegin is noexcept
-      inline const_iterator begin() const noexcept {
+      [[nodiscard]] inline const_iterator begin() const noexcept {
         return _array.cbegin();
       }
 
       // noexcept because std::array::cbegin is noexcept
-      inline const_iterator end() const noexcept {
+      [[nodiscard]] inline const_iterator end() const noexcept {
         return _array.cbegin() + _size;
       }
 
       // not noexcept because std::copy can throw
+      // Not nodiscard because sometimes don't need the returned iterator
       inline iterator erase(iterator first, iterator last) {
         iterator const old_end = end();
         std::copy(last, end(), first);
@@ -1012,12 +1017,12 @@ namespace libsemigroups {
       }
 
       // Not noexcept because std::array::operator[] isn't
-      T& operator[](size_t pos) {
+      [[nodiscard]] T& operator[](size_t pos) {
         return _array[pos];
       }
 
       // Not noexcept because std::array::operator[] isn't
-      T const& operator[](size_t pos) const {
+      [[nodiscard]] T const& operator[](size_t pos) const {
         return _array[pos];
       }
 
@@ -1039,17 +1044,13 @@ namespace libsemigroups {
         return it - M;
       }
 
-      iterator insert(const_iterator pos, const_reference value) {
+      [[nodiscard]] iterator insert(const_iterator pos, const_reference value) {
         return insert(pos, &value, &value + 1);
       }
 
       [[nodiscard]] constexpr static size_t max_size() noexcept {
         return N;
       }
-
-     private:
-      std::array<T, N> _array;
-      size_t           _size;
     };
 
     template <typename T, size_t N>
