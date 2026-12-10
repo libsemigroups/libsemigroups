@@ -16,8 +16,6 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
-#include "libsemigroups/detail/cong-common-class.hpp"
-#include <limits>
 namespace libsemigroups {
   template <typename Word,
             typename RewritingSystem,

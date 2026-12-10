@@ -19,18 +19,6 @@
 // This file contains implementations of the internal helpers for greedy
 // reduction, alphabet normalization, and argument validation.
 
-#include <iterator>     // for begin, distance, end
-#include <limits>       // for numeric_limits
-#include <type_traits>  // for is_same_v
-#include <utility>      // for swap
-
-#include "libsemigroups/constants.hpp"             // for UNDEFINED
-#include "libsemigroups/debug.hpp"                 // for LIBSEMIGROUPS_DEBUG
-#include "libsemigroups/exception.hpp"             // for throw_if_duplicates
-#include "libsemigroups/presentation-helpers.hpp"  // for length, etc.
-
-#include "print.hpp"  // for to_printable
-
 namespace libsemigroups {
   namespace detail {
     template <typename P>

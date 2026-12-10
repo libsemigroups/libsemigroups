@@ -23,14 +23,24 @@
 #define LIBSEMIGROUPS_DETAIL_PRESENTATION_HELPERS_HPP_
 
 #include <cstddef>      // for size_t
+#include <iterator>     // for begin, distance, end
+#include <limits>       // for numeric_limits
 #include <numeric>      // for iota
 #include <string_view>  // for string_view
+#include <type_traits>  // for is_same_v
 #include <utility>      // for move, pair
+#include <utility>      // for swap
 #include <vector>       // for vector
 
-#include "libsemigroups/alphabet-class.hpp"      // for Alphabet
-#include "libsemigroups/presentation-class.hpp"  // for Presentation
-#include "libsemigroups/ukkonen.hpp"             // for Ukkonen
+#include "libsemigroups/alphabet-class.hpp"        // for Alphabet
+#include "libsemigroups/constants.hpp"             // for UNDEFINED
+#include "libsemigroups/debug.hpp"                 // for LIBSEMIGROUPS_DEBUG
+#include "libsemigroups/exception.hpp"             // for throw_if_duplicates
+#include "libsemigroups/presentation-class.hpp"    // for Presentation
+#include "libsemigroups/presentation-helpers.hpp"  // for length, etc.
+#include "libsemigroups/ukkonen.hpp"               // for Ukkonen
+
+#include "print.hpp"  // for to_printable
 
 namespace libsemigroups {
   // The generic helpers below need to see the InversePresentation overloads

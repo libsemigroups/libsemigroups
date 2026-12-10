@@ -56,7 +56,6 @@
 //
 ////////////////////////////////////////////////////////////////////////////////
 
-#include "libsemigroups/detail/node-manager.hpp"
 namespace libsemigroups {
   namespace detail {
 
