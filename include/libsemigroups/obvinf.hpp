@@ -40,8 +40,6 @@
 #include "detail/eigen.hpp"  // for eigen
 #include "detail/uf.hpp"     // for Duf
 
-#include "ranges.hpp"  // for seq, take, to_vector
-
 namespace libsemigroups {
 #ifndef LIBSEMIGROUPS_PARSED_BY_DOXYGEN
 
@@ -63,7 +61,7 @@ namespace libsemigroups {
 
   namespace presentation {
     template <typename Word>
-    void change_alphabet(Presentation<Word>&, Word const&);
+    void normalize_alphabet(Presentation<Word>&);
   }
 
   //! \defgroup obvinf_group Obviously infinite
@@ -516,10 +514,7 @@ namespace libsemigroups {
 
     if (*it != p.alphabet_v4().size() - 1) {
       auto copy_p = p;
-      presentation::change_alphabet(
-          copy_p,
-          rx::seq<typename Presentation<Word>::native_letter_type>(0)
-              | rx::take(p.alphabet_v4().size()) | rx::to_vector());
+      presentation::normalize_alphabet(copy_p);
       IsObviouslyInfinite ioi(copy_p.alphabet_v4().size());
       ioi.add_rules_no_checks(p.alphabet_v4().letters(),
                               copy_p.rules.cbegin(),
