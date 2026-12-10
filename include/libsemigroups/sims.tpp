@@ -168,8 +168,7 @@ namespace libsemigroups {
     template <typename Node>
     rx::iterator_range<const_rcgp_iterator>
     right_generating_pairs(WordGraph<Node> const& wg) {
-      Presentation<word_type> p;
-      p.alphabet_v4().init(wg.out_degree());
+      Presentation<word_type> p(wg.out_degree());
       throw_if_not_right_congruence(p, wg);
       return right_generating_pairs_no_checks(p, wg);
     }

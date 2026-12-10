@@ -2844,8 +2844,7 @@ namespace libsemigroups {
     template <typename Node>
     rx::iterator_range<const_rcgp_iterator>
     right_generating_pairs_no_checks(WordGraph<Node> const& wg) {
-      Presentation<word_type> p;
-      p.alphabet_v4().init(wg.out_degree());
+      Presentation<word_type> p(wg.out_degree());
       return right_generating_pairs_no_checks(p, wg);
     }
 
@@ -2935,8 +2934,7 @@ namespace libsemigroups {
     template <typename Node>
     rx::iterator_range<const_cgp_iterator>
     two_sided_generating_pairs_no_checks(WordGraph<Node> const& wg) {
-      Presentation<word_type> p;
-      p.alphabet_v4().init(wg.out_degree());
+      Presentation<word_type> p(wg.out_degree());
       return rx::iterator_range(
           cbegin_two_sided_generating_pairs_no_checks(p, wg),
           cend_two_sided_generating_pairs_no_checks(p, wg));
@@ -2961,8 +2959,7 @@ namespace libsemigroups {
     template <typename Node>
     rx::iterator_range<const_cgp_iterator>
     two_sided_generating_pairs(WordGraph<Node> const& wg) {
-      Presentation<word_type> p;
-      p.alphabet_v4().init(wg.out_degree());
+      Presentation<word_type> p(wg.out_degree());
       throw_if_not_two_sided_congruence(p, wg);
       return two_sided_generating_pairs_no_checks(p, wg);
     }

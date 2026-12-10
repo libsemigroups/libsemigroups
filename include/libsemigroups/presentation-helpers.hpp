@@ -721,8 +721,7 @@ namespace libsemigroups {
     //!
     //! \warning
     //! No checks that the arguments describe words over the alphabet of the
-    //! presentation are performed.
-    //! The iterators \p first and \p last must not
+    //! presentation are performed. The iterators \p first and \p last must not
     //! point into `p.rules`.
     template <typename Word, typename Iterator>
     void add_rules_no_checks(Presentation<Word>& p,
