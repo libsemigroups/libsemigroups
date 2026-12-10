@@ -44,6 +44,9 @@
 #include LIBSEMIGROUPS_CATCH_ALL_HEADER  // for REQUIRE, REQUIRE_NOTHROW, REQUIRE_THROWS_AS
 
 namespace libsemigroups {
+
+  using std::string_literals::operator""s;
+
   namespace {
     std::string invert(std::string const& g) {
       auto invert = [](char c) {
@@ -289,8 +292,7 @@ namespace libsemigroups {
       std::vector<std::pair<Presentation<word_type>, size_t>> sample;
       sample.reserve(sample_size);
 
-      Presentation<word_type> p;
-      p.alphabet(num_letters);
+      Presentation<word_type> p(num_letters);
 
       for (size_t i = 0; i < sample_size; ++i) {
         p.rules = {random_word(word_len, num_letters),
@@ -309,8 +311,7 @@ namespace libsemigroups {
     //    num_classes) {
     //      std::vector<std::pair<Presentation<word_type>, size_t>> sample;
     //
-    //      Presentation<word_type> p;
-    //      p.alphabet(num_letters);
+    //      Presentation<word_type> p(num_letters);
     //      Sims1 C;
     //
     //      WordRange lhs;
@@ -347,7 +348,7 @@ namespace libsemigroups {
                       "$|R| = {}$, $|\\langle A\\mid R \\rangle| = {}$, and "
                       "number of classes = {}",
                       sample.size(),
-                      sample[0].first.alphabet().size(),
+                      sample[0].first.alphabet_v4().size(),
                       sample[0].first.rules.size() / 2,
                       presentation::length(sample[0].first),
                       num_classes));
@@ -521,19 +522,18 @@ namespace libsemigroups {
   // TEST_CASE("Presentation length S_5 (GAP presentation)",
   //           "[symmetric_group][length][004]") {
   //   using presentation::pow;
-  //   Presentation<std::string> p;
-  //   p.alphabet("abcd");
+  //   Presentation p("abcd"s);
   //   p.contains_empty_word(true);
-  //   presentation::add_rule_no_checks(p, "aa", "");
-  //   presentation::add_rule_no_checks(p, "bb", "");
-  //   presentation::add_rule_no_checks(p, "cc", "");
-  //   presentation::add_rule_no_checks(p, "dd", "");
-  //   presentation::add_rule_no_checks(p, pow("ab", 3), "");
-  //   presentation::add_rule_no_checks(p, pow("ac", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("ad", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("bc", 3), "");
-  //   presentation::add_rule_no_checks(p, pow("bd", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("cd", 3), "");
+  //   presentation::add_rule_no_checks(p, "aa"s, ""s);
+  //   presentation::add_rule_no_checks(p, "bb"s, ""s);
+  //   presentation::add_rule_no_checks(p, "cc"s, ""s);
+  //   presentation::add_rule_no_checks(p, "dd"s, ""s);
+  //   presentation::add_rule_no_checks(p, pow("ab"s, 3), ""s);
+  //   presentation::add_rule_no_checks(p, pow("ac"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("ad"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("bc"s, 3), ""s);
+  //   presentation::add_rule_no_checks(p, pow("bd"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("cd"s, 3), ""s);
   //   auto pp = to<Presentation<word_type>>(p);
   //   bench_length(pp, 120, 156);
   // }
@@ -544,24 +544,23 @@ namespace libsemigroups {
   //   auto rg = ReportGuard(true);
 
   //   using presentation::pow;
-  //   Presentation<std::string> p;
-  //   p.alphabet("abcde");
+  //   Presentation p("abcde"s);
   //   p.contains_empty_word(true);
-  //   presentation::add_rule_no_checks(p, "aa", "");
-  //   presentation::add_rule_no_checks(p, "bb", "");
-  //   presentation::add_rule_no_checks(p, "cc", "");
-  //   presentation::add_rule_no_checks(p, "dd", "");
-  //   presentation::add_rule_no_checks(p, "ee", "");
-  //   presentation::add_rule_no_checks(p, pow("ab", 3), "");
-  //   presentation::add_rule_no_checks(p, pow("ac", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("ad", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("ae", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("bc", 3), "");
-  //   presentation::add_rule_no_checks(p, pow("bd", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("be", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("cd", 3), "");
-  //   presentation::add_rule_no_checks(p, pow("ce", 2), "");
-  //   presentation::add_rule_no_checks(p, pow("de", 3), "");
+  //   presentation::add_rule_no_checks(p, "aa"s, ""s);
+  //   presentation::add_rule_no_checks(p, "bb"s, ""s);
+  //   presentation::add_rule_no_checks(p, "cc"s, ""s);
+  //   presentation::add_rule_no_checks(p, "dd"s, ""s);
+  //   presentation::add_rule_no_checks(p, "ee"s, ""s);
+  //   presentation::add_rule_no_checks(p, pow("ab"s, 3), ""s);
+  //   presentation::add_rule_no_checks(p, pow("ac"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("ad"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("ae"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("bc"s, 3), ""s);
+  //   presentation::add_rule_no_checks(p, pow("bd"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("be"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("cd"s, 3), ""s);
+  //   presentation::add_rule_no_checks(p, pow("ce"s, 2), ""s);
+  //   presentation::add_rule_no_checks(p, pow("de"s, 3), ""s);
   //   auto pp = to<Presentation<word_type>>(p);
   //   bench_length(pp, 720, 1'455);
   // }
@@ -572,16 +571,15 @@ namespace libsemigroups {
 
   TEST_CASE("(2, 3, 7)-triangle group - 1-sided - index 50",
             "[triangle-group-2-3-7-50]") {
-    auto                      rg = ReportGuard(false);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(false);
+    Presentation p("xy"s);
     p.contains_empty_word(true);
-    p.alphabet("xy");
-    presentation::add_rule(p, "xx", "");
-    presentation::add_rule(p, "yyy", "");
-    presentation::add_rule(p, "xyxyxyxyxyxyxy", "");
-    presentation::add_rule(p, "yxyxyxyxyxyxyx", "");
+    presentation::add_rule(p, "xx"s, ""s);
+    presentation::add_rule(p, "yyy"s, ""s);
+    presentation::add_rule(p, "xyxyxyxyxyxyxy"s, ""s);
+    presentation::add_rule(p, "yxyxyxyxyxyxyx"s, ""s);
 
-    // REQUIRE(presentation::to_gap_string(p, "G") == "");
+    // REQUIRE(presentation::to_gap_string(p, "G"s) == ""s);
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p)).add_pruner(conj_pruner);
 
@@ -609,13 +607,13 @@ namespace libsemigroups {
     presentation::remove_redundant_generators(p);
     REQUIRE(presentation::length(p) == 76);
 
-    // REQUIRE(presentation::to_gap_string(p, "G") == "");
+    // REQUIRE(presentation::to_gap_string(p, "G"s) == ""s);
     Sims1 S;
     S.presentation(p).add_pruner(conj_pruner);
     for (auto nr_threads : {1, 2, 4, 8}) {
       BENCHMARK(fmt::format("libsemigroups ({} thread{})",
                             nr_threads,
-                            nr_threads == 1 ? "" : "s")
+                            nr_threads == 1 ? ""s : "s"s)
                     .c_str()) {
         REQUIRE(S.number_of_threads(nr_threads).number_of_congruences(12)
                 == 21);
@@ -624,24 +622,23 @@ namespace libsemigroups {
   }
 
   TEST_CASE("modular group - index 23 - 1-sided", "[modular-group-23]") {
-    auto                      rg = ReportGuard(false);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(false);
+    Presentation p("STt"s);
     p.contains_empty_word(true);
-    p.alphabet("STt");
-    presentation::add_rule(p, "SS", "");
-    presentation::add_rule(p, "Tt", "");
-    presentation::add_rule(p, "tT", "");
-    presentation::add_rule(p, "STSTST", "");
-    presentation::add_rule(p, "TSTSTS", "");
+    presentation::add_rule(p, "SS"s, ""s);
+    presentation::add_rule(p, "Tt"s, ""s);
+    presentation::add_rule(p, "tT"s, ""s);
+    presentation::add_rule(p, "STSTST"s, ""s);
+    presentation::add_rule(p, "TSTSTS"s, ""s);
 
-    // REQUIRE(presentation::to_gap_string(p, "G") == "");
+    // REQUIRE(presentation::to_gap_string(p, "G"s) == ""s);
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p)).add_pruner(conj_pruner);
 
     for (auto nr_threads : {1, 2, 4, 8}) {
       BENCHMARK(fmt::format("libsemigroups ({} thread{})",
                             nr_threads,
-                            nr_threads == 1 ? "" : "s")
+                            nr_threads == 1 ? ""s : "s"s)
                     .c_str()) {
         REQUIRE(S.number_of_threads(nr_threads).number_of_congruences(23)
                 == 109'859);
@@ -651,20 +648,19 @@ namespace libsemigroups {
 
   TEST_CASE("fundamental group of K11n34 - index 7 - 1-sided",
             "[fundamental-group-of-K11n34-7]") {
-    auto                      rg = ReportGuard(false);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(false);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
-    p.alphabet("abcABC");
-    presentation::add_inverse_rules(p, "ABCabc");
-    presentation::add_cyclic_conjugates_no_checks(p, "aaBcbbcAc");
-    presentation::add_rule(p, "aacAbCBBaCAAbbcBc", "");
+    presentation::add_inverse_rules(p, "ABCabc"s);
+    presentation::add_cyclic_conjugates_no_checks(p, "aaBcbbcAc"s);
+    presentation::add_rule(p, "aacAbCBBaCAAbbcBc"s, ""s);
 
     presentation::reduce_complements(p);
     presentation::remove_duplicate_rules(p);
     presentation::sort_each_rule(p);
     presentation::sort_rules(p);
 
-    // REQUIRE(presentation::to_gap_string(p, "G") == "");
+    // REQUIRE(presentation::to_gap_string(p, "G"s) == ""s);
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p))
         .add_pruner(conj_pruner)
@@ -676,7 +672,7 @@ namespace libsemigroups {
     for (auto nr_threads : {1, 2, 4, 8}) {
       BENCHMARK(fmt::format("libsemigroups ({} thread{})",
                             nr_threads,
-                            nr_threads == 1 ? "" : "s")
+                            nr_threads == 1 ? ""s : "s"s)
                     .c_str()) {
         REQUIRE(S.number_of_threads(nr_threads).number_of_congruences(7) == 52);
       };
@@ -688,25 +684,24 @@ namespace libsemigroups {
 
     auto rg = ReportGuard(false);
 
-    Presentation<std::string> p;
+    Presentation p("xXyYzZ"s);
     p.contains_empty_word(true);
-    p.alphabet("xXyYzZ");
-    presentation::add_inverse_rules(p, "XxYyZz");
+    presentation::add_inverse_rules(p, "XxYyZz"s);
 
     KnuthBendix kb(congruence_kind::twosided, p);
 
     //  < x,y,z | [x,[x,y]]=z, [y,[y,z]]=x, [z,[z,x]]=y >
-    auto w = reduce(kb, comm("x", comm("x", "y")) + "Z");
+    auto w = reduce(kb, comm("x"s, comm("x"s, "y"s)) + "Z"s);
     presentation::add_cyclic_conjugates_no_checks(p, w);
     w = invert(w);
     presentation::add_cyclic_conjugates_no_checks(p, w);
 
-    w = reduce(kb, comm("y", comm("y", "z")) + "X");
+    w = reduce(kb, comm("y"s, comm("y"s, "z"s)) + "X"s);
     presentation::add_cyclic_conjugates_no_checks(p, w);
     w = invert(w);
     presentation::add_cyclic_conjugates_no_checks(p, w);
 
-    w = reduce(kb, comm("z", comm("z", "x")) + "Y");
+    w = reduce(kb, comm("z"s, comm("z"s, "x"s)) + "Y"s);
     presentation::add_cyclic_conjugates_no_checks(p, w);
     w = invert(w);
     presentation::add_cyclic_conjugates_no_checks(p, w);
@@ -717,7 +712,7 @@ namespace libsemigroups {
     presentation::sort_rules(p);
 
     // REQUIRE(p.rules == std::vector<std::string>());
-    REQUIRE(presentation::to_gap_string(p, "G") == "");
+    REQUIRE(presentation::to_gap_string(p, "G"s) == ""s);
     Sims1 S;
 
     S.presentation(v4::to<Presentation<word_type>>(p))
@@ -727,7 +722,7 @@ namespace libsemigroups {
     for (auto nr_threads : {1, 2, 4, 8}) {
       BENCHMARK(fmt::format("libsemigroups ({} thread{})",
                             nr_threads,
-                            nr_threads == 1 ? "" : "s")
+                            nr_threads == 1 ? ""s : "s"s)
                     .c_str()) {
         REQUIRE(S.number_of_threads(nr_threads).number_of_congruences(8) == 3);
       };
@@ -736,20 +731,19 @@ namespace libsemigroups {
 
   TEST_CASE("fundamental group of K15n12345 - index 7 - 1-sided",
             "[fundamental-group-of-K15n12345-7]") {
-    auto                      rg = ReportGuard(false);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(false);
+    Presentation p("abcABC"s);
     p.contains_empty_word(true);
-    p.alphabet("abcABC");
-    presentation::add_inverse_rules(p, "ABCabc");
+    presentation::add_inverse_rules(p, "ABCabc"s);
 
     // Short rules
-    presentation::add_cyclic_conjugates_no_checks(p, "aBcACAcb");
+    presentation::add_cyclic_conjugates_no_checks(p, "aBcACAcb"s);
 
     // Long rules
     presentation::add_rule(
         p,
-        "aBaCacBAcAbaBabaCAcAbaBaCacBAcAbaBabCAcAbABaCabABAbABaCabCAcAb",
-        "");
+        "aBaCacBAcAbaBabaCAcAbaBaCacBAcAbaBabCAcAbABaCabABAbABaCabCAcAb"s,
+        ""s);
 
     presentation::reduce_complements(p);
     presentation::remove_duplicate_rules(p);
@@ -757,7 +751,7 @@ namespace libsemigroups {
     presentation::sort_each_rule(p);
     presentation::sort_rules(p);
     // REQUIRE(S.presentation().rules == std::vector<std::string>());
-    // REQUIRE(presentation::to_gap_string(p, "G") == "");
+    // REQUIRE(presentation::to_gap_string(p, "G"s) == ""s);
 
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p))
@@ -767,7 +761,7 @@ namespace libsemigroups {
     for (auto nr_threads : {1, 2, 4, 8}) {
       BENCHMARK(fmt::format("libsemigroups ({} thread{})",
                             nr_threads,
-                            nr_threads == 1 ? "" : "s")
+                            nr_threads == 1 ? ""s : "s"s)
                     .c_str()) {
         REQUIRE(S.number_of_threads(nr_threads).number_of_congruences(7) == 40);
       };
@@ -776,15 +770,14 @@ namespace libsemigroups {
 
   TEST_CASE("fundamental group of o9_15405 - index 9 - 1-sided",
             "[fundamental-group-of-o9-15405-9]") {
-    auto                      rg = ReportGuard(false);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(false);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
-    p.alphabet("abAB");
-    presentation::add_inverse_rules(p, "ABab");
+    presentation::add_inverse_rules(p, "ABab"s);
 
     // Short rules
     presentation::add_cyclic_conjugates_no_checks(
-        p, "aaaaabbbaabbbaaaaabbbaabbbaaaaaBBBBBBBB");
+        p, "aaaaabbbaabbbaaaaabbbaabbbaaaaaBBBBBBBB"s);
 
     presentation::reduce_complements(p);
     presentation::remove_duplicate_rules(p);
@@ -793,7 +786,7 @@ namespace libsemigroups {
     presentation::sort_rules(p);
 
     // REQUIRE(S.presentation().rules == std::vector<std::string>());
-    // REQUIRE(presentation::to_gap_string(p, "G") == "");
+    // REQUIRE(presentation::to_gap_string(p, "G"s) == ""s);
 
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p)).add_pruner(conj_pruner);
@@ -801,7 +794,7 @@ namespace libsemigroups {
     for (auto nr_threads : {1, 2, 4, 8}) {
       BENCHMARK(fmt::format("libsemigroups ({} thread{})",
                             nr_threads,
-                            nr_threads == 1 ? "" : "s")
+                            nr_threads == 1 ? ""s : "s"s)
                     .c_str()) {
         REQUIRE(S.number_of_threads(nr_threads).number_of_congruences(9) == 38);
       };
@@ -811,13 +804,12 @@ namespace libsemigroups {
   // NOTE: this presentation was found to be wrong, use test case marked
   // [heineken] for actual one
   TEST_CASE("Not Heineken group - index 10", "[notheineken][fail]") {
-    auto                      rg = ReportGuard(false);
-    Presentation<std::string> p;
+    auto         rg = ReportGuard(false);
+    Presentation p("xXyY"s);
     p.contains_empty_word(true);
-    p.alphabet("xXyY");
-    presentation::add_inverse_rules(p, "XxYy");
-    presentation::add_rule(p, "yXYYxyYYxyyXYYxyyXyXYYxy", "x");
-    presentation::add_rule(p, "YxyyXXYYxyxYxyyXYXyXYYxxyyXYXyXYYxyx", "y");
+    presentation::add_inverse_rules(p, "XxYy"s);
+    presentation::add_rule(p, "yXYYxyYYxyyXYYxyyXyXYYxy"s, "x"s);
+    presentation::add_rule(p, "YxyyXXYYxyxYxyyXYXyXYYxxyyXYXyXYYxyx"s, "y"s);
 
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p));
@@ -917,11 +909,10 @@ namespace libsemigroups {
   // NOTE: this presentation was found to be wrong, use test case marked
   // [heineken] instead
   TEST_CASE("Not Heineken monoid", "[notheineken][001][fail]") {
-    Presentation<std::string> p;
+    Presentation p("xyXY"s);
     p.contains_empty_word(true);
-    p.alphabet("xyXY");
-    presentation::add_rule(p, "yXYYxyYYxyyXYYxyyXyXYYxyX", "");
-    presentation::add_rule(p, "YxyyXXYYxyxYxyyXYXyXYYxxyyXYXyXYYxyxY", "");
+    presentation::add_rule(p, "yXYYxyYYxyyXYYxyyXyXYYxyX"s, ""s);
+    presentation::add_rule(p, "YxyyXXYYxyxYxyyXYXyXYYxxyyXYXyXYYxyxY"s, ""s);
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p));
     REQUIRE(S.number_of_threads(4).number_of_congruences(2) == 4);
@@ -981,27 +972,26 @@ namespace libsemigroups {
   }
 
   TEST_CASE("Fibonacci(2, 9) - index 12", "[fibonacci]") {
-    auto                      rg = ReportGuard(false);
-    Presentation<std::string> p;
-    p.alphabet("abAB");
+    auto         rg = ReportGuard(false);
+    Presentation p("abAB"s);
     p.contains_empty_word(true);
-    presentation::add_inverse_rules(p, "ABab");
-    presentation::add_rule(p, "Abababbab", "aBaaBaB");
-    presentation::add_rule(p, "babbabbAb", "ABaaBaa");
-    presentation::add_rule(p, "abbabbAbA", "BABaaBa");
-    presentation::add_rule(p, "bbabbAbAA", "ABABaaB");
-    presentation::add_rule(p, "babbAbAAb", "BABABaa");
-    presentation::add_rule(p, "abbAbAAbA", "BBABABa");
-    presentation::add_rule(p, "bbAbAAbAA", "ABBABAB");
-    presentation::add_rule(p, "bAbAAbAAb", "BABBABA");
-    presentation::add_rule(p, "AbAAbAAba", "BBABBAB");
-    presentation::add_rule(p, "bAAbAAbab", "aBBABBA");
-    presentation::add_rule(p, "AAbAAbaba", "BaBBABB");
+    presentation::add_inverse_rules(p, "ABab"s);
+    presentation::add_rule(p, "Abababbab"s, "aBaaBaB"s);
+    presentation::add_rule(p, "babbabbAb"s, "ABaaBaa"s);
+    presentation::add_rule(p, "abbabbAbA"s, "BABaaBa"s);
+    presentation::add_rule(p, "bbabbAbAA"s, "ABABaaB"s);
+    presentation::add_rule(p, "babbAbAAb"s, "BABABaa"s);
+    presentation::add_rule(p, "abbAbAAbA"s, "BBABABa"s);
+    presentation::add_rule(p, "bbAbAAbAA"s, "ABBABAB"s);
+    presentation::add_rule(p, "bAbAAbAAb"s, "BABBABA"s);
+    presentation::add_rule(p, "AbAAbAAba"s, "BBABBAB"s);
+    presentation::add_rule(p, "bAAbAAbab"s, "aBBABBA"s);
+    presentation::add_rule(p, "AAbAAbaba"s, "BaBBABB"s);
 
-    presentation::add_rule(p, "AAbababb", "BaaBaBBA");
-    presentation::add_rule(p, "Abababba", "aBaaBaBB");
-    presentation::add_rule(p, "abbabaaBaaB", "bAbAAbA");
-    presentation::add_rule(p, "babaaBaaBaB", "BAbAbAA");
+    presentation::add_rule(p, "AAbababb"s, "BaaBaBBA"s);
+    presentation::add_rule(p, "Abababba"s, "aBaaBaBB"s);
+    presentation::add_rule(p, "abbabaaBaaB"s, "bAbAAbA"s);
+    presentation::add_rule(p, "babaaBaaBaB"s, "BAbAbAA"s);
 
     Sims1 S;
     S.presentation(v4::to<Presentation<word_type>>(p));
@@ -1054,8 +1044,10 @@ namespace libsemigroups {
       for (auto it = first; it != last; it += 2) {
         bool this_rule_compatible = true;
         for (auto n : wg.nodes()) {
-          auto l = word_graph::follow_path_no_checks(wg, n, *it);
-          auto r = word_graph::follow_path_no_checks(wg, n, *(it + 1));
+          auto l = word_graph::follow_path_no_checks(
+              wg, n, it->begin(), it->end());
+          auto r = word_graph::follow_path_no_checks(
+              wg, n, (it + 1)->begin(), (it + 1)->end());
           if (l != r) {
             this_rule_compatible = false;
             break;
@@ -1107,7 +1099,7 @@ namespace libsemigroups {
     }
   }
 
-  TEST_CASE("SimsRefinerFaithful", "[SimsRefinerFaithful]") {
+  TEST_CASE("SimsRefinerFaithful"s, "[SimsRefinerFaithful]") {
     auto rg = ReportGuard(false);
 
     FroidurePin<Bipartition> S;
@@ -1125,7 +1117,7 @@ namespace libsemigroups {
 
     auto p = to<Presentation<word_type>>(S);
     validate(p);
-    REQUIRE(p.alphabet().size() == 10);
+    REQUIRE(p.alphabet_v4().size() == 10);
     REQUIRE(presentation::length(p) == 719);
 
     std::vector<word_type> forbid = {{0},
@@ -1288,11 +1280,11 @@ namespace libsemigroups {
     // {
     //   size_t                    n = 2;
     //   Presentation<std::string> p;
-    //   p.alphabet("ab");
+    //   p.alphabet("ab"s);
     //   p.contains_empty_word(true);
-    //   presentation::add_rule(p, "aa", "");
-    //   presentation::add_rule(p, "ab", "b");
-    //   presentation::add_rule(p, "bb", "b");
+    //   presentation::add_rule(p, "aa"s, ""s);
+    //   presentation::add_rule(p, "ab"s, "b"s);
+    //   presentation::add_rule(p, "bb"s, "b"s);
     //   Sims2 S;
     //   BENCHMARK(
     //       fmt::format("n = {}, index {}, threads 1", n, sizes[n]).c_str()) {
@@ -1303,9 +1295,8 @@ namespace libsemigroups {
     // }
 
     {
-      size_t                    n = 3;
-      Presentation<std::string> p;
-      p.alphabet("abc");
+      size_t       n = 3;
+      Presentation p("abc"s);
       p.contains_empty_word(true);
       presentation::add_rule(p, "b^2"_p, ""_p);
       presentation::add_rule(p, "bc"_p, "ac"_p);

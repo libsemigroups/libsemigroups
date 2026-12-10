@@ -1531,7 +1531,9 @@ namespace libsemigroups {
       //! \deprecated_warning{function} Please use
       //! `current_word_graph().current_spanning_tree()` instead.
       // TODO(v4) move the doc to Graph
-      [[deprecated]] Forest const& current_spanning_tree() const {
+      [[deprecated("Use current_word_graph().current_spanning_tree() "
+                   "instead!")]] Forest const&
+      current_spanning_tree() const {
         return _word_graph.current_spanning_tree();
       }
 

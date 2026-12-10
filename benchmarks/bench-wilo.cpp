@@ -104,12 +104,14 @@ namespace libsemigroups {
     };
 
     BENCHMARK("vector of all words length 0 to 13 using iterators") {
-      word_type first = {};
-      word_type last(13, 2);
+      word_type           first = {};
+      word_type           last(13, 2);
+      Alphabet<word_type> alphabet(3);
 
       std::vector<word_type> w;
       w.reserve(number_of_words(3, 0, 13));
-      w.assign(cbegin_wilo(3, 13, first, last), cend_wilo(3, 13, first, last));
+      w.assign(cbegin_wilo(alphabet, 13, first, last),
+               cend_wilo(alphabet, 13, first, last));
       REQUIRE(w.size() == number_of_words(3, 0, 13));
       REQUIRE(w.size() == 797161);
       REQUIRE(std::is_sorted(w.cbegin(), w.cend(), LexCmp()));

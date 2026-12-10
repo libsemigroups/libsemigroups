@@ -28,6 +28,8 @@
 
 namespace libsemigroups {
 
+  using std::string_literals::operator""s;
+
   namespace {
     Forest forest_example(size_t tail, size_t fan) {
       Forest result;
@@ -102,25 +104,25 @@ namespace libsemigroups {
   TEST_CASE("Forest - ToddCoxeter example", "[quick][002]") {
     auto                      rg = ReportGuard(false);
     using literals::          operator""_p;
-    Presentation<std::string> p;
-    p.alphabet("xyXY");
+    Presentation<std::string> p("xyXY"s);
     p.contains_empty_word(true);
 
-    presentation::add_inverse_rules(p, "XYxy");
-    presentation::add_rule(p, "xx", "");
-    presentation::add_rule(p, "y^4"_p, "");
-    presentation::add_rule(p, "(xy)^11"_p, "");
-    presentation::add_rule(p, "(xy^2)^5"_p, "");
-    presentation::add_rule(p, "(XYxy)^6"_p, "");
-    presentation::add_rule(p, "((XY)^2(xy)^2)^3"_p, "");
-    presentation::add_rule(p, "((xy)^2xY)^5"_p, "");
+    presentation::add_inverse_rules(p, "XYxy"s);
+    presentation::add_rule(p, "xx"s, ""s);
+    presentation::add_rule(p, "y^4"_p, ""s);
+    presentation::add_rule(p, "(xy)^11"_p, ""s);
+    presentation::add_rule(p, "(xy^2)^5"_p, ""s);
+    presentation::add_rule(p, "(XYxy)^6"_p, ""s);
+    presentation::add_rule(p, "((XY)^2(xy)^2)^3"_p, ""s);
+    presentation::add_rule(p, "((xy)^2xY)^5"_p, ""s);
 
     ToddCoxeter tc(congruence_kind::twosided, p);
     tc.run();
 
     for (auto order : {Order::lenlex, Order::rpo, Order::lex}) {
       tc.standardize(order);
-      forest::PathsFromRoots paths(tc.current_spanning_tree());
+      forest::PathsFromRoots paths(
+          tc.current_word_graph().current_spanning_tree());
       REQUIRE(paths.count() == 443'520);
       size_t N;
       if (order == Order::lex) {
@@ -136,7 +138,8 @@ namespace libsemigroups {
           fmt::format("PathsFromRoots - {} - {} paths", order, N).c_str()) {
         count = N;
 
-        forest::PathsFromRoots paths(tc.current_spanning_tree());
+        forest::PathsFromRoots paths(
+            tc.current_word_graph().current_spanning_tree());
 
         while (!paths.at_end()) {
           auto const& path = paths.get();
@@ -154,7 +157,7 @@ namespace libsemigroups {
       BENCHMARK(
           fmt::format("path_from_root_no_checks - {} - {} paths", order, N)
               .c_str()) {
-        auto const& f = tc.current_spanning_tree();
+        auto const& f = tc.current_word_graph().current_spanning_tree();
         for (size_t n = 0; n != N; ++n) {
           forest::path_from_root_no_checks(f, path, n);
           REQUIRE(std::pair(n, path) == std::pair(n, expected[n]));
@@ -167,25 +170,25 @@ namespace libsemigroups {
   TEST_CASE("Forest - ToddCoxeter example", "[quick][003]") {
     auto                      rg = ReportGuard(false);
     using literals::          operator""_p;
-    Presentation<std::string> p;
-    p.alphabet("xyXY");
+    Presentation<std::string> p("xyXY"s);
     p.contains_empty_word(true);
 
-    presentation::add_inverse_rules(p, "XYxy");
-    presentation::add_rule(p, "xx", "");
-    presentation::add_rule(p, "y^4"_p, "");
-    presentation::add_rule(p, "(xy)^11"_p, "");
-    presentation::add_rule(p, "(xy^2)^5"_p, "");
-    presentation::add_rule(p, "(XYxy)^6"_p, "");
-    presentation::add_rule(p, "((XY)^2(xy)^2)^3"_p, "");
-    presentation::add_rule(p, "((xy)^2xY)^5"_p, "");
+    presentation::add_inverse_rules(p, "XYxy"s);
+    presentation::add_rule(p, "xx"s, ""s);
+    presentation::add_rule(p, "y^4"_p, ""s);
+    presentation::add_rule(p, "(xy)^11"_p, ""s);
+    presentation::add_rule(p, "(xy^2)^5"_p, ""s);
+    presentation::add_rule(p, "(XYxy)^6"_p, ""s);
+    presentation::add_rule(p, "((XY)^2(xy)^2)^3"_p, ""s);
+    presentation::add_rule(p, "((xy)^2xY)^5"_p, ""s);
 
     ToddCoxeter tc(congruence_kind::twosided, p);
     tc.run();
 
     for (auto order : {Order::lenlex, Order::rpo, Order::lex}) {
       tc.standardize(order);
-      forest::PathsToRoots paths(tc.current_spanning_tree());
+      forest::PathsToRoots paths(
+          tc.current_word_graph().current_spanning_tree());
       REQUIRE(paths.count() == 443'520);
       size_t N;
       if (order == Order::lex) {
@@ -200,7 +203,8 @@ namespace libsemigroups {
       BENCHMARK(fmt::format("PathsToRoots - {} - {} paths", order, N).c_str()) {
         count = N;
 
-        forest::PathsToRoots paths(tc.current_spanning_tree());
+        forest::PathsToRoots paths(
+            tc.current_word_graph().current_spanning_tree());
 
         while (!paths.at_end()) {
           auto const& path = paths.get();
@@ -217,7 +221,7 @@ namespace libsemigroups {
       word_type path;
       BENCHMARK(fmt::format("path_to_root_no_checks - {} - {} paths", order, N)
                     .c_str()) {
-        auto const& f = tc.current_spanning_tree();
+        auto const& f = tc.current_word_graph().current_spanning_tree();
         for (size_t n = 0; n != N; ++n) {
           forest::path_to_root_no_checks(f, path, n);
           REQUIRE(std::pair(n, path) == std::pair(n, expected[n]));

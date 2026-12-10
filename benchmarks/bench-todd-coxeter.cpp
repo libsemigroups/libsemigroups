@@ -94,7 +94,9 @@ namespace libsemigroups {
       fmt::print("{}", xml_tag("Index", "value", index));
       fmt::print("{}", xml_tag("Size", "value", size));
       fmt::print("{}",
-                 xml_tag("PresentationNumGens", "value", p.alphabet().size()));
+                 xml_tag("PresentationNumGens",
+                         "value",
+                         p.alphabet_v4().letters().size()));
       fmt::print("{}",
                  xml_tag("PresentationNumRels", "value", p.rules.size() / 2));
       fmt::print(
@@ -781,127 +783,126 @@ namespace libsemigroups {
     Presentation<word_type> walker(size_t index) {
       Presentation<std::string> p;
       if (index == 1) {
-        p.alphabet("abc");
-        presentation::add_rule(p, "a", "a^14"_p);
-        presentation::add_rule(p, "b", "b^14"_p);
-        presentation::add_rule(p, "c", "c^14"_p);
-        presentation::add_rule(p, "bbb", "a^4ba"_p);
-        presentation::add_rule(p, "aaa", "b^4ab"_p);
-        presentation::add_rule(p, "ccc", "a^4ca"_p);
-        presentation::add_rule(p, "aaa", "c^4ac"_p);
-        presentation::add_rule(p, "ccc", "b^4cb"_p);
-        presentation::add_rule(p, "bbb", "c^4bc"_p);
+        p.alphabet_v4().init("abc");
+        presentation::add_rule(p, "a"s, "a^14"_p);
+        presentation::add_rule(p, "b"s, "b^14"_p);
+        presentation::add_rule(p, "c"s, "c^14"_p);
+        presentation::add_rule(p, "bbb"s, "a^4ba"_p);
+        presentation::add_rule(p, "aaa"s, "b^4ab"_p);
+        presentation::add_rule(p, "ccc"s, "a^4ca"_p);
+        presentation::add_rule(p, "aaa"s, "c^4ac"_p);
+        presentation::add_rule(p, "ccc"s, "b^4cb"_p);
+        presentation::add_rule(p, "bbb"s, "c^4bc"_p);
       } else if (index == 2) {
-        p.alphabet("ab");
-        presentation::add_rule(p, "a^32"_p, "a");
-        presentation::add_rule(p, "bbb", "b");
-        presentation::add_rule(p, "ababa", "b");
-        presentation::add_rule(p, "a^16ba^4ba^16ba^4"_p, "b");
+        p.alphabet_v4().init("ab"s);
+        presentation::add_rule(p, "a^32"_p, "a"s);
+        presentation::add_rule(p, "bbb"s, "b"s);
+        presentation::add_rule(p, "ababa"s, "b"s);
+        presentation::add_rule(p, "a^16ba^4ba^16ba^4"_p, "b"s);
         presentation::greedy_reduce_length(p);
       } else if (index == 3) {
-        p.alphabet("ab");
-        presentation::add_rule(p, "aaaaaaaaaaaaaaaa", "a");
-        presentation::add_rule(p, "bbbbbbbbbbbbbbbb", "b");
-        presentation::add_rule(p, "abb", "baa");
+        p.alphabet_v4().init("ab"s);
+        presentation::add_rule(p, "aaaaaaaaaaaaaaaa"s, "a"s);
+        presentation::add_rule(p, "bbbbbbbbbbbbbbbb"s, "b"s);
+        presentation::add_rule(p, "abb"s, "baa"s);
       } else if (index == 4) {
-        p.alphabet("ab");
-        presentation::add_rule(p, "aaa", "a");
-        presentation::add_rule(p, "b^6"_p, "b");
-        presentation::add_rule(p, "((ab)^2b^3)^7ab^2a"_p, "bb");
+        p.alphabet_v4().init("ab"s);
+        presentation::add_rule(p, "aaa"s, "a"s);
+        presentation::add_rule(p, "b^6"_p, "b"s);
+        presentation::add_rule(p, "((ab)^2b^3)^7ab^2a"_p, "bb"s);
         presentation::greedy_reduce_length(p);
         REQUIRE(presentation::length(p) == 29);
-        // REQUIRE(p.alphabet() == "abcd");
-        p.rules = std::vector<std::string>({"aaa",
-                                            "a",
-                                            "dbb",
-                                            "b",
-                                            "abeceba",
-                                            "bb",
-                                            "c",
-                                            "adab",
-                                            "d",
-                                            "bbbb",
-                                            "ccc",
-                                            "e"});
+        // REQUIRE(p.alphabet_v4().letters() == "abcd"s);
+        p.rules = std::vector<std::string>({"aaa"s,
+                                            "a"s,
+                                            "dbb"s,
+                                            "b"s,
+                                            "abeceba"s,
+                                            "bb"s,
+                                            "c"s,
+                                            "adab"s,
+                                            "d"s,
+                                            "bbbb"s,
+                                            "ccc"s,
+                                            "e"s});
         p.alphabet_from_rules();
       } else if (index == 5) {
-        p.alphabet("ab");
-        presentation::add_rule(p, "aaa", "a");
-        presentation::add_rule(p, "b^6"_p, "b");
-        presentation::add_rule(p, "((ab)^2b^3)^7(ab^2)^2b^3a^2"_p, "bb");
+        p.alphabet_v4().init("ab"s);
+        presentation::add_rule(p, "aaa"s, "a"s);
+        presentation::add_rule(p, "b^6"_p, "b"s);
+        presentation::add_rule(p, "((ab)^2b^3)^7(ab^2)^2b^3a^2"_p, "bb"s);
         REQUIRE(presentation::length(p) == 73);
         presentation::greedy_reduce_length(p);
         REQUIRE(presentation::length(p) == 34);
-        REQUIRE(p.alphabet() == "abcd");
+        REQUIRE(p.alphabet_v4().letters() == "abcd"s);
         REQUIRE(p.rules
-                == std::vector<std::string>({"aaa",
-                                             "a",
-                                             "ddd",
-                                             "b",
+                == std::vector<std::string>({"aaa"s,
+                                             "a"s,
+                                             "ddd"s,
+                                             "b"s,
                                              "abc^7bad^2ba^2"_p,
-                                             "d",
-                                             "c",
-                                             "addab",
-                                             "d",
-                                             "bb"}));
-        presentation::replace_word_with_new_generator(p, "ccc");
+                                             "d"s,
+                                             "c"s,
+                                             "addab"s,
+                                             "d"s,
+                                             "bb"s}));
+        presentation::replace_word_with_new_generator(p, "ccc"s);
       } else if (index == 6) {
-        p.alphabet("ab");
-        presentation::add_rule(p, "aaa", "a");
-        presentation::add_rule(p, "b^9"_p, "b");
-        presentation::add_rule(p, "((ab)^2b^6)^2(ab^2)^2b^6"_p, "bb");
+        p.alphabet_v4().init("ab"s);
+        presentation::add_rule(p, "aaa"s, "a"s);
+        presentation::add_rule(p, "b^9"_p, "b"s);
+        presentation::add_rule(p, "((ab)^2b^6)^2(ab^2)^2b^6"_p, "bb"s);
 
         REQUIRE(presentation::length(p) == 48);
         presentation::greedy_reduce_length(p);
         REQUIRE(presentation::length(p) == 28);
-        REQUIRE(p.alphabet() == "abcde");
+        REQUIRE(p.alphabet_v4().letters() == "abcde"s);
         REQUIRE(p.rules
-                == std::vector<std::string>({"aaa",
-                                             "a",
-                                             "cd",
-                                             "b",
-                                             "aeedacb",
-                                             "d",
-                                             "c",
-                                             "dddb",
-                                             "d",
-                                             "bb",
-                                             "e",
-                                             "baca"}));
+                == std::vector<std::string>({"aaa"s,
+                                             "a"s,
+                                             "cd"s,
+                                             "b"s,
+                                             "aeedacb"s,
+                                             "d"s,
+                                             "c"s,
+                                             "dddb"s,
+                                             "d"s,
+                                             "bb"s,
+                                             "e"s,
+                                             "baca"s}));
 
-        presentation::replace_word_with_new_generator(p, "bbb");
+        presentation::replace_word_with_new_generator(p, "bbb"s);
         REQUIRE(presentation::length(p) == 32);
       } else if (index == 7) {
-        p.alphabet("abcde");
-        presentation::add_rule(p, "aaa", "a");
-        presentation::add_rule(p, "bbb", "b");
-        presentation::add_rule(p, "ccc", "c");
-        presentation::add_rule(p, "ddd", "d");
-        presentation::add_rule(p, "eee", "e");
-        presentation::add_rule(p, "(ab) ^ 3"_p, "aa");
-        presentation::add_rule(p, "(bc) ^ 3"_p, "bb");
-        presentation::add_rule(p, "(cd) ^ 3"_p, "cc");
-        presentation::add_rule(p, "(de) ^ 3"_p, "dd");
-        presentation::add_rule(p, "ac", "ca");
-        presentation::add_rule(p, "ad", "da");
-        presentation::add_rule(p, "ae", "ea");
-        presentation::add_rule(p, "bd", "db");
-        presentation::add_rule(p, "be", "eb");
-        presentation::add_rule(p, "ce", "ec");
+        p.alphabet_v4().init("abcde"s);
+        presentation::add_rule(p, "aaa"s, "a"s);
+        presentation::add_rule(p, "bbb"s, "b"s);
+        presentation::add_rule(p, "ccc"s, "c"s);
+        presentation::add_rule(p, "ddd"s, "d"s);
+        presentation::add_rule(p, "eee"s, "e"s);
+        presentation::add_rule(p, "(ab) ^ 3"_p, "aa"s);
+        presentation::add_rule(p, "(bc) ^ 3"_p, "bb"s);
+        presentation::add_rule(p, "(cd) ^ 3"_p, "cc"s);
+        presentation::add_rule(p, "(de) ^ 3"_p, "dd"s);
+        presentation::add_rule(p, "ac"s, "ca"s);
+        presentation::add_rule(p, "ad"s, "da"s);
+        presentation::add_rule(p, "ae"s, "ea"s);
+        presentation::add_rule(p, "bd"s, "db"s);
+        presentation::add_rule(p, "be"s, "eb"s);
+        presentation::add_rule(p, "ce"s, "ec"s);
       } else if (index == 8) {
-        p.alphabet("ab");
-        presentation::add_rule(p, "aaa", "a");
-        presentation::add_rule(p, "b^23"_p, "b");
-        presentation::add_rule(p, "ab^11ab^2"_p, "bba");
+        p.alphabet_v4().init("ab"s);
+        presentation::add_rule(p, "aaa"s, "a"s);
+        presentation::add_rule(p, "b^23"_p, "b"s);
+        presentation::add_rule(p, "ab^11ab^2"_p, "bba"s);
       }
       return v4::to<Presentation<word_type>>(p);
     }
 
-    auto       rg = ReportGuard();
     sizes_type sizes
         = {0, 1, 14'911, 20'490, 36'412, 72'822, 78'722, 153'500, 270'272};
 
-    TEST_CASE_TODD_COXETER("Walker") {
+    TEST_CASE_TODD_COXETER("Walker"s) {
       start_table("Comparison of \\libsemigroups and GAP~\\cite{GAP4} "
                   "(semigroups Todd-Coxeter implementation) on examples from "
                   "Walker~\\cite{Walker1992aa}.",
@@ -913,66 +914,63 @@ namespace libsemigroups {
         auto   p     = walker(index);
         preprocess_presentation(p);
         emit_xml_presentation_tags(p, std::to_string(index), 1);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt)
               .lookahead_next(500'000)
               .large_collapse(2'000);
           REQUIRE(tc.number_of_classes() == 1);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
         presentation::greedy_reduce_length(p);
-        open_xml_tag("LatexColumnTitle", "Felsch");
-        BENCHMARK("Felsch") {
+        open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+        BENCHMARK("Felsch"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::felsch).use_relations_in_extra(true);
           REQUIRE(tc.number_of_classes() == 1);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
       {
         size_t index = 2;
         auto   p     = walker(index);
         preprocess_presentation(p);
         emit_xml_presentation_tags(p, index, 14'911);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt)
               .use_relations_in_extra(true)
               .lookahead_next(2'000'000);
           REQUIRE(tc.number_of_classes() == 14'911);
         };
-        close_xml_tag("LatexColumnTitle");
-        open_xml_tag("LatexColumnTitle", "Felsch");
-        BENCHMARK("Felsch") {
+        close_xml_tag("LatexColumnTitle"s);
+        open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+        BENCHMARK("Felsch"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::felsch);
           REQUIRE(tc.number_of_classes() == 14'911);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
       {
         size_t index = 3;
         auto   p     = walker(index);
         preprocess_presentation(p);
         emit_xml_presentation_tags(p, index, 20'490);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt).lookahead_next(2'000'000);
           REQUIRE(tc.number_of_classes() == 20'490);
         };
-        close_xml_tag("LatexColumnTitle");
-        open_xml_tag("LatexColumnTitle", "Felsch");
-        BENCHMARK("Felsch") {
+        close_xml_tag("LatexColumnTitle"s);
+        open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+        BENCHMARK("Felsch"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::felsch)
               .use_relations_in_extra(true)
@@ -981,7 +979,7 @@ namespace libsemigroups {
               .def_policy(def_policy::no_stack_if_no_space);
           REQUIRE(tc.number_of_classes() == 20'490);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
       {
         size_t index = 4;
@@ -989,17 +987,16 @@ namespace libsemigroups {
         auto   p     = walker(index);
         preprocess_presentation(p);
         emit_xml_presentation_tags(p, index, N);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt).lookahead_next(3'000'000);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
-        open_xml_tag("LatexColumnTitle", "Felsch");
-        BENCHMARK("Felsch") {
+        close_xml_tag("LatexColumnTitle"s);
+        open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+        BENCHMARK("Felsch"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::felsch)
               .use_relations_in_extra(true)
@@ -1007,26 +1004,25 @@ namespace libsemigroups {
               .large_collapse(3'000);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
       {
         size_t index = 5;
         size_t N     = 72'822;
         auto   p     = walker(index);
         emit_xml_presentation_tags(p, index, N);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt).lookahead_next(5'000'000).save(true);
           REQUIRE(tc.number_of_classes() == N);
         };
-        BENCHMARK("Felsch"){
+        BENCHMARK("Felsch"s){
             // This is intentionally empty so that all the columns have the same
             // values.
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
       {
         size_t index = 6;
@@ -1034,22 +1030,21 @@ namespace libsemigroups {
         auto   p     = walker(index);
         preprocess_presentation(p);
         emit_xml_presentation_tags(p, index, N);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt).lookahead_next(5'000'000).save(true);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
-        open_xml_tag("LatexColumnTitle", "Felsch");
-        BENCHMARK("Felsch") {
+        close_xml_tag("LatexColumnTitle"s);
+        open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+        BENCHMARK("Felsch"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::felsch).use_relations_in_extra(true);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
       {
         size_t index = 7;
@@ -1057,25 +1052,24 @@ namespace libsemigroups {
         auto   p     = walker(index);
         preprocess_presentation(p);
         emit_xml_presentation_tags(p, index, N);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
         presentation::greedy_reduce_length(p);
-        open_xml_tag("LatexColumnTitle", "Felsch");
-        BENCHMARK("Felsch") {
+        open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+        BENCHMARK("Felsch"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::felsch)
               .def_version(def_version::one)
               .use_relations_in_extra(true);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
       {
         size_t index = 8;
@@ -1083,23 +1077,22 @@ namespace libsemigroups {
         auto   p     = walker(index);
         preprocess_presentation(p);
         emit_xml_presentation_tags(p, index, N);
-        auto rg = ReportGuard(false);
 
-        open_xml_tag("LatexColumnTitle", "HLT");
-        BENCHMARK("HLT") {
+        open_xml_tag("LatexColumnTitle"s, "HLT"s);
+        BENCHMARK("HLT"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::hlt).lookahead_next(500'000);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
         presentation::greedy_reduce_length_and_number_of_gens(p);
-        open_xml_tag("LatexColumnTitle", "Felsch");
-        BENCHMARK("Felsch") {
+        open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+        BENCHMARK("Felsch"s) {
           ToddCoxeter tc(congruence_kind::twosided, p);
           tc.strategy(strategy::felsch).use_relations_in_extra(true);
           REQUIRE(tc.number_of_classes() == N);
         };
-        close_xml_tag("LatexColumnTitle");
+        close_xml_tag("LatexColumnTitle"s);
       }
     }
   }  // namespace walker
@@ -1114,61 +1107,59 @@ namespace libsemigroups {
     }
 
     TEST_CASE("ACE --- 2p17-2p14", "[paper][ace][2p17-2p14]") {
-      Presentation<std::string> p;
-      p.alphabet("abcABC");
+      Presentation p("abcABC"s);
       p.contains_empty_word(true);
-      std::string inverses = "ABCabc";
+      std::string inverses = "ABCabc"s;
       presentation::add_inverse_rules(p, inverses);
-      presentation::add_rule(p, "aBCbac", "");
-      presentation::add_rule(p, "bACbaacA", "");
-      presentation::add_rule(p, "accAABab", "");
+      presentation::add_rule(p, "aBCbac"s, ""s);
+      presentation::add_rule(p, "bACbaacA"s, ""s);
+      presentation::add_rule(p, "accAABab"s, ""s);
 
       emit_xml_presentation_tags(p, "2p17-2p14", 16'384);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::onesided, p);
-        todd_coxeter::add_generating_pair(H, "bc", "");
+        todd_coxeter::add_generating_pair(H, "bc"s, ""s);
         H.lookahead_next(1'000'000).lookahead_extent(lookahead_extent::partial);
         REQUIRE(H.number_of_classes() == 16'384);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
       // About 2s
-      // open_xml_tag("LatexColumnTitle", "Felsch");
-      // BENCHMARK("Felsch") {
+      // open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+      // BENCHMARK("Felsch"s) {
       //  ToddCoxeter H(congruence_kind::onesided, p);
-      //  todd_coxeter::add_generating_pair(H, "bc", "");
+      //  todd_coxeter::add_generating_pair(H, "bc"s, ""s);
       //  H.strategy(strategy::felsch).def_max(100'000);
       //  REQUIRE(H.number_of_classes() == 16'384);
       //};
     }
 
     TEST_CASE("ACE --- 2p17-2p3", "[paper][ace][2p17-2p3]") {
-      auto                      rg = ReportGuard(false);
       Presentation<std::string> p;
       p.contains_empty_word(true);
-      p.alphabet("abcABC");
-      presentation::add_inverse_rules(p, "ABCabc");
-      presentation::add_rule(p, "aBCbac", "");
-      presentation::add_rule(p, "bACbaacA", "");
-      presentation::add_rule(p, "accAABab", "");
+      p.alphabet_v4().init("abcABC"s);
+      presentation::add_inverse_rules(p, "ABCabc"s);
+      presentation::add_rule(p, "aBCbac"s, ""s);
+      presentation::add_rule(p, "bACbaacA"s, ""s);
+      presentation::add_rule(p, "accAABab"s, ""s);
 
       emit_xml_presentation_tags(p, "2p17-2p3", 8);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::onesided, p);
-        todd_coxeter::add_generating_pair(H, "bc", "");
-        todd_coxeter::add_generating_pair(H, "ABAAb", "cBAC");
+        todd_coxeter::add_generating_pair(H, "bc"s, ""s);
+        todd_coxeter::add_generating_pair(H, "ABAAb"s, "cBAC"s);
 
         H.strategy(strategy::hlt).save(true).def_max(100'000);
 
         REQUIRE(H.number_of_classes() == 8);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
       // About 2s
-      // open_xml_tag("LatexColumnTitle", "Felsch");
-      // BENCHMARK("Felsch") {
+      // open_xml_tag("LatexColumnTitle"s, "Felsch"s);
+      // BENCHMARK("Felsch"s) {
       //   ToddCoxeter H(congruence_kind::onesided, p);
       //   todd_coxeter::add_generating_pair(H, {b, c}, {});
       //   todd_coxeter::add_generating_pair(H, {A, B, A, A, b, c, a, b, C},
@@ -1181,50 +1172,46 @@ namespace libsemigroups {
     }
 
     TEST_CASE("ACE --- 2p17-fel1", "[paper][ace][2p17-1]") {
-      auto                      rg = ReportGuard(false);
-      Presentation<std::string> p;
-      p.alphabet("abcABC");
+      Presentation p("abcABC"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABCabc");
-      presentation::add_rule(p, "aBCbac", "");
-      presentation::add_rule(p, "bACbaacA", "");
-      presentation::add_rule(p, "accAABab", "");
+      presentation::add_inverse_rules(p, "ABCabc"s);
+      presentation::add_rule(p, "aBCbac"s, ""s);
+      presentation::add_rule(p, "bACbaacA"s, ""s);
+      presentation::add_rule(p, "accAABab"s, ""s);
 
       presentation::remove_duplicate_rules(p);
 
       emit_xml_presentation_tags(p, "2p17-fel1", 131'072);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::onesided, p);
-        todd_coxeter::add_generating_pair(H, "", "aBCbac");
-        todd_coxeter::add_generating_pair(H, "bACbaacA", "");
-        todd_coxeter::add_generating_pair(H, "accAABab", "");
+        todd_coxeter::add_generating_pair(H, ""s, "aBCbac"s);
+        todd_coxeter::add_generating_pair(H, "bACbaacA"s, ""s);
+        todd_coxeter::add_generating_pair(H, "accAABab"s, ""s);
 
         H.save(true).def_max(20'000).large_collapse(10'000);
         REQUIRE(H.number_of_classes() == 131'072);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
 
     TEST_CASE("ACE --- 2p17-fel1a", "[paper][ace][2p17-1a]") {
-      auto                      rg = ReportGuard(false);
-      Presentation<std::string> p;
-      p.alphabet("abcABC");
+      Presentation p("abcABC"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABCabc");
-      presentation::add_rule(p, "aBCbac", "");
-      presentation::add_rule(p, "bACbaacA", "");
-      presentation::add_rule(p, "accAABab", "");
+      presentation::add_inverse_rules(p, "ABCabc"s);
+      presentation::add_rule(p, "aBCbac"s, ""s);
+      presentation::add_rule(p, "bACbaacA"s, ""s);
+      presentation::add_rule(p, "accAABab"s, ""s);
 
       emit_xml_presentation_tags(p, "2p17-fel1a", 1);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::onesided, p);
-        todd_coxeter::add_generating_pair(H, "bc", "");
-        todd_coxeter::add_generating_pair(H, "ABAAbcabC", "");
-        todd_coxeter::add_generating_pair(H, "AcccacBcA", "");
+        todd_coxeter::add_generating_pair(H, "bc"s, ""s);
+        todd_coxeter::add_generating_pair(H, "ABAAbcabC"s, ""s);
+        todd_coxeter::add_generating_pair(H, "AcccacBcA"s, ""s);
 
         H.strategy(strategy::hlt)
             .save(true)
@@ -1233,22 +1220,20 @@ namespace libsemigroups {
             .large_collapse(10'000);
         REQUIRE(H.number_of_classes() == 1);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
 
     TEST_CASE("ACE --- 2p17-id-fel1", "[paper][ace][2p17-id]") {
-      auto                      rg = ReportGuard(false);
-      Presentation<std::string> p;
-      p.alphabet("abcABC");
+      Presentation p("abcABC"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABCabc");
-      presentation::add_rule(p, "aBCbac", "");
-      presentation::add_rule(p, "bACbaacA", "");
-      presentation::add_rule(p, "accAABab", "");
+      presentation::add_inverse_rules(p, "ABCabc"s);
+      presentation::add_rule(p, "aBCbac"s, ""s);
+      presentation::add_rule(p, "bACbaacA"s, ""s);
+      presentation::add_rule(p, "accAABab"s, ""s);
 
       emit_xml_presentation_tags(p, "2p17-id-fel1", 131'072);
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter tc(congruence_kind::twosided, p);
         tc.strategy(strategy::hlt)
             .lookahead_extent(lookahead_extent::partial)
@@ -1257,31 +1242,29 @@ namespace libsemigroups {
 
         REQUIRE(tc.number_of_classes() == std::pow(2, 17));
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
 
     TEST_CASE("ACE --- 2p18-fe1", "[paper][ace][2p18]") {
-      auto                      rg = ReportGuard(false);
-      Presentation<std::string> p;
-      p.alphabet("abcABCx");
+      Presentation p("abcABCx"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABCabcx");
-      presentation::add_rule(p, "aBCbac", "");
-      presentation::add_rule(p, "bACbaacA", "");
-      presentation::add_rule(p, "accAABab", "");
-      presentation::add_rule(p, "xx", "");
-      presentation::add_rule(p, "Axax", "");
-      presentation::add_rule(p, "Bxbx", "");
-      presentation::add_rule(p, "Cxcx", "");
+      presentation::add_inverse_rules(p, "ABCabcx"s);
+      presentation::add_rule(p, "aBCbac"s, ""s);
+      presentation::add_rule(p, "bACbaacA"s, ""s);
+      presentation::add_rule(p, "accAABab"s, ""s);
+      presentation::add_rule(p, "xx"s, ""s);
+      presentation::add_rule(p, "Axax"s, ""s);
+      presentation::add_rule(p, "Bxbx"s, ""s);
+      presentation::add_rule(p, "Cxcx"s, ""s);
 
       emit_xml_presentation_tags(p, "2p18-fe1", 262'144);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::onesided, p);
-        todd_coxeter::add_generating_pair(H, "aBCbac", "");
-        todd_coxeter::add_generating_pair(H, "bACbaacA", "");
-        todd_coxeter::add_generating_pair(H, "accAABab", "");
+        todd_coxeter::add_generating_pair(H, "aBCbac"s, ""s);
+        todd_coxeter::add_generating_pair(H, "bACbaacA"s, ""s);
+        todd_coxeter::add_generating_pair(H, "accAABab"s, ""s);
 
         H.strategy(strategy::hlt)
             .save(true)
@@ -1292,54 +1275,49 @@ namespace libsemigroups {
 
         REQUIRE(H.number_of_classes() == 262'144);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
 
     TEST_CASE("ACE --- F27", "[paper][ace][F27]") {
-      auto                      rg = ReportGuard(false);
-      Presentation<std::string> p;
-      p.alphabet("abcdxyzABCDXYZ");
+      Presentation p("abcdxyzABCDXYZ"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABCDXYZabcdxyz");
-      presentation::add_rule(p, "ab", "c");
-      presentation::add_rule(p, "bc", "d");
-      presentation::add_rule(p, "cd", "x");
-      presentation::add_rule(p, "dx", "y");
-      presentation::add_rule(p, "xy", "z");
-      presentation::add_rule(p, "yz", "a");
-      presentation::add_rule(p, "za", "b");
-      emit_xml_presentation_tags(p, "F27", 29);
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      presentation::add_inverse_rules(p, "ABCDXYZabcdxyz"s);
+      presentation::add_rule(p, "ab"s, "c"s);
+      presentation::add_rule(p, "bc"s, "d"s);
+      presentation::add_rule(p, "cd"s, "x"s);
+      presentation::add_rule(p, "dx"s, "y"s);
+      presentation::add_rule(p, "xy"s, "z"s);
+      presentation::add_rule(p, "yz"s, "a"s);
+      presentation::add_rule(p, "za"s, "b"s);
+      emit_xml_presentation_tags(p, "F27"s, 29);
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter tc(congruence_kind::twosided, p);
         tc.strategy(strategy::hlt)
             .save(true)
             .lookahead_extent(lookahead_extent::partial);
         REQUIRE(tc.number_of_classes() == 29);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
 
     TEST_CASE("ACE --- M12", "[paper][ace][M12]") {
-      auto rg = ReportGuard(false);
-
-      Presentation<std::string> p;
-      p.alphabet("abcABC");
+      Presentation p("abcABC"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABCabc");
-      presentation::add_rule(p, "bb", "");
-      presentation::add_rule(p, "cc", "");
-      presentation::add_rule(p, "ababab", "");
-      presentation::add_rule(p, "acacac", "");
-      presentation::add_rule(p, "aaaaaaaaaaa", "");
-      presentation::add_rule(p, "cbcbabcbc", "aaaaa");
-      presentation::add_rule(p, "bcbcbcbcbcbcbcbcbcbc", "");
+      presentation::add_inverse_rules(p, "ABCabc"s);
+      presentation::add_rule(p, "bb"s, ""s);
+      presentation::add_rule(p, "cc"s, ""s);
+      presentation::add_rule(p, "ababab"s, ""s);
+      presentation::add_rule(p, "acacac"s, ""s);
+      presentation::add_rule(p, "aaaaaaaaaaa"s, ""s);
+      presentation::add_rule(p, "cbcbabcbc"s, "aaaaa"s);
+      presentation::add_rule(p, "bcbcbcbcbcbcbcbcbcbc"s, ""s);
       presentation::replace_word_with_new_generator(
           p, presentation::longest_subword_reducing_length(p));
-      emit_xml_presentation_tags(p, "M12", 95'040);
+      emit_xml_presentation_tags(p, "M12"s, 95'040);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::twosided, p);
 
         H.strategy(strategy::hlt)
@@ -1348,30 +1326,28 @@ namespace libsemigroups {
 
         REQUIRE(H.number_of_classes() == 95'040);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
 
     TEST_CASE("ACE --- SL(2, 19)", "[paper][ace][SL219]") {
-      auto                      rg = ReportGuard(false);
-      Presentation<std::string> p;
-      p.alphabet("abAB");
+      Presentation p("abAB"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABab");
-      presentation::add_rule(p, "aBABAB", "");
-      presentation::add_rule(p, "BAAbaa", "");
+      presentation::add_inverse_rules(p, "ABab"s);
+      presentation::add_rule(p, "aBABAB"s, ""s);
+      presentation::add_rule(p, "BAAbaa"s, ""s);
       presentation::add_rule(
           p,
-          "abbbbabbbbbbbbbbabbbbabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaa",
-          "");
+          "abbbbabbbbbbbbbbabbbbabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaaaa"s,
+          ""s);
       presentation::balance_no_checks(p, "abAB"s, "ABab"s);
       presentation::sort_rules(p);
 
-      emit_xml_presentation_tags(p, "SL219", 180);
+      emit_xml_presentation_tags(p, "SL219"s, 180);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::onesided, p);
-        todd_coxeter::add_generating_pair(H, "b", "");
+        todd_coxeter::add_generating_pair(H, "b"s, ""s);
 
         H.strategy(strategy::hlt)
             .save(false)
@@ -1379,36 +1355,34 @@ namespace libsemigroups {
             .lookahead_next(500'000);
         REQUIRE(H.number_of_classes() == 180);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
 
     TEST_CASE("ACE --- big-hard", "[paper][ace][big-hard]") {
-      auto                      rg = ReportGuard(false);
-      Presentation<std::string> p;
-      p.alphabet("abcyABCYx");
+      Presentation p("abcyABCYx"s);
       p.contains_empty_word(true);
-      presentation::add_inverse_rules(p, "ABCYabcyx");
-      presentation::add_rule(p, "aBCbac", "");
-      presentation::add_rule(p, "bACbaacA", "");
-      presentation::add_rule(p, "accAABab", "");
-      presentation::add_rule(p, "xx", "");
-      presentation::add_rule(p, "yyy", "");
-      presentation::add_rule(p, "Axax", "");
-      presentation::add_rule(p, "Bxbx", "");
-      presentation::add_rule(p, "Cxcx", "");
-      presentation::add_rule(p, "AYay", "");
-      presentation::add_rule(p, "BYby", "");
-      presentation::add_rule(p, "CYcy", "");
-      presentation::add_rule(p, "xYxy", "");
+      presentation::add_inverse_rules(p, "ABCYabcyx"s);
+      presentation::add_rule(p, "aBCbac"s, ""s);
+      presentation::add_rule(p, "bACbaacA"s, ""s);
+      presentation::add_rule(p, "accAABab"s, ""s);
+      presentation::add_rule(p, "xx"s, ""s);
+      presentation::add_rule(p, "yyy"s, ""s);
+      presentation::add_rule(p, "Axax"s, ""s);
+      presentation::add_rule(p, "Bxbx"s, ""s);
+      presentation::add_rule(p, "Cxcx"s, ""s);
+      presentation::add_rule(p, "AYay"s, ""s);
+      presentation::add_rule(p, "BYby"s, ""s);
+      presentation::add_rule(p, "CYcy"s, ""s);
+      presentation::add_rule(p, "xYxy"s, ""s);
 
       emit_xml_presentation_tags(p, "big-hard", 786'432);
 
-      open_xml_tag("LatexColumnTitle", "HLT");
-      BENCHMARK("HLT") {
+      open_xml_tag("LatexColumnTitle"s, "HLT"s);
+      BENCHMARK("HLT"s) {
         ToddCoxeter H(congruence_kind::onesided, p);
-        todd_coxeter::add_generating_pair(H, "aBCbac", "");
-        todd_coxeter::add_generating_pair(H, "bACbaacA", "");
-        todd_coxeter::add_generating_pair(H, "accAABab", "");
+        todd_coxeter::add_generating_pair(H, "aBCbac"s, ""s);
+        todd_coxeter::add_generating_pair(H, "bACbaacA"s, ""s);
+        todd_coxeter::add_generating_pair(H, "accAABab"s, ""s);
         H.strategy(strategy::hlt)
             .save(true)
             .lookahead_extent(lookahead_extent::partial)
@@ -1418,7 +1392,7 @@ namespace libsemigroups {
             .lower_bound(786'432);
         REQUIRE(H.number_of_classes() == 786'432);
       };
-      close_xml_tag("LatexColumnTitle");
+      close_xml_tag("LatexColumnTitle"s);
     }
   }  // namespace ace
   //
@@ -1426,52 +1400,51 @@ namespace libsemigroups {
 
 // Unused!
 //    TEST_CASE("ACE --- g25.a", "[paper][ace][g25.a]") {
-//      auto        rg = ReportGuard(true);
 //      Presentation<std::string> p;
-//      p.alphabet("abcdeABCDx");
-//      G.set_identity("x");
-//      presentation::add_inverse_rules(p, "ABCDeabcdx");
+//      p.alphabet_v4().init("abcdeABCDx"s);
+//      G.set_identity("x"s);
+//      presentation::add_inverse_rules(p, "ABCDeabcdx"s);
 //
-//      presentation::add_rule(p, "ee", "x");
-//      presentation::add_rule(p, "DaDa", "x");
-//      presentation::add_rule(p, "dddd", "x");
-//      presentation::add_rule(p, "BDbd", "x");
-//      presentation::add_rule(p, "ccccc", "x");
-//      presentation::add_rule(p, "bbbbb", "x");
-//      presentation::add_rule(p, "AABaab", "x");
-//      presentation::add_rule(p, "ddAAAA", "x");
-//      presentation::add_rule(p, "AAcaacc", "x");
-//      presentation::add_rule(p, "ececBBC", "x");
-//      presentation::add_rule(p, "abababab", "x");
-//      presentation::add_rule(p, "BBcbceceBCC", "x");
-//      presentation::add_rule(p, "ebcBebCBBcB", "x");
-//      presentation::add_rule(p, "ebebccBBcbC", "x");
-//      presentation::add_rule(p, "ACabCBAcabcB", "x");
-//      presentation::add_rule(p, "ABabABabABab", "x");
-//      presentation::add_rule(p, "CACaCaCAccaCA", "x");
-//      presentation::add_rule(p, "ABcbabCBCBccb", "x");
-//      presentation::add_rule(p, "BCbcACaCBcbAca", "x");
-//      presentation::add_rule(p, "eabbaBAeabbaBA", "x");
-//      presentation::add_rule(p, "eBcbeabcBcACBB", "x");
-//      presentation::add_rule(p, "BCbAcaBcbCACac", "x");
-//      presentation::add_rule(p, "CACacaCAcACaCACa", "x");
-//      presentation::add_rule(p, "CAcacbcBCACacbCB", "x");
-//      presentation::add_rule(p, "CaCAcacAcaCACacA", "x");
-//      presentation::add_rule(p, "cacbcBACCaCbCBAc", "x");
-//      presentation::add_rule(p, "CBCbcBcbCCACACaca", "x");
-//      presentation::add_rule(p, "BAcabbcBcbeCebACa", "x");
-//      presentation::add_rule(p, "ACacAcaebcBCBcBCe", "x");
-//      presentation::add_rule(p, "eDCDbABCDACaCAcabb", "x");
-//      presentation::add_rule(p, "BCbbCBBcbbACacAcaB", "x");
-//      presentation::add_rule(p, "eaaebcBACaCAcbABBA", "x");
-//      presentation::add_rule(p, "BACaCAcacbCACacAca", "x");
-//      presentation::add_rule(p, "AbcBabCBCbCBBcbAcaC", "x");
-//      presentation::add_rule(p, "aabaBabaabaBabaabaBab", "x");
-//      presentation::add_rule(p, "eAcaeACaeAcabCBaBcbaaa", "x");
-//      presentation::add_rule(p, "deBAceAeACACacAcabcBcbaBBA", "x");
-//      presentation::add_rule(p, "dCACacAcadACaCAcacdCACacAcA", "x");
+//      presentation::add_rule(p, "ee"s, "x"s);
+//      presentation::add_rule(p, "DaDa"s, "x"s);
+//      presentation::add_rule(p, "dddd"s, "x"s);
+//      presentation::add_rule(p, "BDbd"s, "x"s);
+//      presentation::add_rule(p, "ccccc"s, "x"s);
+//      presentation::add_rule(p, "bbbbb"s, "x"s);
+//      presentation::add_rule(p, "AABaab"s, "x"s);
+//      presentation::add_rule(p, "ddAAAA"s, "x"s);
+//      presentation::add_rule(p, "AAcaacc"s, "x"s);
+//      presentation::add_rule(p, "ececBBC"s, "x"s);
+//      presentation::add_rule(p, "abababab"s, "x"s);
+//      presentation::add_rule(p, "BBcbceceBCC"s, "x"s);
+//      presentation::add_rule(p, "ebcBebCBBcB"s, "x"s);
+//      presentation::add_rule(p, "ebebccBBcbC"s, "x"s);
+//      presentation::add_rule(p, "ACabCBAcabcB"s, "x"s);
+//      presentation::add_rule(p, "ABabABabABab"s, "x"s);
+//      presentation::add_rule(p, "CACaCaCAccaCA"s, "x"s);
+//      presentation::add_rule(p, "ABcbabCBCBccb"s, "x"s);
+//      presentation::add_rule(p, "BCbcACaCBcbAca"s, "x"s);
+//      presentation::add_rule(p, "eabbaBAeabbaBA"s, "x"s);
+//      presentation::add_rule(p, "eBcbeabcBcACBB"s, "x"s);
+//      presentation::add_rule(p, "BCbAcaBcbCACac"s, "x"s);
+//      presentation::add_rule(p, "CACacaCAcACaCACa"s, "x"s);
+//      presentation::add_rule(p, "CAcacbcBCACacbCB"s, "x"s);
+//      presentation::add_rule(p, "CaCAcacAcaCACacA"s, "x"s);
+//      presentation::add_rule(p, "cacbcBACCaCbCBAc"s, "x"s);
+//      presentation::add_rule(p, "CBCbcBcbCCACACaca"s, "x"s);
+//      presentation::add_rule(p, "BAcabbcBcbeCebACa"s, "x"s);
+//      presentation::add_rule(p, "ACacAcaebcBCBcBCe"s, "x"s);
+//      presentation::add_rule(p, "eDCDbABCDACaCAcabb"s, "x"s);
+//      presentation::add_rule(p, "BCbbCBBcbbACacAcaB"s, "x"s);
+//      presentation::add_rule(p, "eaaebcBACaCAcbABBA"s, "x"s);
+//      presentation::add_rule(p, "BACaCAcacbCACacAca"s, "x"s);
+//      presentation::add_rule(p, "AbcBabCBCbCBBcbAcaC"s, "x"s);
+//      presentation::add_rule(p, "aabaBabaabaBabaabaBab"s, "x"s);
+//      presentation::add_rule(p, "eAcaeACaeAcabCBaBcbaaa"s, "x"s);
+//      presentation::add_rule(p, "deBAceAeACACacAcabcBcbaBBA"s, "x"s);
+//      presentation::add_rule(p, "dCACacAcadACaCAcacdCACacAcA"s, "x"s);
 //      presentation::add_rule(p,
-//  "dCACacAcadCACacAcadCACacAcadCACacAcadCACacAcadCACacAca", "x");
+//  "dCACacAcadCACacAcadCACacAcadCACacAcadCACacAcadCACacAca"s, "x"s);
 //
 //      p
 //          .remove_duplicate_generating_pairs()

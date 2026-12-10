@@ -25,6 +25,7 @@
 #include LIBSEMIGROUPS_CATCH_ALL_HEADER  // for REQUIRE, REQUIRE_NOTHROW, REQUIRE_THROWS_AS
 
 namespace libsemigroups {
+  using literals::operator""_w;
   namespace {
     // This is the essentially what const_wislo_iterator does in its operator++.
     std::vector<word_type> words_in_shortlex_order(size_t const     n,
@@ -60,9 +61,11 @@ namespace libsemigroups {
       word_type first = {};
       word_type last(13, 0);
 
+      Alphabet<word_type>    alphabet(3);
       std::vector<word_type> w;
       w.reserve(number_of_words(3, 0, 13));
-      w.assign(cbegin_wislo(3, first, last), cend_wislo(3, first, last));
+      w.assign(cbegin_wislo(alphabet, first, last),
+               cend_wislo(alphabet, first, last));
       REQUIRE(w.size() == number_of_words(3, 0, 13));
       REQUIRE(w.size() == 797161);
       REQUIRE(std::is_sorted(w.cbegin(), w.cend(), LenLexCmp()));
@@ -92,9 +95,10 @@ namespace libsemigroups {
     };
 
     BENCHMARK("wislo for length 0 to 7") {
-      size_t     count     = 0;
-      auto const wislo_end = cend_wislo(alphabet_size, ""_w, last);
-      for (auto it = cbegin_wislo(alphabet_size, ""_w, last); it != wislo_end;
+      size_t              count = 0;
+      Alphabet<word_type> alphabet(alphabet_size);
+      auto const          wislo_end = cend_wislo(alphabet, ""_w, last);
+      for (auto it = cbegin_wislo(alphabet, ""_w, last); it != wislo_end;
            ++it) {
         count++;
       }
@@ -114,6 +118,7 @@ namespace libsemigroups {
           .last(word_type(max_length, 0));
 
       for (auto const& word : new_wr) {
+        (void) word;
         count++;
       }
       REQUIRE(count == 2441406);
@@ -124,6 +129,7 @@ namespace libsemigroups {
       old_wr.order(Order::lenlex).alphabet_size(alphabet_size).max(max_length);
 
       for (auto const& word : old_wr) {
+        (void) word;
         count++;
       }
       REQUIRE(count == 2441406);

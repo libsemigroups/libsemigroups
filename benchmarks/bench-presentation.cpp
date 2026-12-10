@@ -74,8 +74,8 @@ namespace libsemigroups {
   TEST_CASE("replace_subword (M = existing.size(), N = "
             "replacement.size())",
             "[quick]") {
-    Presentation<std::string> p;
-    p.alphabet("ab"s).contains_empty_word(true);
+    Presentation p("ab"s);
+    p.contains_empty_word(true);
 
     size_t const num_rules = 1'000'000;
     p.rules = random_strings("ab"s, num_rules, 8, 9) | rx::to_vector();

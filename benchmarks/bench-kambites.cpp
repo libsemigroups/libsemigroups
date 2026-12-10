@@ -34,6 +34,7 @@
 namespace libsemigroups {
   using detail::MultiView;
   using detail::power_string;
+  using std::string_literals::operator""s;
 
   namespace {
     std::string zip(std::vector<std::string> const& x,
@@ -66,6 +67,9 @@ namespace libsemigroups {
             result.push_back(t);
             break;
           }
+          default:
+            // do nothing
+            break;
         }
         exp--;
       }
@@ -98,9 +102,8 @@ namespace libsemigroups {
 
   template <typename T, typename F>
   void c4_ex_A1(F&& foo) {
-    T                         k;
-    Presentation<std::string> p;
-    p.alphabet("ab");
+    T            k;
+    Presentation p("ab"s);
     for (size_t N = 100; N <= 1000; N += 25) {
       size_t const M = N * (2 * N + 3);
       BENCHMARK_ADVANCED(std::to_string(M))
@@ -151,9 +154,8 @@ namespace libsemigroups {
 
   template <typename T, typename F>
   void c4_ex_A2(F&& foo) {
-    T                         k;
-    Presentation<std::string> p;
-    p.alphabet("ab");
+    T            k;
+    Presentation p("ab"s);
     for (size_t m = 5000; m < 500000; m += 20000) {
       BENCHMARK_ADVANCED(std::to_string(4 * m + 4))
       (Catch::Benchmark::Chronometer meter) {
@@ -194,8 +196,7 @@ namespace libsemigroups {
     for (size_t N = 100; N <= 400; N += 8) {
       std::string lhs, rhs;
       std::tie(lhs, rhs) = example1(m);
-      Presentation<Word> p;
-      p.alphabet("ab");
+      Presentation<Word> p("ab");
       presentation::add_rule(p, lhs, rhs);
 
       Kambites<T> k(congruence_kind::twosided, p);
@@ -372,9 +373,8 @@ namespace libsemigroups {
       uint64_t total        = 0;
       uint64_t total_length = 0;
 
-      Kambites<T>               k;
-      Presentation<std::string> p;
-      p.alphabet("ab");
+      Kambites<T>  k;
+      Presentation p("ab"s);
 
       for (auto l = sample.cbegin(); l != sample.cend(); l += 2) {
         for (auto r = l + 1; r != sample.cend() - 1; r += 2) {
@@ -533,9 +533,8 @@ namespace libsemigroups {
                         std::string              label = "") {
       auto data = relations.size() / 2;
 
-      Kambites<MultiView<>>     k;
-      Presentation<std::string> p;
-      p.alphabet("ab");
+      Kambites<MultiView<>> k;
+      Presentation          p("ab"s);
 
       size_t const sample_size = 10;
 
@@ -702,9 +701,8 @@ namespace libsemigroups {
                            std::string              label = "") {
       auto data = relations.size() / 2;
 
-      Kambites<MultiView<>>     k;
-      Presentation<std::string> p;
-      p.alphabet("ab");
+      Kambites<MultiView<>> k;
+      Presentation          p("ab"s);
 
       size_t const sample_size = 10;
 
