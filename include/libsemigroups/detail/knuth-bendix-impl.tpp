@@ -423,9 +423,7 @@ namespace libsemigroups {
         // in the underlying alphabet
         LIBSEMIGROUPS_ASSERT(p.alphabet_v4().size()
                              < p.alphabet_v4().max_size());
-        // Required so that the alphabet can be normalized.
-        LIBSEMIGROUPS_ASSERT(p.alphabet_v4().size()
-                             <= std::numeric_limits<native_letter_type>::max());
+        LIBSEMIGROUPS_ASSERT(alphabet::can_be_normalized(p.alphabet_v4()));
         p.alphabet_v4().init(
             p.alphabet_v4().letters()
             + static_cast<typename native_word_type::value_type>(

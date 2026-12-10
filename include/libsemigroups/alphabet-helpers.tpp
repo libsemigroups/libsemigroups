@@ -18,6 +18,12 @@
 
 namespace libsemigroups::alphabet {
 
+  template <typename Word>
+  [[nodiscard]] bool can_be_normalized(Alphabet<Word> const& alphabet) {
+    using Letter = typename Alphabet<Word>::native_letter_type;
+    return alphabet.size() <= std::numeric_limits<Letter>::max();
+  }
+
   // TODO(later) it'd be better if this returned a std::optional, in case there
   // is not unused letter, rather than assuming that there's an unused letter.
   template <typename Word>

@@ -42,6 +42,26 @@ namespace libsemigroups {
   //! but they only use public member functions of \ref Alphabet, and so
   //! they are declared as free functions instead.
   namespace alphabet {
+
+    //! \brief Check if an alphabet can be normalized.
+    //!
+    //! This function returns `true` if \p alphabet can be normalized (i.e.
+    //! that it's alphabet can be converted to `0` to `alphabet.size() - 1`) and
+    //! `false` otherwise. An alphabet fails to be normalizable if its size
+    //! exceeds `std::numeric_limits<native_letter_type>::max()`.
+    //!
+    //! \param alphabet the alphabet to check.
+    //!
+    //! \returns Whether or not \p alphabet can be normalized.
+    //!
+    //! \exceptions
+    //! \no_libsemigroups_except
+    //!
+    //! \sa \ref throw_if_not_normalized.
+    //! \sa \ref is_normalized.
+    template <typename Word>
+    [[nodiscard]] bool can_be_normalized(Alphabet<Word> const& alphabet);
+
     //! \brief Return the first letter **not** in the alphabet.
     //!
     //! This function returns `words::human_readable_letter<Word>(i)`, where
