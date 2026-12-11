@@ -81,9 +81,9 @@ namespace libsemigroups::alphabet {
     if (!std::is_sorted(first, last)) {
       return false;
     }
-    auto it = std::max_element(first, last);
-    return it == last
-           || *it == static_cast<native_letter_type>(alphabet.size() - 1);
+    return alphabet.empty()
+           || *(last - 1)
+                  == static_cast<native_letter_type>(alphabet.size() - 1);
   }
 
   template <typename Word>
