@@ -269,11 +269,11 @@ struct LibsemigroupsListener : Catch::EventListenerBase {
                            suffix_sep,
                            suffix);
     if (start_or_stop == "START") {
-      fmt::print(fmt::format(_extreme_test_case, fmt::format("{:><32}\n", ""))
-                 + msg);
+      fmt::print(_extreme_test_case, "{:><32}\n", "");
+      fmt::print(_extreme_test_case, "{}", msg);
     } else {
-      fmt::print(
-          msg + fmt::format(_extreme_test_case, fmt::format("{:<<32}\n", "")));
+      fmt::print(_extreme_test_case, "{}", msg);
+      fmt::print(_extreme_test_case, "{:<<32}\n", "");
     }
   }
 
@@ -299,11 +299,11 @@ struct LibsemigroupsListener : Catch::EventListenerBase {
                            suffix_sep,
                            suffix);
     if (start_or_stop == "START") {
-      fmt::print(fmt::format(_extreme_section, fmt::format("{:><24}\n", ""))
-                 + msg);
+      fmt::print(_extreme_section, "{:><24}\n", "");
+      fmt::print(_extreme_section, "{}", msg);
     } else {
-      fmt::print(msg
-                 + fmt::format(_extreme_section, fmt::format("{:<<24}\n", "")));
+      fmt::print(_extreme_section, "{}", msg);
+      fmt::print(_extreme_section, "{:<<24}\n", "");
     }
   }
 

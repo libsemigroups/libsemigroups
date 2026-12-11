@@ -109,7 +109,9 @@ namespace libsemigroups {
         _pos(0),
         _scc(_graph),
         _tmp_point(),
-        _tmp_point_init(false) {}
+        _tmp_point_init(false) {
+    report_prefix("Action");
+  }
 
   template <typename Element,
             typename Point,
@@ -129,6 +131,7 @@ namespace libsemigroups {
     _pos = 0;
     _scc.init(_graph);
     Runner::init();
+    report_prefix("Action");
     // Don't reset _tmp_point or _tmp_point_init
     return *this;
   }
@@ -157,6 +160,7 @@ namespace libsemigroups {
     _multipliers_to_scc_root   = that._multipliers_to_scc_root;
     _pos                       = that._pos;
     _scc                       = that._scc;
+    // report_prefix should always be set since *this is an existing object
     return *this;
   }
 
@@ -178,6 +182,7 @@ namespace libsemigroups {
     _multipliers_to_scc_root   = std::move(that._multipliers_to_scc_root);
     _pos                       = std::move(that._pos);
     _scc                       = std::move(that._scc);
+    // report_prefix should always be set since *this is an existing object
     return *this;
   }
 
@@ -307,9 +312,9 @@ namespace libsemigroups {
         }
       }
       if (report()) {
-        report_default("Action: found {:>12} points so far {:>7}\n",
-                       detail::group_digits(_orb.size()),
-                       t);
+        report("found {:>12} points so far {:>7}\n",
+               detail::group_digits(_orb.size()),
+               t);
       }
     }
     // TODO(later) we should only call report_why_we_stopped if any computation

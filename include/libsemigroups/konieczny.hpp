@@ -42,9 +42,8 @@
 #include "exception.hpp"  // for LIBSEMIGROUPS_EXCEPTION
 #include "runner.hpp"     // for Runner
 
-#include "detail/pool.hpp"    // for detail::Pool
-#include "detail/report.hpp"  // for report_default
-#include "detail/timer.hpp"   // for Timer
+#include "detail/pool.hpp"   // for detail::Pool
+#include "detail/timer.hpp"  // for Timer
 
 #include "detail/bruidhinn-traits.hpp"  // for BruidhinnTraits
 

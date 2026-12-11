@@ -36,7 +36,7 @@
 
 #include "detail/fmt.hpp"           // for print, format
 #include "detail/function-ref.hpp"  // for FunctionRef
-#include "detail/report.hpp"        // for report_default
+#include "detail/report.hpp"        // for report_no_prefix
 
 namespace libsemigroups {
 
@@ -160,6 +160,11 @@ namespace libsemigroups {
     // not noexcept because operator- for time_points can throw.
     // TODO(later) remove? Used by Action
     [[nodiscard]] bool report() const;
+
+    template <typename... Args>
+    void report(fmt::format_string<Args...> fmt_str, Args&&... args) const {
+      report_for(report_prefix(), fmt_str, std::forward<Args>(args)...);
+    }
 
     //! \brief Set the minimum elapsed time between reports in nanoseconds.
     //!
@@ -299,6 +304,8 @@ namespace libsemigroups {
     //!
     //! \note This function is not thread-safe.
     // Not noexcept because std::string::operator= isn't
+    // TODO(v4) make protected, there's no situation where this should be set
+    // from outside.
     Reporter& report_prefix(std::string const& val) {
       _prefix = val;
       return *this;
@@ -331,7 +338,6 @@ namespace libsemigroups {
     //!
     //! \note This function is not thread-safe.
     // Not noexcept because std::string::operator= isn't
-    // TODO(1) deprecate
     Reporter& report_divider(std::string const& val) {
       _divider = val;
       return *this;
@@ -348,7 +354,6 @@ namespace libsemigroups {
     //! \noexcept
     //!
     //! \note This function is thread-safe.
-    // TODO(1) deprecate
     [[nodiscard]] std::string const& report_divider() const noexcept {
       return _divider;
     }
@@ -360,10 +365,16 @@ namespace libsemigroups {
     //! report_divider()).
     //!
     //! \note This function is thread-safe.
-    void emit_divider() {
-      if (!_divider.empty()) {
-        report_no_prefix(_divider, "");
+    void emit_divider() const {
+      if (!_divider.empty() && should_report()) {
+        report_no_prefix("{}", _divider);
       }
+    }
+
+    // TODO doc
+    bool should_report() const {
+      return reporting_enabled()
+             && !detail::is_report_suppressed_for(report_prefix());
     }
   };
 

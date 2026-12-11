@@ -471,12 +471,12 @@ namespace libsemigroups {
     auto run_time_string = fmt::format("{:<7}", string_time(run_time));
     auto diam = fmt::format("\u2300 {:<4}", current_max_word_length());
 
-    report_default("FroidurePin: {} (Cayley graph) | {} (elements) | "
-                   "{} (rules) | {} (total) \n",
-                   diam,
-                   num_elts,
-                   num_rules,
-                   run_time_string);
+    report("{} (Cayley graph) | {} (elements) | "
+           "{} (rules) | {} (total) \n",
+           diam,
+           num_elts,
+           num_rules,
+           run_time_string);
   }
 
   template <typename Element, typename Traits>
@@ -487,8 +487,7 @@ namespace libsemigroups {
     }
 
     if (!running_until() && !running_for()) {
-      report_default(
-          "FroidurePin: enumerating until all elements are found . . .\n");
+      report("enumerating until all elements are found . . .\n");
     }
     reset_start_time();
     auto tid = detail::this_threads_id();
@@ -632,10 +631,10 @@ namespace libsemigroups {
                       static_cast<double>(100 * _nr_products)
                           / (current_size() * number_of_generators()));
 
-    report_default("FroidurePin: number of products was  {} of {} ({}%)\n",
-                   num_prods,
-                   poss_prods,
-                   percent_prods);
+    report("number of products was  {} of {} ({}%)\n",
+           num_prods,
+           poss_prods,
+           percent_prods);
   }
 
   template <typename Element, typename Traits>
@@ -1196,7 +1195,7 @@ namespace libsemigroups {
     if (_idempotents_found) {
       return;
     }
-    report_default("FroidurePin: finding idempotents . . .\n");
+    report("finding idempotents . . .\n");
     reset_start_time();
     _idempotents_found = true;
     run();
@@ -1234,19 +1233,13 @@ namespace libsemigroups {
     auto const num_prods
         = fmt::format("{:>11}", detail::group_digits(_nr - threshold_index));
 
-    report_default("FroidurePin: complexity of multiplication {:>11} | {}\n",
-                   "",
-                   cmplxy_str);
-    report_default("FroidurePin: multiple words longer than {:>13} | {}\n",
-                   "",
-                   threshold_length_str);
-    report_default(
-        "FroidurePin: number of paths followed in Cayley graph | {}\n",
-        threshold_index_str);
-    report_default(
-        "FroidurePin: mean path length {:<23} | {}\n", "", mean_path_len);
-    report_default(
-        "FroidurePin: number of products {:21} | {}\n", "", num_prods);
+    report("complexity of multiplication {:>11} | {}\n", "", cmplxy_str);
+    report(
+        "multiple words longer than {:>13} | {}\n", "", threshold_length_str);
+    report("number of paths followed in Cayley graph | {}\n",
+           threshold_index_str);
+    report("mean path length {:<23} | {}\n", "", mean_path_len);
+    report("number of products {:21} | {}\n", "", num_prods);
 
     // _lenindex.at(threshold_length) is the element_index_type where words
     // of length (threshold_length + 1) begin
@@ -1257,8 +1250,7 @@ namespace libsemigroups {
     idempotents(0, _nr, threshold_index, _idempotents);
     auto       run_time = detail::string_time(delta(start_time()));
     auto const num_idem = detail::group_digits(_idempotents.size());
-    report_default(
-        "FroidurePin: found {} idempotents in {}\n", num_idem, run_time);
+    report("found {} idempotents in {}\n", num_idem, run_time);
   }
 
   // Find the idempotents in the range [first, last) and store

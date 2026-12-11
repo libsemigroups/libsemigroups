@@ -23,11 +23,11 @@ namespace libsemigroups::detail {
     if constexpr (std::is_same_v<Scalar, NegativeInfinity>
                   || std::is_signed_v<Scalar>) {
       if (a == NEGATIVE_INFINITY) {
-        return u8"-\u221E";
+        return "-\u221E";
       }
     }
     if (a == POSITIVE_INFINITY) {
-      return u8"+\u221E";
+      return "+\u221E";
     }
     return fmt::format("{}", a);
   }

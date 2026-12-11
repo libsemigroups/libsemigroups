@@ -50,10 +50,10 @@ namespace libsemigroups {
         _tmp_rho_value1(),
         _tmp_rho_value2() {
     report_prefix("Konieczny");
-    report_divider("{:+<110}\n");
-    _lambda_orb.report_prefix("Konieczny");
+    report_divider(fmt::format("{:+<110}\n", ""));
+    _lambda_orb.report_prefix(report_prefix());
     _lambda_orb.cache_scc_multipliers(true);
-    _rho_orb.report_prefix("Konieczny");
+    _rho_orb.report_prefix(report_prefix());
     _rho_orb.cache_scc_multipliers(true);
   }
 
@@ -234,6 +234,11 @@ namespace libsemigroups {
     _run_initialised = false;
     _lambda_orb.cache_scc_multipliers(true);
     _rho_orb.cache_scc_multipliers(true);
+
+    report_prefix("Konieczny");
+    report_divider(fmt::format("{:+<110}\n", ""));
+    _lambda_orb.report_prefix("Konieczny");
+    _rho_orb.report_prefix("Konieczny");
 
     return *this;
   }
@@ -691,7 +696,7 @@ namespace libsemigroups {
     }
 
     if (!_lambda_orb.finished()) {
-      report_default("Konieczny: computing \u03BB-action . . .\n");
+      report("computing \u03BB-action . . .\n");
       if (!_lambda_orb.started()) {
         _lambda_orb.add_seed(OneParamLambda()(this->to_external_const(_one)));
         for (auto const& g : _gens) {
@@ -701,21 +706,21 @@ namespace libsemigroups {
       auto prev = _lambda_orb.current_size();
       _lambda_orb.run_until([this]() { return stopped(); });
       auto time = string_time(delta(start_time()));
-      report_default("Konieczny: found {} \u03BB-values in {}\n",
-                     group_digits(_lambda_orb.current_size() - prev),
-                     time);
+      report("found {} \u03BB-values in {}\n",
+             group_digits(_lambda_orb.current_size() - prev),
+             time);
       if (_lambda_orb.finished()) {
         if (prev != _lambda_orb.size()) {
-          report_default("Konieczny: \u03BB-action finished with {} values\n",
-                         group_digits(_lambda_orb.size()));
+          report("\u03BB-action finished with {} values\n",
+                 group_digits(_lambda_orb.size()));
         }
       } else {
-        report_default("Konieczny: \u03BB-action not yet finished!\n");
+        report("\u03BB-action not yet finished!\n");
         return;
       }
     }
 
-    report_default("Konieczny: computing \u03C1-action . . .\n");
+    report("computing \u03C1-action . . .\n");
     if (!_rho_orb.started()) {
       _rho_orb.add_seed(OneParamRho()(this->to_external_const(_one)));
       for (auto const& g : _gens) {
@@ -725,16 +730,16 @@ namespace libsemigroups {
     auto prev = _rho_orb.current_size();
     _rho_orb.run_until([this]() { return stopped(); });
     auto time = string_time(delta(start_time()));
-    report_default("Konieczny: found {} \u03C1-values in {}\n",
-                   group_digits(_rho_orb.current_size() - prev),
-                   time);
+    report("found {} \u03C1-values in {}\n",
+           group_digits(_rho_orb.current_size() - prev),
+           time);
     if (_rho_orb.finished()) {
       if (prev != _rho_orb.size()) {
-        report_default("Konieczny: \u03C1-action finished with {} values\n",
-                       group_digits(_rho_orb.size()));
+        report("\u03C1-action finished with {} values\n",
+               group_digits(_rho_orb.size()));
       }
     } else {
-      report_default("Konieczny: \u03C1-action not yet finished!\n");
+      report("\u03C1-action not yet finished!\n");
     }
   }
 
@@ -792,7 +797,7 @@ namespace libsemigroups {
 
   template <typename Element, typename Traits>
   void Konieczny<Element, Traits>::report_progress() {
-    if (!reporting_enabled()) {
+    if (!should_report()) {
       return;
     }
 
@@ -809,63 +814,60 @@ namespace libsemigroups {
                                    group_digits(max_rank() + 1));
     auto const total = string_time(delta(start_time()));
 
-    report_default("Konieczny: {:<5} (D-classes) | {:<11} (elements) | {:<7} "
-                   "(todo) | {:<7} (ranks) | {:<7} (total)\n",
-                   group_digits(current_number_of_D_classes()),
-                   group_digits(current_size()),
-                   group_digits(todo),
-                   ranks,
-                   total);
+    report("{:<5} (D-classes) | {:<11} (elements) | {:<7} "
+           "(todo) | {:<7} (ranks) | {:<7} (total)\n",
+           group_digits(current_number_of_D_classes()),
+           group_digits(current_size()),
+           group_digits(todo),
+           ranks,
+           total);
   }
 
   template <typename Element, typename Traits>
   void Konieczny<Element, Traits>::report_after_run() {
-    if (!reporting_enabled()) {
+    if (!should_report()) {
       return;
     }
     emit_divider();
     report_why_we_stopped();
     if (finished()) {
       using detail::group_digits;
-      report_default("Konieczny: FINISHED!\n");
+      report("FINISHED!\n");
       emit_divider();
-      report_default("{:<42} | {:>11}\n",
-                     "Konieczny: number of regular D-classes",
-                     group_digits(number_of_regular_D_classes()));
-      report_default(
+      report("{:<42} | {:>11}\n",
+             "number of regular D-classes",
+             group_digits(number_of_regular_D_classes()));
+      report(
           "{:<42} | {:>11}\n",
-          "Konieczny: number of non-regular D-classes",
+          "number of non-regular D-classes",
           group_digits(number_of_D_classes() - number_of_regular_D_classes()));
-      report_default("{:<42} | {:>11}\n",
-                     "Konieczny: number of L-classes",
-                     group_digits(number_of_L_classes()));
-      report_default("{:<42} | {:>11}\n",
-                     "Konieczny: number of R-classes",
-                     group_digits(number_of_R_classes()));
-      report_default("{:<42} | {:>11}\n",
-                     "Konieczny: number of elements",
-                     group_digits(size()));
+      report("{:<42} | {:>11}\n",
+             "number of L-classes",
+             group_digits(number_of_L_classes()));
+      report("{:<42} | {:>11}\n",
+             "number of R-classes",
+             group_digits(number_of_R_classes()));
+      report("{:<42} | {:>11}\n", "number of elements", group_digits(size()));
     }
     emit_divider();
   }
 
   template <typename Element, typename Traits>
   void Konieczny<Element, Traits>::report_before_run() {
-    if (!reporting_enabled()) {
+    if (!should_report()) {
       return;
     }
-    report_default("Konieczny: there are {} generators with degree {}\n",
-                   number_of_generators(),
-                   _degree);
+    report("there are {} generators with degree {}\n",
+           number_of_generators(),
+           _degree);
   }
 
   template <typename Element, typename Traits>
   void Konieczny<Element, Traits>::run_impl() {
-    if (reporting_enabled()) {
+    if (should_report()) {
       if (!running_until() && !running_for() && !finished()) {
         emit_divider();
-        report_default(
-            "Konieczny: running until all D-classes are found . . .\n");
+        report("running until all D-classes are found . . .\n");
         emit_divider();
       }
     }

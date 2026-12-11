@@ -172,14 +172,14 @@ namespace libsemigroups {
         auto pending  = gd(Rules::pending_rules().size());
         auto defined  = gd(Rules::stats().total_rules);
 
-        report_default("KnuthBendix: rules {} (active) | {} (inactive) | {} "
-                       "(pending) | {} "
-                       "(defined) | {}\n",
-                       active,
-                       inactive,
-                       pending,
-                       defined,
-                       string_time(delta(start_time)));
+        report_for("KnuthBendix",
+                   "rules {} (active) | {} (inactive) | {} (pending) | {} "
+                   "(defined) | {}\n",
+                   active,
+                   inactive,
+                   pending,
+                   defined,
+                   string_time(delta(start_time)));
       } else if (_state == State::checking_confluence) {
         report_checking_confluence(seen, start_time);
       } else {
