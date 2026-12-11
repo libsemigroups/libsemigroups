@@ -33,5 +33,5 @@ abstract: >-
   algorithms for computing finite, and finitely presented,
   semigroups and monoids.
 license: GPL-3.0
-version: 3.6.3
-date-released: "2026-11-24"
+version: 3.6.4
+date-released: "2026-12-11"

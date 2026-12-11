@@ -1,5 +1,12 @@
 # Changelog - version 3
 
+## v3.6.4 (released 11/12/2026)
+
+This is another minor release mostly to include the fix in:
+
+- runner: clean up state when run_until throws by [\@jswent] 
+  https://github.com/libsemigroups/libsemigroups/pull/1151
+
 ## v3.6.3 (released 24/11/2026)
 
 This is another minor release including a fix (backported from main).
