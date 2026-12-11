@@ -45,8 +45,7 @@
 #include "libsemigroups/exception.hpp"  // for LIBSEMIGROUPS_EXCEPTION
 #include "libsemigroups/runner.hpp"     // for Runner, delta, Reporter
 
-#include "report.hpp"  // for report_default, thread_id
-#include "timer.hpp"   // for Timer, string_time
+#include "timer.hpp"  // for Timer, string_time
 
 namespace libsemigroups {
   namespace detail {
@@ -64,6 +63,7 @@ namespace libsemigroups {
 
       // TODO(1) to cpp
       Race& init() {
+        Reporter::init();
         _max_threads = std::thread::hardware_concurrency();
         // do nothing to the _mtx
         _runners.clear();
@@ -72,18 +72,19 @@ namespace libsemigroups {
         return *this;
       }
 
-      Race(Race const& other) : Race() {
-        // Can't use = default because std::mutex is non-copyable.
-        _max_threads = other._max_threads;
-        // do nothing to the _mtx
-        _runners      = other._runners;
-        _winner       = other._winner;
-        _winner_index = other._winner_index;
-      }
+      // TODO(1) to cpp
+      Race(Race const& other)
+          : Reporter(other),
+            _max_threads(other._max_threads),
+            _mtx(),
+            _runners(other._runners),
+            _winner(other._winner),
+            _winner_index(other._winner_index) {}
 
       // TODO(1) to cpp
       Race(Race&& other)
-          : _max_threads(std::move(other._max_threads)),
+          : Reporter(std::move(other)),
+            _max_threads(std::move(other._max_threads)),
             _mtx(),
             _runners(std::move(other._runners)),
             _winner(std::move(other._winner)),
@@ -91,6 +92,7 @@ namespace libsemigroups {
 
       // TODO(1) to cpp
       Race& operator=(Race const& other) {
+        Reporter::operator=(other);
         // Can't use = default because std::mutex is non-copyable.
         _max_threads = other._max_threads;
         // do nothing to the _mtx
@@ -102,6 +104,7 @@ namespace libsemigroups {
 
       // TODO(1) to cpp
       Race& operator=(Race&& other) {
+        Reporter::operator=(std::move(other));
         // Can't use = default because std::mutex is non-copyable.
         _max_threads = std::move(other._max_threads);
         // do nothing to the _mtx
@@ -207,8 +210,7 @@ namespace libsemigroups {
         //   check_interval *= 2;
         // }
         // return;
-        report_default("{}: running until predicate returns true or finished\n",
-                       report_prefix());
+        report("running until predicate returns true or finished\n");
         run_func([&func](std::shared_ptr<Runner> r) -> void {
           r->run_until(std::forward<Func>(func));
         });
@@ -273,27 +275,22 @@ namespace libsemigroups {
         if (_winner == nullptr) {
           size_t nr_threads = std::min(_runners.size(), _max_threads);
           if (nr_threads == 1) {
-            report_default("{}: using 0 additional threads\n", report_prefix());
+            report("using 0 additional threads\n");
             func(_runners.at(0));
             if (_runners.at(0)->success()) {
               _winner       = _runners.at(0);
               _winner_index = 0;
               clear_runners_after_race();
             }
-            report_default("{}: elapsed time {}\n",
-                           report_prefix(),
-                           string_time(delta(start_time())));
+            report("elapsed time {}\n", string_time(delta(start_time())));
             return;
           }
           for (size_t i = 0; i < _runners.size(); ++i) {
             if (_runners[i]->success()) {
-              report_default("{}: using 0 additional threads\n",
-                             report_prefix());
+              report("using 0 additional threads\n");
               _winner       = _runners[i];
               _winner_index = i;
-              report_default("{}: #{} already finished successfully!\n",
-                             report_prefix(),
-                             i);
+              report("#{} already finished successfully!\n", i);
               // delete the other runners?
               clear_runners_after_race();
               return;
@@ -303,10 +300,9 @@ namespace libsemigroups {
           std::vector<std::thread::id> tids(_runners.size(),
                                             std::this_thread::get_id());
 
-          report_default("{}: using {} / {} additional threads\n",
-                         report_prefix(),
-                         nr_threads,
-                         std::thread::hardware_concurrency());
+          report("using {} / {} additional threads\n",
+                 nr_threads,
+                 std::thread::hardware_concurrency());
           detail::Timer tmr;
           LIBSEMIGROUPS_ASSERT(nr_threads != 0);
 
@@ -316,10 +312,7 @@ namespace libsemigroups {
               func(_runners.at(pos));
             } catch (std::exception const& e) {
               size_t tid = thread_id(tids[pos]);
-              report_default("{}: exception thrown by #{}:\n{}\n",
-                             report_prefix(),
-                             tid,
-                             e.what());
+              report("exception thrown by #{}:\n{}\n", tid, e.what());
               return;
             }
             // Stop two Runner* objects from killing each other
@@ -346,9 +339,7 @@ namespace libsemigroups {
           for (size_t i = 0; i < nr_threads; ++i) {
             t.at(i).join();
           }
-          report_default("{}: elapsed time {}\n",
-                         report_prefix(),
-                         string_time(delta(start_time())));
+          report("elapsed time {}\n", string_time(delta(start_time())));
           for (auto method = _runners.begin(); method < _runners.end();
                ++method) {
             if ((*method)->success()) {
@@ -356,7 +347,7 @@ namespace libsemigroups {
               _winner       = *method;
               _winner_index = method - _runners.begin();
               size_t tid    = thread_id(tids.at(method - _runners.begin()));
-              report_default("{}: #{} is the winner!\n", report_prefix(), tid);
+              report("#{} is the winner!\n", tid);
               break;
             }
           }

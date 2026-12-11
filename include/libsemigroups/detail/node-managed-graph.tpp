@@ -275,11 +275,10 @@ namespace libsemigroups::detail {
     using detail::group_digits;
     _stats.num_large_collapses++;
 
-    report_default("{}: large collapse, number of coincidences {} >= {} = "
-                   "large_collapse()!\n",
-                   report_prefix(),
-                   group_digits(_coinc.size()),
-                   group_digits(large_collapse()));
+    report("large collapse, number of coincidences {} >= {} = "
+           "large_collapse()!\n",
+           group_digits(_coinc.size()),
+           group_digits(large_collapse()));
     auto const old_number_of_edges_active = number_of_edges_active();
     // Setting this here means that during a large collapse the % of edges
     // active falls to zero until we start rebuilding the sources in the while

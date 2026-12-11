@@ -88,10 +88,27 @@ namespace libsemigroups {
     template <size_t C>
     class ReportCell {
      private:
-      using Row = std::array<std::string, C + 1>;
-      std::array<Align, C + 1>  _align;
-      std::array<size_t, C + 1> _col_widths;
-      std::vector<Row>          _rows;
+      template <size_t>
+      using CellRef = std::string const&;
+
+      template <size_t... I>
+      static auto format_type(std::index_sequence<I...>)
+          -> fmt::format_string<CellRef<I>...>;
+
+      using Format = decltype(format_type(std::make_index_sequence<C>{}));
+
+      struct Row {
+        Format                     pattern;
+        std::array<std::string, C> cells;
+
+        std::string& operator[](size_t i) noexcept {
+          return cells[i];
+        }
+      };
+
+      std::array<Align, C>  _align;
+      std::array<size_t, C> _col_widths;
+      std::vector<Row>      _rows;
 
      public:
       ReportCell() : _align(), _col_widths(), _rows() {
@@ -117,13 +134,13 @@ namespace libsemigroups {
       // Set the minimum width of a specific column
       ReportCell& min_width(size_t col, size_t val) {
         LIBSEMIGROUPS_ASSERT(col < C);
-        _col_widths[col + 1] = val;
+        _col_widths[col] = val;
         return *this;
       }
 
       ReportCell& align(size_t col, Align val) noexcept {
         LIBSEMIGROUPS_ASSERT(col < C);
-        _align[col + 1] = val;
+        _align[col] = val;
         return *this;
       }
 
@@ -134,19 +151,12 @@ namespace libsemigroups {
 
       Align align(size_t col) const noexcept {
         LIBSEMIGROUPS_ASSERT(col < C);
-        return _align[col + 1];
+        return _align[col];
       }
 
       // Insert a row using a format string and arguments
       template <typename... Args>
-      void operator()(std::string_view fmt_str, Args&&... args);
-
-      // Insert a row using a function, format string, and arguments. The
-      // function is called on each of the arguments.
-      template <typename Func, typename... Args>
-      void operator()(Func&& f, char const* fmt_str, Args&&... args) {
-        operator()(fmt_str, f(args)...);
-      }
+      void operator()(Format pattern, Args&&... args);
 
      private:
       void emit();
@@ -159,46 +169,50 @@ namespace libsemigroups {
 
   //! No doc
   template <typename... Args>
-  std::string fmt_default(std::string_view sv, Args&&... args) {
-    std::string prefix = fmt::format("#{}: ", detail::this_threads_id());
-    return prefix + fmt::format(sv, std::forward<Args>(args)...);
+  std::string fmt_default(fmt::format_string<Args...> fmt_str, Args&&... args) {
+    auto line = fmt::format("#{}: ", detail::this_threads_id());
+    fmt::format_to(
+        std::back_inserter(line), fmt_str, std::forward<Args>(args)...);
+    return line;
   }
 
   //! No doc
   std::mutex& report_mutex();
 
   //! No doc
-  // This function is provided to allow multiple lines of output to block other
-  // lines from being interspersed, by first locking the report_mutex.
   template <typename... Args>
-  void report_no_lock_no_prefix(std::string_view sv, Args&&... args) {
-    auto line = fmt::format(sv, std::forward<Args>(args)...);
-    fmt::print("{}", line);
+  void report_no_prefix(fmt::format_string<Args...> fmt_str, Args&&... args) {
+    if (!reporting_enabled()) {
+      return;
+    }
+    std::lock_guard lock(report_mutex());
+    fmt::print(fmt_str, std::forward<Args>(args)...);
   }
 
   //! No doc
   template <typename... Args>
-  void report_no_prefix(std::string_view sv, Args&&... args) {
-    if (reporting_enabled()) {
-      std::lock_guard<std::mutex> lg(report_mutex());
-      report_no_lock_no_prefix(sv, std::forward<Args>(args)...);
+  void report_default(fmt::format_string<Args...> fmt_str, Args&&... args) {
+    if (!reporting_enabled()) {
+      return;
     }
+
+    std::lock_guard lock(report_mutex());
+    fmt::print("#{}: ", detail::this_threads_id());
+    fmt::print(fmt_str, std::forward<Args>(args)...);
   }
 
   //! No doc
   template <typename... Args>
-  void report_default(std::string_view sv, Args&&... args) {
-    if (reporting_enabled()) {
-      std::string_view prefix(sv);
-      auto             pos = prefix.find(":");
-      if (pos != std::string::npos) {
-        prefix.remove_suffix(prefix.size() - prefix.find(":"));
-        if (detail::is_report_suppressed_for((prefix))) {
-          return;
-        }
-      }
-      report_no_prefix(fmt_default(sv, std::forward<Args>(args)...));
+  void report_for(std::string_view            prefix,
+                  fmt::format_string<Args...> fmt_str,
+                  Args&&... args) {
+    if (!reporting_enabled() || detail::is_report_suppressed_for(prefix)) {
+      return;
     }
+
+    std::lock_guard lock(report_mutex());
+    fmt::print("#{}: {}: ", detail::this_threads_id(), prefix);
+    fmt::print(fmt_str, std::forward<Args>(args)...);
   }
 
   //! \ingroup core_classes_group

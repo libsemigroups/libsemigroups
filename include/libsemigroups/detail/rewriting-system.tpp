@@ -470,25 +470,27 @@ namespace libsemigroups::detail {
   void RewritingSystemSet<ReductionOrder>::report_checking_confluence(
       std::atomic_uint64_t const&                           seen,
       std::chrono::high_resolution_clock::time_point const& start_time) const {
-    if (reporting_enabled()) {
-      auto total_pairs
-          = Rules::active_rules().size() * Rules::active_rules().size();
-
-      auto total_pairs_s = group_digits(total_pairs);
-      auto now           = std::chrono::high_resolution_clock::now();
-      auto time
-          = std::chrono::duration_cast<std::chrono::seconds>(now - start_time);
-      report_no_prefix("{:-<95}\n", "");
-      report_default("KnuthBendix: locally confluent for: {0:>{width}} / "
-                     "{1:>{width}} ({2:>4.1f}%) pairs of rules ({3}s)\n",
-                     group_digits(seen),
-                     total_pairs_s,
-                     (total_pairs != 0)
-                         ? 100 * static_cast<double>(seen) / total_pairs
-                         : 100,
-                     time.count(),
-                     fmt::arg("width", total_pairs_s.size()));
+    if (!reporting_enabled() || is_report_suppressed_for("KnuthBendix")) {
+      return;
     }
+    auto total_pairs
+        = Rules::active_rules().size() * Rules::active_rules().size();
+
+    auto total_pairs_s = group_digits(total_pairs);
+    auto now           = std::chrono::high_resolution_clock::now();
+    auto time
+        = std::chrono::duration_cast<std::chrono::seconds>(now - start_time);
+    report_no_prefix("{:-<95}\n", "");
+    report_for("KnuthBendix",
+               "locally confluent for: {0:>{width}} / {1:>{width}} "
+               "({2:>4.1f}%) pairs of rules ({3}s)\n",
+               group_digits(seen),
+               total_pairs_s,
+               (total_pairs != 0)
+                   ? 100 * static_cast<double>(seen) / total_pairs
+                   : 100,
+               time.count(),
+               fmt::arg("width", total_pairs_s.size()));
   }
 
   ////////////////////////////////////////////////////////////////////////
@@ -1039,44 +1041,47 @@ namespace libsemigroups::detail {
   void RewritingSystemTrie<ReductionOrder>::report_checking_confluence(
       std::atomic_uint64_t const&                           seen,
       std::chrono::high_resolution_clock::time_point const& start_time) const {
-    if (reporting_enabled()) {
-      auto total_rules   = Rules::active_rules().size();
-      auto total_rules_s = group_digits(total_rules);
-      auto now           = std::chrono::high_resolution_clock::now();
-      auto time
-          = std::chrono::duration_cast<std::chrono::seconds>(now - start_time);
-      report_no_prefix("{:-<95}\n", "");
-      report_default("KnuthBendix: locally confluent for: {0:>{width}} / "
-                     "{1:>{width}} ({2:>4.1f}%) rules ({3}s)\n",
-                     group_digits(seen),
-                     total_rules_s,
-                     (total_rules != 0)
-                         ? 100 * static_cast<double>(seen) / total_rules
-                         : 100,
-                     time.count(),
-                     fmt::arg("width", total_rules_s.size()));
+    if (!reporting_enabled() || is_report_suppressed_for("KnuthBendix")) {
+      return;
     }
+    auto total_rules   = Rules::active_rules().size();
+    auto total_rules_s = group_digits(total_rules);
+    auto now           = std::chrono::high_resolution_clock::now();
+    auto time
+        = std::chrono::duration_cast<std::chrono::seconds>(now - start_time);
+    report_no_prefix("{:-<95}\n", "");
+    report_for("KnuthBendix",
+               "locally confluent for: {0:>{width}} / {1:>{width}} "
+               "({2:>4.1f}%) rules ({3}s)\n",
+               group_digits(seen),
+               total_rules_s,
+               (total_rules != 0)
+                   ? 100 * static_cast<double>(seen) / total_rules
+                   : 100,
+               time.count(),
+               fmt::arg("width", total_rules_s.size()));
   }
 
   template <template <typename, bool> typename ReductionOrder>
   void RewritingSystemTrie<ReductionOrder>::report_reducing_rules(
       std::atomic_uint64_t const&                           seen,
       std::chrono::high_resolution_clock::time_point const& start_time) const {
-    auto gd = group_digits;
-    if (reporting_enabled()) {
-      // TODO(1) This could maybe be better, more like the formatting in
-      // "report_progress_from_thread"
-      auto total_rules = Rules::active_rules().size();
-      report_default("KnuthBendix: reducing rules: {0:>{width}} / "
-                     "{1:>{width}} ({2:>4.1f}%) ({3})\n",
-                     gd(seen),
-                     gd(total_rules),
-                     (total_rules != 0)
-                         ? 100 * static_cast<double>(seen) / total_rules
-                         : 100,
-                     string_time(delta(start_time)),
-                     fmt::arg("width", gd(total_rules).size()));
+    if (!reporting_enabled()) {
+      return;
     }
+    auto gd = group_digits;
+    // TODO(1) This could maybe be better, more like the formatting in
+    // "report_progress_from_thread"
+    auto total_rules = Rules::active_rules().size();
+    report_for(
+        "KnuthBendix",
+        "reducing rules: {0:>{width}} / {1:>{width}} ({2:>4.1f}%) ({3})\n",
+        gd(seen),
+        gd(total_rules),
+        (total_rules != 0) ? 100 * static_cast<double>(seen) / total_rules
+                           : 100,
+        string_time(delta(start_time)),
+        fmt::arg("width", gd(total_rules).size()));
   }
 
 }  // namespace libsemigroups::detail

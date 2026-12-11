@@ -37,7 +37,6 @@
 
 #include "detail/bruidhinn-traits.hpp"  // for detail::BruidhinnTraits
 #include "detail/iterator.hpp"          // for ConstIteratorStateless
-#include "detail/report.hpp"            // for report_default
 #include "detail/stl.hpp"               // for EqualTo, Hash
 
 #include "rx/ranges.hpp"  // for iterator_range

@@ -109,16 +109,18 @@ namespace libsemigroups {
           "invalid letter {}, there are no letters in the alphabet",
           detail::to_printable(c));
     } else if (_letters_map.find(c) == _letters_map.cend()) {
-      auto msg = fmt::format("invalid letter {}, valid letters are {}",
-                             detail::to_printable(c),
-                             detail::to_printable(_letters));
       if constexpr (std::is_same_v<native_letter_type, char>) {
         if (!std::isprint(c) && detail::isprint(_letters)) {
-          msg += fmt::format(
-              " == {}", std::vector<int>(_letters.begin(), _letters.end()));
+          LIBSEMIGROUPS_EXCEPTION(
+              "invalid letter {}, valid letters are {} == {}",
+              detail::to_printable(c),
+              detail::to_printable(_letters),
+              std::vector<int>(_letters.begin(), _letters.end()));
         }
       }
-      LIBSEMIGROUPS_EXCEPTION(msg);
+      LIBSEMIGROUPS_EXCEPTION("invalid letter {}, valid letters are {}",
+                              detail::to_printable(c),
+                              detail::to_printable(_letters));
     }
   }
 
@@ -134,17 +136,20 @@ namespace libsemigroups {
   template <typename Word>
   void Alphabet<Word>::throw_if_letter_in_alphabet(native_letter_type c) const {
     if (contains(c)) {
-      auto msg = fmt::format("the argument {} already belongs to the alphabet "
-                             "{}, expected an unused letter",
-                             detail::to_printable(c),
-                             detail::to_printable(letters()));
       if constexpr (std::is_same_v<native_letter_type, char>) {
         if (!std::isprint(c) && detail::isprint(_letters)) {
-          msg += fmt::format(
-              " == {}", std::vector<int>(_letters.begin(), _letters.end()));
+          LIBSEMIGROUPS_EXCEPTION(
+              "the argument {} already belongs to the "
+              "alphabet {}, expected an unused letter == {}",
+              detail::to_printable(c),
+              detail::to_printable(letters()),
+              std::vector<int>(_letters.begin(), _letters.end()));
         }
       }
-      LIBSEMIGROUPS_EXCEPTION(msg);
+      LIBSEMIGROUPS_EXCEPTION("the argument {} already belongs to the "
+                              "alphabet {}, expected an unused letter",
+                              detail::to_printable(c),
+                              detail::to_printable(letters()));
     }
   }
 

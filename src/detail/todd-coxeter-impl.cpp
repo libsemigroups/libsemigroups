@@ -359,12 +359,12 @@ namespace libsemigroups::detail {
       return false;
     }
     time_point start_time;
-    if (reporting_enabled()) {
+    if (should_report()) {
       start_time = std::chrono::high_resolution_clock::now();
-      report_no_prefix(report_divider());
-      report_default("ToddCoxeter: {} standardizing the word graph, this might "
-                     "take a few moments!\n",
-                     val);
+      emit_divider();
+      report(
+          "{} standardizing the word graph, this might take a few moments!\n",
+          val);
     }
     _forest.init();
     _forest.add_nodes(number_of_nodes_active());
@@ -401,9 +401,9 @@ namespace libsemigroups::detail {
 
     _forest_valid          = true;
     _standardization_order = val;
-    report_default("ToddCoxeter: the word graph was {} standardized in {}\n",
-                   val,
-                   string_time(delta(start_time)));
+    report("the word graph was {} standardized in {}\n",
+           val,
+           string_time(delta(start_time)));
     return result;
   }
 
@@ -882,7 +882,7 @@ namespace libsemigroups::detail {
 
     Ticker     ticker;
     ValueGuard tg(_ticker_running);
-    if (!_ticker_running && reporting_enabled()
+    if (!_ticker_running && should_report()
         && (!running_for()
             || duration_cast<seconds>(running_for_how_long())
                    >= report_every())) {
@@ -927,7 +927,7 @@ namespace libsemigroups::detail {
     // This is where we pass through from settings to the
     // _word_graph.definitions
     _word_graph.definitions().init(this);
-    _word_graph.report_prefix("ToddCoxeter");
+    _word_graph.report_prefix(report_prefix());
   }
 
   bool ToddCoxeterImpl::any_change_last_run() const {

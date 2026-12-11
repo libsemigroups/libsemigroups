@@ -53,7 +53,7 @@ struct fmt::formatter<libsemigroups::PositiveInfinity>
     : fmt::formatter<std::string> {
   format_context::iterator format(libsemigroups::PositiveInfinity,
                                   format_context& ctx) const {
-    return formatter<std::string>::format(u8"+\u221E", ctx);
+    return formatter<std::string>::format("+\u221E", ctx);
   }
 };
 
@@ -62,7 +62,7 @@ struct fmt::formatter<libsemigroups::NegativeInfinity>
     : fmt::formatter<std::string> {
   format_context::iterator format(libsemigroups::NegativeInfinity,
                                   format_context& ctx) const {
-    return formatter<std::string>::format(u8"-\u221E", ctx);
+    return formatter<std::string>::format("-\u221E", ctx);
   }
 };
 

@@ -157,11 +157,11 @@ namespace libsemigroups {
 
       _word_graph = wg;
       _word_graph.presentation().alphabet_v4().init(wg.out_degree());
+      report_prefix("ToddCoxeter");
       copy_settings_into_graph();
       // FIXME(1) setting the setting in the next line, and adding a Felsch
       // runner to the word graph version of Congruence leads to an incorrect
       // answer for the extreme test in congruence def_max(POSITIVE_INFINITY);
-      report_prefix("ToddCoxeter");
       return *this;
     }
 
@@ -190,8 +190,8 @@ namespace libsemigroups {
       _ticker_running = false;
 
       _word_graph.init(p, wg);  // this does not throw when p is invalid
-      copy_settings_into_graph();
       report_prefix("ToddCoxeter");
+      copy_settings_into_graph();
       return *this;
     }
 
