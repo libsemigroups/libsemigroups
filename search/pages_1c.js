@@ -69,8 +69,9 @@ var searchData=
   ['v3_206_201_20released_2017_2005_202026_66',['v3.6.1 (released 17/05/2026)',['../md_changelog-v3.html#v361-released-17052026',1,'']]],
   ['v3_206_202_20released_2012_2011_202026_67',['v3.6.2 (released 12/11/2026)',['../md_changelog-v3.html#v362-released-12112026',1,'']]],
   ['v3_206_203_20released_2024_2011_202026_68',['v3.6.3 (released 24/11/2026)',['../md_changelog-v3.html#v363-released-24112026',1,'']]],
-  ['version_201_69',['Changelog - version 1',['../md_changelog-v1.html',1,'']]],
-  ['version_202_70',['Changelog - version 2',['../md_changelog-v2.html',1,'']]],
-  ['version_203_71',['Changelog - version 3',['../md_changelog-v3.html',1,'']]],
-  ['views_72',['Row views',['../group__matrix__group.html#row-views',1,'']]]
+  ['v3_206_204_20released_2011_2012_202026_69',['v3.6.4 (released 11/12/2026)',['../md_changelog-v3.html#v364-released-11122026',1,'']]],
+  ['version_201_70',['Changelog - version 1',['../md_changelog-v1.html',1,'']]],
+  ['version_202_71',['Changelog - version 2',['../md_changelog-v2.html',1,'']]],
+  ['version_203_72',['Changelog - version 3',['../md_changelog-v3.html',1,'']]],
+  ['views_73',['Row views',['../group__matrix__group.html#row-views',1,'']]]
 ];

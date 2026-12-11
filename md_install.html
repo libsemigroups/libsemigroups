@@ -63,7 +63,7 @@ window.MathJax = {
   <td id="projectlogo"><img alt="Logo" src="libsemi_logo.jpeg"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">libsemigroups
-   &#160;<span id="projectnumber">v3.6.3</span>
+   &#160;<span id="projectnumber">v3.6.4</span>
    </div>
    <div id="projectbrief">C++ library for semigroups and monoids</div>
   </td>
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_install.htm
   <div class="headertitle"><div class="title">Installation </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="installation-1"></a></p>
+<div class="textblock"><p><a class="anchor" id="installation"></a></p>
 <h1 class="doxsection"><a class="anchor" id="installing-with-conda"></a>
 Installing with conda</h1>
 <p>This installation method assumes that you have a working version of <span class="tt">conda</span>. See the <a href="https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html">getting started</a> on the <a href="https://conda.io/">conda</a> website.</p>
@@ -167,10 +167,10 @@ cd libsemigroups
 ./autogen.sh &amp;&amp; ./configure &amp;&amp; make -j8 &amp;&amp; sudo make install
 </pre><h2 class="doxsection"><a class="anchor" id="from-a-release-archive"></a>
 From a release archive</h2>
-<p>To build <span class="tt"><a class="el" href="namespacelibsemigroups.html" title="Namespace for everything in the libsemigroups library.">libsemigroups</a></span> from a release archive: </p><pre class="fragment">curl -L -O https://github.com/libsemigroups/libsemigroups/releases/latest/download/libsemigroups-3.6.3.tar.gz
-tar -xf libsemigroups-3.6.3.tar.gz
-rm -f libsemigroups-3.6.3.tar.gz
-cd libsemigroups-3.6.3
+<p>To build <span class="tt"><a class="el" href="namespacelibsemigroups.html" title="Namespace for everything in the libsemigroups library.">libsemigroups</a></span> from a release archive: </p><pre class="fragment">curl -L -O https://github.com/libsemigroups/libsemigroups/releases/latest/download/libsemigroups-3.6.4.tar.gz
+tar -xf libsemigroups-3.6.4.tar.gz
+rm -f libsemigroups-3.6.4.tar.gz
+cd libsemigroups-3.6.4
 ./configure &amp;&amp; make -j8 &amp;&amp; sudo make install
 </pre><h1 class="doxsection"><a class="anchor" id="from-a-package-repository"></a>
 From a package repository</h1>
@@ -221,7 +221,7 @@ Building the documentation</h1>
 <p>To build the documentation, a version of <span class="tt">doxygen</span> is required. Instructions on how to do this can be found on Doxygen's <a href="https://www.doxygen.nl/manual/install.html">Installation page</a>.</p>
 <p>Then, it ought to be possible to just run <span class="tt">make doc</span> in the <span class="tt"><a class="el" href="namespacelibsemigroups.html" title="Namespace for everything in the libsemigroups library.">libsemigroups</a></span> directory, and the documentation will be generated.</p>
 <p>Note that, if you are building the documentation having cloned <span class="tt"><a class="el" href="namespacelibsemigroups.html" title="Namespace for everything in the libsemigroups library.">libsemigroups</a></span> from the GitHub repo, it is also necessary to check out the doxygen-awesome-css/ submodule using: </p><pre class="fragment">git submodule update --init --recursive
-</pre><h1 class="doxsection"><a class="anchor" id="issues-1"></a>
+</pre><h1 class="doxsection"><a class="anchor" id="issues"></a>
 Issues</h1>
 <p>If you find any problems with <span class="tt"><a class="el" href="namespacelibsemigroups.html" title="Namespace for everything in the libsemigroups library.">libsemigroups</a></span>, or have any suggestions for features that you'd like to see, please use the <a href="https://github.com/libsemigroups/libsemigroups/issues">issue tracker</a>. </p>
 </div></div><!-- contents -->
