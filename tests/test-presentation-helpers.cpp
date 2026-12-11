@@ -22,7 +22,7 @@
 #include <chrono>            // for milliseconds
 #include <cmath>             // for pow
 #include <cstddef>           // for size_t
-#include <cstdint>           // for uint16_t, uint8_t
+#include <cstdint>           // for int8_t, uint16_t, uint8_t
 #include <initializer_list>  // for initializer_list
 #include <iterator>          // for distance
 #include <numeric>           // for iota
@@ -36,6 +36,7 @@
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
+#include "libsemigroups/alphabet-helpers.hpp"      // for can_be_normalized
 #include "libsemigroups/bipart.hpp"                // for Bipartition
 #include "libsemigroups/constants.hpp"             // for operator==, operator!=
 #include "libsemigroups/exception.hpp"             // for LibsemigroupsException
@@ -3962,6 +3963,27 @@ End;)xxx");
         presentation::balance(p),
         "the presentation does not contain the empty word, did you mean to "
         "call contains_empty_word(true) first?");
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("Presentation",
+                          "109",
+                          "can_be_normalized at the signed byte limit",
+                          "[quick][presentation-helpers]") {
+    for (size_t n : {127, 128, 129}) {
+      CAPTURE(n);
+      std::vector<int8_t> letters(n);
+      std::iota(letters.begin(), letters.end(), -1);
+      Presentation p(letters);
+
+      REQUIRE(alphabet::can_be_normalized(p.alphabet_v4()) == (n <= 128));
+      if (n <= 128) {
+        presentation::normalize_alphabet(p);
+        REQUIRE(alphabet::is_normalized(p.alphabet_v4()));
+      } else {
+        REQUIRE_THROWS_AS(presentation::normalize_alphabet(p),
+                          LibsemigroupsException);
+      }
+    }
   }
 
 }  // namespace libsemigroups
