@@ -403,7 +403,6 @@ namespace libsemigroups {
     //!
     //! \complexity
     //! See std::lexicographical_compare.
-    //!
     template <typename Iterator>
     [[nodiscard]] bool operator()(Iterator first1,
                                   Iterator last1,
@@ -438,10 +437,39 @@ namespace libsemigroups {
   //! This only exists to be used as a template parameter, and has no
   //! advantages over using std::lexicographical_compare otherwise.
   //!
+  //! \tparam check boolean used elsewhere to indicate that arguments to
+  //! operators should be checked. Does nothing here.
+  //!
+  //! \note The template parameter \p check is ignored, the struct behaves
+  //! identically whether it is \c true or \c false, since there is nothing to
+  //! check in this case.
+  //!
   //! \sa
   //! std::lexicographical_compare.
-  template <>
-  struct LexCmp<Default, true> {
+  // NOTE: There's nothing to check here the template parameter "check" is
+  // ignored!
+  template <bool check>
+  struct LexCmp<Default, check> {
+    //! \brief Default constructor.
+    LexCmp() = default;
+
+    //! \brief Copy constructor.
+    LexCmp(LexCmp const&) = default;
+
+    //! \brief Move constructor.
+    LexCmp(LexCmp&&) = default;
+
+    //! \brief Copy assignment operator.
+    LexCmp& operator=(LexCmp const&) = default;
+
+    //! \brief Move assignment operator.
+    LexCmp& operator=(LexCmp&&) = default;
+
+    //! \brief Copy construct from LexCmp with opposite value for \p check.
+    LexCmp(LexCmp<Default, !check> const&) noexcept : LexCmp() {}
+
+    ~LexCmp() = default;
+
     //! \brief Reinitialize the comparison object.
     //!
     //! This function has no effect because this specialization is stateless.
@@ -475,6 +503,8 @@ namespace libsemigroups {
     //! See std::lexicographical_compare.
     template <typename Word>
     [[nodiscard]] bool operator()(Word const& x, Word const& y) const {
+      // Another thing to keep in mind is that the next call does no checks
+      // (there are none to do), but doesn't have the suffix _no_checks
       return lex_cmp(x, y);
     }
 
@@ -537,22 +567,7 @@ namespace libsemigroups {
       return std::lexicographical_compare(
           std::begin(x), std::end(x), std::begin(y), std::end(y));
     }
-  };  // struct LexCmp<Default, true>
-
-  template <>
-  struct LexCmp<Default, false> : LexCmp<Default, true> {
-    //! \brief Reinitialize the comparison object.
-    //!
-    //! This function has no effect because this specialization is stateless.
-    //!
-    //! \returns A reference to \c *this.
-    //!
-    //! \exceptions
-    //! \noexcept
-    LexCmp& init() noexcept {
-      return *this;
-    }
-  };  // struct LexCmp<Default, false>
+  };  // struct LexCmp<Default, bool>
 
   //! \relates LexCmp
   //!
@@ -750,7 +765,6 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevLexCmp& operator=(RevLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~RevLexCmp() = default;
 
     //! \brief Construct from an alphabet.
@@ -795,8 +809,32 @@ namespace libsemigroups {
   };  // class RevLexCmp
 
   //! \brief Stateless reversed lexicographic comparison functor.
-  template <>
-  struct RevLexCmp<Default, true> {
+  //!
+  //! \tparam check boolean used elsewhere to indicate that arguments to
+  //! operators should be checked. Does nothing here.
+  //!
+  //! \note The template parameter \p check is ignored, the struct behaves
+  //! identically whether it is \c true or \c false, since there is nothing to
+  //! check in this case.
+  // NOTE: There's nothing to check here the template parameter "check" is
+  // ignored!
+  template <bool check>
+  struct RevLexCmp<Default, check> {
+    //! \brief Default constructor.
+    RevLexCmp() = default;
+    //! \brief Copy constructor.
+    RevLexCmp(RevLexCmp const&) = default;
+    //! \brief Move constructor.
+    RevLexCmp(RevLexCmp&&) = default;
+    //! \brief Copy assignment operator.
+    RevLexCmp& operator=(RevLexCmp const&) = default;
+    //! \brief Move assignment operator.
+    RevLexCmp& operator=(RevLexCmp&&) = default;
+    //! \brief Copy construct from RevLexCmp with opposite value for \p check.
+    RevLexCmp(RevLexCmp<Default, !check> const&) noexcept : RevLexCmp() {}
+
+    ~RevLexCmp() = default;
+
     //! \brief Reinitialize the comparison object.
     RevLexCmp& init() noexcept {
       return *this;
@@ -814,20 +852,12 @@ namespace libsemigroups {
                                   Iterator last1,
                                   Iterator first2,
                                   Iterator last2) const {
-      return LexCmp<Default, true>()(std::make_reverse_iterator(last1),
-                                     std::make_reverse_iterator(first1),
-                                     std::make_reverse_iterator(last2),
-                                     std::make_reverse_iterator(first2));
+      return LexCmp<Default>()(std::make_reverse_iterator(last1),
+                               std::make_reverse_iterator(first1),
+                               std::make_reverse_iterator(last2),
+                               std::make_reverse_iterator(first2));
     }
-  };  // struct RevLexCmp<Default, true>
-
-  template <>
-  struct RevLexCmp<Default, false> : RevLexCmp<Default, true> {
-    //! \brief Reinitialize the comparison object.
-    RevLexCmp& init() noexcept {
-      return *this;
-    }
-  };  // struct RevLexCmp<Default, false>
+  };  // struct RevLexCmp<Default, bool>
 
   //! \relates RevLexCmp
   //!
@@ -1236,10 +1266,39 @@ namespace libsemigroups {
   //! This only exists to be used as a template parameter, and has no
   //! advantages over using \ref lenlex_cmp otherwise.
   //!
+  //! \tparam check boolean used elsewhere to indicate that arguments to
+  //! operators should be checked. Does nothing here.
+  //!
+  //! \note The template parameter \p check is ignored, the struct behaves
+  //! identically whether it is \c true or \c false, since there is nothing to
+  //! check in this case.
+  //!
   //! \sa
   //! lenlex_cmp(Iterator, Iterator, Iterator, Iterator)
-  template <>
-  struct LenLexCmp<Default, true> {
+  // NOTE: There's nothing to check here the template parameter "check" is
+  // ignored!
+  template <bool check>
+  struct LenLexCmp<Default, check> {
+    //! \brief Default constructor.
+    LenLexCmp() = default;
+
+    //! \brief Copy constructor.
+    LenLexCmp(LenLexCmp const&) = default;
+
+    //! \brief Move constructor.
+    LenLexCmp(LenLexCmp&&) = default;
+
+    //! \brief Copy assignment operator.
+    LenLexCmp& operator=(LenLexCmp const&) = default;
+
+    //! \brief Move assignment operator.
+    LenLexCmp& operator=(LenLexCmp&&) = default;
+
+    //! \brief Copy construct from LenLexCmp with opposite value for \p check.
+    LenLexCmp(LenLexCmp<Default, !check> const&) noexcept : LenLexCmp() {}
+
+    ~LenLexCmp() = default;
+
     //! \brief Reinitialize the comparison object.
     //!
     //! This function has no effect because this specialization is stateless.
@@ -1292,22 +1351,7 @@ namespace libsemigroups {
                                   Iterator last2) const {
       return lenlex_cmp(first1, last1, first2, last2);
     }
-  };  // struct LenLexCmp<Default, true>
-
-  template <>
-  struct LenLexCmp<Default, false> : LenLexCmp<Default, true> {
-    //! \brief Reinitialize the comparison object.
-    //!
-    //! This function has no effect because this specialization is stateless.
-    //!
-    //! \returns A reference to \c *this.
-    //!
-    //! \exceptions
-    //! \noexcept
-    LenLexCmp& init() noexcept {
-      return *this;
-    }
-  };  // struct LenLexCmp<Default, false>
+  };  // struct LenLexCmp<Default, bool>
 
   //! \relates LenLexCmp
   //!
@@ -1503,7 +1547,6 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevLenLexCmp& operator=(RevLenLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~RevLenLexCmp() = default;
 
     //! \brief Construct from an alphabet.
@@ -1549,8 +1592,40 @@ namespace libsemigroups {
   };  // class RevLenLexCmp
 
   //! \brief Stateless reversed lenlex comparison functor.
-  template <>
-  struct RevLenLexCmp<Default, true> {
+  //!
+  //! \tparam check boolean used elsewhere to indicate that arguments to
+  //! operators should be checked. Does nothing here.
+  //!
+  //! \note The template parameter \p check is ignored, the struct behaves
+  //! identically whether it is \c true or \c false, since there is nothing to
+  //! check in this case.
+  //!
+  // NOTE: There's nothing to check here the template parameter "check" is
+  // ignored!
+  template <bool check>
+  struct RevLenLexCmp<Default, check> {
+    //! \brief Default constructor.
+    RevLenLexCmp() = default;
+
+    //! \brief Copy constructor.
+    RevLenLexCmp(RevLenLexCmp const&) = default;
+
+    //! \brief Move constructor.
+    RevLenLexCmp(RevLenLexCmp&&) = default;
+
+    //! \brief Copy assignment operator.
+    RevLenLexCmp& operator=(RevLenLexCmp const&) = default;
+
+    //! \brief Move assignment operator.
+    RevLenLexCmp& operator=(RevLenLexCmp&&) = default;
+
+    //! \brief Copy construct from RevLenLexCmp with opposite value for
+    //! \p check.
+    RevLenLexCmp(RevLenLexCmp<Default, !check> const&) noexcept
+        : RevLenLexCmp() {}
+
+    ~RevLenLexCmp() = default;
+
     //! \brief Reinitialize the comparison object.
     RevLenLexCmp& init() noexcept {
       return *this;
@@ -1568,20 +1643,12 @@ namespace libsemigroups {
                                   Iterator last1,
                                   Iterator first2,
                                   Iterator last2) const {
-      return LenLexCmp<Default, true>()(std::make_reverse_iterator(last1),
-                                        std::make_reverse_iterator(first1),
-                                        std::make_reverse_iterator(last2),
-                                        std::make_reverse_iterator(first2));
+      return LenLexCmp<Default>()(std::make_reverse_iterator(last1),
+                                  std::make_reverse_iterator(first1),
+                                  std::make_reverse_iterator(last2),
+                                  std::make_reverse_iterator(first2));
     }
-  };  // struct RevLenLexCmp<Default, true>
-
-  template <>
-  struct RevLenLexCmp<Default, false> : RevLenLexCmp<Default, true> {
-    //! \brief Reinitialize the comparison object.
-    RevLenLexCmp& init() noexcept {
-      return *this;
-    }
-  };  // struct RevLenLexCmp<Default, false>
+  };  // struct RevLenLexCmp<Default, bool>
 
   //! \relates RevLenLexCmp
   //!
@@ -1963,10 +2030,39 @@ namespace libsemigroups {
   //! This only exists to be used as a template parameter, and has no
   //! advantages over using \ref rpo_cmp otherwise.
   //!
+  //! \tparam check boolean used elsewhere to indicate that arguments to
+  //! operators should be checked. Does nothing here.
+  //!
+  //! \note The template parameter \p check is ignored, the struct behaves
+  //! identically whether it is \c true or \c false, since there is nothing to
+  //! check in this case.
+  //!
   //! \sa
   //! rpo_cmp(Iterator, Iterator, Iterator, Iterator)
-  template <>
-  struct RPOCmp<Default, true> {
+  // NOTE: There's nothing to check here the template parameter "check" is
+  // ignored!
+  template <bool check>
+  struct RPOCmp<Default, check> {
+    //! \brief Default constructor.
+    RPOCmp() = default;
+
+    //! \brief Copy constructor.
+    RPOCmp(RPOCmp const&) = default;
+
+    //! \brief Move constructor.
+    RPOCmp(RPOCmp&&) = default;
+
+    //! \brief Copy assignment operator.
+    RPOCmp& operator=(RPOCmp const&) = default;
+
+    //! \brief Move assignment operator.
+    RPOCmp& operator=(RPOCmp&&) = default;
+
+    //! \brief Copy construct from RPOCmp with opposite value for \p check.
+    RPOCmp(RPOCmp<Default, !check> const&) noexcept : RPOCmp() {}
+
+    ~RPOCmp() = default;
+
     //! \brief Reinitialize the comparison object.
     //!
     //! This function has no effect because this specialization is stateless.
@@ -2021,21 +2117,6 @@ namespace libsemigroups {
       return rpo_cmp(first1, last1, first2, last2);
     }
   };  // struct RPOCmp<Default, true>
-
-  template <>
-  struct RPOCmp<Default, false> : RPOCmp<Default, true> {
-    //! \brief Reinitialize the comparison object.
-    //!
-    //! This function has no effect because this specialization is stateless.
-    //!
-    //! \returns A reference to \c *this.
-    //!
-    //! \exceptions
-    //! \noexcept
-    RPOCmp& init() noexcept {
-      return *this;
-    }
-  };  // struct RPOCmp<Default, false>
 
   //! \relates RPOCmp
   //!
@@ -2412,10 +2493,39 @@ namespace libsemigroups {
   //! This only exists to be used as a template parameter, and has no
   //! advantages over using \ref rev_rpo_cmp otherwise.
   //!
+  //! \tparam check boolean used elsewhere to indicate that arguments to
+  //! operators should be checked. Does nothing here.
+  //!
+  //! \note The template parameter \p check is ignored, the struct behaves
+  //! identically whether it is \c true or \c false, since there is nothing to
+  //! check in this case.
+  //!
   //! \sa
   //! rev_rpo_cmp(Iterator, Iterator, Iterator, Iterator)
-  template <>
-  struct RevRPOCmp<Default, true> {
+  // NOTE: There's nothing to check here the template parameter "check" is
+  // ignored!
+  template <bool check>
+  struct RevRPOCmp<Default, check> {
+    //! \brief Default constructor.
+    RevRPOCmp() = default;
+
+    //! \brief Copy constructor.
+    RevRPOCmp(RevRPOCmp const&) = default;
+
+    //! \brief Move constructor.
+    RevRPOCmp(RevRPOCmp&&) = default;
+
+    //! \brief Copy assignment operator.
+    RevRPOCmp& operator=(RevRPOCmp const&) = default;
+
+    //! \brief Move assignment operator.
+    RevRPOCmp& operator=(RevRPOCmp&&) = default;
+
+    //! \brief Copy construct from RevRPOCmp with opposite value for \p check.
+    RevRPOCmp(RevRPOCmp<Default, !check> const&) noexcept : RevRPOCmp() {}
+
+    ~RevRPOCmp() = default;
+
     //! \brief Reinitialize the comparison object.
     //!
     //! This function has no effect because this specialization is stateless.
@@ -2469,22 +2579,7 @@ namespace libsemigroups {
                                   Iterator last2) const noexcept {
       return rev_rpo_cmp(first1, last1, first2, last2);
     }
-  };  // struct RevRPOCmp<Default, true>
-
-  template <>
-  struct RevRPOCmp<Default, false> : RevRPOCmp<Default, true> {
-    //! \brief Reinitialize the comparison object.
-    //!
-    //! This function has no effect because this specialization is stateless.
-    //!
-    //! \returns A reference to \c *this.
-    //!
-    //! \exceptions
-    //! \noexcept
-    RevRPOCmp& init() noexcept {
-      return *this;
-    }
-  };  // struct RevRPOCmp<Default, false>
+  };  // struct RevRPOCmp<Default, bool>
 
   //! \relates RevRPOCmp
   //!
@@ -3023,7 +3118,9 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     WrCmp& operator=(WrCmp&&) = default;
 
-    //! \brief Destructor.
+    //! \brief Copy construct from WrCmp with opposite value for \p check.
+    WrCmp(WrCmp<Default, !check> const& that) : _levels(that.levels()) {}
+
     ~WrCmp() = default;
 
     //! \brief Reinitialize the comparison object.
@@ -3122,7 +3219,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& levels() const noexcept {
       return _levels;
     }
-  };  // class WrCmp<Default, check>
+  };  // class WrCmp<Default, bool>
 
   //! \relates WrCmp
   //!
@@ -3317,7 +3414,6 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevWrCmp& operator=(RevWrCmp&&) = default;
 
-    //! \brief Default destructor.
     ~RevWrCmp() = default;
 
     //! \brief Construct from an alphabet and levels vector.
@@ -3390,7 +3486,9 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevWrCmp& operator=(RevWrCmp&&) = default;
 
-    //! \brief Default destructor.
+    //! \brief Copy construct from RevWrCmp with opposite value for \p check.
+    RevWrCmp(RevWrCmp<Default, !check> const& that) : _wreath(that.levels()) {}
+
     ~RevWrCmp() = default;
 
     //! \brief Construct from a levels vector.
@@ -3440,7 +3538,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& levels() const noexcept {
       return _wreath.levels();
     }
-  };  // class RevWrCmp<Default, check>
+  };  // class RevWrCmp<Default, bool>
 
   //! \relates RevWrCmp
   //!
@@ -4002,7 +4100,10 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     WtLenLexCmp& operator=(WtLenLexCmp&&) = default;
 
-    //! \brief Destructor.
+    //! \brief Copy construct from WtLenLexCmp with opposite value for \p check.
+    WtLenLexCmp(WtLenLexCmp<Default, !check> const& that)
+        : _weights(that.weights()) {}
+
     ~WtLenLexCmp() = default;
 
     //! \brief Reinitialize the comparison object.
@@ -4141,7 +4242,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& weights() const noexcept {
       return _weights;
     }
-  };  // class WtLenLexCmp<Default, check>
+  };  // class WtLenLexCmp<Default, bool>
 
   //! \relates WtLenLexCmp
   //!
@@ -4343,7 +4444,6 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevWtLenLexCmp& operator=(RevWtLenLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~RevWtLenLexCmp() = default;
 
     //! \brief Construct from an alphabet and weights vector.
@@ -4418,7 +4518,11 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevWtLenLexCmp& operator=(RevWtLenLexCmp&&) = default;
 
-    //! \brief Default destructor.
+    //! \brief Copy construct from RevWtLenLexCmp with opposite value for
+    //! \p check.
+    RevWtLenLexCmp(RevWtLenLexCmp<Default, !check> const& that)
+        : _wt_lenlex(that.weights()) {}
+
     ~RevWtLenLexCmp() = default;
 
     //! \brief Construct from a weights vector.
@@ -4469,7 +4573,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& weights() const noexcept {
       return _wt_lenlex.weights();
     }
-  };  // class RevWtLenLexCmp<Default, check>
+  };  // class RevWtLenLexCmp<Default, bool>
 
   //! \relates RevWtLenLexCmp
   //!
@@ -5011,7 +5115,10 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     WtLexCmp& operator=(WtLexCmp&&) = default;
 
-    //! \brief Destructor.
+    //! \brief Copy construct from WtLexCmp with opposite value for \p check.
+    WtLexCmp(WtLexCmp<Default, !check> const& that)
+        : _weights(that.weights()) {}
+
     ~WtLexCmp() = default;
 
     //! \brief Reinitialize the comparison object.
@@ -5146,7 +5253,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& weights() const noexcept {
       return _weights;
     }
-  };  // class WtLexCmp<Default, check>
+  };  // class WtLexCmp<Default, bool>
 
   //! \relates WtLexCmp
   //!
@@ -5344,7 +5451,6 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevWtLexCmp& operator=(RevWtLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~RevWtLexCmp() = default;
 
     //! \brief Construct from an alphabet and weights vector.
@@ -5419,7 +5525,10 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevWtLexCmp& operator=(RevWtLexCmp&&) = default;
 
-    //! \brief Default destructor.
+    //! \brief Copy construct from RevWtLexCmp with opposite value for \p check.
+    RevWtLexCmp(RevWtLexCmp<Default, !check> const& that)
+        : _wt_lex(that.weights()) {}
+
     ~RevWtLexCmp() = default;
 
     //! \brief Construct from a weights vector.
@@ -5470,7 +5579,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& weights() const noexcept {
       return _wt_lex.weights();
     }
-  };  // class RevWtLexCmp<Default, check>
+  };  // class RevWtLexCmp<Default, bool>
 
   //! \relates RevWtLexCmp
   //!
@@ -5656,7 +5765,6 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     LenWtLexCmp& operator=(LenWtLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~LenWtLexCmp() = default;
 
     //! \brief Construct from an alphabet and weights vector.
@@ -5743,8 +5851,11 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     LenWtLexCmp& operator=(LenWtLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~LenWtLexCmp() = default;
+
+    //! \brief Copy construct from LenWtLexCmp with opposite value for \p check.
+    LenWtLexCmp(LenWtLexCmp<Default, !check> const& that)
+        : _wt_lex(that.weights()) {}
 
     //! \brief Construct from a weights vector.
     explicit LenWtLexCmp(std::vector<size_t> const& weights)
@@ -5796,7 +5907,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& weights() const noexcept {
       return _wt_lex.weights();
     }
-  };  // class LenWtLexCmp<Default, check>
+  };  // class LenWtLexCmp<Default, bool>
 
   //! \relates LenWtLexCmp
   //!
@@ -5993,7 +6104,6 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevLenWtLexCmp& operator=(RevLenWtLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~RevLenWtLexCmp() = default;
 
     //! \brief Construct from an alphabet and weights vector.
@@ -6080,8 +6190,12 @@ namespace libsemigroups {
     //! \brief Move assignment operator.
     RevLenWtLexCmp& operator=(RevLenWtLexCmp&&) = default;
 
-    //! \brief Default destructor.
     ~RevLenWtLexCmp() = default;
+
+    //! \brief Copy construct from RevLenWtLexCmp with opposite value for
+    //! \p check.
+    RevLenWtLexCmp(RevLenWtLexCmp<Default, !check> const& that)
+        : _wt_lex(that.weights()) {}
 
     //! \brief Construct from a weights vector.
     explicit RevLenWtLexCmp(std::vector<size_t> const& weights)
@@ -6134,7 +6248,7 @@ namespace libsemigroups {
     [[nodiscard]] std::vector<size_t> const& weights() const noexcept {
       return _wt_lex.weights();
     }
-  };  // class RevLenWtLexCmp<Default, check>
+  };  // class RevLenWtLexCmp<Default, bool>
 
   //! \relates RevLenWtLexCmp
   //!
