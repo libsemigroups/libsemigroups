@@ -373,8 +373,8 @@ namespace libsemigroups {
     //! \brief Returns the number of distinct values \ref native_letter_type
     //! can have.
     //!
-    //! This function returns: the number of distinct values that \ref
-    //! native_letter_type can have if that value can be represented by a
+    //! This function returns: the number of distinct values that
+    //! \ref native_letter_type can have if that value can be represented by a
     //! `size_t`; or `std::numeric_limits<size_t>::max()` if not. For example,
     //! for 64-bit \c size_t the value returned by this function is \f$2 ^ 64 -
     //! 1\f$.
