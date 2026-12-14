@@ -69,12 +69,11 @@ namespace libsemigroups {
             typename RewritingSystem,
             template <typename, bool>
             typename ReductionOrder>
-  template <typename... Args>
   KnuthBendix<Word, RewritingSystem, ReductionOrder>&
   KnuthBendix<Word, RewritingSystem, ReductionOrder>::init(
       congruence_kind      knd,
       Presentation<Word>&& p,
-      Args&&... args) {
+      reduction_order&&    order) {
     using string_type = typename KnuthBendixImpl_::native_word_type;
 
     if constexpr (std::is_signed_v<char>) {
@@ -100,7 +99,7 @@ namespace libsemigroups {
         knd,
         v4::to<Presentation<string_type>>(
             p, [&p](auto x) { return p.alphabet_v4().index_no_checks(x); }),
-        std::forward<Args>(args)...);
+        std::move(order));
     _extra_letter_added = false;
     _generating_pairs.clear();
     _presentation = std::move(p);

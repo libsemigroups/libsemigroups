@@ -156,6 +156,13 @@ namespace libsemigroups {
     //! Type of the rules in the system.
     using rule_type = std::pair<Word, Word>;
 
+    //! \ingroup knuth_bendix_class_mem_types_group
+    //!
+    //! \brief Type of the reduction ordering in the system.
+    //!
+    //! Type of the reduction ordering in the system.
+    using reduction_order = typename RewritingSystem::reduction_order;
+
     //! \ingroup knuth_bendix_class_init_group
     //!
     //! \brief Default constructor.
@@ -229,8 +236,7 @@ namespace libsemigroups {
     //!
     //! \param knd the kind (onesided or twosided) of the congruence.
     //! \param p the presentation.
-    //! \param args parameter pack consisting of the arguments used to
-    //! construct the reduction order (if any).
+    //! \param order the reduction order.
     //!
     //! \throws LibsemigroupsException if \p p is not valid.
     //! \throws LibsemigroupsException if \p p has too many letters in its
@@ -240,10 +246,11 @@ namespace libsemigroups {
     //! from presentations with alphabets containing at most:
     //! * 128 letters if `char` is a signed integer;
     //! * 256 letters if `char` is an unsigned integer.
-    template <typename... Args>
-    KnuthBendix(congruence_kind knd, Presentation<Word>&& p, Args&&... args)
+    KnuthBendix(congruence_kind      knd,
+                Presentation<Word>&& p,
+                reduction_order&&    order = reduction_order())
         : KnuthBendix() {
-      init(knd, std::move(p), std::forward<Args>(args)...);
+      init(knd, std::move(p), std::move(order));
     }
 
     //! \ingroup knuth_bendix_class_init_group
@@ -256,8 +263,7 @@ namespace libsemigroups {
     //!
     //! \param knd the kind (onesided or twosided) of the congruence.
     //! \param p the presentation.
-    //! \param args parameter pack consisting of the arguments used to
-    //! construct the reduction order (if any).
+    //! \param order the reduction order.
     //!
     //! \returns A reference to `*this`.
     //!
@@ -269,10 +275,9 @@ namespace libsemigroups {
     //! from presentations with alphabets containing at most:
     //! * 128 letters if `char` a signed integer;
     //! * 256 letters if `char` is an unsigned integer.
-    template <typename... Args>
     KnuthBendix& init(congruence_kind      knd,
                       Presentation<Word>&& p,
-                      Args&&... args);
+                      reduction_order&& = reduction_order());
 
     //! \ingroup knuth_bendix_class_init_group
     //!
@@ -284,8 +289,7 @@ namespace libsemigroups {
     //!
     //! \param knd the kind (onesided or twosided) of the congruence.
     //! \param p the presentation.
-    //! \param args parameter pack consisting of the arguments used to
-    //! construct the reduction order (if any).
+    //! \param order the reduction order.
     //!
     //! \throws LibsemigroupsException if \p p is not valid.
     //! \throws LibsemigroupsException if \p p has too many letters in its
@@ -295,13 +299,11 @@ namespace libsemigroups {
     //! from presentations with alphabets containing at most:
     //! * 128 letters if `char` is a signed integer;
     //! * 256 letters if `char` is an unsigned integer.
-    template <typename... Args>
     KnuthBendix(congruence_kind           knd,
                 Presentation<Word> const& p,
-                Args&&... args)
+                reduction_order const&    order = reduction_order())
         // call the rval ref constructor
-        : KnuthBendix(knd, Presentation<Word>(p), std::forward<Args>(args)...) {
-    }
+        : KnuthBendix(knd, Presentation<Word>(p), reduction_order(order)) {}
 
     //! \ingroup knuth_bendix_class_init_group
     //!
@@ -313,8 +315,7 @@ namespace libsemigroups {
     //!
     //! \param knd the kind (onesided or twosided) of the congruence.
     //! \param p the presentation.
-    //! \param args parameter pack consisting of the arguments used to
-    //! construct the reduction order (if any).
+    //! \param order the reduction order.
     //!
     //! \returns A reference to `*this`.
     //!
@@ -326,12 +327,11 @@ namespace libsemigroups {
     //! from presentations with alphabets containing at most:
     //! * 128 letters if `char` a signed integer;
     //! * 256 letters if `char` is an unsigned integer.
-    template <typename... Args>
     KnuthBendix& init(congruence_kind           knd,
                       Presentation<Word> const& p,
-                      Args&&... args) {
+                      reduction_order const&    order = reduction_order()) {
       // call the rval ref init
-      return init(knd, Presentation<Word>(p), std::forward<Args>(args)...);
+      return init(knd, Presentation<Word>(p), reduction_order(order));
     }
 
     //! \ingroup knuth_bendix_class_init_group
@@ -766,8 +766,16 @@ namespace libsemigroups {
   //!
   //! Deduction guide to construct a `KnuthBendix<Word>` from a
   //! `Presentation<Word>` const reference.
-  template <typename Word>
-  KnuthBendix(congruence_kind, Presentation<Word> const&) -> KnuthBendix<Word>;
+  template <typename Word,
+            template <typename, bool>
+            typename ReductionOrder,
+            bool Check,
+            typename RewritingSystem
+            = detail::RewritingSystemTrie<ReductionOrder>>
+  KnuthBendix(congruence_kind,
+              Presentation<Word> const&,
+              ReductionOrder<Default, Check> const&)
+      -> KnuthBendix<Word, RewritingSystem>;
 
   //! \ingroup knuth_bendix_class_group
   //!
@@ -778,8 +786,16 @@ namespace libsemigroups {
   //! Deduction guide to construct a `KnuthBendix<Word>` from a
   //!
   //! `Presentation<Word>` rvalue reference.
-  template <typename Word>
-  KnuthBendix(congruence_kind, Presentation<Word>&&) -> KnuthBendix<Word>;
+  template <typename Word,
+            template <typename, bool>
+            typename ReductionOrder,
+            bool Check,
+            typename RewritingSystem
+            = detail::RewritingSystemTrie<ReductionOrder>>
+  KnuthBendix(congruence_kind,
+              Presentation<Word>&&,
+              ReductionOrder<Default, Check>&&)
+      -> KnuthBendix<Word, RewritingSystem>;
 
   //! \ingroup knuth_bendix_class_group
   //!

@@ -85,24 +85,24 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(0).max(5).count() == 1206);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(2).max(2) | to_vector())
-            == std::vector<std::string>({"AB",
-                                         "AC",
-                                         "Ab",
-                                         "Ac",
-                                         "BA",
-                                         "BC",
-                                         "Bc",
-                                         "CA",
-                                         "CB",
-                                         "CC",
-                                         "Cb",
-                                         "bA",
-                                         "bC",
-                                         "bc",
-                                         "cA",
-                                         "cB",
-                                         "cb",
-                                         "cc"}));
+            == std::vector({"AB"s,
+                            "AC"s,
+                            "Ab"s,
+                            "Ac"s,
+                            "BA"s,
+                            "BC"s,
+                            "Bc"s,
+                            "CA"s,
+                            "CB"s,
+                            "CC"s,
+                            "Cb"s,
+                            "bA"s,
+                            "bC"s,
+                            "bc"s,
+                            "cA"s,
+                            "cB"s,
+                            "cb"s,
+                            "cc"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -126,7 +126,7 @@ namespace libsemigroups {
             == 4);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(9) | to_vector())
-            == std::vector<std::string>({"a", "b", "aa", "ab"}));
+            == std::vector({"a"s, "b"s, "aa"s, "ab"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -151,19 +151,19 @@ namespace libsemigroups {
             == POSITIVE_INFINITY);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(3) | to_vector())
-            == std::vector<std::string>({"a",
-                                         "b",
-                                         "aa",
-                                         "ab",
-                                         "ba",
-                                         "bb",
-                                         "aab",
-                                         "aba",
-                                         "abb",
-                                         "baa",
-                                         "bab",
-                                         "bba",
-                                         "bbb"}));
+            == std::vector({"a"s,
+                            "b"s,
+                            "aa"s,
+                            "ab"s,
+                            "ba"s,
+                            "bb"s,
+                            "aab"s,
+                            "aba"s,
+                            "abb"s,
+                            "baa"s,
+                            "bab"s,
+                            "bba"s,
+                            "bbb"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -247,7 +247,7 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(1).max(5).count() == 17'921);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(1) | to_vector())
-            == std::vector<std::string>({"a", "b", "c", "d", "e", "f", "g"}));
+            == std::vector({"a"s, "b"s, "c"s, "d"s, "e"s, "f"s, "g"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -276,9 +276,8 @@ namespace libsemigroups {
     REQUIRE(kb.number_of_classes() == POSITIVE_INFINITY);
     REQUIRE(knuth_bendix::normal_forms(kb).min(1).max(5).count() == 35'199);
     auto nf = knuth_bendix::normal_forms(kb);
-    REQUIRE(
-        (nf.min(1).max(1) | to_vector())
-        == std::vector<std::string>({"a", "b", "c", "d", "e", "f", "g", "h"}));
+    REQUIRE((nf.min(1).max(1) | to_vector())
+            == std::vector({"a"s, "b"s, "c"s, "d"s, "e"s, "f"s, "g"s, "h"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -304,9 +303,8 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(1).max(5).count() == 34'819);
 
     auto nf = knuth_bendix::normal_forms(kb);
-    REQUIRE(
-        (nf.min(1).max(1) | to_vector())
-        == std::vector<std::string>({"a", "b", "c", "d", "e", "f", "g", "h"}));
+    REQUIRE((nf.min(1).max(1) | to_vector())
+            == std::vector({"a"s, "b"s, "c"s, "d"s, "e"s, "f"s, "g"s, "h"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -338,8 +336,8 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(1).max(5).count() == 102'255);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(1) | to_vector())
-            == std::vector<std::string>(
-                {"a", "b", "c", "d", "e", "f", "g", "h", "i", "j"}));
+            == std::vector(
+                {"a"s, "b"s, "c"s, "d"s, "e"s, "f"s, "g"s, "h"s, "i"s, "j"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE(
@@ -371,8 +369,18 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(1).max(5).count() == 255'932);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(1) | to_vector())
-            == std::vector<std::string>(
-                {"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"}));
+            == std::vector({"a"s,
+                            "b"s,
+                            "c"s,
+                            "d"s,
+                            "e"s,
+                            "f"s,
+                            "g"s,
+                            "h"s,
+                            "i"s,
+                            "j"s,
+                            "k"s,
+                            "l"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -428,7 +436,7 @@ namespace libsemigroups {
             == POSITIVE_INFINITY);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(0).max(1) | to_vector())
-            == std::vector<std::string>({"", "A", "B", "a", "b", "c"}));
+            == std::vector({""s, "A"s, "B"s, "a"s, "b"s, "c"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -508,7 +516,7 @@ namespace libsemigroups {
             == POSITIVE_INFINITY);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(1) | to_vector())
-            == std::vector<std::string>({"a", "b", "c"}));
+            == std::vector({"a"s, "b"s, "c"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -554,11 +562,12 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(0).max(POSITIVE_INFINITY).count()
             == POSITIVE_INFINITY);
     auto nf = knuth_bendix::normal_forms(kb);
-    REQUIRE((nf.min(0).max(3) | to_vector())
-            == std::vector<std::string>(
-                {"",    "a",   "A",   "b",   "B",   "aa",  "ab",  "aB",  "AA",
-                 "Ab",  "AB",  "bb",  "BB",  "aaa", "aab", "aaB", "abb", "aBB",
-                 "AAA", "AAb", "AAB", "Abb", "ABB", "bbb", "BBB"}));
+    REQUIRE(
+        (nf.min(0).max(3) | to_vector())
+        == std::vector({""s,    "a"s,   "A"s,   "b"s,   "B"s,   "aa"s,  "ab"s,
+                        "aB"s,  "AA"s,  "Ab"s,  "AB"s,  "bb"s,  "BB"s,  "aaa"s,
+                        "aab"s, "aaB"s, "abb"s, "aBB"s, "AAA"s, "AAb"s, "AAB"s,
+                        "Abb"s, "ABB"s, "bbb"s, "BBB"s}));
   }
 
   // This group is actually D_22 (although it wasn't meant to be). All
@@ -632,10 +641,10 @@ namespace libsemigroups {
     auto nf = knuth_bendix::normal_forms(kb);
     // codespell:begin-ignore
     REQUIRE((nf.min(0).max(3) | to_vector())
-            == std::vector<std::string>({"",    "A",   "B",   "C",  "D",  "Y",
-                                         "F",   "AB",  "AC",  "AD", "AY", "AF",
-                                         "BA",  "BD",  "BY",  "CY", "DB", "ABA",
-                                         "ABD", "ABY", "ACY", "ADB"}));
+            == std::vector({""s,    "A"s,   "B"s,   "C"s,  "D"s,  "Y"s,
+                            "F"s,   "AB"s,  "AC"s,  "AD"s, "AY"s, "AF"s,
+                            "BA"s,  "BD"s,  "BY"s,  "CY"s, "DB"s, "ABA"s,
+                            "ABD"s, "ABY"s, "ACY"s, "ADB"s}));
     // codespell:end-ignore
   }
 
@@ -683,11 +692,11 @@ namespace libsemigroups {
             == 24);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(0).max(6) | to_vector())
-            == std::vector<std::string>(
-                {"",     "a",    "b",     "B",     "ab",    "aB",
-                 "ba",   "Ba",   "aba",   "aBa",   "bab",   "baB",
-                 "Bab",  "BaB",  "abab",  "abaB",  "aBab",  "aBaB",
-                 "baBa", "Baba", "abaBa", "aBaba", "baBab", "abaBab"}));
+            == std::vector({""s,      "a"s,     "b"s,     "B"s,     "ab"s,
+                            "aB"s,    "ba"s,    "Ba"s,    "aba"s,   "aBa"s,
+                            "bab"s,   "baB"s,   "Bab"s,   "BaB"s,   "abab"s,
+                            "abaB"s,  "aBab"s,  "aBaB"s,  "baBa"s,  "Baba"s,
+                            "abaBa"s, "aBaba"s, "baBab"s, "abaBab"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -870,10 +879,18 @@ namespace libsemigroups {
     REQUIRE(kb.number_of_classes() == 11);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE(nf.min(1).max(POSITIVE_INFINITY).count() == 11);
-    REQUIRE(
-        (nf | to_vector())
-        == std::vector<std::string>(
-            {"a", "b", "c", "d", "e", "aa", "ac", "ad", "bb", "be", "aad"}));
+    REQUIRE((nf | to_vector())
+            == std::vector({"a"s,
+                            "b"s,
+                            "c"s,
+                            "d"s,
+                            "e"s,
+                            "aa"s,
+                            "ac"s,
+                            "ad"s,
+                            "bb"s,
+                            "be"s,
+                            "aad"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -899,10 +916,19 @@ namespace libsemigroups {
     REQUIRE(kb.number_of_classes() == 12);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE(nf.min(0).max(POSITIVE_INFINITY).count() == 12);
-    REQUIRE(
-        (nf | to_vector())
-        == std::vector<std::string>(
-            {"", "a", "b", "c", "d", "e", "f", "aa", "ac", "ae", "bd", "df"}));
+    REQUIRE((nf | to_vector())
+            == std::vector({""s,
+                            "a"s,
+                            "b"s,
+                            "c"s,
+                            "d"s,
+                            "e"s,
+                            "f"s,
+                            "aa"s,
+                            "ac"s,
+                            "ae"s,
+                            "bd"s,
+                            "df"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -961,11 +987,11 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(0).max(POSITIVE_INFINITY).count()
             == 120);
     auto nf = knuth_bendix::normal_forms(kb);
-    REQUIRE((nf.min(0).max(3) | to_vector())
-            == std::vector<std::string>({"",    "A",   "B",   "b",   "AB",
-                                         "Ab",  "BA",  "BB",  "bA",  "bb",
-                                         "ABA", "ABB", "AbA", "Abb", "BAB",
-                                         "BAb", "BBA", "bAB", "bAb", "bbA"}));
+    REQUIRE(
+        (nf.min(0).max(3) | to_vector())
+        == std::vector({""s,    "A"s,   "B"s,   "b"s,   "AB"s,  "Ab"s,  "BA"s,
+                        "BB"s,  "bA"s,  "bb"s,  "ABA"s, "ABB"s, "AbA"s, "Abb"s,
+                        "BAB"s, "BAb"s, "BBA"s, "bAB"s, "bAb"s, "bbA"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -994,13 +1020,13 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(0).max(POSITIVE_INFINITY).count()
             == 336);
     auto nf = knuth_bendix::normal_forms(kb);
-    REQUIRE(
-        (nf.min(0).max(3) | to_vector())
-        == std::vector<std::string>(
-            {"",    "a",   "b",   "A",   "B",   "aa",  "ab",  "aB",  "ba",
-             "bb",  "bA",  "Ab",  "AA",  "AB",  "Ba",  "BA",  "aaa", "aab",
-             "aaB", "aba", "abb", "abA", "aBa", "aBA", "baa", "bab", "baB",
-             "bbA", "bAA", "Aba", "AAb", "AAA", "AAB", "ABa", "Baa", "BAA"}));
+    REQUIRE((nf.min(0).max(3) | to_vector())
+            == std::vector({""s,    "a"s,   "b"s,   "A"s,   "B"s,   "aa"s,
+                            "ab"s,  "aB"s,  "ba"s,  "bb"s,  "bA"s,  "Ab"s,
+                            "AA"s,  "AB"s,  "Ba"s,  "BA"s,  "aaa"s, "aab"s,
+                            "aaB"s, "aba"s, "abb"s, "abA"s, "aBa"s, "aBA"s,
+                            "baa"s, "bab"s, "baB"s, "bbA"s, "bAA"s, "Aba"s,
+                            "AAb"s, "AAA"s, "AAB"s, "ABa"s, "Baa"s, "BAA"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -1025,8 +1051,16 @@ namespace libsemigroups {
 
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(0).max(3) | to_vector())
-            == std::vector<std::string>(
-                {"", "a", "b", "aa", "ba", "bb", "aaa", "baa", "bba", "bbb"}));
+            == std::vector({""s,
+                            "a"s,
+                            "b"s,
+                            "aa"s,
+                            "ba"s,
+                            "bb"s,
+                            "aaa"s,
+                            "baa"s,
+                            "bba"s,
+                            "bbb"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -1053,9 +1087,8 @@ namespace libsemigroups {
     REQUIRE(kb.number_of_classes() == POSITIVE_INFINITY);
     REQUIRE(knuth_bendix::normal_forms(kb).min(0).max(9).count() == 19);
     auto nf = knuth_bendix::normal_forms(kb);
-    REQUIRE(
-        (nf.min(0).max(3) | to_vector())
-        == std::vector<std::string>({"", "a", "c", "aa", "cc", "aaa", "ccc"}));
+    REQUIRE((nf.min(0).max(3) | to_vector())
+            == std::vector({""s, "a"s, "c"s, "aa"s, "cc"s, "aaa"s, "ccc"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -1078,7 +1111,7 @@ namespace libsemigroups {
     REQUIRE(knuth_bendix::normal_forms(kb).min(1).max(9).count() == 18);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(3) | to_vector())
-            == std::vector<std::string>({"a", "b", "ab", "ba", "aba", "bab"}));
+            == std::vector({"a"s, "b"s, "ab"s, "ba"s, "aba"s, "bab"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -1103,19 +1136,19 @@ namespace libsemigroups {
             == 243);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(3) | to_vector())
-            == std::vector<std::string>({"a",
-                                         "b",
-                                         "aa",
-                                         "ab",
-                                         "ba",
-                                         "bb",
-                                         "aab",
-                                         "aba",
-                                         "abb",
-                                         "baa",
-                                         "bab",
-                                         "bba",
-                                         "bbb"}));
+            == std::vector({"a"s,
+                            "b"s,
+                            "aa"s,
+                            "ab"s,
+                            "ba"s,
+                            "bb"s,
+                            "aab"s,
+                            "aba"s,
+                            "abb"s,
+                            "baa"s,
+                            "bab"s,
+                            "bba"s,
+                            "bbb"s}));
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("KnuthBendix",
@@ -1140,19 +1173,19 @@ namespace libsemigroups {
             == 99);
     auto nf = knuth_bendix::normal_forms(kb);
     REQUIRE((nf.min(1).max(3) | to_vector())
-            == std::vector<std::string>({"a",
-                                         "b",
-                                         "aa",
-                                         "ab",
-                                         "ba",
-                                         "bb",
-                                         "aab",
-                                         "aba",
-                                         "abb",
-                                         "baa",
-                                         "bab",
-                                         "bba",
-                                         "bbb"}));
+            == std::vector({"a"s,
+                            "b"s,
+                            "aa"s,
+                            "ab"s,
+                            "ba"s,
+                            "bb"s,
+                            "aab"s,
+                            "aba"s,
+                            "abb"s,
+                            "baa"s,
+                            "bab"s,
+                            "bba"s,
+                            "bbb"s}));
   }
 
   LIBSEMIGROUPS_TEST_CASE("KnuthBendix",
@@ -1168,8 +1201,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "dc"s, ""s);
     presentation::add_rule(p, "ca"s, "ac"s);
 
-    KnuthBendix<std::string, detail::RewritingSystemTrie<WtLenLexCmp>> kb(
-        twosided, p, std::vector<size_t>({2, 2, 2, 2}));
+    KnuthBendix kb(twosided, p, WtLenLexCmp({2, 2, 2, 2}));
 
     REQUIRE(!kb.rewriting_system().confluent());
     kb.run();
