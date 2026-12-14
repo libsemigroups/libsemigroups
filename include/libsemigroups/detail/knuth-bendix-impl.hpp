@@ -219,34 +219,30 @@ namespace libsemigroups {
 
       ~KnuthBendixImpl();
 
-      template <typename... Args>
       KnuthBendixImpl(congruence_kind                       knd,
                       Presentation<native_word_type> const& p,
-                      Args&&... args)
+                      reduction_order const&                order)
           : KnuthBendixImpl() {
-        init(knd, p, std::forward<Args>(args)...);
+        init(knd, p, order);
       }
 
-      template <typename... Args>
       KnuthBendixImpl& init(congruence_kind                       knd,
                             Presentation<native_word_type> const& p,
-                            Args&&... args) {
+                            reduction_order const&                order) {
         // Call rvalue ref init
-        return init(knd, Presentation(p), std::forward<Args>(args)...);
+        return init(knd, Presentation(p), reduction_order(order));
       }
 
-      template <typename... Args>
       KnuthBendixImpl(congruence_kind                  knd,
                       Presentation<native_word_type>&& p,
-                      Args&&... args)
+                      reduction_order&&                order)
           : KnuthBendixImpl() {
-        init(knd, std::move(p), std::forward<Args>(args)...);
+        init(knd, std::move(p), std::move(order));
       }
 
-      template <typename... Args>
       KnuthBendixImpl& init(congruence_kind                  knd,
                             Presentation<native_word_type>&& p,
-                            Args&&... args);
+                            reduction_order&&                order);
 
       // TODO(1) construct/init from kind and KnuthBendixImpl const&, for
       // consistency with ToddCoxeterImpl

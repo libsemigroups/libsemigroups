@@ -90,8 +90,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "Bvbuv"s, ""s);
     presentation::add_rule(p, "Bwbw"s, ""s);
 
-    using RewritingSystem = detail::RewritingSystemTrie<LenLexCmp>;
-    KnuthBendix<std::string, RewritingSystem> kb(congruence_kind::onesided, p);
+    KnuthBendix kb(congruence_kind::onesided, p);
 
     SECTION("l3231") {
       kb.run();
@@ -139,8 +138,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "zzYZyZxzXXYzyZZxxZXzxxZXz"s, ""s);
     presentation::add_rule(p, "xxZXzXyxYYZxzXXyyXYxyyXYx"s, ""s);
 
-    using RewritingSystem = detail::RewritingSystemTrie<LenLexCmp>;
-    KnuthBendix<std::string, RewritingSystem> kb(congruence_kind::twosided, p);
+    KnuthBendix kb(congruence_kind::twosided, p);
     kb.run();
     REQUIRE(kb.rewriting_system().number_of_rules() == 6);
     REQUIRE(kb.number_of_classes() == 1);
@@ -179,8 +177,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "ha"s, "c"s);
     presentation::add_rule(p, "aaaaa"s, ""s);
 
-    using RewritingSystem = detail::RewritingSystemTrie<LenLexCmp>;
-    KnuthBendix<std::string, RewritingSystem> kb(congruence_kind::twosided, p);
+    KnuthBendix kb(congruence_kind::twosided, p);
     kb.run();
     REQUIRE(kb.rewriting_system().number_of_rules() == 4058);
     REQUIRE(kb.number_of_classes() == 1215);
@@ -212,9 +209,7 @@ namespace libsemigroups {
     presentation::add_rule(p, "efa"s, "b"s);
     presentation::add_rule(p, "fab"s, "c"s);
 
-    using RewritingSystem = detail::RewritingSystemTrie<LenLexCmp>;
-    KnuthBendix<std::string, RewritingSystem> kb;
-    kb.init(congruence_kind::twosided, p);
+    KnuthBendix kb(congruence_kind::twosided, p, LenLexCmp());
     kb.run();
     REQUIRE(kb.rewriting_system().number_of_rules() == 1'568);
     REQUIRE(kb.number_of_classes() == 1'512);

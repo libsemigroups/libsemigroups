@@ -176,18 +176,17 @@ namespace libsemigroups {
     KnuthBendixImpl<RewritingSystem>::~KnuthBendixImpl() = default;
 
     template <typename RewritingSystem>
-    template <typename... Args>
     KnuthBendixImpl<RewritingSystem>&
     KnuthBendixImpl<RewritingSystem>::init(congruence_kind                  knd,
                                            Presentation<native_word_type>&& p,
-                                           Args&&... args) {
+                                           reduction_order&& order) {
       // TODO(1) assert that the alphabet + rules are good
-      // validate(p);
+      // validate(p); in a "make" overload
       LIBSEMIGROUPS_ASSERT(alphabet::is_normalized(p.alphabet_v4()));
       init();
       kind(knd);
-      _rewriting_system.order().init(std::forward<Args>(args)...);
-      _presentation = std::move(p);
+      _rewriting_system.order() = std::move(order);
+      _presentation             = std::move(p);
       init_from_internal_presentation();
       return *this;
     }
