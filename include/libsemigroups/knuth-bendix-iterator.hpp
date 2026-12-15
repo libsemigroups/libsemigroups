@@ -72,13 +72,17 @@ namespace libsemigroups {
 
   //! \ingroup knuth_bendix_group
   //!
-  //! \brief An input iterator over confluent rewriting systems that uses the
-  //! Knuth-Bendix algorithm.
+  //! \brief An input iterator over locally confluent rewriting systems that
+  //! uses the Knuth-Bendix algorithm.
   //!
-  //! This class enumerates confluent rewriting systems obtained from a
+  //! This class enumerates locally confluent rewriting systems obtained from a
   //! backtracking version of the Knuth-Bendix algorithm. The iterator is
   //! bounded by a maximum rewriting depth and a maximum number of rules in the
-  //! rewriting system.
+  //! rewriting system. The aim of this process is to find a locally confluent
+  //! rewriting system defining a semigroup or monoid isomorphic to the input
+  //! presentation. Note that termination of any such rewriting system is not
+  //! considered by this function; and, in particular, the rules in the system
+  //! are oriented arbitrarily so that it is locally confluent.
   //!
   //! A default-constructed iterator is an end iterator. The comparison
   //! operators are weak comparisons intended primarily for comparing an
@@ -206,36 +210,39 @@ namespace libsemigroups {
       return !(operator==(that));
     }
 
-    //! \brief Returns the current confluent rewriting system.
+    //! \brief Returns the current locally confluent rewriting system.
     //!
-    //! Returns the current confluent rewriting system, represented as an
-    //! oriented presentation.
+    //! Returns the current locally confluent rewriting system, represented as
+    //! an oriented presentation.
     //!
     //! \returns A const reference to the current presentation.
     [[nodiscard]] const_reference operator*() const noexcept {
       return _output_presentation;
     }
 
-    //! \brief Returns a const pointer to the current confluent rewriting
-    //! system.
+    //! \brief Returns a const pointer to the current locally confluent
+    //! rewriting system.
     //!
-    //! Returns a constpointer to the current confluent rewriting system.
+    //! Returns a constpointer to the current locally confluent rewriting
+    //! system.
     //!
     //! \returns A const pointer to the current presentation.
     [[nodiscard]] const_pointer operator->() const noexcept {
       return &(_output_presentation);
     }
 
-    //! \brief Advances the iterator to the next confluent rewriting system.
+    //! \brief Advances the iterator to the next locally confluent rewriting
+    //! system.
     //!
-    //! Advances the iterator to the next confluent rewriting system.
+    //! Advances the iterator to the next locally confluent rewriting system.
     //!
     //! \returns A reference to this iterator.
     KnuthBendixIterator& operator++();
 
-    //! \brief Advances the iterator to the next confluent rewriting system.
+    //! \brief Advances the iterator to the next locally confluent rewriting
+    //! system.
     //!
-    //! Advances the iterator to the next confluent rewriting system.
+    //! Advances the iterator to the next locally confluent rewriting system.
     //!
     //! \returns The previous iterator value.
     KnuthBendixIterator operator++(int) {
@@ -303,10 +310,11 @@ namespace libsemigroups {
 
   //! \relates KnuthBendixIterator
   //!
-  //! \brief Returns an iterator to the first confluent rewriting system.
+  //! \brief Returns an iterator to the first locally confluent rewriting
+  //! system.
   //!
-  //! This function returns an iterator to the first confluent rewriting system
-  //! over \p p, with the constraints that no word is rewritten more than
+  //! This function returns an iterator to the first locally confluent rewriting
+  //! system over \p p, with the constraints that no word is rewritten more than
   //! \p max_depth times, and that no more than \p max_queue_size rules are
   //! stored while processing the presentation.
   //!
@@ -326,12 +334,13 @@ namespace libsemigroups {
 
   //! \relates KnuthBendixIterator
   //!
-  //! \brief Returns the end iterator for the confluent rewriting systems.
+  //! \brief Returns the end iterator for the locally confluent rewriting
+  //! systems.
   //!
-  //! This function returns an end iterator for the confluent rewriting systems
-  //! over \p p, with the constraints that no word is rewritten more than
-  //! \p max_depth times, and that no more than \p max_queue_size rules are
-  //! stored while processing the presentation.
+  //! This function returns an end iterator for the locally confluent rewriting
+  //! systems over \p p, with the constraints that no word is rewritten more
+  //! than \p max_depth times, and that no more than \p max_queue_size rules
+  //! are stored while processing the presentation.
   //!
   //! \param 1 the presentation passed to
   //! \ref begin_knuth_bendix_iterator.
