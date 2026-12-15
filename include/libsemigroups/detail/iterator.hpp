@@ -250,6 +250,22 @@ namespace libsemigroups {
         return _wrapped_iter - that._wrapped_iter;
       }
 
+      template <typename Sfinae   = Traits,
+                typename Operator = typename Sfinae::EqualTo>
+      friend constexpr auto operator==(IteratorBase const& lhs,
+                                       IteratorBase const& rhs) noexcept
+          -> ReturnTypeIfNotExists<Operator, bool> {
+        return lhs._wrapped_iter == rhs._wrapped_iter;
+      }
+
+      template <typename Sfinae   = Traits,
+                typename Operator = typename Sfinae::EqualTo>
+      friend constexpr auto operator!=(IteratorBase const& lhs,
+                                       IteratorBase const& rhs) noexcept
+          -> ReturnTypeIfNotExists<Operator, bool> {
+        return lhs._wrapped_iter != rhs._wrapped_iter;
+      }
+
      private:
       ////////////////////////////////////////////////////////////////////////
       // IteratorBase - data - private
@@ -295,8 +311,6 @@ namespace libsemigroups {
         return _state;
       }
 
-      using IteratorBaseAlias::operator==;
-      using IteratorBaseAlias::operator!=;
       using IteratorBaseAlias::operator<;  // NOLINT()
       using IteratorBaseAlias::operator>;  // NOLINT()
       using IteratorBaseAlias::operator<=;
@@ -480,8 +494,6 @@ namespace libsemigroups {
 
       virtual ~IteratorStatelessBase() = default;
 
-      using IteratorBaseAlias::operator==;
-      using IteratorBaseAlias::operator!=;
       using IteratorBaseAlias::operator<;  // NOLINT(whitespace/operators)
       using IteratorBaseAlias::operator>;  // NOLINT(whitespace/operators)
       using IteratorBaseAlias::operator<=;
