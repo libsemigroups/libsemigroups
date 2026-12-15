@@ -28,10 +28,10 @@
 using namespace libsemigroups::literals;
 
 namespace libsemigroups {
-  // action.hpp: Line 59
+  // action.hpp: Line 58
   LIBSEMIGROUPS_TEST_CASE("docs",
                           "000",
-                          "./include/libsemigroups/action.hpp:59",
+                          "./include/libsemigroups/action.hpp:58",
                           "[docs][quick][no-valgrind]") {
     RightAction<PPerm<16>, PPerm<16>, ImageRightAction<PPerm<16>, PPerm<16>>> o;
     o.add_seed(PPerm<16>::one(16));
@@ -55,10 +55,10 @@ namespace libsemigroups {
     REQUIRE(o.size() == 65536);
   }
 
-  // action.hpp: Line 141
+  // action.hpp: Line 140
   LIBSEMIGROUPS_TEST_CASE("docs",
                           "001",
-                          "./include/libsemigroups/action.hpp:141",
+                          "./include/libsemigroups/action.hpp:140",
                           "[docs][quick][no-valgrind]") {
     auto rg = ReportGuard(true);
     RightAction<PPerm<16>, PPerm<16>, ImageRightAction<PPerm<16>, PPerm<16>>> o;
@@ -261,10 +261,10 @@ namespace libsemigroups {
     REQUIRE((*kbb == expected) == true);
   }
 
-  // konieczny.hpp: Line 69
+  // konieczny.hpp: Line 68
   LIBSEMIGROUPS_TEST_CASE("docs",
                           "010",
-                          "./include/libsemigroups/konieczny.hpp:69",
+                          "./include/libsemigroups/konieczny.hpp:68",
                           "[docs][quick][no-valgrind]") {
     auto S = make<Konieczny>(
         {BMat8({{0, 1, 0, 0}, {1, 0, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}}),
