@@ -18,7 +18,7 @@
 
 #define CATCH_CONFIG_ENABLE_PAIR_STRINGMAKER
 
-#include <algorithm>         // for all_of, equal, fill, is_sorted, sort
+#include <algorithm>         // for all_of, equal, fill, is_sorted, rotate, sort
 #include <chrono>            // for milliseconds
 #include <cmath>             // for pow
 #include <cstddef>           // for size_t
@@ -3989,7 +3989,7 @@ End;)xxx");
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "110",
-                                   "sort_rules comparator exceptions",
+                                   "sort_rules and are_rules_sorted errors",
                                    "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,
@@ -4000,18 +4000,23 @@ End;)xxx");
     presentation::add_rule(p, W({0}), W({1}));
     auto const original = p.rules;
 
+    auto const check = [&p](auto const& cmp, std::string const& expected) {
+      REQUIRE_EXCEPTION_MSG(presentation::sort_rules(p, cmp), expected);
+      REQUIRE_EXCEPTION_MSG(
+          std::ignore = presentation::are_rules_sorted(p, cmp), expected);
+    };
+
     SECTION("custom comparator") {
       auto const cmp = [](auto, auto, auto, auto) -> bool {
         LIBSEMIGROUPS_EXCEPTION("comparator failed");
       };
-      REQUIRE_THROWS_AS(presentation::sort_rules(p, cmp),
-                        LibsemigroupsException);
+      check(cmp, "comparator failed");
     }
 
     SECTION("WtLexCmp has no weight for the letter 2") {
       WtLexCmp const cmp({1, 2});
-      REQUIRE_EXCEPTION_MSG(
-          presentation::sort_rules(p, cmp),
+      check(
+          cmp,
           "letter value not compatible with weights, expected value in [0, 2), "
           "found 2 in position 1");
     }
@@ -4024,7 +4029,7 @@ End;)xxx");
                 ? "invalid letter (char with value) 2, valid letters "
                   "are (char values) [0, 1]"
                 : "invalid letter 2, valid letters are [0, 1]";
-      REQUIRE_EXCEPTION_MSG(presentation::sort_rules(p, cmp), expected);
+      check(cmp, expected);
     }
 
     REQUIRE(p.rules == original);
@@ -4037,8 +4042,10 @@ End;)xxx");
                           Args const&... args) {
       auto const check = [&p](auto const& cmp) {
         INFO(to_human_readable_repr(cmp));
+        REQUIRE(!presentation::are_rules_sorted(p, cmp));
         auto q = p;
         presentation::sort_rules(q, cmp);
+        REQUIRE(presentation::are_rules_sorted(q, cmp));
 
         // Each original rule must still occur with its sides in the same order.
         REQUIRE(q.rules.size() == p.rules.size());
@@ -4052,6 +4059,11 @@ End;)xxx");
         }
         // Use the two-word overload on explicitly concatenated rules.
         REQUIRE(std::is_sorted(words.begin(), words.end(), cmp));
+
+        // Leave only the last two rules out of order.
+        auto const end = q.rules.end();
+        std::rotate(end - 4, end - 2, end);
+        REQUIRE(!presentation::are_rules_sorted(q, cmp));
       };
 
       check(Cmp<Default, true>(args...));
@@ -4065,7 +4077,7 @@ End;)xxx");
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
                                    "111",
-                                   "sort_rules with all order comparators",
+                                   "sort_rules and are_rules_sorted (Cmp)",
                                    "[quick][presentation-helpers]",
                                    std::string,
                                    word_type,

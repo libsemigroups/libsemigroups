@@ -357,11 +357,17 @@ namespace libsemigroups {
       detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
       auto const&  rules = p.rules;
       size_t const n     = rules.size() / 2;
-      return is_sorted((seq<size_t>() | take(n)),
-                       [&rules, &cmp](auto i, auto j) {
-                         return cmp(chain(rules[2 * i], rules[2 * i + 1]),
-                                    chain(rules[2 * j], rules[2 * j + 1]));
-                       });
+      // NOTE: we don't use rx::sort here because it is marked "noexcept" and so
+      // if Compare throws, the exception is not propagated correctly.
+      auto indices = detail::IntRange<size_t>(0, n);
+      return std::is_sorted(
+          indices.begin(), indices.end(), [&rules, &cmp](auto i, auto j) {
+            auto [f1, l1]
+                = detail::chain_iterators(rules[2 * i], rules[2 * i + 1]);
+            auto [f2, l2]
+                = detail::chain_iterators(rules[2 * j], rules[2 * j + 1]);
+            return cmp(f1, l1, f2, l2);
+          });
     }
 
     template <typename Word>

@@ -47,10 +47,11 @@
 #include "ukkonen.hpp"             // for Ukkonen, add_words
 #include "words-helpers.hpp"       // for human_readable_letter
 
-#include "detail/fmt.hpp"     // for format
-#include "detail/print.hpp"   // for to_printable
-#include "detail/string.hpp"  // for group_digits, maximu...
-#include "detail/uf.hpp"      // for Duf
+#include "detail/fmt.hpp"        // for format
+#include "detail/int-range.hpp"  // for IntRange
+#include "detail/print.hpp"      // for to_printable
+#include "detail/string.hpp"     // for group_digits, maximu...
+#include "detail/uf.hpp"         // for Duf
 
 namespace libsemigroups {
 
