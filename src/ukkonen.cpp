@@ -404,13 +404,11 @@ namespace libsemigroups {
 
     size_t number_of_distinct_subwords(Ukkonen const& u) {
       auto nodes = u.nodes();
-      return std::accumulate(nodes.cbegin(),
-                             nodes.cend(),
-                             size_t(0),
-                             [](size_t& tot, auto const& n) {
-                               tot += n.length();
-                               return tot;
-                             })
+      return std::accumulate(
+                 nodes.cbegin(),
+                 nodes.cend(),
+                 size_t(0),
+                 [](size_t tot, auto const& n) { return tot + n.length(); })
              - (u.length_of_distinct_words() + u.number_of_distinct_words())
              + 1;  // empty word
     }
