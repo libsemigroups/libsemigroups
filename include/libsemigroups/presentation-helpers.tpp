@@ -1051,24 +1051,23 @@ namespace libsemigroups {
     template <typename Word, typename Compare>
     void sort_rules(Presentation<Word>& p, Compare cmp) {
       using rx::chain;
-      using rx::seq;
-      using rx::sort;
-      using rx::take;
-      using rx::to_vector;
       detail::throw_if_odd_number_of_rules(p.rules.begin(), p.rules.end());
 
       auto&        rules = p.rules;
       size_t const n     = rules.size() / 2;
 
-      // Create a permutation of the even indexed entries in vec
+      // Create a permutation of the even indexed entries in <perm>
       // TODO(2) be nice to not have to create perm here but I couldn't quite
       // figure out how to remove it.
-      auto perm
-          = (seq<size_t>() | take(n) | sort([&rules, &cmp](auto i, auto j) {
-               return cmp(chain(rules[2 * i], rules[2 * i + 1]),
-                          chain(rules[2 * j], rules[2 * j + 1]));
-             })
-             | to_vector());
+      // NOTE: we don't use rx::sort here because it is marked "noexcept" and so
+      // if Compare throws, the exception is not propagated correctly.
+      std::vector<size_t> perm(n);
+      std::iota(perm.begin(), perm.end(), size_t{0});
+      std::sort(perm.begin(), perm.end(), [&rules, &cmp](auto i, auto j) {
+        auto [f1, l1] = detail::chain_iterators(rules[2 * i], rules[2 * i + 1]);
+        auto [f2, l2] = detail::chain_iterators(rules[2 * j], rules[2 * j + 1]);
+        return cmp(f1, l1, f2, l2);
+      });
       // Apply the permutation (adapted from
       // detail/stl.hpp:apply_permutation)
       for (size_t i = 0; i < n; ++i) {

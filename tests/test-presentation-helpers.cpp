@@ -18,7 +18,7 @@
 
 #define CATCH_CONFIG_ENABLE_PAIR_STRINGMAKER
 
-#include <algorithm>         // for all_of, equal, fill, sort
+#include <algorithm>         // for all_of, equal, fill, is_sorted, sort
 #include <chrono>            // for milliseconds
 #include <cmath>             // for pow
 #include <cstddef>           // for size_t
@@ -36,16 +36,17 @@
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
+#include "libsemigroups/alphabet-class.hpp"        // for Alphabet
 #include "libsemigroups/alphabet-helpers.hpp"      // for can_be_normalized
 #include "libsemigroups/bipart.hpp"                // for Bipartition
 #include "libsemigroups/constants.hpp"             // for operator==, operator!=
 #include "libsemigroups/exception.hpp"             // for LibsemigroupsException
 #include "libsemigroups/froidure-pin.hpp"          // for FroidurePin
 #include "libsemigroups/knuth-bendix-helpers.hpp"  // for redundant_rule
-#include "libsemigroups/order.hpp"                 // for LenLexCmp, shor...
+#include "libsemigroups/order.hpp"                 // for LexCmp, etc.
 #include "libsemigroups/presentation-class.hpp"    // for Presentation
 #include "libsemigroups/presentation-helpers.hpp"  // for presentation helpers
-#include "libsemigroups/ranges.hpp"                // for chain, lenlex_cmp
+#include "libsemigroups/ranges.hpp"                // for rx::append, chain
 #include "libsemigroups/to-presentation.hpp"       // for to<Presentation>
 #include "libsemigroups/to-word.hpp"               // for ToWord
 #include "libsemigroups/types.hpp"                 // for word_type, letter_type
@@ -3984,6 +3985,124 @@ End;)xxx");
                           LibsemigroupsException);
       }
     }
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "110",
+                                   "sort_rules comparator exceptions",
+                                   "[quick][presentation-helpers]",
+                                   std::string,
+                                   word_type,
+                                   StaticVector) {
+    using W = TestType;
+    Presentation p(W({0, 1, 2}));
+    presentation::add_rule(p, W({0}), W({2}));
+    presentation::add_rule(p, W({0}), W({1}));
+    auto const original = p.rules;
+
+    SECTION("custom comparator") {
+      auto const cmp = [](auto, auto, auto, auto) -> bool {
+        LIBSEMIGROUPS_EXCEPTION("comparator failed");
+      };
+      REQUIRE_THROWS_AS(presentation::sort_rules(p, cmp),
+                        LibsemigroupsException);
+    }
+
+    SECTION("WtLexCmp has no weight for the letter 2") {
+      WtLexCmp const cmp({1, 2});
+      REQUIRE_EXCEPTION_MSG(
+          presentation::sort_rules(p, cmp),
+          "letter value not compatible with weights, expected value in [0, 2), "
+          "found 2 in position 1");
+    }
+
+    SECTION("the alphabet of LenLexCmp omits the letter 2") {
+      LenLexCmp const cmp(Alphabet(W({0, 1})));
+
+      auto const expected
+          = std::is_same_v<W, std::string>
+                ? "invalid letter (char with value) 2, valid letters "
+                  "are (char values) [0, 1]"
+                : "invalid letter 2, valid letters are [0, 1]";
+      REQUIRE_EXCEPTION_MSG(presentation::sort_rules(p, cmp), expected);
+    }
+
+    REQUIRE(p.rules == original);
+  }
+
+  namespace {
+    template <template <typename, bool> class Cmp, typename W, typename... Args>
+    void check_sort_rules(Presentation<W> const& p,
+                          Alphabet<W> const&     alphabet,
+                          Args const&... args) {
+      auto const check = [&p](auto const& cmp) {
+        INFO(to_human_readable_repr(cmp));
+        auto q = p;
+        presentation::sort_rules(q, cmp);
+
+        // Each original rule must still occur with its sides in the same order.
+        REQUIRE(q.rules.size() == p.rules.size());
+        std::vector<W> words;
+        for (size_t i = 0; i < p.rules.size(); i += 2) {
+          REQUIRE(
+              presentation::find_rule_no_checks(q, p.rules[i], p.rules[i + 1])
+              != q.rules.end());
+          words.push_back(rx::chain(q.rules[i], q.rules[i + 1])
+                          | rx::append(W{}));
+        }
+        // Use the two-word overload on explicitly concatenated rules.
+        REQUIRE(std::is_sorted(words.begin(), words.end(), cmp));
+      };
+
+      check(Cmp<Default, true>(args...));
+      check(Cmp<W, true>(alphabet, args...));
+
+      INFO("checks disabled");
+      check(Cmp<Default, false>(args...));
+      check(Cmp<W, false>(alphabet, args...));
+    }
+  }  // namespace
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "111",
+                                   "sort_rules with all order comparators",
+                                   "[quick][presentation-helpers]",
+                                   std::string,
+                                   word_type,
+                                   StaticVector) {
+    using W = TestType;
+    Presentation p(W({0, 1, 2}));
+    p.contains_empty_word(true);
+
+    // These rules give distinct orders for all 14 comparators with each
+    // of the two alphabets, including ties in length or weight.
+    presentation::add_rule(p, W({1}), W({2, 1}));
+    presentation::add_rule(p, W({0}), W({2}));
+    presentation::add_rule(p, W({2}), W({0}));
+    presentation::add_rule(p, W({0}), W({1}));
+    presentation::add_rule(p, W({2, 2}), W({0}));
+    presentation::add_rule(p, W({1}), W{});
+    presentation::add_rule(p, W{}, W({2}));
+    presentation::add_rule(p, W({1}), W({0}));
+
+    Alphabet<W> const         alphabet(W({2, 0, 1}));
+    std::vector<size_t> const weights{2, 3, 1};
+    std::vector<size_t> const levels{1, 0, 1};
+
+    check_sort_rules<LexCmp>(p, alphabet);
+    check_sort_rules<RevLexCmp>(p, alphabet);
+    check_sort_rules<LenLexCmp>(p, alphabet);
+    check_sort_rules<RevLenLexCmp>(p, alphabet);
+    check_sort_rules<RPOCmp>(p, alphabet);
+    check_sort_rules<RevRPOCmp>(p, alphabet);
+    check_sort_rules<WrCmp>(p, alphabet, levels);
+    check_sort_rules<RevWrCmp>(p, alphabet, levels);
+    check_sort_rules<WtLexCmp>(p, alphabet, weights);
+    check_sort_rules<RevWtLexCmp>(p, alphabet, weights);
+    check_sort_rules<WtLenLexCmp>(p, alphabet, weights);
+    check_sort_rules<RevWtLenLexCmp>(p, alphabet, weights);
+    check_sort_rules<LenWtLexCmp>(p, alphabet, weights);
+    check_sort_rules<RevLenWtLexCmp>(p, alphabet, weights);
   }
 
 }  // namespace libsemigroups
