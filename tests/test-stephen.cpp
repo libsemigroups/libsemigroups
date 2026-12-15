@@ -1847,7 +1847,7 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("Stephen",
                           "051",
                           "shared_ptr memory check",
-                          "[stephen][standard]") {
+                          "[stephen][extreme]") {
     v4::ToWord          to_word("abcABC");
     InversePresentation p(to_word("abcABC"), to_word("ABCabc"));
     presentation::add_rule(p, to_word("a"), to_word("b"));
