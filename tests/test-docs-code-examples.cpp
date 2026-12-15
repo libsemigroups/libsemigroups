@@ -239,11 +239,11 @@ namespace libsemigroups {
     REQUIRE(kb.number_of_classes() == POSITIVE_INFINITY);
   }
 
-  // knuth-bendix-iterator.hpp: Line 90
+  // knuth-bendix-iterator.hpp: Line 94
   LIBSEMIGROUPS_TEST_CASE(
       "docs",
       "009",
-      "./include/libsemigroups/knuth-bendix-iterator.hpp:90",
+      "./include/libsemigroups/knuth-bendix-iterator.hpp:94",
       "[docs][quick][no-valgrind]") {
     Presentation<std::string> p;
     p.alphabet("ab");
