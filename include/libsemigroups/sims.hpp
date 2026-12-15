@@ -2510,8 +2510,6 @@ namespace libsemigroups {
 
       ~const_cgp_iterator();
 
-      using const_rcgp_iterator::operator==;
-      using const_rcgp_iterator::operator!=;
       using const_rcgp_iterator::operator*;
       using const_rcgp_iterator::operator->;
 
