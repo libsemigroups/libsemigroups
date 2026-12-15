@@ -32,7 +32,9 @@
 
 #include <cstddef>      // for size_t
 #include <iterator>     // for random_access_iterator_tag
+#include <memory>       // for addressof
 #include <type_traits>  // for enable_if, is_base_of_v, is_void
+#include <utility>      // for make_pair, pair, swap
 
 namespace libsemigroups {
   namespace detail {
@@ -956,6 +958,50 @@ namespace libsemigroups {
     It operator-(size_t val, It it) {
       return it - val;
     }
+
+    // The wrapped iterator is an index into the concatenation of two words.
+    // Only dereferencing needs to distinguish between the two words.
+    template <typename Word>
+    struct ChainIteratorTraits : ConstIteratorTraits<Word> {
+      using internal_iterator_type = typename Word::difference_type;
+      using state_type             = std::pair<Word const*, Word const*>;
+
+      struct Deref {
+        auto const& operator()(state_type const& words, size_t i) const {
+          auto const& [lhs, rhs] = words;
+          auto const n           = lhs->size();
+          return i < n ? (*lhs)[i] : (*rhs)[i - n];
+        }
+      };
+
+      struct AddressOf {
+        auto operator()(state_type const& words, size_t i) const {
+          return std::addressof(Deref()(words, i));
+        }
+      };
+    };
+
+    template <typename Word>
+    using ChainIterator = ConstIteratorStateful<ChainIteratorTraits<Word>>;
+
+    // Both words must outlive the iterators.
+    template <typename Word>
+    auto chain_iterators(Word const& lhs, Word const& rhs) {
+      ChainIterator<Word> first({std::addressof(lhs), std::addressof(rhs)}, 0);
+      return std::make_pair(first, first + (lhs.size() + rhs.size()));
+    }
+
+    // Delete these version to avoid dangling references!
+    template <typename Word>
+    auto chain_iterators(Word const&&, Word const&) = delete;
+
+    // Delete these version to avoid dangling references!
+    template <typename Word>
+    auto chain_iterators(Word const&, Word const&&) = delete;
+
+    // Delete these version to avoid dangling references!
+    template <typename Word>
+    auto chain_iterators(Word const&&, Word const&&) = delete;
   }  // namespace detail
 
   //! No doc
