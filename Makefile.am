@@ -1193,6 +1193,7 @@ libsemigroups_la_SOURCES += src/detail/word-iterators.cpp
 if LIBSEMIGROUPS_ALGLIB_ENABLED
 libsemigroups_la_SOURCES += src/detail/weight-finding.cpp
 
+if LIBSEMIGROUPS_WITH_INTERNAL_ALGLIB
 libsemigroups_la_SOURCES += src/detail/alglib/alglibinternal.cpp
 libsemigroups_la_SOURCES += src/detail/alglib/alglibmisc.cpp
 libsemigroups_la_SOURCES += src/detail/alglib/ap.cpp
@@ -1208,6 +1209,7 @@ libsemigroups_la_SOURCES += src/detail/alglib/minlp.cpp
 libsemigroups_la_SOURCES += src/detail/alglib/optimization.cpp
 libsemigroups_la_SOURCES += src/detail/alglib/solvers.cpp
 libsemigroups_la_SOURCES += src/detail/alglib/specialfunctions.cpp
+endif
 endif
 
 libsemigroups_la_CPPFLAGS = $(AM_CPPFLAGS)
