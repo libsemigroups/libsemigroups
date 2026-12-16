@@ -1706,5 +1706,9 @@ namespace libsemigroups {
                           "[quick][word-graph]") {
     WordGraph<uint32_t> wg(2, 0);
     REQUIRE(word_graph::is_standardized(wg, LexCmp<>()));
+
+    auto orig = wg;
+    word_graph::standardize(wg, LexCmp());
+    REQUIRE(orig == wg);
   }
 }  // namespace libsemigroups
