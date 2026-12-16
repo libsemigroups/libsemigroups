@@ -106,6 +106,7 @@ namespace libsemigroups {
     template <typename Node>
     bool is_lenlex_standardized(WordGraphView<Node> const& wgv) {
       LIBSEMIGROUPS_ASSERT(wgv.number_of_nodes_no_checks() != 0);
+      LIBSEMIGROUPS_ASSERT(wgv.out_degree() != 0);
       Node current_max_node = 0;
 
       for (Node s = 0; s <= current_max_node; s++) {
@@ -127,6 +128,7 @@ namespace libsemigroups {
     template <typename Node>
     bool is_lex_standardized(WordGraphView<Node> const& wgv) {
       LIBSEMIGROUPS_ASSERT(wgv.number_of_nodes_no_checks() != 0);
+      LIBSEMIGROUPS_ASSERT(wgv.out_degree() != 0);
 
       using node_type  = typename WordGraphView<Node>::node_type;
       using label_type = typename WordGraphView<Node>::label_type;
@@ -169,6 +171,7 @@ namespace libsemigroups {
     template <typename Node>
     bool is_rev_rpo_standardized(WordGraphView<Node> const& wgv) {
       LIBSEMIGROUPS_ASSERT(wgv.number_of_nodes_no_checks() != 0);
+      LIBSEMIGROUPS_ASSERT(wgv.out_degree() != 0);
 
       using node_type  = typename WordGraphView<Node>::node_type;
       using label_type = typename WordGraphView<Node>::label_type;
@@ -201,6 +204,7 @@ namespace libsemigroups {
     template <typename Node>
     bool is_rpo_standardized(WordGraphView<Node> const& wgv) {
       LIBSEMIGROUPS_ASSERT(wgv.number_of_nodes_no_checks() != 0);
+      LIBSEMIGROUPS_ASSERT(wgv.out_degree() != 0);
 
       using node_type  = typename WordGraphView<Node>::node_type;
       using label_type = typename WordGraphView<Node>::label_type;
@@ -867,7 +871,7 @@ namespace libsemigroups {
     // TODO(1) reduce duplication with standardized(Graph&, Cmp cmp)
     template <typename Node, typename Cmp>
     bool is_standardized_no_checks(WordGraphView<Node> const& wgv, Cmp&& cmp) {
-      if (wgv.number_of_nodes_no_checks() <= 1) {
+      if (wgv.number_of_nodes_no_checks() <= 1 || wgv.out_degree() == 0) {
         return true;
       }
 
