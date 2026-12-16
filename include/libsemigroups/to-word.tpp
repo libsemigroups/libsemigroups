@@ -69,7 +69,7 @@ namespace libsemigroups {
     }
 
     template <typename From>
-    [[nodiscard]] From ToWord<From>::alphabet() const {
+    From ToWord<From>::alphabet() const {
       if (empty()) {
         return From();
       }

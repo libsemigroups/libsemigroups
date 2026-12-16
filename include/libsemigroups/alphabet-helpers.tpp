@@ -19,7 +19,7 @@
 namespace libsemigroups::alphabet {
 
   template <typename Word>
-  [[nodiscard]] bool can_be_normalized(Alphabet<Word> const& alphabet) {
+  bool can_be_normalized(Alphabet<Word> const& alphabet) {
     using Letter = typename Alphabet<Word>::native_letter_type;
     return alphabet.empty()
            || alphabet.size() - 1 <= std::numeric_limits<Letter>::max();

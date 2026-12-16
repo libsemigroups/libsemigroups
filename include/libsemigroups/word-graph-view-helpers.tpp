@@ -398,7 +398,7 @@ namespace libsemigroups {
     // This has to be here because validate is defined after dot in the header
     // file.
     template <typename Node>
-    [[nodiscard]] Dot dot(WordGraphView<Node> const& wgv) {
+    Dot dot(WordGraphView<Node> const& wgv) {
       validate(wgv);
       return dot_no_checks(wgv);
     }

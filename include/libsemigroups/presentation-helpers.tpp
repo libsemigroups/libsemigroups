@@ -575,8 +575,9 @@ namespace libsemigroups {
     }
 
     template <typename Word>
-    [[nodiscard]] typename std::vector<Word>::iterator
-    find_rule(Presentation<Word>& p, Word const& lhs, Word const& rhs) {
+    typename std::vector<Word>::iterator find_rule(Presentation<Word>& p,
+                                                   Word const&         lhs,
+                                                   Word const&         rhs) {
       validate(p);
       return find_rule_no_checks(p, lhs, rhs);
     }
@@ -605,9 +606,9 @@ namespace libsemigroups {
     }
 
     template <typename Word>
-    [[nodiscard]] size_t index_rule(Presentation<Word> const& p,
-                                    Word const&               lhs,
-                                    Word const&               rhs) {
+    size_t index_rule(Presentation<Word> const& p,
+                      Word const&               lhs,
+                      Word const&               rhs) {
       validate(p);
       return index_rule_no_checks(p, lhs, rhs);
     }

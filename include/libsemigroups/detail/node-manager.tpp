@@ -113,7 +113,7 @@ namespace libsemigroups {
       explicit ActiveNodesRange(NodeManager const* nm)
           : _node_manager(nm), _current(nm->initial_node()) {}
 
-      [[nodiscard]] output_type get() const noexcept {
+      output_type get() const noexcept {
         return _current;
       }
 
@@ -121,12 +121,12 @@ namespace libsemigroups {
         _current = _node_manager->next_active_node(_current);
       }
 
-      [[nodiscard]] bool at_end() const noexcept {
+      bool at_end() const noexcept {
         return _node_manager == nullptr
                || _current == _node_manager->first_free_node();
       }
 
-      [[nodiscard]] size_t size_hint() const noexcept {
+      size_t size_hint() const noexcept {
         return _node_manager->number_of_nodes_active();
       }
 
@@ -191,8 +191,7 @@ namespace libsemigroups {
     NodeManager<Node>::~NodeManager() = default;
 
     template <typename Node>
-    [[nodiscard]] size_t
-    NodeManager<Node>::position_of_node(node_type n) const {
+    size_t NodeManager<Node>::position_of_node(node_type n) const {
       if (!is_active_node(n)) {
         return UNDEFINED;
       }
@@ -358,7 +357,7 @@ namespace libsemigroups {
     }
 
     template <typename Node>
-    [[nodiscard]] Node NodeManager<Node>::max_active_node() const noexcept {
+    Node NodeManager<Node>::max_active_node() const noexcept {
       auto      current = initial_node();
       node_type max     = 0;
       while (current != first_free_node()) {
