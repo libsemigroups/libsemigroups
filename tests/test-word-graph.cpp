@@ -1481,10 +1481,10 @@ namespace libsemigroups {
     WordGraph wg = WordGraph<size_t>::random(5000, 8);
     REQUIRE(wg.number_of_nodes() == 5000);
     REQUIRE(wg.number_of_edges() == 40000);
-    WordGraph<size_t> wg1 = wg;
-    WordGraph<size_t> wg2 = wg;
-    WordGraph<size_t> wg3 = wg;
-    WordGraph<size_t> wg4 = wg;
+    WordGraph wg1(wg);
+    WordGraph wg2(wg);
+    WordGraph wg3(wg);
+    WordGraph wg4(wg);
 
     SECTION("LenLex") {
       REQUIRE(
@@ -1698,5 +1698,13 @@ namespace libsemigroups {
     REQUIRE(graph.target(1, 1) == 0);
     REQUIRE(graph.target(1, 0) == UNDEFINED);
     REQUIRE(graph.number_of_edges() == 1);
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("WordGraph",
+                          "069",
+                          "is_standardized bug",
+                          "[quick][word-graph]") {
+    WordGraph<uint32_t> wg(2, 0);
+    REQUIRE(word_graph::is_standardized(wg, LexCmp<>()));
   }
 }  // namespace libsemigroups
