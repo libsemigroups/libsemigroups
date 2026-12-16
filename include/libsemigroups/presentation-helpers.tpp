@@ -594,6 +594,84 @@ namespace libsemigroups {
       return p.rules.end();
     }
 
+#ifdef LIBSEMIGROUPS_ALGLIB_ENABLED
+    template <typename Word>
+    std::optional<std::vector<size_t>>
+    find_weights(Presentation<Word> const& p) {
+      validate(p);
+      size_t const               num_variables   = p.alphabet_v4().size();
+      size_t const               num_constraints = p.rules.size() / 2;
+      detail::DynamicArray2<int> coefficients(num_variables, num_constraints);
+
+      std::vector<bool> is_strict;
+      is_strict.reserve(num_constraints);
+
+      std::vector<int> row(num_variables);
+      size_t           next_row_index = 0;
+
+      for (size_t i = 0; i < p.rules.size(); i += 2) {
+        std::fill(row.begin(), row.end(), 0);
+        Word const& lhs = p.rules[i];
+        Word const& rhs = p.rules[i + 1];
+
+        // Populate row
+        for (auto const& letter : lhs) {
+          row[p.alphabet_v4().index_no_checks(letter)] += 1;
+        }
+        for (auto const& letter : rhs) {
+          row[p.alphabet_v4().index_no_checks(letter)] -= 1;
+        }
+
+        // Only consider constraints where at least one coefficient is negative
+        // and at least one coefficient is positive. Constraints where all
+        // coefficients are 0 depend on the len-lex ordering of lhs and rhs.
+        // Constraints where all coefficients are >= 0 (but not all = 0) are
+        // trivially satisfied by any assignment of positive weights.
+        // Constraints where all coefficients are <= 0 (but not all = 0) are
+        // never satisfied.
+        bool has_positive = false;
+        bool has_negative = false;
+        for (const int val : row) {
+          has_positive |= (val > 0);
+          has_negative |= (val < 0);
+          if (has_positive && has_negative) {
+            break;
+          }
+        }
+
+        // Constraints trivially satisfiable
+        if (has_positive && !has_negative) {
+          continue;
+        }
+
+        // Constraints never satisfiable
+        if (!has_positive && has_negative) {
+          return std::nullopt;
+        }
+
+        // Depends on whether lhs < rhs with respect to len-lex
+        if (!has_positive && !has_negative) {
+          if (lenlex_cmp_no_checks(p.alphabet_v4(), lhs, rhs)) {
+            return std::nullopt;
+          } else {
+            continue;
+          }
+        }
+
+        std::copy(
+            row.cbegin(), row.cend(), coefficients.begin_row(next_row_index));
+        // If lhs < rhs with respect to lenlex, then the constraint must be a
+        // strict inequality. Otherwise, the weight of the lhs can be equal to
+        // the weight of the rhs, and weighted_lenlex will still correctly
+        // orient the rule so that lhs > rhs.
+        is_strict.push_back(lenlex_cmp_no_checks(p.alphabet_v4(), lhs, rhs));
+        ++next_row_index;
+      }
+      coefficients.shrink_rows_to(next_row_index);
+      return detail::get_weights(coefficients, is_strict);
+    }
+#endif  // LIBSEMIGROUPS_ALGLIB_ENABLED
+
     template <typename Word>
     void greedy_reduce_length(Presentation<Word>& p) {
       detail::greedy_reduce_length(p);

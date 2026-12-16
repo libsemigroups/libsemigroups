@@ -435,11 +435,11 @@ namespace libsemigroups {
     matrix::row_space_size(x);  // returns 7
   }
 
-  // presentation-helpers.hpp: Line 2396
+  // presentation-helpers.hpp: Line 2426
   LIBSEMIGROUPS_TEST_CASE(
       "docs",
       "025",
-      "./include/libsemigroups/presentation-helpers.hpp:2396",
+      "./include/libsemigroups/presentation-helpers.hpp:2426",
       "[docs][quick][no-valgrind]") {
     Presentation<std::string> p;
     presentation::to_report_string(p);

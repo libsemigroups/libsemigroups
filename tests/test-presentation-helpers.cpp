@@ -36,12 +36,13 @@
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
-#include "libsemigroups/alphabet-class.hpp"        // for Alphabet
-#include "libsemigroups/alphabet-helpers.hpp"      // for can_be_normalized
-#include "libsemigroups/bipart.hpp"                // for Bipartition
-#include "libsemigroups/constants.hpp"             // for operator==, operator!=
-#include "libsemigroups/exception.hpp"             // for LibsemigroupsException
-#include "libsemigroups/froidure-pin.hpp"          // for FroidurePin
+#include "libsemigroups/alphabet-class.hpp"    // for Alphabet
+#include "libsemigroups/alphabet-helpers.hpp"  // for can_be_normalized
+#include "libsemigroups/bipart.hpp"            // for Bipartition
+#include "libsemigroups/config.hpp"        // for LIBSEMIGROUPS_ALGLIB_ENABLED
+#include "libsemigroups/constants.hpp"     // for operator==, operator!=
+#include "libsemigroups/exception.hpp"     // for LibsemigroupsException
+#include "libsemigroups/froidure-pin.hpp"  // for FroidurePin
 #include "libsemigroups/knuth-bendix-helpers.hpp"  // for redundant_rule
 #include "libsemigroups/order.hpp"                 // for LexCmp, etc.
 #include "libsemigroups/presentation-class.hpp"    // for Presentation
@@ -4117,4 +4118,90 @@ End;)xxx");
     check_sort_rules<RevLenWtLexCmp>(p, alphabet, weights);
   }
 
+#ifdef LIBSEMIGROUPS_ALGLIB_ENABLED
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "112",
+                                   "find_weights simple",
+                                   "[quick][presentation-helpers]",
+                                   word_type,
+                                   std::string,
+                                   StaticVector) {
+    using W = TestType;
+    auto rg = ReportGuard(false);
+
+    Presentation p(W{0, 1, 2});
+    presentation::add_rule(p, W{2}, W{1});
+    presentation::add_rule(p, W{1}, W{0});
+
+    auto result = presentation::find_weights(p);
+    REQUIRE(result.has_value());
+    REQUIRE(result.value() == std::vector<size_t>{1, 1, 1});
+    for (size_t i = 0; i < p.rules.size(); i += 2) {
+      REQUIRE(wt_lenlex_cmp(result.value(), p.rules[i + 1], p.rules[i]));
+    }
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "113",
+                                   "find_weights simple x2",
+                                   "[quick][presentation-helpers]",
+                                   word_type,
+                                   std::string,
+                                   StaticVector) {
+    using W = TestType;
+    auto rg = ReportGuard(false);
+
+    Presentation p(W{0, 1, 2});
+    presentation::add_rule(p, W{0}, W{1});
+    presentation::add_rule(p, W{1}, W{2});
+
+    auto result = presentation::find_weights(p);
+    REQUIRE(result.has_value());
+    REQUIRE(result.value() == std::vector<size_t>{7, 2, 1});
+    for (size_t i = 0; i < p.rules.size(); i += 2) {
+      REQUIRE(wt_lenlex_cmp(result.value(), p.rules[i + 1], p.rules[i]));
+    }
+  }
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "114",
+                                   "find_weights simple x3",
+                                   "[quick][presentation-helpers]",
+                                   word_type,
+                                   std::string,
+                                   StaticVector) {
+    using W = TestType;
+    auto rg = ReportGuard(false);
+
+    Presentation p(W{0, 1, 2});
+    presentation::add_rule(p, W{0, 1}, W{1});
+    presentation::add_rule(p, W{1, 2}, W{2});
+    presentation::add_rule(p, W{2, 0}, W{0});
+
+    auto result = presentation::find_weights(p);
+    REQUIRE(result.has_value());
+    REQUIRE(result.value() == std::vector<size_t>{1, 1, 1});
+    for (size_t i = 0; i < p.rules.size(); i += 2) {
+      REQUIRE(wt_lenlex_cmp(result.value(), p.rules[i + 1], p.rules[i]));
+    }
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "115",
+                                   "find_weights no solution",
+                                   "[quick][presentation-helpers]",
+                                   word_type,
+                                   std::string,
+                                   StaticVector) {
+    using W = TestType;
+    auto rg = ReportGuard(false);
+
+    Presentation p(W{0, 1, 2});
+    presentation::add_rule(p, W{0}, W{1});
+    presentation::add_rule(p, W{1}, W{2});
+    presentation::add_rule(p, W{2}, W{0});
+
+    auto result = presentation::find_weights(p);
+    REQUIRE(!result.has_value());
+  }
+#endif  // LIBSEMIGROUPS_ALGLIB_ENABLED
 }  // namespace libsemigroups
