@@ -152,7 +152,7 @@ namespace libsemigroups::detail {
       weights.assign(result.getcontent(), result.getcontent() + num_variables);
       return weights;
     }
-    return {};
+    return std::nullopt;
   }
 }  // namespace libsemigroups::detail
 

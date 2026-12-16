@@ -431,8 +431,7 @@ namespace libsemigroups {
     lhss.order(LenLexCmp(Alphabet("ab"s))).first(first_word).last(last_word);
     v4::WordRange<std::string> rhss;
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
 
     KnuthBendixIterator       kbb;
@@ -517,8 +516,7 @@ namespace libsemigroups {
                                                 {6, 1},
                                                 {1, 1}};
 
-    Presentation<std::string> p;
-    p.alphabet("ab"s);
+    Presentation p("ab"s);
     p.contains_empty_word(true);
 
     KnuthBendixIterator       kbb;

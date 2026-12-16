@@ -4129,8 +4129,7 @@ End;)xxx");
     using W = TestType;
     auto rg = ReportGuard(false);
 
-    Presentation<W> p;
-    p.alphabet(W{0, 1, 2});
+    Presentation p(W{0, 1, 2});
     presentation::add_rule(p, W{2}, W{1});
     presentation::add_rule(p, W{1}, W{0});
 
@@ -4152,8 +4151,7 @@ End;)xxx");
     using W = TestType;
     auto rg = ReportGuard(false);
 
-    Presentation<W> p;
-    p.alphabet(W{0, 1, 2});
+    Presentation p(W{0, 1, 2});
     presentation::add_rule(p, W{0}, W{1});
     presentation::add_rule(p, W{1}, W{2});
 
@@ -4165,7 +4163,7 @@ End;)xxx");
     }
   }
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "113",
+                                   "114",
                                    "find_weights simple x3",
                                    "[quick][presentation-helpers]",
                                    word_type,
@@ -4174,8 +4172,7 @@ End;)xxx");
     using W = TestType;
     auto rg = ReportGuard(false);
 
-    Presentation<W> p;
-    p.alphabet(W{0, 1, 2});
+    Presentation p(W{0, 1, 2});
     presentation::add_rule(p, W{0, 1}, W{1});
     presentation::add_rule(p, W{1, 2}, W{2});
     presentation::add_rule(p, W{2, 0}, W{0});
@@ -4189,7 +4186,7 @@ End;)xxx");
   }
 
   LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
-                                   "114",
+                                   "115",
                                    "find_weights no solution",
                                    "[quick][presentation-helpers]",
                                    word_type,
@@ -4198,8 +4195,7 @@ End;)xxx");
     using W = TestType;
     auto rg = ReportGuard(false);
 
-    Presentation<W> p;
-    p.alphabet(W{0, 1, 2});
+    Presentation p(W{0, 1, 2});
     presentation::add_rule(p, W{0}, W{1});
     presentation::add_rule(p, W{1}, W{2});
     presentation::add_rule(p, W{2}, W{0});

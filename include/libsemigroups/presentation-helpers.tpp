@@ -598,7 +598,7 @@ namespace libsemigroups {
     template <typename Word>
     std::optional<std::vector<size_t>>
     find_weights(Presentation<Word> const& p) {
-      p.throw_if_bad_alphabet_or_rules();
+      validate(p);
       size_t const               num_variables   = p.alphabet_v4().size();
       size_t const               num_constraints = p.rules.size() / 2;
       detail::DynamicArray2<int> coefficients(num_variables, num_constraints);
@@ -622,20 +622,50 @@ namespace libsemigroups {
           row[p.alphabet_v4().index_no_checks(letter)] -= 1;
         }
 
-        // Only consider constraints where at least one coefficient is negative;
-        // constraints where all coefficients are non-negative are trivially
-        // satisfied by any assignment of positive weights.
-        if (std::any_of(
-                row.cbegin(), row.cend(), [](int val) { return val < 0; })) {
-          std::copy(
-              row.cbegin(), row.cend(), coefficients.begin_row(next_row_index));
-          // If lhs < rhs w.r.t lenlex, then the constraint must be a strict
-          // inequality. Otherwise, the weight of the lhs can be equal to the
-          // weight of the rhs, and weighted_lenlex will still correctly orient
-          // the rule so that lhs > rhs.
-          is_strict.push_back(lenlex_cmp(lhs, rhs));
-          ++next_row_index;
+        // Only consider constraints where at least one coefficient is negative
+        // and at least one coefficient is positive. Constraints where all
+        // coefficients are 0 depend on the len-lex ordering of lhs and rhs.
+        // Constraints where all coefficients are >= 0 (but not all = 0) are
+        // trivially satisfied by any assignment of positive weights.
+        // Constraints where all coefficients are <= 0 (but not all = 0) are
+        // never satisfied.
+        bool has_positive = false;
+        bool has_negative = false;
+        for (const int val : row) {
+          has_positive |= (val > 0);
+          has_negative |= (val < 0);
+          if (has_positive && has_negative) {
+            break;
+          }
         }
+
+        // Constraints trivially satisfiable
+        if (has_positive && !has_negative) {
+          continue;
+        }
+
+        // Constraints never satisfiable
+        if (!has_positive && has_negative) {
+          return std::nullopt;
+        }
+
+        // Depends on whether lhs < rhs with respect to len-lex
+        if (!has_positive && !has_negative) {
+          if (lenlex_cmp_no_checks(p.alphabet_v4(), lhs, rhs)) {
+            return std::nullopt;
+          } else {
+            continue;
+          }
+        }
+
+        std::copy(
+            row.cbegin(), row.cend(), coefficients.begin_row(next_row_index));
+        // If lhs < rhs with respect to lenlex, then the constraint must be a
+        // strict inequality. Otherwise, the weight of the lhs can be equal to
+        // the weight of the rhs, and weighted_lenlex will still correctly
+        // orient the rule so that lhs > rhs.
+        is_strict.push_back(lenlex_cmp_no_checks(p.alphabet_v4(), lhs, rhs));
+        ++next_row_index;
       }
       coefficients.shrink_rows_to(next_row_index);
       return detail::get_weights(coefficients, is_strict);

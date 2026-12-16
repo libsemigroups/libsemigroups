@@ -25,6 +25,7 @@
 #include <initializer_list>  // for end, begin
 #include <iterator>          // for cbegin, cend, distance
 #include <numeric>           // for accumulate
+#include <optional>          // for optional, nullopt
 #include <string>            // for string, basic_string
 #include <string_view>       // for basic_string_view
 #include <tuple>             // for tie, tuple
