@@ -166,6 +166,18 @@ namespace libsemigroups::detail {
     REQUIRE(res.has_value());
     REQUIRE(res.value() == std::vector<size_t>{1, 1});
   }
+
+  LIBSEMIGROUPS_TEST_CASE("get_weights", "009", "large powers", "[fail]") {
+    DynamicArray2<int> coefs(2, 2);
+    std::vector<bool>  is_strict{true, false};
+    coefs.set(0, 0, 100000);
+    coefs.set(0, 1, -100000);
+    coefs.set(1, 0, -1);
+    coefs.set(1, 1, 1);
+
+    auto res = get_weights(coefs, is_strict);
+    REQUIRE(!res.has_value());
+  }
 }  // namespace libsemigroups::detail
 
 #endif  // LIBSEMIGROUPS_ALGLIB_ENABLED
