@@ -1,5 +1,241 @@
 # Changelog - version 3
 
+## v3.7.0 (released 17/12/2026)
+
+This release contains a great many bug fixes, improvements, and new features:
+
+* words: fix CTAD for older libc++ by [\@jswent] in 
+https://github.com/libsemigroups/libsemigroups/pull/988
+* Some more functionality for `dot` and `WordGraph`s by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/985
+* Presentation: add missing checks functions by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/993
+* presentation: add_commutes_rules with vector by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/995
+* presentation: `to_gap_string` use the same gen. names by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/992
+* Remove unnecessary [[nodiscard]] from tpp and cpp files by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/998
+* Add `presentation::to_ace_string` by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1000
+* Deprecated presentation base by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/997
+* Stephen facade by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/999
+* Fix noexcept by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1001
+* `ToddCoxeter` processing script handles more times by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1002
+* [Feature] Presentation for the shifted plactic monoid by [\@jfjameslee] in 
+https://github.com/libsemigroups/libsemigroups/pull/961
+* Update vendored fmt to v12.1.0 by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1005
+* Support dynamic max-plus in `Konieczny` by [\@flsmith] in 
+https://github.com/libsemigroups/libsemigroups/pull/967
+* Major refactor of Knuth-Bendix including arbitrary reduction orderings by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1004
+* Codex/add pre commit format hooks by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1007
+* Add pre-push to default install by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1009
+* Fix inline code for `operator""_p` by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1011
+* Knuth bendix search by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1008
+* New names for reduction orders + fixes by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1006
+* Fix RPO definition by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1016
+* Alphabet by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1013
+* Assert that the lhs of a rule is not empty when adding rules to a rewriting system by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1014
+* Add `du_narendran_rusinowitch` by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1010
+* aho-corasick-impl: refactor `populate_node_indices_to_update` to be iterative by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1025
+* RewritingSystem: Add `confluence_percentage` by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1024
+* knuth-bendix: move fwd-decl by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1027
+* Update FreeBSD by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1030
+* Orders using alphabets by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1029
+* Add the wreath-product order by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1031
+* Rewriting system stores an Order object by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1026
+* Add `AGENTS.md` file by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1038
+* knuth-bendix: add MAF test cases by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1036
+* Rev orders by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1035
+* Update AGENTS.md to enhance coding agent instructions by [\@jswent] in 
+https://github.com/libsemigroups/libsemigroups/pull/1043
+* Add colours for ToddCoxeter phases in the output graph by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1045
+* Improvements to `is_terminating` by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1021
+* Add `to_human_readable_repr` overloads for structs/classes by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1050
+* Remove the terms "shortlex" and "short-lex" from the comments + doc by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1048
+* Refactor standardize by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1034
+* presentation: fix `InversePresentation` setter chaining by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1058
+* Deprecate superfluous overloads in `Presentation` by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1057
+* CI: test newer GCC and Clang versions by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1062
+* Deprecate more overloads in `presentation.hpp` by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1063
+* Stephen dot improvements by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1054
+* presentation: fix deprecation warnings by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1064
+* Reuse detection of duplicates helpers by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1060
+* Refactor alphabet validation by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1059
+* Swap the meaning of `rpo_cmp` and `rev_rpo_cmp` ... again by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1056
+* Correct validation boundaries and diagnostics by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1061
+* Add maximum rewriting depth by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1044
+* Presentation: fix normalization bug by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1069
+* Split word graph hpp by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1068
+* word-graph: fix some issues after file split by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1071
+* Create the Gilman graph from the trie by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1046
+* Resolve issue 1052-1 by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1065
+* doctests: add `ReportGuard` + fix by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1072
+* General standardize by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1070
+* tests: manage reporting in the test listener by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1074
+* More word graph cleanups by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1076
+* Split `word-range.*` by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1075
+* presentation: improve perf of `remove_trivial_rules` by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1078
+* presentation: improve perf of replace_subword by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1079
+* Add the Okada monoid presentation and share Temperley–Lieb construction by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1081
+* docs: correct gilman_graph normal form description by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1083
+* bipart: add checked in-place multiplication by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1082
+* Add docs query CLI for agents by [\@jswent] in 
+https://github.com/libsemigroups/libsemigroups/pull/1086
+* Propagate Sims worker exceptions to the calling thread by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1087
+* Fix Homebrew action reference in documentation CI by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1091
+* Check generated documentation tests before pushing by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1090
+* Check generated umbrella header before pushing by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1089
+* make<WordGraphView> by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1093
+* order: add missing `_no_checks` comparators by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1096
+* Pop count: always use ll by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1097
+* todd-coxeter: always reset forest valid and standard by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1098
+* Add generic orders for WordRange by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1092
+* CI: Add windows build by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1095
+* knuth-bendix: remove TietzeExplorer by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1100
+* Remove macOS-x86 CI job by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1103
+* Fix `du-narendran-rusinowitch` overlap bug by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1104
+* Use the configured Catch2 headers in tests by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1110
+* Reject direct Catch2 includes in tests by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1111
+* Add a presentation for the Grammic monoid by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1105
+* build: fix ld warning by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1112
+* ci: restore working Ubuntu runners and Alpine downloads by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1116
+* docs: clarify Kambites to Presentation ownership and state by [\@jswent] in 
+https://github.com/libsemigroups/libsemigroups/pull/1109
+* ci: migrate Ubuntu jobs to ubuntu-latest and add Clang 23 by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1117
+* docs: keep the conversion table readable in dark mode by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1118
+* Add `KnuthBendixIterator` by [\@Joseph-Edwards] in 
+https://github.com/libsemigroups/libsemigroups/pull/1042
+* Todd coxeter sub 1s reporting by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1128
+* todd-coxeter: fix SettingsGuard by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1129
+* Preserve unfinished Todd–Coxeter enumerations on copy and move by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1131
+* Add presentation for the full domain partition monoid by [\@kpd-0] in 
+https://github.com/libsemigroups/libsemigroups/pull/1114
+* Fix NodeManagedGraph active-edge accounting by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1132
+* ToddCoxeter simplify 1 by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1135
+* tests: update the listener to handle GENERATOR by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1136
+* Todd coxeter simplify 2 by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1138
+* Todd coxeter simplify 3 by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1139
+* obvinf: make Eigen allocation independent of compiler flags by [\@jswent] in 
+https://github.com/libsemigroups/libsemigroups/pull/1140
+* update-yggdrasil: stop patching removed version comment by [\@jswent] in 
+https://github.com/libsemigroups/libsemigroups/pull/1144
+* runner: clean up state when run_until throws by [\@jswent] in 
+https://github.com/libsemigroups/libsemigroups/pull/1151
+* Split presentation hpp by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1155
+* Knuth bendix constructors by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1158
+* Fix `KnuthBendixIterator` doc by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1161
+* Fix presentation helper bugs by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1160
+* rewriting-system: pass check template parameter thru reduction_order_… by [\@james-d-mitchell] in 
+https://github.com/libsemigroups/libsemigroups/pull/1162
+
+## v3.6.4 (released 11/12/2026)
+
+This is another minor release mostly to include the fix in:
+
+- runner: clean up state when run_until throws by [\@jswent] 
+  https://github.com/libsemigroups/libsemigroups/pull/1151
+
+## v3.6.3 (released 24/11/2026)
+
+This is another minor release including a fix (backported from main).
+
+## v3.6.2 (released 12/11/2026)
+
+This is a minor release including a number of fixes (backported from main).
+The principal reason for a release at this time is to include the fix in:
+
+- make Eigen allocation independent of compiler flags by [\@jswent] 
+  https://github.com/libsemigroups/libsemigroups/pull/1140
+
 ## v3.6.1 (released 17/05/2026)
 
 In this release we include one minor fix for older versions of libc++ that
