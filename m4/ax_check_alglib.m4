@@ -37,6 +37,8 @@ AC_DEFUN([AX_CHECK_ALGLIB], [
           ],
           [AC_MSG_ERROR([cannot use flag --with-external-alglib, the libsemigroups configure file was created on a system without m4 macros for pkg-config available...])])
     else
+        # The next variable becomes the preprocessor macro LIBSEMIGROUPS_WITH_INTERNAL_BACKWARD
+          AC_DEFINE([WITH_INTERNAL_ALGLIB], [1], [define if building with the vendored alglib])
           AC_SUBST(ALGLIB_CFLAGS, ['-I$(srcdir)/third_party/alglib-4.08.0/src'])
     fi
     AC_SUBST([alglib_PCDEP])

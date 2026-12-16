@@ -29,7 +29,7 @@
 #pragma GCC diagnostic ignored "-Wundef"
 #pragma GCC diagnostic ignored "-Winline"
 #pragma GCC diagnostic ignored "-Wunused-parameter"
-#ifdef WITH_INTERNAL_ALGLIB
+#ifdef LIBSEMIGROUPS_WITH_INTERNAL_ALGLIB
 #include "alglib-4.08.0/src/minlp.h"
 #else
 #include "minlp.h"

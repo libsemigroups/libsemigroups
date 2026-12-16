@@ -276,7 +276,7 @@ detailinclude_HEADERS += include/libsemigroups/detail/word-iterators.hpp
 detailinclude_HEADERS += include/libsemigroups/detail/word-iterators.tpp
 
 if LIBSEMIGROUPS_WITH_INTERNAL_ALGLIB
-alglibincludedir = $(includedir)/libsemigroups/alglib-4.08.0/
+alglibincludedir = $(includedir)/libsemigroups/alglib-4.08.0/src/
 alglibinclude_HEADERS = third_party/alglib-4.08.0/src/alglibinternal.h
 alglibinclude_HEADERS += third_party/alglib-4.08.0/src/alglibmisc.h
 alglibinclude_HEADERS += third_party/alglib-4.08.0/src/ap.h
