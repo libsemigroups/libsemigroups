@@ -45,9 +45,9 @@ namespace libsemigroups {
     }
 
     template <typename Iterator>
-    [[nodiscard]] size_t weight(std::vector<size_t> const& weights,
-                                Iterator                   first,
-                                Iterator                   last) {
+    size_t weight(std::vector<size_t> const& weights,
+                  Iterator                   first,
+                  Iterator                   last) {
       return std::accumulate(
           first, last, size_t(0), [&weights](size_t sum, auto letter) {
             return sum + weights[letter];
@@ -183,11 +183,11 @@ namespace libsemigroups {
   // consumed. At this point, a final check of the remaining letters is
   // performed, and the result is returned.
   template <typename Iterator>
-  [[nodiscard]] bool wr_cmp_no_checks(std::vector<size_t> const& levels,
-                                      Iterator                   first1,
-                                      Iterator                   last1,
-                                      Iterator                   first2,
-                                      Iterator                   last2) {
+  bool wr_cmp_no_checks(std::vector<size_t> const& levels,
+                        Iterator                   first1,
+                        Iterator                   last1,
+                        Iterator                   first2,
+                        Iterator                   last2) {
     // Remove common prefix
     std::tie(first1, first2) = std::mismatch(first1, last1, first2, last2);
 

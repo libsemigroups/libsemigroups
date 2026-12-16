@@ -29,10 +29,10 @@ namespace libsemigroups {
   //////////////////////////////////////////////////////////////////////
 
   template <typename Word, typename Cmp, typename>
-  [[nodiscard]] detail::const_wio_iterator<Word> cbegin_wio(size_t upper_bound,
-                                                            Word const& first,
-                                                            Word const& last,
-                                                            Cmp&&       cmp) {
+  detail::const_wio_iterator<Word> cbegin_wio(size_t      upper_bound,
+                                              Word const& first,
+                                              Word const& last,
+                                              Cmp&&       cmp) {
     cmp.alphabet().throw_if_letter_not_in_alphabet(first.cbegin(),
                                                    first.cend());
     cmp.alphabet().throw_if_letter_not_in_alphabet(last.cbegin(), last.cend());
@@ -49,7 +49,7 @@ namespace libsemigroups {
   //////////////////////////////////////////////////////////////////////
 
   template <typename Word, typename Cmp, typename>
-  [[nodiscard]] detail::const_wio_iterator<Word>
+  detail::const_wio_iterator<Word>
   cend_wio(size_t upper_bound, Word const&, Word const& last, Cmp&& cmp) {
     return detail::const_wio_iterator<Word>(
         upper_bound, last, last, std::forward<Cmp>(cmp));
