@@ -9,6 +9,8 @@
 - [Luna Elliott](https://le27.github.io/L-Elliott/)
   (<luna.elliott142857@gmail.com>)
   contributed to the Schreier-Sims implementation.
+- Kieran Downie (<kieran.downie@hotmail.com>) contributed some presentation
+  examples. 
 - Jan Engelhardt (<jengelh@inai.de>) contributed some bug fixes to the
   build system, and a number of helpful issues.
 - Ilya Finkelshteyn (<ilyaf@appveyor.com>) contributed to the
@@ -39,8 +41,8 @@
   contributed the implementation of the Konieczny and
   Lallement-McFadden algorithm, to the Todd-Coxeter implementation,
   and to BMat8s.
-- Jake Swent (<jws20@st-andrews.ac.uk>) contributed to the `to` function, the
-  reduction orderings code, and added various CI bots.
+- Jake Swent (<jake@osprey21.com>) contributed to the `to` function, the
+  reduction orderings code, added various CI bots, and other fixes.
 - [Nicolas Thiéry](http://nicolas.thiery.name/)
   (<nthiery@users.sf.net>) contributed to the build system, packaging
   `libsemigroups` via conda, the python bindings and many helpful
