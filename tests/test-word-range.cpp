@@ -968,6 +968,7 @@ namespace libsemigroups {
 
   LIBSEMIGROUPS_TEST_CASE("WordRange", "031", "parsing", "[lenlex][quick]") {
     REQUIRE(words::parse("cd(ab)^2ef") == "cdababef");
+    REQUIRE(literals::operator""_p("cd(ab)^2ef") == "cdababef");
     REQUIRE("cd(ab)^2ef"_p == "cdababef");
     REQUIRE("cd((ab)^2)^4ef"_p == "cdababababababababef");
     REQUIRE("cd((ab)^2)^4(ef)^2"_p == "cdababababababababefef");
@@ -977,6 +978,8 @@ namespace libsemigroups {
     REQUIRE("X^3(yx^2)"_p == "XXXyxx");
     REQUIRE("b(aX)^3x"_p == "baXaXaXx");
     REQUIRE("((a)b^2y)^10"_p == "abbyabbyabbyabbyabbyabbyabbyabbyabbyabby");
+    REQUIRE("((aba)^2(baa)^2b)^2(aba)^2"_p
+            == "abaababaabaababaababaabaababaaba");
     REQUIRE("(a,b)"_p == "ABab");
     REQUIRE("(aB,bA)"_p == "bAaBaBbA");
     REQUIRE("(abbab,babaa)"_p == "BABBAAABABabbabbabaa");
@@ -1033,7 +1036,6 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS("&^1"_p, LibsemigroupsException);
     REQUIRE_THROWS_AS("a^16cd^10((ab)^2)^4(!f)^2"_p, LibsemigroupsException);
     REQUIRE("((ab)^3xx)^2"_p == "abababxxabababxx");
-    REQUIRE(""_p == "");
     REQUIRE_THROWS_AS(")"_p, LibsemigroupsException);
     REQUIRE_THROWS_AS("xy)"_p, LibsemigroupsException);
     REQUIRE_THROWS_AS("(ab)^2xy^7)"_p, LibsemigroupsException);
@@ -1041,6 +1043,81 @@ namespace libsemigroups {
     REQUIRE_THROWS_AS("("_p, LibsemigroupsException);
     REQUIRE_THROWS_AS("\n"_p, LibsemigroupsException);
     REQUIRE_THROWS_AS("-"_p, LibsemigroupsException);
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("WordRange",
+                          "053",
+                          "compress substring repetitions",
+                          "[lenlex][quick]") {
+    // following from component-wise checks
+    REQUIRE(""_c == "");
+    REQUIRE("a"_c == "a");
+    REQUIRE("bbbbbbbbbb"_c == "b^10");
+    REQUIRE("abcabbca"_c == "abcab^2ca");
+    REQUIRE("banana"_c == "b(an)^2a");
+
+    // test one parameter char const * overload
+    REQUIRE(literals::operator""_c("banana") == "b(an)^2a");
+
+    // invalid character exceptions (nonexhaustive)
+    REQUIRE_THROWS_AS("abcd1efg"_c, LibsemigroupsException);
+    REQUIRE_THROWS_AS("a*b"_c, LibsemigroupsException);
+    REQUIRE_THROWS_AS(","_c, LibsemigroupsException);
+    REQUIRE_THROWS_AS("()"_c, LibsemigroupsException);
+    REQUIRE_THROWS_AS("^"_c, LibsemigroupsException);
+
+    // verify equivalent call to "compress" function
+    REQUIRE("cdababef"_c == "cd(ab)^2ef");
+    REQUIRE(words::compress("cdababef") == "cd(ab)^2ef");
+
+    // whitespace stripping
+    REQUIRE(" "_c == "");
+    REQUIRE(std::string(" aba"_c).size() == 3);
+    REQUIRE(" aba"_c == "aba");
+    REQUIRE("aaaa aa"_c == "a^6");
+    REQUIRE("a\nb"_c == "ab");
+
+    // general
+    REQUIRE("abc"_c == "abc");
+    REQUIRE("baabababababa"_c == "ba(ab)^5a");
+    REQUIRE("xxyxyxyzz"_c == "x(xy)^3z^2");
+    REQUIRE("cdababababababababef"_c == "cd(ab)^8ef");
+    REQUIRE("cdababababababababefef"_c == "cd(ab)^8(ef)^2");
+    REQUIRE("aaaaaaaaaaaaaaaa"_c == "a^16");
+    REQUIRE("aaaaaaaaaaaaaaaacddddddddddababababababababefef"_c
+            == "a^16cd^10(ab)^8(ef)^2");
+    REQUIRE("XXXyxx"_c == "X^3yx^2");
+    REQUIRE("baXaXaXx"_c == "b(aX)^3x");
+
+    // nested runs
+    REQUIRE("abbyabby"_c == "(ab^2y)^2");
+    REQUIRE("abbyabbyabbyabbyabbyabbyabbyabbyabbyabby"_c == "(ab^2y)^10");
+    REQUIRE("aaaaabaaaaab"_c == "(a^5b)^2");
+    REQUIRE("abababcabababc"_c == "((ab)^3c)^2");
+    REQUIRE("cabbaabbaccabbaabbac"_c == "(c(ab^2a)^2c)^2");
+    REQUIRE("aababaabab"_c == "(a(ab)^2)^2");
+
+    // fibonacci (represents upperbound for repeat/run occurrence)
+    // "(abaababaabaab)^2abaaba": no nested & cf includes exponentiation symbol
+    // constants
+    // "(aba)^2ba(abaab)^3a^2b(aba)^2": no nested & cf without exponentiation
+    // symbol constants
+    // "((abaab)^2aab)^2abaaba”: nested & cf includes exponentiation symbol
+    // constants
+    // "((aba^2b)^2a^2b)^2(aba)^2": nested & cf without exponentiation symbol
+    // constants
+    REQUIRE("abaababaabaababaababaabaababaaba"_c
+            == "((aba^2b)^2a^2b)^2(aba)^2");
+
+    // verifying whitespace clearance
+    REQUIRE("a ba aba baaba ababaaba baabaababaaba"_c
+            == "((aba^2b)^2a^2b)^2(aba)^2");
+
+    // difficult to manually trace, so just print and validate output
+    // "a bc abc bcabc abcbcabc bcabcabcbcabc"
+    std::string f;
+    REQUIRE_NOTHROW(f = "abcabcbcabcabcbcabcbcabcabcbcabc"_c);
+    // WARN(" \"abcabcbcabcabcbcabcbcabcabcbcabc\" == " << f);
   }
 
   LIBSEMIGROUPS_TEST_CASE("WordRange",
@@ -1185,8 +1262,9 @@ namespace libsemigroups {
   LIBSEMIGROUPS_TEST_CASE("random_word", "037", "", "[quick]") {
     auto w = random_word(10, 3);
     REQUIRE(w.size() == 10);
-    REQUIRE(
-        std::all_of(w.begin(), w.end(), [](auto const& x) { return x < 3; }));
+    auto const letters_less_than_three
+        = std::all_of(w.begin(), w.end(), [](auto const& x) { return x < 3; });
+    REQUIRE(letters_less_than_three);
     REQUIRE_THROWS_AS(random_word(10, 0), LibsemigroupsException);
 
     REQUIRE_THROWS_AS(random_string("", 5, 6), LibsemigroupsException);
