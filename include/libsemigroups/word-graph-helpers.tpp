@@ -218,6 +218,7 @@ namespace libsemigroups {
     template <typename Graph>
     bool lenlex_standardize(Graph& wg, Forest& f) {
       LIBSEMIGROUPS_ASSERT(wg.number_of_nodes() != 0);
+      LIBSEMIGROUPS_ASSERT(wg.out_degree() != 0);
       LIBSEMIGROUPS_ASSERT(f.number_of_nodes() != 0);
 
       using node_type  = typename Graph::node_type;
@@ -241,6 +242,7 @@ namespace libsemigroups {
     template <typename Graph>
     bool lex_standardize(Graph& wg, Forest& f) {
       LIBSEMIGROUPS_ASSERT(wg.number_of_nodes() != 0);
+      LIBSEMIGROUPS_ASSERT(wg.out_degree() != 0);
       LIBSEMIGROUPS_ASSERT(f.number_of_nodes() != 0);
 
       using node_type  = typename Graph::node_type;
@@ -272,6 +274,7 @@ namespace libsemigroups {
     template <typename Graph>
     bool rpo_standardize(Graph& wg, Forest& f) {
       LIBSEMIGROUPS_ASSERT(wg.number_of_nodes() != 0);
+      LIBSEMIGROUPS_ASSERT(wg.out_degree() != 0);
       LIBSEMIGROUPS_ASSERT(f.number_of_nodes() != 0);
 
       using node_type  = typename Graph::node_type;
@@ -308,6 +311,7 @@ namespace libsemigroups {
     template <typename Graph>
     bool rev_rpo_standardize(Graph& wg, Forest& f) {
       LIBSEMIGROUPS_ASSERT(wg.number_of_nodes() != 0);
+      LIBSEMIGROUPS_ASSERT(wg.out_degree() != 0);
       LIBSEMIGROUPS_ASSERT(f.number_of_nodes() != 0);
 
       using node_type  = typename Graph::node_type;
@@ -364,6 +368,13 @@ namespace libsemigroups {
 
       if (f.number_of_nodes() == 0) {
         f.add_nodes(1);
+      }
+
+      // We cannot return false in the if-statement at the start of this
+      // function, because there the number of nodes in f is wrong (it must
+      // have as many nodes as there are nodes reachable from 0 in wg).
+      if (wg.out_degree() == 0) {
+        return false;
       }
 
       // TODO(1): improve this so that we can use the bespoke standardization
