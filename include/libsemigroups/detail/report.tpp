@@ -108,19 +108,21 @@ namespace libsemigroups {
 
     template <size_t C>
     template <typename... Args>
-    void ReportCell<C>::operator()(std::string_view fmt_str, Args&&... args) {
-      static_assert(sizeof...(args) <= C);
-      _rows.push_back(Row({std::string(fmt_str), std::forward<Args>(args)...}));
-      for (size_t i = 0; i < _rows.back().size(); ++i) {
+    void ReportCell<C>::operator()(Format pattern, Args&&... args) {
+      static_assert(sizeof...(Args) <= C);
+
+      _rows.push_back(Row{pattern, {std::forward<Args>(args)...}});
+
+      for (size_t i = 0; i < C; ++i) {
         _col_widths[i]
-            = std::max(_col_widths[i], visible_length(_rows.back()[i]));
+            = std::max(_col_widths[i], visible_length(_rows.back().cells[i]));
       }
     }
 
     template <size_t C>
     void ReportCell<C>::emit() {
       for (size_t i = 0; i < _rows.size(); ++i) {
-        for (size_t j = 1; j < C + 1; ++j) {
+        for (size_t j = 0; j < C; ++j) {
           auto pad
               = std::string(_col_widths[j] - visible_length(_rows[i][j]), ' ');
           if (_align[j] == Align::right) {
@@ -130,15 +132,16 @@ namespace libsemigroups {
           }
         }
       }
-      auto fmt = [](auto&&... args) {
-        report_no_lock_no_prefix(
-            fmt_default(std::forward<decltype(args)>(args)...));
-      };
+
       // lock the report mutex so the whole table is printed before anything
       // else (from another thread)
       std::lock_guard lock(report_mutex());
-      for (size_t i = 0; i < _rows.size(); ++i) {
-        std::apply(fmt, _rows[i]);
+      auto const      tid = this_threads_id();
+      for (auto const& row : _rows) {
+        fmt::print("#{}: ", tid);
+        std::apply(
+            [&row](auto const&... cells) { fmt::print(row.pattern, cells...); },
+            row.cells);
       }
     }
   }  // namespace detail

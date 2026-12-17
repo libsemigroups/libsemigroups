@@ -173,6 +173,10 @@ namespace libsemigroups::detail {
       return _container == that._container;
     }
 
+    [[nodiscard]] bool operator==(Subclass const& that) const {
+      return operator==(static_cast<MatrixCommon const&>(that));
+    }
+
     // not noexcept because apparently vector::operator== isn't
     [[nodiscard]] bool operator==(RowView const& that) const {
       return number_of_rows() == 1

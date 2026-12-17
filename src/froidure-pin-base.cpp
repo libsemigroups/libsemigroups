@@ -230,8 +230,8 @@ namespace libsemigroups {
     } else {  // batch_size() is very big for some reason
       limit = batch_size();
     }
-    report_default("FroidurePin: enumerating until ~{} elements are found\n",
-                   detail::group_digits(limit));
+    report("enumerating until ~{} elements are found\n",
+           detail::group_digits(limit));
     run_until([this, &limit]() -> bool { return current_size() >= limit; });
   }
 

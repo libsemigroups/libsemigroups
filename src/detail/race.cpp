@@ -33,7 +33,8 @@ namespace libsemigroups {
   namespace detail {
 
     Race::Race()
-        : _max_threads(std::thread::hardware_concurrency()),
+        : Reporter(),
+          _max_threads(std::thread::hardware_concurrency()),
           _mtx(),
           _runners(),
           _winner(nullptr),
@@ -59,9 +60,7 @@ namespace libsemigroups {
       if (empty()) {
         LIBSEMIGROUPS_EXCEPTION("no runners given, cannot run_for");
       }
-      report_default("{}: running for approx. {}\n",
-                     report_prefix(),
-                     detail::string_time(x));
+      report("running for approx. {}\n", detail::string_time(x));
       run_func([&x](std::shared_ptr<Runner> r) -> void { r->run_for(x); });
     }
 

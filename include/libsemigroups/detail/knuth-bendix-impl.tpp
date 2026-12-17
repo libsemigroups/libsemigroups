@@ -279,20 +279,20 @@ namespace libsemigroups {
         min = 0;
       }
 
-      report_default("KnuthBendix: |A| = {}, |R| = {}, "
-                     "|u| + |v| \u2208 [{}, {}], \u2211(|u| + |v|) = {}\n",
-                     internal_presentation().alphabet_v4().size(),
-                     group_digits(_rewriting_system.number_of_rules()),
-                     group_digits(min),
-                     group_digits(max),
-                     group_digits(len));
+      report("|A| = {}, |R| = {}, "
+             "|u| + |v| \u2208 [{}, {}], \u2211(|u| + |v|) = {}\n",
+             internal_presentation().alphabet_v4().size(),
+             group_digits(_rewriting_system.number_of_rules()),
+             group_digits(min),
+             group_digits(max),
+             group_digits(len));
     }
 
     template <typename RewritingSystem>
     void KnuthBendixImpl<RewritingSystem>::report_before_run() {
-      if (reporting_enabled()) {
+      if (should_report()) {
         report_no_prefix("{:+<95}\n", "");
-        report_default("KnuthBendix: STARTING . . .\n");
+        report("STARTING . . .\n");
         report_no_prefix("{:+<95}\n", "");
         report_presentation();
       }
@@ -335,7 +335,7 @@ namespace libsemigroups {
 
     template <typename RewritingSystem>
     void KnuthBendixImpl<RewritingSystem>::report_after_run() {
-      if (reporting_enabled()) {
+      if (should_report()) {
         report_progress_from_thread();
         if (finished()) {
           ReportCell<2> rc;
@@ -351,7 +351,7 @@ namespace libsemigroups {
         report_presentation();
 
         report_no_prefix("{:+<95}\n", "");
-        report_default("KnuthBendix: STOPPING -- ");
+        report("STOPPING -- ");
 
         if (finished()) {
           report_no_prefix("finished!\n");
@@ -457,19 +457,18 @@ namespace libsemigroups {
         // rules were used to define the KnuthBendixImpl.  If
         // _rewriting_system._pending_rules is non-empty, then it means that
         // the rules in _rewriting_system might not define the system.
-        report_default("KnuthBendix: the system is confluent already!\n");
+        report("the system is confluent already!\n");
         return;
       } else if (_rewriting_system.number_of_rules() >= max_rules()) {
-        report_default(
-            "KnuthBendix: too many rules, found {}, max_rules() is {}\n",
-            _rewriting_system.number_of_rules(),
-            max_rules());
+        report("too many rules, found {}, max_rules() is {}\n",
+               _rewriting_system.number_of_rules(),
+               max_rules());
         return;
       }
 
       Ticker     ticker;
       ValueGuard tg(_ticker_running);
-      if (!_ticker_running && reporting_enabled()
+      if (!_ticker_running && should_report()
           && (!running_for()
               || duration_cast<seconds>(running_for_how_long())
                      >= seconds(1))) {

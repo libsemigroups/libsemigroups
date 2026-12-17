@@ -75,18 +75,12 @@ namespace libsemigroups::detail {
       return result;
     }
 
-    void report_keys(std::set<std::string> const& keys) {
-      if (!keys.empty()) {
-        report_default("ToddCoxeter: where:  ");
-      }
+    void report_keys(std::string_view             prefix,
+                     std::set<std::string> const& keys) {
       bool first = true;
       for (auto const& key : keys) {
-        if (!first) {
-          report_default("ToddCoxeter:         {}", key);
-        } else {
-          report_no_prefix("{}", key);
-          first = false;
-        }
+        report_for(prefix, "{:<8}{}", first ? "where:" : "", key);
+        first = false;
       }
     }
 
@@ -308,140 +302,138 @@ namespace libsemigroups::detail {
   }
 
   void ToddCoxeterImpl::report_after_phase() const {
-    if (reporting_enabled()) {
-      report_no_prefix(report_divider());
-      report_default("ToddCoxeter: {}\n",
-                     fmt::format(phase_color,
-                                 "{} {}.{} STOP",
-                                 toupper(_state.load()),
-                                 _stats.run_index,
-                                 _stats.phase_index));
-      report_progress_from_thread(no_print_divider);
+    if (!should_report()) {
+      return;
     }
+    emit_divider();
+    report("{}\n",
+           fmt::format(phase_color,
+                       "{} {}.{} STOP",
+                       toupper(_state.load()),
+                       _stats.run_index,
+                       _stats.phase_index));
+    report_progress_from_thread(no_print_divider);
   }
 
   void ToddCoxeterImpl::report_after_run() const {
-    if (reporting_enabled()) {
-      report_no_prefix(report_divider());
+    if (!should_report()) {
+      return;
+    }
+    emit_divider();
 
-      std::string reason = finished() ? "finished" : string_why_we_stopped();
+    std::string reason = finished() ? "finished" : string_why_we_stopped();
 
-      if (reason.empty()
-          && (strategy() == options::strategy::lookahead
-              || strategy() == options::strategy::lookbehind)) {
-        reason = fmt::format("{} complete", strategy());
-      }
-      // Often the end of a run coincides with the end of a lookahead, which
-      // already prints out this info, so avoid duplication in case nothing
-      // has changed.
+    if (reason.empty()
+        && (strategy() == options::strategy::lookahead
+            || strategy() == options::strategy::lookbehind)) {
+      reason = fmt::format("{} complete", strategy());
+    }
+    // Often the end of a run coincides with the end of a lookahead, which
+    // already prints out this info, so avoid duplication in case nothing
+    // has changed.
 
-      report_default("{}: {} ({})\n",
-                     report_prefix(),
-                     fmt::format(run_color, "RUN {} STOP", _stats.run_index),
-                     reason);
-      auto rc = report_cell();
+    report("{} ({})\n",
+           fmt::format(run_color, "RUN {} STOP", _stats.run_index),
+           reason);
+    auto rc = report_cell();
+    rc("{}: {} | {} | {} | {} | {}\n",
+       report_prefix(),
+       underline(fmt::format("run {}", _stats.run_index)),
+       underline("lookahead"),
+       underline("lookbehind"),
+       underline("hlt"),
+       underline("felsch"));
+    rc("{}: {} | {} | {} | {} | {}\n",
+       report_prefix(),
+       "num. phases",
+       group_digits(_stats.run_num_lookahead_phases),
+       group_digits(_stats.run_num_lookbehind_phases),
+       group_digits(_stats.run_num_hlt_phases),
+       group_digits(_stats.run_num_felsch_phases));
+
+    auto this_run_time = delta(_stats.run_start_time);
+
+    auto percent_run_time_lookahead = to_percent(
+        _stats.run_lookahead_phases_time.count(), this_run_time.count());
+    auto percent_run_time_lookbehind = to_percent(
+        _stats.run_lookbehind_phases_time.count(), this_run_time.count());
+    auto percent_run_time_hlt
+        = to_percent(_stats.run_hlt_phases_time.count(), this_run_time.count());
+    auto percent_run_time_felsch = to_percent(
+        _stats.run_felsch_phases_time.count(), this_run_time.count());
+
+    // When the times are very short (microseconds) the percentage spent in
+    // each phase type won't add up to 100% (it will be less) because the
+    // calling of the functions before hlt/felsch (before_run etc) take a
+    // non-trivial % of the run time. Be good to fix this, but not sure how
+    // exactly.
+    rc("{}: {} | {} | {} | {} | {}\n",
+       report_prefix(),
+       "time spent in phases",
+       fmt::format("{} ({})",
+                   string_time(_stats.run_lookahead_phases_time),
+                   percent_run_time_lookahead),
+       fmt::format("{} ({})",
+                   string_time(_stats.run_lookbehind_phases_time),
+                   percent_run_time_lookbehind),
+       fmt::format("{} ({})",
+                   string_time(_stats.run_hlt_phases_time),
+                   percent_run_time_hlt),
+       fmt::format("{} ({})",
+                   string_time(_stats.run_felsch_phases_time),
+                   percent_run_time_felsch));
+    if (_stats.run_index > 0) {
       rc("{}: {} | {} | {} | {} | {}\n",
          report_prefix(),
-         underline(fmt::format("run {}", _stats.run_index)),
+         underline("all runs"),
          underline("lookahead"),
          underline("lookbehind"),
          underline("hlt"),
          underline("felsch"));
       rc("{}: {} | {} | {} | {} | {}\n",
          report_prefix(),
-         "num. phases",
-         group_digits(_stats.run_num_lookahead_phases),
-         group_digits(_stats.run_num_lookbehind_phases),
-         group_digits(_stats.run_num_hlt_phases),
-         group_digits(_stats.run_num_felsch_phases));
+         "num. phases ",
+         group_digits(_stats.all_num_lookahead_phases
+                      + _stats.run_num_lookahead_phases),
+         group_digits(_stats.all_num_lookbehind_phases
+                      + _stats.run_num_lookbehind_phases),
+         group_digits(_stats.all_num_hlt_phases + _stats.run_num_hlt_phases),
+         group_digits(_stats.all_num_felsch_phases
+                      + _stats.run_num_felsch_phases));
 
-      auto this_run_time = delta(_stats.run_start_time);
+      auto total_lookahead
+          = _stats.all_lookahead_phases_time + _stats.run_lookahead_phases_time;
+      auto total_lookbehind = _stats.all_lookbehind_phases_time
+                              + _stats.run_lookbehind_phases_time;
+      auto total_hlt = _stats.all_hlt_phases_time + _stats.run_hlt_phases_time;
+      auto total_felsch
+          = _stats.all_felsch_phases_time + _stats.run_felsch_phases_time;
+      auto total = (_stats.all_runs_time + this_run_time).count();
 
-      auto percent_run_time_lookahead = to_percent(
-          _stats.run_lookahead_phases_time.count(), this_run_time.count());
-      auto percent_run_time_lookbehind = to_percent(
-          _stats.run_lookbehind_phases_time.count(), this_run_time.count());
-      auto percent_run_time_hlt = to_percent(_stats.run_hlt_phases_time.count(),
-                                             this_run_time.count());
-      auto percent_run_time_felsch = to_percent(
-          _stats.run_felsch_phases_time.count(), this_run_time.count());
+      auto percent_total_lookahead = to_percent(total_lookahead.count(), total);
+      auto percent_total_lookbehind
+          = to_percent(total_lookbehind.count(), total);
+      auto percent_total_hlt    = to_percent(total_hlt.count(), total);
+      auto percent_total_felsch = to_percent(total_felsch.count(), total);
 
-      // When the times are very short (microseconds) the percentage spent in
-      // each phase type won't add up to 100% (it will be less) because the
-      // calling of the functions before hlt/felsch (before_run etc) take a
-      // non-trivial % of the run time. Be good to fix this, but not sure how
-      // exactly.
       rc("{}: {} | {} | {} | {} | {}\n",
          report_prefix(),
-         "time spent in phases",
+         "time spent in",
+         fmt::format(
+             "{} ({})", string_time(total_lookahead), percent_total_lookahead),
          fmt::format("{} ({})",
-                     string_time(_stats.run_lookahead_phases_time),
-                     percent_run_time_lookahead),
-         fmt::format("{} ({})",
-                     string_time(_stats.run_lookbehind_phases_time),
-                     percent_run_time_lookbehind),
-         fmt::format("{} ({})",
-                     string_time(_stats.run_hlt_phases_time),
-                     percent_run_time_hlt),
-         fmt::format("{} ({})",
-                     string_time(_stats.run_felsch_phases_time),
-                     percent_run_time_felsch));
-      if (_stats.run_index > 0) {
-        rc("{}: {} | {} | {} | {} | {}\n",
-           report_prefix(),
-           underline("all runs"),
-           underline("lookahead"),
-           underline("lookbehind"),
-           underline("hlt"),
-           underline("felsch"));
-        rc("{}: {} | {} | {} | {} | {}\n",
-           report_prefix(),
-           "num. phases ",
-           group_digits(_stats.all_num_lookahead_phases
-                        + _stats.run_num_lookahead_phases),
-           group_digits(_stats.all_num_lookbehind_phases
-                        + _stats.run_num_lookbehind_phases),
-           group_digits(_stats.all_num_hlt_phases + _stats.run_num_hlt_phases),
-           group_digits(_stats.all_num_felsch_phases
-                        + _stats.run_num_felsch_phases));
-
-        auto total_lookahead = _stats.all_lookahead_phases_time
-                               + _stats.run_lookahead_phases_time;
-        auto total_lookbehind = _stats.all_lookbehind_phases_time
-                                + _stats.run_lookbehind_phases_time;
-        auto total_hlt
-            = _stats.all_hlt_phases_time + _stats.run_hlt_phases_time;
-        auto total_felsch
-            = _stats.all_felsch_phases_time + _stats.run_felsch_phases_time;
-        auto total = (_stats.all_runs_time + this_run_time).count();
-
-        auto percent_total_lookahead
-            = to_percent(total_lookahead.count(), total);
-        auto percent_total_lookbehind
-            = to_percent(total_lookbehind.count(), total);
-        auto percent_total_hlt    = to_percent(total_hlt.count(), total);
-        auto percent_total_felsch = to_percent(total_felsch.count(), total);
-
-        rc("{}: {} | {} | {} | {} | {}\n",
-           report_prefix(),
-           "time spent in",
-           fmt::format("{} ({})",
-                       string_time(total_lookahead),
-                       percent_total_lookahead),
-           fmt::format("{} ({})",
-                       string_time(total_lookbehind),
-                       percent_total_lookbehind),
-           fmt::format("{} ({})", string_time(total_hlt), percent_total_hlt),
-           fmt::format(
-               "{} ({})", string_time(total_felsch), percent_total_felsch));
-      }
-      add_timing_row(rc);
-      // TODO(1) time spent process_definitions, process_coincidences?
+                     string_time(total_lookbehind),
+                     percent_total_lookbehind),
+         fmt::format("{} ({})", string_time(total_hlt), percent_total_hlt),
+         fmt::format(
+             "{} ({})", string_time(total_felsch), percent_total_felsch));
     }
+    add_timing_row(rc);
+    // TODO(1) time spent process_definitions, process_coincidences?
   }
 
   void ToddCoxeterImpl::report_before_lookahead() const {
-    if (!reporting_enabled()) {
+    if (!should_report()) {
       return;
     }
     report_before_phase(fmt::format("lookahead_extent() = {}, "
@@ -455,10 +447,9 @@ namespace libsemigroups::detail {
     // mem fns perform_lookahead(_for/until) and so this information is
     // not relevant.
     if (current_word_graph().definitions().any_skipped()) {
-      report_default(
-          "ToddCoxeter: triggered because there are skipped "
-          "definitions ({} active nodes)!\n",
-          group_digits(current_word_graph().number_of_nodes_active()));
+      report("triggered because there are skipped "
+             "definitions ({} active nodes)!\n",
+             group_digits(current_word_graph().number_of_nodes_active()));
     } else if (current_word_graph().number_of_nodes_active()
                > lookahead_next()) {
       auto ln      = lookahead_next();
@@ -472,35 +463,36 @@ namespace libsemigroups::detail {
           "{} = number_of_nodes_active() = {}\n", a_name, group_digits(a));
 
       std::set<std::string> keys;
-      report_default("ToddCoxeter: because {} >= {}\n", a_name, ln_name);
+      report("because {} >= {}\n", a_name, ln_name);
       keys.insert(a_key);
       keys.insert(ln_key);
-      report_keys(keys);
+      report_keys(report_prefix(), keys);
     }
   }
 
   void ToddCoxeterImpl::report_before_phase(std::string_view info) const {
-    if (reporting_enabled()) {
-      report_no_prefix(report_divider());
-      report_default("ToddCoxeter: {}{}\n",
-                     fmt::format(phase_color,
-                                 "{} {}.{} START",
-                                 toupper(_state.load()),
-                                 _stats.run_index,
-                                 _stats.phase_index),
-                     info.empty() ? "" : fmt::format(" ({})", info));
-      report_progress_from_thread(no_print_divider);
+    if (!should_report()) {
+      return;
     }
+    emit_divider();
+    report("{}{}\n",
+           fmt::format(phase_color,
+                       "{} {}.{} START",
+                       toupper(_state.load()),
+                       _stats.run_index,
+                       _stats.phase_index),
+           info.empty() ? "" : fmt::format(" ({})", info));
+    report_progress_from_thread(no_print_divider);
   }
 
   void ToddCoxeterImpl::report_before_run() const {
-    if (!reporting_enabled()) {
+    if (!should_report()) {
       return;
     }
-    report_no_prefix(report_divider());
-    report_default("ToddCoxeter: {} (strategy() = {})\n",
-                   fmt::format(run_color, "RUN {} START", _stats.run_index),
-                   strategy());
+    emit_divider();
+    report("{} (strategy() = {})\n",
+           fmt::format(run_color, "RUN {} START", _stats.run_index),
+           strategy());
     if (_stats.run_index > 0) {
       report_times();
     }
@@ -513,7 +505,7 @@ namespace libsemigroups::detail {
     auto gd  = group_digits;
     auto sgd = signed_group_digits;
 
-    if (!reporting_enabled() || finished()) {
+    if (!should_report() || finished()) {
       return;
     }
 
@@ -549,78 +541,84 @@ namespace libsemigroups::detail {
     auto m_key  = fmt::format(
         "{} = lookahead_min()              = {}\n", m_name, gd(m));
 
-    std::set<std::string> keys;
+    std::set<std::string> keys{a_key, lgf_key, oln_key};
 
-    int64_t const diff   = static_cast<int64_t>(ln) - oln;
-    std::string   reason = fmt_default("ToddCoxeter: lookahead_next() is now ");
+    int64_t const diff = static_cast<int64_t>(ln) - oln;
+
+    fmt::memory_buffer reason;
+    auto               out = std::back_inserter(reason);
+    auto const         tid = this_threads_id();
+
+    auto start_line = [&] {
+      return fmt::format_to(out, "#{}: {}: ", tid, report_prefix());
+    };
+    fmt::format_to(start_line(), "lookahead_next() is now ");
 
     if (a * lgf < oln || a > oln) {
-      reason += fmt::format("max({} x {} = {}, {} = {}) ({})\n",
-                            lgf_name,
-                            a_name,
-                            gd(lgf * a),
-                            m_name,
-                            gd(m),
-                            sgd(diff));
+      fmt::format_to(out,
+                     "max({} x {} = {}, {} = {}) ({})\n",
+                     lgf_name,
+                     a_name,
+                     gd(lgf * a),
+                     m_name,
+                     gd(m),
+                     sgd(diff));
       if (a * lgf < oln) {
         // TODO(1) add different levels of reporting, and only print the
         // "because" stuff if the level is > 0 (where 0 would be the
         // default).
-        reason += fmt_default(
-            "ToddCoxeter: because {} x {} < {}\n", lgf_name, a_name, oln_name);
+        fmt::format_to(
+            start_line(), "because {} x {} < {}\n", lgf_name, a_name, oln_name);
       } else {
-        reason
-            += fmt_default("ToddCoxeter: because {} > {}\n", a_name, oln_name);
+        fmt::format_to(start_line(), "because {} > {}\n", a_name, oln_name);
       }
-      keys.insert(a_key);
-      keys.insert(lgf_key);
-      keys.insert(oln_key);
       keys.insert(m_key);
     } else if (l < (l + a) / lgt) {
-      reason += fmt::format(
-          "{} x {} = {} ({})\n", oln_name, lgf_name, gd(oln * lgf), sgd(diff));
+      fmt::format_to(out,
+                     "{} x {} = {} ({})\n",
+                     oln_name,
+                     lgf_name,
+                     gd(oln * lgf),
+                     sgd(diff));
 
-      reason += fmt_default("ToddCoxeter: because: {} < ({} + {}) / {} = {}\n",
-                            l_name,
-                            l_name,
-                            a_name,
-                            lgt_name,
-                            gd((l + a) / lgt));
-      keys.insert(a_key);
+      fmt::format_to(start_line(),
+                     "because: {} < ({} + {}) / {} = {}\n",
+                     l_name,
+                     l_name,
+                     a_name,
+                     lgt_name,
+                     gd((l + a) / lgt));
       keys.insert(l_key);
-      keys.insert(lgf_key);
       keys.insert(lgt_key);
-      keys.insert(oln_key);
     } else {
-      reason += fmt::format("{} ({})\n", gd(ln), sgd(diff));
-      reason += fmt_default("ToddCoxeter: because:\n");
-      reason += fmt_default("ToddCoxeter: 1. {} <= {} x {} = {}\n",
-                            oln_name,
-                            lgf_name,
-                            a_name,
-                            gd(lgf * a));
-      reason += fmt_default("ToddCoxeter: 2. {} <= {}\n", a_name, oln_name);
-      reason += fmt_default("ToddCoxeter: 3. {} >= ({} + {}) / {} = {}\n",
-                            l_name,
-                            l_name,
-                            a_name,
-                            lgt_name,
-                            gd((l + a) / lgt));
-      keys.insert(a_key);
+      fmt::format_to(out, "{} ({})\n", gd(ln), sgd(diff));
+      fmt::format_to(start_line(), "because:\n");
+      fmt::format_to(start_line(),
+                     "1. {} <= {} x {} = {}\n",
+                     oln_name,
+                     lgf_name,
+                     a_name,
+                     gd(lgf * a));
+      fmt::format_to(start_line(), "2. {} <= {}\n", a_name, oln_name);
+      fmt::format_to(start_line(),
+                     "3. {} >= ({} + {}) / {} = {}\n",
+                     l_name,
+                     l_name,
+                     a_name,
+                     lgt_name,
+                     gd((l + a) / lgt));
       keys.insert(l_key);
-      keys.insert(lgf_key);
       keys.insert(lgt_key);
-      keys.insert(oln_key);
     }
 
     if (!finished()) {
-      report_no_prefix(reason);
-      report_keys(keys);
+      report_no_prefix("{}", fmt::string_view(reason.data(), reason.size()));
+      report_keys(report_prefix(), keys);
     }
   }
 
   void ToddCoxeterImpl::report_progress_from_thread(bool divider) const {
-    if (!reporting_enabled() || _state == state::none) {
+    if (!should_report() || _state == state::none) {
       return;
     }
     // Sometimes this gets called concurrently but slightly after the end
@@ -637,7 +635,7 @@ namespace libsemigroups::detail {
                           current_word_graph().number_of_edges_active());
 
     if (divider) {
-      report_no_prefix(report_divider());
+      emit_divider();
     }
     add_nodes_rows(rc, active_nodes);
     add_edges_rows(rc, active_nodes, active_edges);
@@ -650,23 +648,22 @@ namespace libsemigroups::detail {
   void
   ToddCoxeterImpl::report_lookahead_stop_early(size_t expected,
                                                size_t killed_last_interval) {
-    if (!reporting_enabled()) {
+    if (!should_report()) {
       return;
     }
     auto gd       = group_digits;
     auto interval = string_time(lookahead_stop_early_interval());
-    report_no_prefix(report_divider());
-    report_default("ToddCoxeter: too few nodes killed in last {} = "
-                   "{}, stopping lookahead early!\n",
-                   italic("i"),
-                   interval);
-    report_default("ToddCoxeter: expected at least {} x {} = {} but "
-                   "found {}\n",
-                   italic("r"),
-                   italic("a"),
-                   gd(expected),
-                   gd(killed_last_interval));
+    emit_divider();
+    report("too few nodes killed in last {} = {}, stopping lookahead early!\n",
+           italic("i"),
+           interval);
+    report("expected at least {} x {} = {} but found {}\n",
+           italic("r"),
+           italic("a"),
+           gd(expected),
+           gd(killed_last_interval));
     report_keys(
+        report_prefix(),
         {fmt::format("{} = lookahead_stop_early_ratio()    = {}\n",
                      italic("r"),
                      lookahead_stop_early_ratio()),
@@ -679,8 +676,7 @@ namespace libsemigroups::detail {
   }
 
   void ToddCoxeterImpl::report_presentation() const {
-    report_default("ToddCoxeter: {}",
-                   presentation::to_report_string(internal_presentation()));
+    report("{}", presentation::to_report_string(internal_presentation()));
   }
 
   void ToddCoxeterImpl::report_times() const {

@@ -37,8 +37,7 @@ namespace libsemigroups {
     // then uncomment this line.
     // LIBSEMIGROUPS_ASSERT(!running());
     if (!finished() && !dead()) {
-      report_default("{}: running until predicate returns true or finished\n",
-                     report_prefix());
+      report("running until predicate returns true or finished\n");
 
       // Don't store func until we know that we will run, so that if func throws
       // or returns true here, then *this is left unchanged.

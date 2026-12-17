@@ -50,7 +50,7 @@
 #include "libsemigroups/word-graph.hpp"            // for follow_path_no_...
 
 #include "libsemigroups/detail/felsch-graph.hpp"  // for FelschGraph
-#include "libsemigroups/detail/report.hpp"        // for report_default
+#include "libsemigroups/detail/report.hpp"        // for report_for
 #include "libsemigroups/detail/stl.hpp"           // for JoinThreads
 #include "libsemigroups/detail/string.hpp"        // for group_digits
 #include "libsemigroups/detail/timer.hpp"         // for Timer
@@ -292,7 +292,7 @@ namespace libsemigroups {
 
       report_at_start(n);
       if (number_of_threads() == 1) {
-        if (!reporting_enabled()) {
+        if (!should_report()) {
           // Don't care about stats in this case
           std::for_each(cbegin(n), cend(n), pred);
         } else {
@@ -312,7 +312,7 @@ namespace libsemigroups {
           pred(ad);
           return false;
         };
-        if (!reporting_enabled()) {
+        if (!should_report()) {
           den.run(pred_wrapper);
         } else {
           stats().stats_zero();
@@ -330,7 +330,7 @@ namespace libsemigroups {
       throw_if_not_ready(n);
       report_at_start(n);
       if (number_of_threads() == 1) {
-        if (!reporting_enabled()) {
+        if (!should_report()) {
           return *std::find_if(cbegin(n), cend(n), pred);
         } else {
           stats().stats_zero();
@@ -351,7 +351,7 @@ namespace libsemigroups {
       } else {
         thread_runner den(
             static_cast<Sims1or2 const*>(this), n, number_of_threads());
-        if (!reporting_enabled()) {
+        if (!should_report()) {
           den.run(pred);
           return den.word_graph();
         } else {
@@ -383,6 +383,9 @@ namespace libsemigroups {
 
     template <typename Sims1or2>
     void SimsBase<Sims1or2>::report_at_start(size_t num_classes) const {
+      if (!should_report()) {
+        return;
+      }
       std::string num_threads = "0";
       if (number_of_threads() != 1) {
         num_threads = fmt::format("{} / {}",
@@ -406,44 +409,36 @@ namespace libsemigroups {
       }
 
       report_no_prefix("{:+<80}\n", "");
-      report_default("{}: STARTING with {} additional threads . . . \n",
-                     report_prefix(),
-                     num_threads);
+      report("STARTING with {} additional threads . . . \n", num_threads);
       report_no_prefix("{:+<80}\n", "");
-      report_default("{}: \u2264 {} classes{} for \u27E8A|R\u27E9 with:\n",
-                     report_prefix(),
-                     num_classes,
-                     pairs);
-      report_default("{}: |A| = {}, |R| = {}, "
-                     "|u| + |v| \u2208 [{}, {}], \u2211(|u| + |v|) = {}\n",
-                     report_prefix(),
-                     presentation().alphabet_v4().size(),
-                     presentation().rules.size() / 2,
-                     shortest_short,
-                     longest_short,
-                     presentation::length(presentation()));
+      report("\u2264 {} classes{} for \u27E8A|R\u27E9 with:\n",
+             num_classes,
+             pairs);
+      report("|A| = {}, |R| = {}, |u| + |v| \u2208 [{}, {}], \u2211(|u| + |v|) "
+             "= {}\n",
+             presentation().alphabet_v4().size(),
+             presentation().rules.size() / 2,
+             shortest_short,
+             longest_short,
+             presentation::length(presentation()));
 
       if (cbegin_long_rules() != presentation().rules.cend()) {
         auto first = presentation().rules.cbegin(), last = cbegin_long_rules();
 
-        report_default("{}: {} \"short\" relations with: ",
-                       report_prefix(),
-                       std::distance(first, last) / 2);
-        report_no_prefix(
-            "|u| + |v| \u2208 [{}, {}] and \u2211(|u| + |v|) = {}\n",
-            presentation::shortest_rule_length(first, last),
-            presentation::longest_rule_length(first, last),
-            presentation::length(first, last));
+        report("{} \"short\" relations with: |u| + |v| \u2208 [{}, {}] and "
+               "\u2211(|u| + |v|) = {}\n",
+               std::distance(first, last) / 2,
+               presentation::shortest_rule_length(first, last),
+               presentation::longest_rule_length(first, last),
+               presentation::length(first, last));
 
         first = cbegin_long_rules(), last = presentation().rules.cend();
-        report_default("{}: {} \"long\" relations with: ",
-                       report_prefix(),
-                       std::distance(first, last) / 2);
-        report_no_prefix(
-            "|u| + |v| \u2208 [{}, {}] and \u2211(|u| + |v|) = {}\n",
-            presentation::shortest_rule_length(first, last),
-            presentation::longest_rule_length(first, last),
-            presentation::length(first, last));
+        report("{} \"long\" relations with: "
+               "|u| + |v| \u2208 [{}, {}] and \u2211(|u| + |v|) = {}\n",
+               std::distance(first, last) / 2,
+               presentation::shortest_rule_length(first, last),
+               presentation::longest_rule_length(first, last),
+               presentation::length(first, last));
       }
       Reporter::reset_start_time();
     }
@@ -526,7 +521,7 @@ namespace libsemigroups {
     void SimsBase<Sims1or2>::report_final() const {
       report_progress_from_thread();
       report_no_prefix("{:+<80}\n", "");
-      report_default("{}: FINISHED!\n", report_prefix());
+      report("FINISHED!\n");
       report_no_prefix("{:+<80}\n", "");
     }
 
@@ -1283,17 +1278,21 @@ namespace libsemigroups {
   }
 
   Sims1::word_graph_type RepOrc::word_graph() const {
-    report_no_prefix("{:+<80}\n", "");
-    report_default(
-        "RepOrc: Searching for a faithful rep. o.r.c. on [{}, {}) points\n",
-        _min,
-        _max + 1);
-    if (_min > _max || _max == 0) {
+    if (!detail::is_report_suppressed_for("RepOrc")) {
       report_no_prefix("{:+<80}\n", "");
-      report_default(
-          "RepOrc: No faithful rep. o.r.c. exists in [{}, {}) = \u2205\n",
-          _min,
-          _max + 1);
+      report_for("RepOrc",
+                 "Searching for a faithful rep. o.r.c. on [{}, {}) points\n",
+                 _min,
+                 _max + 1);
+    }
+    if (_min > _max || _max == 0) {
+      if (!detail::is_report_suppressed_for("RepOrc")) {
+        report_no_prefix("{:+<80}\n", "");
+        report_for("RepOrc",
+                   "No faithful rep. o.r.c. exists in [{}, {}) = \u2205\n",
+                   _min,
+                   _max + 1);
+      }
       return word_graph_type(0, 0);
     }
 
@@ -1328,16 +1327,17 @@ namespace libsemigroups {
     auto result = sims1.find_if(_max, hook);
 
     if (result.number_of_active_nodes() == 0) {
-      report_default(
-          "RepOrc: No faithful rep. o.r.c. on [{}, {}) points found\n",
-          _min,
-          _max + 1);
+      report_for("RepOrc",
+                 "No faithful rep. o.r.c. on [{}, {}) points found\n",
+                 _min,
+                 _max + 1);
       result.induced_subgraph_no_checks(0, 0);
     } else {
-      report_default("RepOrc: Found a faithful rep. o.r.c. on {} points\n",
-                     presentation().contains_empty_word()
-                         ? result.number_of_active_nodes()
-                         : result.number_of_active_nodes() - 1);
+      report_for("RepOrc",
+                 "Found a faithful rep. o.r.c. on {} points\n",
+                 presentation().contains_empty_word()
+                     ? result.number_of_active_nodes()
+                     : result.number_of_active_nodes() - 1);
       if (presentation().contains_empty_word()) {
         result.induced_subgraph_no_checks(0, result.number_of_active_nodes());
       } else {
@@ -1563,8 +1563,8 @@ namespace libsemigroups {
     }
     alphabet::throw_if_not_normalized(p.alphabet_v4());
     // TODO(1): (reiniscirpons) change this so that we just have a concrete
-    // implementation for word_type and then another which takes a Word and then
-    // calls the concete implementation like e.g. ToddCoxeter
+    // implementation for word_type and then another which takes a Word and
+    // then calls the concete implementation like e.g. ToddCoxeter
     // TODO(1): (reiniscirpons) use the citw stuff from ToddCoxeter once its
     // available.
 
@@ -1670,7 +1670,6 @@ namespace libsemigroups {
   }
 
   namespace detail {
-
     template <typename Subclass>
     std::string
     sims_to_human_readable_repr_helper(SimsSettings<Subclass> const& x,

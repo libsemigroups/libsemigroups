@@ -262,13 +262,14 @@ namespace libsemigroups {
 
     template <typename PresentationType>
     void StephenImpl<PresentationType>::report_before_run() const {
-      if (reporting_enabled()) {
-        report_no_prefix(report_divider());
-        report_default("Stephen: STARTING . . .\n");
-        report_default("Stephen: |w| = {}, {}",
-                       internal_word().size(),
-                       presentation::to_report_string(internal_presentation()));
+      if (!should_report()) {
+        return;
       }
+      emit_divider();
+      report("STARTING . . .\n");
+      report("|w| = {}, {}",
+             internal_word().size(),
+             presentation::to_report_string(internal_presentation()));
     }
 
     ////////////////////////////////////////////////////////////////////////
@@ -277,16 +278,17 @@ namespace libsemigroups {
 
     template <typename PresentationType>
     void StephenImpl<PresentationType>::report_after_run() const {
-      if (reporting_enabled()) {
-        using detail::group_digits;
-        report_no_prefix(report_divider());
-        report_default("Stephen: found word graph with |V| = {} and |E| = {}\n",
-                       group_digits(_word_graph.number_of_nodes_active()),
-                       group_digits(_word_graph.number_of_edges()));
-
-        report_default("Stephen: STOPPING -- {}\n",
-                       finished() ? "finished" : string_why_we_stopped());
+      if (!should_report()) {
+        return;
       }
+      using detail::group_digits;
+      emit_divider();
+      report("found word graph with |V| = {} and |E| = {}\n",
+             group_digits(_word_graph.number_of_nodes_active()),
+             group_digits(_word_graph.number_of_edges()));
+
+      report("STOPPING -- {}\n",
+             finished() ? "finished" : string_why_we_stopped());
     }
 
     template <typename PresentationType>
@@ -318,13 +320,10 @@ namespace libsemigroups {
                          / run_time.count())
             + "/s";
 
-      std::string_view const line1
-          = "{}: nodes {} (active) | {} (killed) | {} (defined)\n";
-
       detail::ReportCell<4> rc;
       rc.min_width(11).min_width(0, report_prefix().size());
-      report_no_prefix(report_divider());
-      rc(line1,
+      emit_divider();
+      rc("{}: nodes {} (active) | {} (killed) | {} (defined)\n",
          report_prefix(),
          group_digits(active),
          group_digits(killed),
@@ -354,7 +353,7 @@ namespace libsemigroups {
 
       Ticker     ticker;
       ValueGuard tg(_ticker_running);
-      if (!_ticker_running && reporting_enabled()
+      if (!_ticker_running && should_report()
           && (!running_for()
               || duration_cast<seconds>(running_for_how_long())
                      >= seconds(1))) {

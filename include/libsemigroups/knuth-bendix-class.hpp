@@ -97,6 +97,8 @@ namespace libsemigroups {
   //! * 128 letters if `char` a signed integer;
   //! * 256 letters if `char` is an unsigned integer.
   // TODO(v4) remove the final template parameter, which isn't required any more
+  // TODO(v4) also swap the order of the remaining two parameters, so that the
+  // second can be deduced
   template <typename Word,
             typename RewritingSystem = detail::RewritingSystemTrie<LenLexCmp>,
             template <typename, bool> typename ReductionOrder

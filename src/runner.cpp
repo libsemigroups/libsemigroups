@@ -27,7 +27,6 @@
 #include "libsemigroups/exception.hpp"  // for LibsemigroupsException
 
 #include "libsemigroups/detail/function-ref.hpp"  // for FunctionRef
-#include "libsemigroups/detail/report.hpp"        // for report_default
 #include "libsemigroups/detail/timer.hpp"         // for string_time
 
 namespace libsemigroups {
@@ -180,12 +179,9 @@ namespace libsemigroups {
     if (!finished() && !dead()) {
       emit_divider();
       if (val != FOREVER) {
-        report_default("{}: running for approx. {}\n",
-                       report_prefix(),
-                       detail::string_time(val));
+        report("running for approx. {}\n", detail::string_time(val));
       } else {
-        report_default("{}: running until finished, with no time limit\n",
-                       report_prefix());
+        report("running until finished, with no time limit\n");
         run();
         return;
       }
@@ -227,7 +223,7 @@ namespace libsemigroups {
   void Runner::report_why_we_stopped() const {
     // NOTE: Also no dividers here because we can call emit_divider in any
     // code calling this function
-    report_default("{}: {}\n", report_prefix(), string_why_we_stopped());
+    report("{}\n", string_why_we_stopped());
   }
 
   bool Runner::finished() const {

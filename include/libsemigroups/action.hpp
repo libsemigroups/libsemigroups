@@ -39,7 +39,6 @@
 #include "word-graph.hpp"  // for WordGraph
 
 #include "detail/bruidhinn-traits.hpp"  // for detail::BruidhinnTraits
-#include "detail/report.hpp"            // for report_default
 
 namespace libsemigroups {
   //! \defgroup action_group Actions

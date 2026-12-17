@@ -217,10 +217,11 @@ namespace libsemigroups {
     for (size_t u = 0; u < n; ++u) {
       for (auto const& v : x[u]) {
         if (v >= n) {
-          LIBSEMIGROUPS_EXCEPTION(
-              "entry out of bounds, vertex " + detail::to_string(u)
-              + " is adjacent to " + detail::to_string(v)
-              + ", should be less than " + detail::to_string(n));
+          LIBSEMIGROUPS_EXCEPTION("entry out of bounds, vertex {} is adjacent "
+                                  "to {} should be less than {}",
+                                  u,
+                                  v,
+                                  n);
         }
       }
     }
