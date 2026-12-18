@@ -949,8 +949,8 @@ namespace libsemigroups::detail {
     auto const id    = current_word_graph().initial_node();
 
     if (save() || strategy() == options::strategy::felsch) {
+      RegisterDefinitions reg(_word_graph);
       for (auto it = first; it < last; it += 2) {
-        RegisterDefinitions reg(_word_graph);
         _word_graph.push_definition_hlt(id, *it, *(it + 1), reg);
         _word_graph.process_coincidences(reg);
       }
@@ -966,8 +966,8 @@ namespace libsemigroups::detail {
       first = internal_presentation().rules.cbegin();
       last  = internal_presentation().rules.cend();
 
+      RegisterDefinitions reg(_word_graph);
       for (auto it = first; it < last; it += 2) {
-        RegisterDefinitions reg(_word_graph);
         _word_graph.push_definition_hlt(id, *it, *(it + 1), reg);
         _word_graph.process_coincidences(reg);
       }
@@ -996,10 +996,10 @@ namespace libsemigroups::detail {
     if (strategy() != options::strategy::lookahead
         && strategy() != options::strategy::lookbehind && !stopped()) {
       if (_word_graph.definitions().any_skipped()) {
-        auto const& d = current_word_graph();
-        if (d.number_of_nodes_active() != lower_bound()
+        auto const& wg = current_word_graph();
+        if (wg.number_of_nodes_active() != lower_bound()
             || !word_graph::is_complete(
-                d, d.cbegin_active_nodes(), d.cend_active_nodes())) {
+                wg, wg.cbegin_active_nodes(), wg.cend_active_nodes())) {
           SettingsGuard guard(this);
           lookahead_extent(options::lookahead_extent::full);
           lookahead_style(options::lookahead_style::hlt);
@@ -1059,9 +1059,9 @@ namespace libsemigroups::detail {
           _word_graph.process_coincidences(IgnoreDefinitions{});
         }
       } else {
+        RegisterDefinitions reg(_word_graph);
         for (auto it = first; it < last; it += 2) {
-          _word_graph.push_definition_hlt(
-              current, *it, *(it + 1), RegisterDefinitions{_word_graph});
+          _word_graph.push_definition_hlt(current, *it, *(it + 1), reg);
           _word_graph.process_definitions();
         }
       }

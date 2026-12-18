@@ -313,6 +313,18 @@ namespace libsemigroups {
           return _definitions.empty();
         }
 
+        // Graph::process_definitions processes coincidences only when the
+        // definition stack is empty. Hence if the source node of d is
+        // active, the only policy that can remove d from the definition
+        // stack without processing it is discard_all_if_no_space.
+        friend bool is_next_definition(Definitions const& defs,
+                                       Definition const&  d) noexcept {
+          return !defs.empty() && defs._definitions.back() == d
+                 && defs._tc != nullptr
+                 && defs._tc->def_policy()
+                        != options::def_policy::discard_all_if_no_space;
+        }
+
         void pop(Definition& d) {
           d = std::move(_definitions.back());
           _definitions.pop_back();
