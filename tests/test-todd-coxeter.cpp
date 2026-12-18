@@ -16,12 +16,13 @@
 
 // The purpose of this file is to test the ToddCoxeter class.
 
-#include <chrono>    // for chrono::seconds
-#include <cstdlib>   // for size_t
-#include <fstream>   // for ofstream
-#include <iostream>  // for cout
-#include <memory>    // for make_unique, unique_ptr
-#include <utility>   // for move, pair
+#include <algorithm>  // for rotate
+#include <chrono>     // for chrono::seconds
+#include <cstdlib>    // for size_t
+#include <fstream>    // for ofstream
+#include <iostream>   // for cout
+#include <memory>     // for make_unique, unique_ptr
+#include <utility>    // for move, pair
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
@@ -3265,7 +3266,11 @@ namespace libsemigroups {
 
     SECTION("HLT + preprocessing + save") {
       REQUIRE(p.alphabet_v4().letters() == "abAB");
+      auto const old_size = p.rules.size();
       presentation::greedy_reduce_length(p);
+      // HLT is faster here if the rules for c, d and e appended by
+      // greedy_reduce_length come first in the presentation.
+      std::rotate(p.rules.begin(), p.rules.begin() + old_size, p.rules.end());
       REQUIRE(p.alphabet_v4().letters() == "abABcde");
       REQUIRE(presentation::length(p) == 49);
       REQUIRE(H.internal_presentation().alphabet_v4().letters() == 0123_w);
