@@ -66,7 +66,7 @@ namespace libsemigroups {
 
   template <typename Word>
   void validate(InversePresentation<Word> const& p) {
-    validate(static_cast<Presentation<Word> const&>(p));
+    // throw_if_bad_inverses also validates the underlying presentation.
     presentation::throw_if_bad_inverses(p, p.inverses_v4().letters());
   }
 
