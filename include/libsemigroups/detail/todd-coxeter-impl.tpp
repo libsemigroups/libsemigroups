@@ -42,6 +42,7 @@ namespace libsemigroups {
       size_t                    lower_bound;
       bool                      save;
       options::strategy         strategy;
+      bool                      use_lookahead_settings;
       bool                      use_relations_in_extra;
 
       Settings()
@@ -60,6 +61,7 @@ namespace libsemigroups {
             lower_bound(),
             save(),
             strategy(),
+            use_lookahead_settings(),
             use_relations_in_extra() {
         init();
       }
@@ -87,6 +89,7 @@ namespace libsemigroups {
 
         save                   = false;
         strategy               = options::strategy::hlt;
+        use_lookahead_settings = true;
         use_relations_in_extra = false;
         return *this;
       }
@@ -143,6 +146,7 @@ namespace libsemigroups {
             "word graph, copy it first!")
       }
 
+      validate(wg);
       LIBSEMIGROUPS_ASSERT(!_settings_stack.empty());
       LIBSEMIGROUPS_ASSERT(wg.number_of_nodes() > 0);
       detail::CongruenceCommon::init(knd);
@@ -176,6 +180,7 @@ namespace libsemigroups {
       // - that the out-degree of wg equals the size of p.alphabet()
       // - maybe that's all?
       validate(p);
+      validate(wg);
       alphabet::throw_if_not_normalized(p.alphabet_v4());
 
       detail::CongruenceCommon::init(knd);
