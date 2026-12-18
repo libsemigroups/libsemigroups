@@ -758,7 +758,8 @@ namespace libsemigroups::detail {
   }
 
   ToddCoxeterImpl& ToddCoxeterImpl::strategy(options::strategy x) noexcept {
-    settings().strategy = x;
+    settings().strategy               = x;
+    settings().use_lookahead_settings = x != options::strategy::lookahead;
     return *this;
   }
 
@@ -1109,13 +1110,29 @@ namespace libsemigroups::detail {
   void ToddCoxeterImpl::R_over_C_style() {
     SettingsGuard guard(this);
 
+    // Stop HLT at the original threshold without triggering a lookahead
+    // while the stopping predicate is true.
+    auto const limit = lookahead_next();
     strategy(options::strategy::hlt);
-    run_until([this]() -> bool {
-      return current_word_graph().number_of_nodes_active() >= lookahead_next();
+    lookahead_next(POSITIVE_INFINITY);
+    run_until([this, limit]() {
+      return current_word_graph().number_of_nodes_active() >= limit;
     });
+    if (finished() || dead()) {
+      return;
+    }
+
+    // Run the full lookahead with its own stopping condition. CR uses
+    // the value of lookahead_next() set by this lookahead.
+    lookahead_next(limit);
     lookahead_extent(options::lookahead_extent::full);
-    perform_lookahead_impl(stop_early);
-    CR_style();
+    strategy(options::strategy::lookahead);
+    settings().use_lookahead_settings = true;
+    run();
+    if (!dead()) {
+      strategy(options::strategy::CR);
+      run();
+    }
   }
 
   void ToddCoxeterImpl::Cr_style() {
@@ -1167,16 +1184,21 @@ namespace libsemigroups::detail {
   // ToddCoxeterImpl - lookahead - private
   ////////////////////////////////////////////////////////////////////////
 
-  // There are two ways to run a lookahead:
+  // There are three ways to run a lookahead.
   //
   // 1. from within HLT or Felsch
   // 2. via the mem fns perform_lookahead(_for/_until)
+  // 3. from R_over_C_style() after the initial HLT phase
   //
   // If 1 holds, then strategy() will be options::strategy::hlt or
   // options::strategy::felsch. If 2 holds, then strategy() will be
   // options::strategy::lookahead. If 1 holds, then we do all of the wrangling
   // of the settings. If 2 holds, we do none of the wrangling of the settings,
   // since the stopping condition should be set from outside.
+  //
+  // If 3 holds, then strategy() is also options::strategy::lookahead,
+  // but R_over_C_style() sets use_lookahead_settings so that the early
+  // stopping heuristic applies and lookahead_next() is updated for CR.
   ToddCoxeterImpl&
   ToddCoxeterImpl::perform_lookahead_impl(bool should_stop_early) {
     if (_word_graph.number_of_nodes_active() == 1) {
@@ -1213,7 +1235,7 @@ namespace libsemigroups::detail {
     }
 
     report_after_phase();
-    if (strategy() != options::strategy::lookahead) {
+    if (settings().use_lookahead_settings) {
       auto const old_lookahead_next = lookahead_update_settings();
       report_lookahead_settings(old_lookahead_next);
     }
@@ -1295,9 +1317,7 @@ namespace libsemigroups::detail {
       bool                                            should_stop_early,
       std::chrono::high_resolution_clock::time_point& last_stop_early_check,
       uint64_t&                                       killed_at_prev_interval) {
-    // We don't use "stop_early" when running lookahead/behind from the
-    // outside, which is indicated by the strategy.
-    if (strategy() != options::strategy::lookahead
+    if (settings().use_lookahead_settings
         && strategy() != options::strategy::lookbehind && should_stop_early
         && delta(last_stop_early_check) > lookahead_stop_early_interval()) {
       size_t killed_last_interval

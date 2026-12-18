@@ -448,7 +448,7 @@ namespace libsemigroups::detail {
                                     "lookahead_style() = {}",
                                     lookahead_extent(),
                                     lookahead_style()));
-    if (strategy() == options::strategy::lookahead) {
+    if (!settings().use_lookahead_settings) {
       return;
     }
     // If the strategy() is lookahead, then lookahead was called via the
