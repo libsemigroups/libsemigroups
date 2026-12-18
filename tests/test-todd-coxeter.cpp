@@ -122,7 +122,7 @@ namespace libsemigroups {
       }
       SECTION("HLT + full lookahead + save") {
         tc.strategy(options::strategy::hlt)
-            .lookahead_extent(options::lookahead_extent::partial)
+            .lookahead_extent(options::lookahead_extent::full)
             .lookahead_style(options::lookahead_style::hlt)
             .save(true);
       }
@@ -5781,5 +5781,27 @@ namespace libsemigroups {
       expected = {3_w, 2_w, 1_w, 0_w, 31_w, 21_w, 13_w, 12_w, 313_w, 312_w};
     }
     REQUIRE((normal_forms(tc) | take(10) | to_vector()) == expected);
+  }
+
+  LIBSEMIGROUPS_TEST_CASE("ToddCoxeter",
+                          "144",
+                          "complete_path registration required",
+                          "[todd-coxeter][quick][no-valgrind]") {
+    Presentation p("ab"s);
+    p.contains_empty_word(true);
+    p.rules = {"a"s, ""s, "bb"s, ""s};
+
+    ToddCoxeter tc(congruence_kind::onesided, p);
+    todd_coxeter::add_generating_pair(tc, "ab"s, ""s);
+    tc.strategy(options::strategy::felsch);
+
+    REQUIRE(tc.number_of_classes() == 1);
+    p.rules = {"a"s, ""s, "bb"s, "b"s};
+
+    tc.init(congruence_kind::twosided, p);
+    todd_coxeter::add_generating_pair(tc, "ab"s, "b"s);
+    tc.strategy(options::strategy::felsch);
+
+    REQUIRE(tc.number_of_classes() == 2);
   }
 }  // namespace libsemigroups

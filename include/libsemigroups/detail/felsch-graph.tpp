@@ -399,6 +399,15 @@ namespace libsemigroups {
       return true;
     }
 
+    // Sims processes definitions in increasing order of their indices in
+    // the vector. The last definition may be the one we are processing.
+    // ToddCoxeterImpl::Definitions provides an overload for the definition
+    // stack.
+    template <typename Defs, typename Def>
+    constexpr bool is_next_definition(Defs const&, Def const&) noexcept {
+      return false;
+    }
+
     template <typename Graph, typename Definitions>
     template <typename Incompatible, typename PreferredDefs>
     bool FelschGraph<Graph, Definitions>::process_definitions_dfs_v2(
@@ -411,6 +420,15 @@ namespace libsemigroups {
       size_t const n = Graph::out_degree();
       for (size_t x = 0; x < n; ++x) {
         node_type e = Graph::first_source_no_checks(c, x);
+        // If e is the only preimage of c under x, then every path we
+        // would consider by prepending x passes through the edge from e
+        // to c labelled x. If (e, x) is the pending definition at the top
+        // of the definition stack, we can leave these paths to the depth
+        // first search for (e, x).
+        if (e != UNDEFINED && is_next_definition(_definitions, Definition(e, x))
+            && Graph::next_source_no_checks(e, x) == UNDEFINED) {
+          continue;
+        }
         if (e != UNDEFINED && felsch_tree().push_front(x)) {
           // We only need to push the side (the good side) of the relation
           // that corresponds to the prefix in the tree through one preimage,
