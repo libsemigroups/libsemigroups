@@ -264,7 +264,7 @@ namespace libsemigroups::detail {
 
     auto&      defs = FelschGraph_::definitions();
     Definition d;
-    while (!defs.empty()) {
+    while (!defs.empty() || !_coinc.empty()) {
       auto const old_number_of_edges = number_of_edges_active();
       while (!defs.empty()) {
         defs.pop(d);
