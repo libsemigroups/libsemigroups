@@ -191,7 +191,24 @@ namespace libsemigroups {
   void validate(Presentation<Word> const& p) {
     validate(p.alphabet_v4());
     detail::throw_if_odd_number_of_rules(p.rules.cbegin(), p.rules.cend());
-    detail::throw_if_bad_rules(p, p.rules.cbegin(), p.rules.cend());
+    if (!alphabet::is_normalized(p.alphabet_v4())) {
+      detail::throw_if_bad_rules(p, p.rules.cbegin(), p.rules.cend());
+      return;
+    }
+    auto const n = p.alphabet_v4().size();
+    for (auto const& w : p.rules) {
+      p.throw_if_empty_word_not_allowed(w.cbegin(), w.cend());
+      // The letters of a normalized alphabet are 0, ..., n - 1.
+      // Use &= so the compiler can check several letters at a time.
+      bool valid = true;
+      for (auto x : w) {
+        valid &= static_cast<size_t>(x) < n;
+      }
+      if (!valid) {
+        // Report the first invalid letter as usual.
+        p.alphabet_v4().throw_if_letter_not_in_alphabet(w.cbegin(), w.cend());
+      }
+    }
   }
 
 }  // namespace libsemigroups

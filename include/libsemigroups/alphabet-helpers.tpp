@@ -77,38 +77,31 @@ namespace libsemigroups::alphabet {
   template <typename Word>
   bool is_normalized(Alphabet<Word> const& alphabet) {
     using native_letter_type = typename Alphabet<Word>::native_letter_type;
-    auto first               = std::begin(alphabet.letters()),
-         last                = std::end(alphabet.letters());
-    if (!std::is_sorted(first, last)) {
-      return false;
-    }
+    auto const& letters      = alphabet.letters();
     return alphabet.empty()
-           || *(last - 1)
-                  == static_cast<native_letter_type>(alphabet.size() - 1);
+           || (letters.front() == 0
+               && letters.back()
+                      == static_cast<native_letter_type>(alphabet.size() - 1)
+               && std::is_sorted(letters.begin(), letters.end()));
   }
 
   template <typename Word>
   void throw_if_not_normalized(Alphabet<Word> const& alphabet,
                                std::string_view      arg) {
-    using native_letter_type = typename Alphabet<Word>::native_letter_type;
-    auto first               = std::begin(alphabet.letters()),
-         last                = std::end(alphabet.letters());
-    if (!std::is_sorted(first, last)) {
+    if (is_normalized(alphabet)) {
+      return;
+    }
+    auto const& letters = alphabet.letters();
+    if (!std::is_sorted(letters.begin(), letters.end())) {
       LIBSEMIGROUPS_EXCEPTION("the {} argument (presentation) must have "
                               "sorted alphabet, found {}",
                               arg,
-                              detail::to_printable(alphabet.letters()));
+                              detail::to_printable(letters));
     }
-
-    auto it = std::max_element(first, last);
-
-    if (it != last
-        && *it != static_cast<native_letter_type>(alphabet.size() - 1)) {
-      LIBSEMIGROUPS_EXCEPTION("the {} argument (presentation) has invalid "
-                              "alphabet, expected [0, ..., {}] found {}",
-                              arg,
-                              alphabet.size() - 1,
-                              detail::to_printable(alphabet.letters()));
-    }
+    LIBSEMIGROUPS_EXCEPTION("the {} argument (presentation) has invalid "
+                            "alphabet, expected [0, ..., {}] found {}",
+                            arg,
+                            alphabet.size() - 1,
+                            detail::to_printable(letters));
   }
 }  // namespace libsemigroups::alphabet
