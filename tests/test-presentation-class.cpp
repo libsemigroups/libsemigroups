@@ -19,10 +19,13 @@
 #include <cstdint>  // for uint16_t
 #include <string>   // for string, operator""s
 #include <utility>  // for move
+#include <vector>   // for vector
 
 #include "test-main.hpp"  // for LIBSEMIGROUPS_TEST_CASE
 
 #include "libsemigroups/alphabet-class.hpp"        // for Alphabet
+#include "libsemigroups/alphabet-helpers.hpp"      // for is_normalized
+#include "libsemigroups/exception.hpp"             // for LibsemigroupsException
 #include "libsemigroups/presentation-class.hpp"    // for Presentation, validate
 #include "libsemigroups/presentation-helpers.hpp"  // for add_rule_no_checks
 #include "libsemigroups/types.hpp"                 // for word_type
@@ -231,6 +234,31 @@ namespace libsemigroups {
     REQUIRE(p == original);
     REQUIRE(p.contains_empty_word() == original.contains_empty_word());
     REQUIRE(p.alphabet_v4().index(3) == 1);
+  }
+
+  LIBSEMIGROUPS_TEMPLATE_TEST_CASE("Presentation",
+                                   "112",
+                                   "validate signed letters",
+                                   "[quick][presentation-class]",
+                                   std::string,
+                                   std::vector<signed char>) {
+    using W      = TestType;
+    auto const x = static_cast<typename W::value_type>(-1);
+
+    // With signed letters, {-1, 1} is sorted and ends at size() - 1,
+    // but 0 does not belong to the alphabet.
+    Presentation p(W{x, 1});
+    REQUIRE(!alphabet::is_normalized(p.alphabet_v4()));
+    REQUIRE_THROWS_AS(alphabet::throw_if_not_normalized(p.alphabet_v4()),
+                      LibsemigroupsException);
+    presentation::add_rule_no_checks(p, W{x}, W{1});
+    REQUIRE_NOTHROW(validate(p));
+    presentation::add_rule_no_checks(p, W{0}, W{1});
+    REQUIRE_THROWS_AS(validate(p), LibsemigroupsException);
+
+    p.init(W{0, 1});
+    presentation::add_rule_no_checks(p, W{x}, W{1});
+    REQUIRE_THROWS_AS(validate(p), LibsemigroupsException);
   }
 
 }  // namespace libsemigroups
