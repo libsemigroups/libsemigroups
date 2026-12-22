@@ -177,8 +177,12 @@ namespace libsemigroups {
         Word const&                                   last)
         : const_wilo_iterator_impl(),
           _alphabet(alphabet),
+          _is_normalized(false),
           _external_current(),
           _external_current_set(false) {
+      if constexpr (std::is_same_v<Word, word_type>) {
+        _is_normalized = alphabet::is_normalized(alphabet);
+      }
       reset(upper_bound, first, last);
     }
 
@@ -200,6 +204,20 @@ namespace libsemigroups {
     }
 
     template <typename Word>
+    typename const_wilo_iterator<Word>::const_reference
+    const_wilo_iterator<Word>::operator*() const {
+      if constexpr (std::is_same_v<Word, word_type>) {
+        if (_is_normalized) {
+          return _current;
+        }
+      }
+      if (!_external_current_set) {
+        update_external_current();
+      }
+      return _external_current;
+    }
+
+    template <typename Word>
     void const_wilo_iterator<Word>::update_external_current() const {
       _external_current.assign(cifrw(_alphabet, _current.cbegin()),
                                cifrw(_alphabet, _current.cend()));
@@ -210,6 +228,7 @@ namespace libsemigroups {
     void const_wilo_iterator<Word>::swap(const_wilo_iterator& that) {
       const_wilo_iterator_impl::swap(that);
       std::swap(_alphabet, that._alphabet);
+      std::swap(_is_normalized, that._is_normalized);
       std::swap(_external_current_set, that._external_current_set);
       _external_current.swap(that._external_current);
     }

@@ -146,6 +146,7 @@ namespace libsemigroups {
       // the data defined in const_wilo_iterator_impl. The _external things are
       // merely wrappers.
       Alphabet<Word> _alphabet;
+      bool           _is_normalized;
       mutable Word   _external_current;
       mutable bool   _external_current_set;
 
@@ -167,18 +168,10 @@ namespace libsemigroups {
       // TODO: Replace this with three setters and getters
       void reset(size_type upper_bound, Word const& first, Word const& last);
 
-      [[nodiscard]] const_reference operator*() const {
-        if (!_external_current_set) {
-          update_external_current();
-        }
-        return _external_current;
-      }
+      [[nodiscard]] const_reference operator*() const;
 
       [[nodiscard]] const_pointer operator->() const {
-        if (!_external_current_set) {
-          update_external_current();
-        }
-        return &_external_current;
+        return &operator*();
       }
 
       // prefix
