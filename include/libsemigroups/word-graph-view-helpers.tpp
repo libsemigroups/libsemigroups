@@ -617,7 +617,7 @@ namespace libsemigroups {
     bool is_acyclic_no_checks(WordGraphView<Node> const& wgv,
                               Node                       source,
                               Node                       target) {
-      if (!is_reachable(wgv, source, target)) {
+      if (!is_reachable_no_checks(wgv, source, target)) {
         return true;
       }
       auto const       N = wgv.number_of_nodes_no_checks();
