@@ -77,7 +77,9 @@ print(f"Trying to write to {output_file} . . .")
 raw_tags = subprocess.run(
     [args.test_executable, args.tags, "--list-tags"], capture_output=True
 )
-tags = re.findall(r"(?<=\[LIBSEMIGROUPS_TEST_PREFIX=).+? \d+(?=\])", str(raw_tags.stdout))
+tags = re.findall(
+    r"(?<=\[LIBSEMIGROUPS_TEST_PREFIX=).+? \d+(?=\])", str(raw_tags.stdout)
+)
 tag_string = ",".join(tags)
 
 # Construct the call to hyperfine
@@ -89,7 +91,8 @@ hyperfine_args = [
     f"{args.test_executable} '[{{tag}}]'",
     "--export-json",
     output_file,
-    "--sort=command",
+    "--warmup",
+    "2",
 ]
 if args.max:
     hyperfine_args.insert(1, f"--max-runs={args.max}")
