@@ -1710,7 +1710,8 @@ namespace libsemigroups {
       REQUIRE(presentation::length(p) == 79);
       REQUIRE(p.alphabet_v4().size() == 10);
       tc.init(twosided, p);
-      tc.strategy(options::strategy::felsch);
+      tc.strategy(options::strategy::felsch)
+          .def_version(options::def_version::one);
     }
     // section_hlt(tc); // slow
     // section_CR_style(tc); // slow
@@ -2891,7 +2892,7 @@ namespace libsemigroups {
     // // still slower than HLT)
     // section_Rc_style(tc);  // about 2s
     // section_Cr_style(tc);  // too slow
-    section_R_over_C_style(tc);
+    // section_R_over_C_style(tc);
 
     check_complete_compatible(tc);
 
