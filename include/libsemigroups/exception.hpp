@@ -135,9 +135,14 @@ namespace libsemigroups {
                                    uint64_t         upper,
                                    std::string_view prefix = "");
 
-    void throw_if_not_less(uint64_t         val,
-                           uint64_t         upper,
-                           std::string_view prefix = "");
+    // Seems to be important that this is inlined!
+    inline void throw_if_not_less(uint64_t         val,
+                                  uint64_t         upper,
+                                  std::string_view prefix = "") {
+      if (val >= upper) {
+        throw_if_not_in_range(val, 0, upper, prefix);
+      }
+    }
 
     // NOTE: Iterator and Sentinel must either be the same or Sentinel must be
     // rx::input_range_iterator_end
