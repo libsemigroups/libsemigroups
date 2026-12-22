@@ -339,6 +339,42 @@ namespace libsemigroups::v4::paths {
                              static_cast<uint64_t>(0));
     }
 
+    // Returns the algorithm selected, the number of paths in some special cases
+    template <typename Node1, typename Node2>
+    std::pair<paths::algorithm, uint64_t>
+    count_algorithm_impl(WordGraph<Node1> const& wg,
+                         Node2                   source,
+                         Node2                   target,
+                         size_t                  min,
+                         size_t                  max) {
+      static_assert(sizeof(Node1) >= sizeof(Node2));
+
+      auto s = static_cast<Node1>(source);
+      auto t = static_cast<Node1>(target);
+
+      // Check reachability before checking is_acyclic because is_acyclic checks
+      // is_reachable too.
+      if (min > max || !word_graph::is_reachable(wg, s, t)) {
+        return {paths::algorithm::trivial, 0};
+      }
+
+      // Don't need to perform the checks again, they are done by is_reachable
+      // above.
+      bool acyclic = word_graph::is_acyclic_no_checks(wg, s, t);
+
+      if (!acyclic && max == POSITIVE_INFINITY) {
+        return {paths::algorithm::trivial, POSITIVE_INFINITY};
+      } else if (acyclic && word_graph::is_acyclic_no_checks(wg, s)) {
+        return {paths::algorithm::acyclic, UNDEFINED};
+      } else if (wg.number_of_edges()
+                 < detail::magic_number(wg.number_of_nodes())
+                       * wg.number_of_nodes()) {
+        return {paths::algorithm::dfs, UNDEFINED};
+      } else {
+        return {paths::algorithm::matrix, UNDEFINED};
+      }
+    }
+
   }  // namespace detail
 
   template <typename Node1, typename Node2>
@@ -444,27 +480,7 @@ namespace libsemigroups::v4::paths {
                                    size_t                  min,
                                    size_t                  max) {
     static_assert(sizeof(Node1) >= sizeof(Node2));
-    // Check reachability before checking is_acyclic because is_acyclic checks
-    // is_reachable too.
-    if (min > max
-        || !word_graph::is_reachable(
-            wg, static_cast<Node1>(source), static_cast<Node1>(target))) {
-      return paths::algorithm::trivial;
-    }
-    bool acyclic = word_graph::is_acyclic(
-        wg, static_cast<Node1>(source), static_cast<Node1>(target));
-
-    if (!acyclic && max == POSITIVE_INFINITY) {
-      return paths::algorithm::trivial;
-    } else if (acyclic
-               && word_graph::is_acyclic(wg, static_cast<Node1>(source))) {
-      return paths::algorithm::acyclic;
-    } else if (wg.number_of_edges() < detail::magic_number(wg.number_of_nodes())
-                                          * wg.number_of_nodes()) {
-      return paths::algorithm::dfs;
-    } else {
-      return paths::algorithm::matrix;
-    }
+    return detail::count_algorithm_impl(wg, source, target, min, max).first;
   }
 
   template <typename Node1, typename Node2>
@@ -480,6 +496,8 @@ namespace libsemigroups::v4::paths {
     ::libsemigroups::detail::throw_if_not_less(
         target, wg.number_of_nodes(), "node ");
 
+    paths::algorithm algo;
+
     switch (lgrthm) {
       case paths::algorithm::dfs:
         if (detail::count_special(wg, source, target, min, max)) {
@@ -493,16 +511,23 @@ namespace libsemigroups::v4::paths {
         return detail::count_acyclic(wg, source, target, min, max);
       case paths::algorithm::trivial:
         return detail::count_trivial(wg, source, target, min, max);
-      case paths::algorithm::automatic:
-        // intentional fall through
+      case paths::algorithm::automatic: {
+        uint64_t result;
+        std::tie(algo, result)
+            = detail::count_algorithm_impl(wg, source, target, min, max);
+        if (algo == algorithm::trivial) {
+          LIBSEMIGROUPS_ASSERT(result != UNDEFINED);
+          // In this case, we detected that wg is acyclic or whatever in
+          // count_algorithm_impl, and so don't need to do anything further to
+          // know the result here, so we just spit it out. Without this special
+          // case, we'd recompute is_acyclic and whatever else again in
+          // count_trivial.
+          return result;
+        }
+        [[fallthrough]];
+      }
       default:
-        return v4::paths::count(
-            wg,
-            source,
-            target,
-            min,
-            max,
-            v4::paths::count_algorithm(wg, source, target, min, max));
+        return v4::paths::count(wg, source, target, min, max, algo);
     }
   }
 
