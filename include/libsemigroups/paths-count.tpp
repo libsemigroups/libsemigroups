@@ -444,12 +444,17 @@ namespace libsemigroups::v4::paths {
                                    size_t                  min,
                                    size_t                  max) {
     static_assert(sizeof(Node1) >= sizeof(Node2));
-    bool acyclic = word_graph::is_acyclic(
-        wg, static_cast<Node1>(source), static_cast<Node1>(target));
+    // Check reachability before checking is_acyclic because is_acyclic checks
+    // is_reachable too.
     if (min > max
         || !word_graph::is_reachable(
-            wg, static_cast<Node1>(source), static_cast<Node1>(target))
-        || (!acyclic && max == POSITIVE_INFINITY)) {
+            wg, static_cast<Node1>(source), static_cast<Node1>(target))) {
+      return paths::algorithm::trivial;
+    }
+    bool acyclic = word_graph::is_acyclic(
+        wg, static_cast<Node1>(source), static_cast<Node1>(target));
+
+    if (!acyclic && max == POSITIVE_INFINITY) {
       return paths::algorithm::trivial;
     } else if (acyclic
                && word_graph::is_acyclic(wg, static_cast<Node1>(source))) {
