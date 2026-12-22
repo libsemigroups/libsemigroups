@@ -86,11 +86,6 @@ namespace libsemigroups {
   }
 
   namespace detail {
-    void throw_if_not_less(uint64_t         val,
-                           uint64_t         upper,
-                           std::string_view prefix) {
-      throw_if_not_in_range(val, 0, upper, prefix);
-    }
 
     void throw_if_not_in_range(uint64_t         val,
                                uint64_t         lower,
