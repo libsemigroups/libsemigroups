@@ -27,15 +27,15 @@
 #include <utility>     // for move
 #include <vector>      // for vector, vector<>::const_pointer
 
-#include "iterator.hpp"                        // for default_postfix_increment
 #include "libsemigroups/alphabet-helpers.hpp"  // for Alphabet, has_alphabet
 #include "libsemigroups/constants.hpp"         // for UNDEFINED
 #include "libsemigroups/exception.hpp"         // for LIBSEMIGROUPS_ASSERT
 #include "libsemigroups/order.hpp"             // for lex_cmp
 #include "libsemigroups/types.hpp"             // for word_type
 
-#include "libsemigroups/detail/citow.hpp"                // for citow
-#include "libsemigroups/detail/word-iterators-impl.hpp"  // for const_wilo_i...
+#include "citow.hpp"                // for citow
+#include "iterator.hpp"             // for default_postfix_increment
+#include "word-iterators-impl.hpp"  // for const_wilo_i...
 
 namespace libsemigroups {
   namespace detail {
