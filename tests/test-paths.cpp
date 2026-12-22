@@ -352,7 +352,7 @@ namespace libsemigroups {
                           .first({})
                           .last(word_type(N, 0))
                       | filter([&wg](auto const& ww) {
-                          return word_graph::follow_path(
+                          return word_graph::follow_path_no_checks(
                                      wg, size_t(0), ww.begin(), ww.end())
                                  == 4;
                         }));
@@ -511,7 +511,7 @@ namespace libsemigroups {
                     .first({})
                     .last(word_type(N, 0))
                 | filter([&wg](auto const& ww) {
-                    return word_graph::follow_path(
+                    return word_graph::follow_path_no_checks(
                                wg, size_t(0), ww.begin(), ww.end())
                            == 4;
                   })
