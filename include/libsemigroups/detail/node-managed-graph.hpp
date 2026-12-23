@@ -183,6 +183,10 @@ namespace libsemigroups::detail {
                                        label_type a,
                                        node_type  t) noexcept;
 
+    NodeManagedGraph& set_undefined_target_no_checks(node_type  s,
+                                                     label_type a,
+                                                     node_type  t) noexcept;
+
     NodeManagedGraph& target(node_type s, label_type a, node_type t);
 
     // Not currently used for anything, previously required for immediate
