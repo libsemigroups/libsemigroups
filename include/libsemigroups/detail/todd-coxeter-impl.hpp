@@ -354,6 +354,9 @@ namespace libsemigroups {
         using FelschGraph_
             = FelschGraph<NodeManagedGraph<node_type>, Definitions>;
 
+        // Alias to make set_undefined_target_no_checks private.
+        using FelschGraph_::set_undefined_target_no_checks;
+
         ////////////////////////////////////////////////////////////////////////
         // Private data
         ////////////////////////////////////////////////////////////////////////

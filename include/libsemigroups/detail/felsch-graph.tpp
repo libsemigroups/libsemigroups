@@ -152,6 +152,19 @@ namespace libsemigroups {
     template <typename Graph, typename Definitions>
     template <typename Register>
     FelschGraph<Graph, Definitions>&
+    FelschGraph<Graph, Definitions>::set_undefined_target_no_checks(
+        node_type       s,
+        label_type      a,
+        node_type       t,
+        Register const& reg) noexcept {
+      reg(s, a);
+      Graph::set_undefined_target_no_checks(s, a, t);
+      return *this;
+    }
+
+    template <typename Graph, typename Definitions>
+    template <typename Register>
+    FelschGraph<Graph, Definitions>&
     FelschGraph<Graph, Definitions>::target_no_checks(
         node_type       s,
         label_type      a,
@@ -192,10 +205,10 @@ namespace libsemigroups {
 
       if (xa == UNDEFINED && yb != UNDEFINED) {
         LIBSEMIGROUPS_ASSERT(a < out_degree());
-        target_no_checks(x, a, yb, reg);
+        set_undefined_target_no_checks(x, a, yb, reg);
       } else if (xa != UNDEFINED && yb == UNDEFINED) {
         LIBSEMIGROUPS_ASSERT(b < out_degree());
-        target_no_checks(y, b, xa, reg);
+        set_undefined_target_no_checks(y, b, xa, reg);
       } else if (xa != UNDEFINED && yb != UNDEFINED && xa != yb) {
         return incompat(xa, yb);
       } else if (xa == UNDEFINED && yb == UNDEFINED) {

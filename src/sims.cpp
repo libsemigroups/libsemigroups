@@ -597,10 +597,11 @@ namespace libsemigroups {
       // WordGraph
       size_type start = _felsch_graph.definitions().size();
 
-      _felsch_graph.target_no_checks(current.source,
-                                     current.generator,
-                                     current.target,
-                                     RegisterDefinitions{_felsch_graph});
+      _felsch_graph.set_undefined_target_no_checks(
+          current.source,
+          current.generator,
+          current.target,
+          RegisterDefinitions{_felsch_graph});
 
       auto first = _sims1or2->included_pairs().cbegin();
       auto last  = _sims1or2->included_pairs().cend();
