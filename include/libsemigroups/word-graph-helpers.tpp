@@ -473,9 +473,9 @@ namespace libsemigroups {
       using node_type  = typename WordGraph<Node>::node_type;
       using label_type = typename WordGraph<Node>::label_type;
 
-      static std::uniform_int_distribution<Node> label(0, out_degree - 1);
-      static std::uniform_int_distribution<Node> source(0, number_of_nodes - 1);
-      static std::uniform_int_distribution<Node> target(0, number_of_nodes - 2);
+      std::uniform_int_distribution<Node> label(0, out_degree - 1);
+      std::uniform_int_distribution<Node> source(0, number_of_nodes - 1);
+      std::uniform_int_distribution<Node> target(0, number_of_nodes - 2);
 
       std::vector<size_type> in_degrees(number_of_nodes, 0);
       std::fill(in_degrees.begin() + 1, in_degrees.end(), 1);
