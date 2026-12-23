@@ -203,7 +203,7 @@ namespace libsemigroups::detail {
     for (; it < last; ++it) {
       LIBSEMIGROUPS_ASSERT(target_no_checks(s, *it) == UNDEFINED);
       node_type d = new_node();
-      target_no_checks(s, *it, d);
+      set_undefined_target_no_checks(s, *it, d);
       reg(s, *it);
       s = d;
     }
@@ -386,6 +386,17 @@ namespace libsemigroups::detail {
     // The next assertion is extremely slow so don't do it!
     // LIBSEMIGROUPS_ASSERT(_stats.num_edges_active
     //                      == count_number_of_edges_active());
+    return *this;
+  }
+
+  template <typename Node>
+  NodeManagedGraph<Node>&
+  NodeManagedGraph<Node>::set_undefined_target_no_checks(node_type  s,
+                                                         label_type a,
+                                                         node_type t) noexcept {
+    LIBSEMIGROUPS_ASSERT(t != UNDEFINED);
+    _stats.num_edges_active++;
+    WordGraphWithSources<Node>::set_undefined_target_no_checks(s, a, t);
     return *this;
   }
 
