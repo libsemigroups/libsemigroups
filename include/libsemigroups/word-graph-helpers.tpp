@@ -483,10 +483,10 @@ namespace libsemigroups {
       // Start with a word graph where every node is reachable from 0
       WordGraph<Node> wg(0, out_degree);
       add_cycle(wg, number_of_nodes);
-      wg.remove_target(number_of_nodes - 1, 0);
+      wg.remove_target_no_checks(number_of_nodes - 1, 0);
 
-      LIBSEMIGROUPS_ASSERT(is_acyclic(wg));
-      LIBSEMIGROUPS_ASSERT(is_connected(wg));
+      LIBSEMIGROUPS_ASSERT(is_acyclic_no_checks(wg));
+      LIBSEMIGROUPS_ASSERT(is_connected_no_checks(wg));
 
       // Is this a good choice?
       size_type T = std::max((number_of_nodes * (number_of_nodes - 1)) / 2,
@@ -506,7 +506,7 @@ namespace libsemigroups {
         if (r == UNDEFINED) {
           wg.target_no_checks(p, a, q);
           in_degrees[q]++;
-          if (is_acyclic(wg)) {
+          if (is_acyclic_no_checks(wg)) {
             continue;
           }
           wg.remove_target_no_checks(p, a);
@@ -519,7 +519,7 @@ namespace libsemigroups {
         } else {
           if (in_degrees[r] >= 2) {
             wg.target_no_checks(p, a, q);
-            if (!is_acyclic(wg)) {
+            if (!is_acyclic_no_checks(wg)) {
               wg.target_no_checks(p, a, r);
             } else {
               in_degrees[q]++;
@@ -528,8 +528,8 @@ namespace libsemigroups {
           }
         }
       }
-      LIBSEMIGROUPS_ASSERT(is_acyclic(wg));
-      LIBSEMIGROUPS_ASSERT(is_connected(wg));
+      LIBSEMIGROUPS_ASSERT(is_acyclic_no_checks(wg));
+      LIBSEMIGROUPS_ASSERT(is_connected_no_checks(wg));
       return wg;
     }
   }  // namespace word_graph
