@@ -181,7 +181,8 @@ namespace libsemigroups::detail {
                                                     node_type  t) noexcept {
     _forest_valid          = false;
     _standardization_order = Order::none;
-    FelschGraph_::target_no_checks(s, a, t, RegisterDefinitions{this});
+    FelschGraph_::set_undefined_target_no_checks(
+        s, a, t, RegisterDefinitions{this});
     return *this;
   }
 
@@ -316,9 +317,9 @@ namespace libsemigroups::detail {
         = [this,
            &reg](node_type xx, letter_type aa, node_type yy, letter_type bb) {
             node_type d = new_node();
-            FelschGraph_::target_no_checks(xx, aa, d, reg);
+            FelschGraph_::set_undefined_target_no_checks(xx, aa, d, reg);
             if (aa != bb || xx != yy) {
-              FelschGraph_::target_no_checks(yy, bb, d, reg);
+              FelschGraph_::set_undefined_target_no_checks(yy, bb, d, reg);
             }
           };
 

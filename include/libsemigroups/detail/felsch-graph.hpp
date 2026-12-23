@@ -220,6 +220,12 @@ namespace libsemigroups {
       ////////////////////////////////////////////////////////////////////////
 
       template <typename Register>
+      FelschGraph& set_undefined_target_no_checks(node_type  s,
+                                                  label_type a,
+                                                  node_type  t,
+                                                  Register const&) noexcept;
+
+      template <typename Register>
       FelschGraph& target_no_checks(node_type  s,
                                     label_type a,
                                     node_type  t,
