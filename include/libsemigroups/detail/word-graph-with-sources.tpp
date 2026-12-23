@@ -134,6 +134,21 @@ namespace libsemigroups::detail {
   }
 
   template <typename Node>
+  WordGraphWithSources<Node>&
+  WordGraphWithSources<Node>::set_undefined_target_no_checks(
+      node_type  s,
+      label_type a,
+      node_type  t) noexcept {
+    LIBSEMIGROUPS_ASSERT(s < number_of_nodes());
+    LIBSEMIGROUPS_ASSERT(a < out_degree());
+    LIBSEMIGROUPS_ASSERT(t < number_of_nodes());
+    LIBSEMIGROUPS_ASSERT(target_no_checks(s, a) == UNDEFINED);
+    WordGraph<node_type>::target_no_checks(s, a, t);
+    add_source_no_checks(t, a, s);
+    return *this;
+  }
+
+  template <typename Node>
   WordGraphWithSources<Node>& WordGraphWithSources<Node>::target(node_type  s,
                                                                  label_type a,
                                                                  node_type  t) {
@@ -174,7 +189,7 @@ namespace libsemigroups::detail {
         remove_source_no_checks(m, a, max);
         node_type const n = WordGraph<Node>::target_no_checks(min, a);
         if (n == UNDEFINED) {
-          target_no_checks(min, a, m);
+          set_undefined_target_no_checks(min, a, m);
           new_edge(min, a);
         } else {
           num_edges_removed++;
