@@ -381,7 +381,7 @@ namespace libsemigroups::detail {
                                            label_type a,
                                            node_type  t) noexcept {
     LIBSEMIGROUPS_ASSERT(t != UNDEFINED);
-    _stats.num_edges_active += target(s, a) == UNDEFINED;
+    _stats.num_edges_active += target_no_checks(s, a) == UNDEFINED;
     WordGraphWithSources<Node>::target_no_checks(s, a, t);
     // The next assertion is extremely slow so don't do it!
     // LIBSEMIGROUPS_ASSERT(_stats.num_edges_active
