@@ -137,6 +137,10 @@ namespace libsemigroups::detail {
                                            label_type a,
                                            node_type  t) noexcept;
 
+    WordGraphWithSources& set_undefined_target_no_checks(node_type  s,
+                                                         label_type a,
+                                                         node_type  t) noexcept;
+
     WordGraphWithSources& target(node_type s, label_type a, node_type t);
 
     ////////////////////////////////////////////////////////////////////////
