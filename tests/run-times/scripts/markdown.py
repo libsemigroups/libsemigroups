@@ -41,6 +41,21 @@ args = parser.parse_args()
 ###########################################################
 
 
+def print_table(df):
+    means = df.drop("stddev", axis="columns")
+    try:
+        print(means.to_markdown())
+    except ImportError:
+        # pandas requires the optional tabulate package for to_markdown().
+        def row(cells):
+            print("| " + " | ".join(s.replace("|", r"\|") for s in cells) + " |")
+
+        row([means.index.name, *means.columns])
+        row([":---"] + ["---:"] * len(means.columns))
+        for command, *times in means.itertuples(name=None):
+            row([command, *(f"{time:g}" for time in times)])
+
+
 def main():
     if args.base_file in args.comparison_files:
         raise ValueError(
@@ -50,13 +65,9 @@ def main():
 
     df = to_mean_time_comparison_df(args.base_file, *args.comparison_files)
     print("All tests:")
-    print(df.drop("stddev", axis="columns").to_markdown())
+    print_table(df)
     print("\nSignificantly different tests:")
-    print(
-        significantly_different_times(df, factor=args.factor)
-        .drop("stddev", axis="columns")
-        .to_markdown()
-    )
+    print_table(significantly_different_times(df, factor=args.factor))
 
 
 if __name__ == "__main__":

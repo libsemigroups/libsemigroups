@@ -28,22 +28,30 @@ def to_time_records(file_name, restrict=None):
     command will appear more than once
     """
     records = []
-    results = read_json_file(file_name)["results"]
-    for record in results:
+    data = read_json_file(file_name)
+    for record in data["results"]:
         current_command = record["command"]
         # Only store commands specified in restrict (provided restrict is specified)
         if restrict is not None and current_command not in restrict:
             continue
-        for time in record["times"]:
+        if data.get("schema_version") == 2:
+            times = (m["time_wall_clock"]["value"] for m in record["measurements"])
+        else:
+            times = record["times"]
+        for time in times:
             records.append((current_command, Path(file_name).stem, time))
     return records
 
 
 def to_df(file_name):
-    """Returns a DataFrame where each record corresponds to a test that was run,
-    and the columns are the headers in the json file <file_name>
-    """
-    records = read_json_file(file_name)["results"]
+    """Return wall-clock timing statistics indexed by test command."""
+    data = read_json_file(file_name)
+    records = data["results"]
+    if data.get("schema_version") == 2:
+        records = [
+            {"command": r["command"], **r["summary"]["time_wall_clock"]}
+            for r in records
+        ]
     return pd.DataFrame(records).set_index("command")
 
 
