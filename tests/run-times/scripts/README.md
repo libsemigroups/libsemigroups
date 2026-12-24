@@ -9,9 +9,14 @@ scripts don't offer precisely what is wanted.
 
 This script (in its simplest invocation) takes a `libsemigroups` test executable
 and some `Catch2` tags, and uses `hyperfine` to record the times of those tests.
-Files are stored in the `json` format, where the file name records the date of
-the tests, the current commit hash, the machine architecture and the command
-used to run the test.
+The JSON filename records the date, release version (when available), commit
+hash, machine architecture and test executable. A release tag such as
+`v3.6.4` on `HEAD` takes precedence, including on a detached `HEAD`. Otherwise,
+a branch such as `rc-v3.7.0` supplies `v3.7.0`. Other runs omit the version.
+
+For example, compressing a release run with `gzip` gives a filename such as
+`2026_12_22_12_43_02-v3.6.4-daa1f66b-arm64-test_all.json.gz`. Both comparison
+scripts accept `.json` and `.json.gz` files.
 
 The full options are:
 
@@ -20,7 +25,7 @@ The full options are:
 usage: generate-test-times.py [-h] [--max MAX] test_executable tags
 
 A script for timing libsemigroups tests.
-The output of this script is written to results/<DATE>-<COMMIT_HASH>-<ARCHITECTURE>-<TEST_COMMAND>.json
+The output of this script is written to results/<DATE>[-<VERSION>]-<COMMIT_HASH>-<ARCHITECTURE>-<TEST_COMMAND>.json
 
 positional arguments:
   test_executable  The path to the test executable that hyperfine should benchmark

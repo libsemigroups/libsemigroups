@@ -11,6 +11,20 @@ import subprocess
 import shutil
 import sys
 
+
+def release_version(repo):
+    """Prefer a release tag on HEAD, then try the release candidate branch."""
+    version = r"v[0-9]+\.[0-9]+\.[0-9]+"
+    for tag in repo.git.tag("--points-at", "HEAD").splitlines():
+        if re.fullmatch(version, tag):
+            return tag
+    if not repo.head.is_detached:
+        match = re.fullmatch(f"rc-({version})", repo.active_branch.name)
+        if match:
+            return match.group(1)
+    return None
+
+
 ###########################################################
 # CLI arguments
 ###########################################################
@@ -18,7 +32,7 @@ import sys
 parser = argparse.ArgumentParser(
     description="""
 A script for timing libsemigroups tests.
-The output of this script is written to results/<DATE>-<COMMIT_HASH>-<ARCHITECTURE>-<TEST_COMMAND>.json
+The output of this script is written to results/<DATE>[-<VERSION>]-<COMMIT_HASH>-<ARCHITECTURE>-<TEST_COMMAND>.json
 """,
     epilog=f"""
 example:
@@ -64,10 +78,14 @@ if not shutil.which(args.test_executable):
 
 # Construct the output file
 date = f"{datetime.datetime.now():%Y_%m_%d_%H_%M_%S}"
-hash = git.Repo(search_parent_directories=True).git.rev_parse("HEAD", short=8)
+repo = git.Repo(search_parent_directories=True)
+revision = repo.git.rev_parse("HEAD", short=8)
+version = release_version(repo)
+if version:
+    revision = f"{version}-{revision}"
 arch = platform.machine()
 command = os.path.basename(args.test_executable)
-output_file = f"tests/run-times/results/{date}-{hash}-{arch}-{command}.json"
+output_file = f"tests/run-times/results/{date}-{revision}-{arch}-{command}.json"
 
 print(f"Trying to write to {output_file} . . .")
 

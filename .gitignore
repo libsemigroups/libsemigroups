@@ -20,6 +20,7 @@
 *.gcda
 *.gcno
 *.gz
+!/tests/run-times/results/*.json.gz
 *.in
 *.info
 *.la
