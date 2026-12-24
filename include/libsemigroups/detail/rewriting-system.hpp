@@ -312,7 +312,20 @@ namespace libsemigroups {
       // satisfies the requirement of std::set that equivalent items be
       // incomparable, so, for example bcbc and abcbc are considered
       // equivalent, but abcba and bcbc are not.
-      bool operator<(RuleLookup const& that) const;
+      //
+      // Keep this definition in the header so the compiler can inline it
+      // during set lookups. KnuthBendix 138 alone makes over 21 million
+      // comparisons, so the cost of an out-of-line call adds up.
+      bool operator<(RuleLookup const& that) const {
+        auto it_this = _last - 1;
+        auto it_that = that._last - 1;
+        while (it_this > _first && it_that > that._first
+               && *it_this == *it_that) {
+          --it_that;
+          --it_this;
+        }
+        return *it_this < *it_that;
+      }
 
      private:
       native_word_type::const_iterator _first;
