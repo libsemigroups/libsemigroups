@@ -36,20 +36,13 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-  $(function() { init_search(); });
-/* @license-end */
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
 </script>
-<script type="text/javascript">
-window.MathJax = {
-  options: {
-    ignoreHtmlClass: 'tex2jax_ignore',
-    processHtmlClass: 'tex2jax_process'
-  }
-};
-</script>
-<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 <link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
@@ -69,7 +62,7 @@ window.MathJax = {
   <td id="projectlogo"><img alt="Logo" src="libsemi_logo.jpeg"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">libsemigroups
-   &#160;<span id="projectnumber">v3.5.5</span>
+   &#160;<span id="projectnumber">v3.7.0</span>
    </div>
    <div id="projectbrief">C++ library for semigroups and monoids</div>
   </td>
@@ -90,63 +83,17 @@ var searchBox = new SearchBox("searchBox", "search/",'.html');
 $(function() { codefold.init(0); });
 /* @license-end */
 </script>
-  <div id="navrow1" class="tabs">
-    <ul class="tablist">
-      <li><a href="index.html"><span>Main&#160;Page</span></a></li>
-      <li><a href="_HEADING_"><span>Library&#160;Info</span></a></li>
-      <li><a href="md_authors.html"><span>Authors</span></a></li>
-      <li><a href="citelist.html"><span>Bibliography</span></a></li>
-      <li><a href="md_changelog-v3.html"><span>Changelog&#160;-&#160;version&#160;3</span></a></li>
-      <li><a href="md_changelog-v2.html"><span>Changelog&#160;-&#160;version&#160;2</span></a></li>
-      <li><a href="md_changelog-v1.html"><span>Changelog&#160;-&#160;version&#160;1</span></a></li>
-      <li><a href="md_deprecate.html"><span>Deprecation</span></a></li>
-      <li><a href="md_install.html"><span>Installation</span></a></li>
-      <li><a href="_HEADING_"><span>Data&#160;structures</span></a></li>
-      <li><a href="group__adapters__group.html"><span>Adapters</span></a></li>
-      <li><a href="group__constants__group.html"><span>Constants</span></a></li>
-      <li><a href="group__elements__group.html"><span>Elements</span></a></li>
-      <li><a href="group__exception__group.html"><span>Exceptions</span></a></li>
-      <li><a href="group__hpcombi__group.html"><span>HPCombi</span></a></li>
-      <li><a href="group__orders__group.html"><span>Orders</span></a></li>
-      <li><a href="group__presentations__group.html"><span>Presentations</span></a></li>
-      <li><a href="group__ranges__group.html"><span>Ranges</span></a></li>
-      <li><a href="group__ukkonen__group.html"><span>Suffix&#160;trees</span></a></li>
-      <li><a href="group__make__group.html"><span>The&#160;`make`&#160;function</span></a></li>
-      <li><a href="group__to__group.html"><span>The&#160;`to`&#160;function</span></a></li>
-      <li><a href="group__aho__corasick__group.html"><span>Tries</span></a></li>
-      <li><a href="group__types__group.html"><span>Enums&#160;+&#160;Types</span></a></li>
-      <li><a href="group__dot__group.html"><span>Visualisation</span></a></li>
-      <li><a href="group__word__graph__group.html"><span>Word&#160;graphs</span></a></li>
-      <li><a href="group__words__group.html"><span>Words</span></a></li>
-      <li><a href="_HEADING_"><span>Main&#160;Algorithms</span></a></li>
-      <li><a href="group__action__group.html"><span>Actions</span></a></li>
-      <li><a href="group__cong__common__helpers__group.html"><span>Common&#160;congruence&#160;helper&#160;function</span></a></li>
-      <li><a href="group__congruence__group.html"><span>Congruence</span></a></li>
-      <li><a href="group__core__classes__group.html"><span>Core&#160;classes</span></a></li>
-      <li><a href="group__froidure__pin__group.html"><span>Froidure-Pin</span></a></li>
-      <li><a href="group__kambites__group.html"><span>Kambites</span></a></li>
-      <li><a href="group__knuth__bendix__group.html"><span>Knuth-Bendix</span></a></li>
-      <li><a href="group__konieczny__group.html"><span>Konieczny</span></a></li>
-      <li><a href="group__sims__group.html"><span>Low&#160;Index&#160;Congruences</span></a></li>
-      <li><a href="group__freeband__group.html"><span>Radoszewski-Rytter</span></a></li>
-      <li><a href="group__schreier__sims__group.html"><span>Schreier-Sims</span></a></li>
-      <li><a href="group__stephen__group.html"><span>Stephen</span></a></li>
-      <li><a href="group__todd__coxeter__group.html"><span>Todd-Coxeter</span></a></li>
-      <li>
-        <div id="MSearchBox" class="MSearchBoxInactive">
-        <span class="left">
-          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
-          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
-          </span><span class="right">
-            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
-          </span>
-        </div>
-      </li>
-    </ul>
-  </div>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
 </div><!-- top -->
 <div id="side-nav" class="ui-resizable side-nav-resizable">
   <div id="nav-tree">
@@ -196,14 +143,14 @@ $(function(){initNavTree('classlibsemigroups_1_1_to_word.html',''); initResizabl
 <a name="details" id="details"></a>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename From&gt;<br />
 class libsemigroups::ToWord&lt; From &gt;</div><p>Defined in <code><a class="el" href="word-range_8hpp_source.html">word-range.hpp</a></code>.</p>
-<p>An instance of this class is used to convert from <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> to <a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991">word_type</a>. The characters in the string are converted to integers according to their position in alphabet used to construct a <a class="el" href="classlibsemigroups_1_1_to_word.html" title="Class for converting strings to word_type with specified alphabet.">ToWord</a> instance if one is provided, or using <a class="el" href="namespacelibsemigroups_1_1words.html#ae001532f1d53e7e1b052d240999c26b2">human_readable_index</a> otherwise.</p>
+<p>An instance of this class is used to convert from <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> to <a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991">word_type</a>. The characters in the string are converted to integers according to their position in the alphabet used to construct a <a class="el" href="classlibsemigroups_1_1_to_word.html" title="Class for converting strings to word_type with specified alphabet.">ToWord</a> instance if one is provided, or using <a class="el" href="namespacelibsemigroups_1_1words.html#ae001532f1d53e7e1b052d240999c26b2">human_readable_index</a> otherwise.</p>
 <dl class="section user"><dt>Example</dt><dd><div class="fragment"><div class="line"><a class="code hl_function" href="#ad4cce5c8b723dcb6364394bbc0fc3e29">ToWord</a> toword(<span class="stringliteral">&quot;bac&quot;</span>);</div>
 <div class="line">toword(<span class="stringliteral">&quot;bac&quot;</span>);       <span class="comment">//-&gt; 012_w</span></div>
 <div class="line">toword(<span class="stringliteral">&quot;bababbbcbc&quot;</span>);<span class="comment">//-&gt; 0101000202_w</span></div>
 <div class="line"> </div>
 <div class="line">toword.init();</div>
 <div class="line">toword(<span class="stringliteral">&quot;bac&quot;</span>);        <span class="comment">//-&gt; 102_w</span></div>
-<div class="ttc" id="aclasslibsemigroups_1_1_to_word_html_ad4cce5c8b723dcb6364394bbc0fc3e29"><div class="ttname"><a href="#ad4cce5c8b723dcb6364394bbc0fc3e29">libsemigroups::ToWord::ToWord</a></div><div class="ttdeci">ToWord()</div><div class="ttdoc">Default constructor.</div><div class="ttdef"><b>Definition</b> word-range.hpp:784</div></div>
+<div class="ttc" id="aclasslibsemigroups_1_1_to_word_html_ad4cce5c8b723dcb6364394bbc0fc3e29"><div class="ttname"><a href="#ad4cce5c8b723dcb6364394bbc0fc3e29">libsemigroups::ToWord::ToWord</a></div><div class="ttdeci">ToWord()</div><div class="ttdoc">Default constructor.</div><div class="ttdef"><b>Definition</b> to-word.hpp:81</div></div>
 </div><!-- fragment --> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
@@ -216,20 +163,20 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>from_type</b> = From
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad4cce5c8b723dcb6364394bbc0fc3e29" id="r_ad4cce5c8b723dcb6364394bbc0fc3e29"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4cce5c8b723dcb6364394bbc0fc3e29">ToWord</a> ()</td></tr>
-<tr class="memdesc:ad4cce5c8b723dcb6364394bbc0fc3e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <br /></td></tr>
+<tr class="memdesc:ad4cce5c8b723dcb6364394bbc0fc3e29"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> constructor.  <br /></td></tr>
 <tr class="separator:ad4cce5c8b723dcb6364394bbc0fc3e29"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a89239cb219502d06a02a15c21bc0032f" id="r_a89239cb219502d06a02a15c21bc0032f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89239cb219502d06a02a15c21bc0032f">ToWord</a> (From const &amp;<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html#a799c4a95efbd55357df9897ad5e0ca0c">alphabet</a>)</td></tr>
+<tr class="memitem:a89239cb219502d06a02a15c21bc0032f" id="r_a89239cb219502d06a02a15c21bc0032f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89239cb219502d06a02a15c21bc0032f">ToWord</a> (From const &amp;<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html#a325d516a4e5165abddf9e2f395a25700">alphabet</a>)</td></tr>
 <tr class="memdesc:a89239cb219502d06a02a15c21bc0032f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct with given alphabet.  <br /></td></tr>
 <tr class="separator:a89239cb219502d06a02a15c21bc0032f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a821d331e869c438df5a213cbb26b549f" id="r_a821d331e869c438df5a213cbb26b549f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a821d331e869c438df5a213cbb26b549f">ToWord</a> (<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&amp;)</td></tr>
-<tr class="memdesc:a821d331e869c438df5a213cbb26b549f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default move constructor.  <br /></td></tr>
+<tr class="memdesc:a821d331e869c438df5a213cbb26b549f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> move constructor.  <br /></td></tr>
 <tr class="separator:a821d331e869c438df5a213cbb26b549f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7d6601894d00fee39dd813de59ab3cd" id="r_af7d6601894d00fee39dd813de59ab3cd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7d6601894d00fee39dd813de59ab3cd">ToWord</a> (<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> const &amp;)</td></tr>
-<tr class="memdesc:af7d6601894d00fee39dd813de59ab3cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default copy constructor.  <br /></td></tr>
+<tr class="memdesc:af7d6601894d00fee39dd813de59ab3cd"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> copy constructor.  <br /></td></tr>
 <tr class="separator:af7d6601894d00fee39dd813de59ab3cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a799c4a95efbd55357df9897ad5e0ca0c" id="r_a799c4a95efbd55357df9897ad5e0ca0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a32083888f2b9bcf9efc93f17b2874452">from_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a799c4a95efbd55357df9897ad5e0ca0c">alphabet</a> () const</td></tr>
-<tr class="memdesc:a799c4a95efbd55357df9897ad5e0ca0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the alphabet used for conversion.  <br /></td></tr>
-<tr class="separator:a799c4a95efbd55357df9897ad5e0ca0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a325d516a4e5165abddf9e2f395a25700" id="r_a325d516a4e5165abddf9e2f395a25700"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a32083888f2b9bcf9efc93f17b2874452">from_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a325d516a4e5165abddf9e2f395a25700">alphabet</a> () const</td></tr>
+<tr class="memdesc:a325d516a4e5165abddf9e2f395a25700"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the alphabet used for conversion.  <br /></td></tr>
+<tr class="separator:a325d516a4e5165abddf9e2f395a25700"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae80e2e2b35d4a16ccb2bab3f496e8795" id="r_ae80e2e2b35d4a16ccb2bab3f496e8795"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991">word_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae80e2e2b35d4a16ccb2bab3f496e8795">call_no_checks</a> (From const &amp;input) const</td></tr>
 <tr class="memdesc:ae80e2e2b35d4a16ccb2bab3f496e8795"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a string to a <a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991" title="Type for a word over the generators of a semigroup.">word_type</a>.  <br /></td></tr>
 <tr class="separator:ae80e2e2b35d4a16ccb2bab3f496e8795"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -247,9 +194,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1c83f396bb8fc809bb498b40692d46bd" id="r_a1c83f396bb8fc809bb498b40692d46bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c83f396bb8fc809bb498b40692d46bd">init</a> ()</td></tr>
 <tr class="memdesc:a1c83f396bb8fc809bb498b40692d46bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize an existing <a class="el" href="classlibsemigroups_1_1_to_word.html" title="Class for converting strings to word_type with specified alphabet.">ToWord</a> object.  <br /></td></tr>
 <tr class="separator:a1c83f396bb8fc809bb498b40692d46bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a310747365344d445880af582531a5620" id="r_a310747365344d445880af582531a5620"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a310747365344d445880af582531a5620">init</a> (From const &amp;<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html#a799c4a95efbd55357df9897ad5e0ca0c">alphabet</a>)</td></tr>
-<tr class="memdesc:a310747365344d445880af582531a5620"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize an existing <a class="el" href="classlibsemigroups_1_1_to_word.html" title="Class for converting strings to word_type with specified alphabet.">ToWord</a> object.  <br /></td></tr>
-<tr class="separator:a310747365344d445880af582531a5620"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdb385d602d2d9022e13306094b9f849" id="r_afdb385d602d2d9022e13306094b9f849"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdb385d602d2d9022e13306094b9f849">init</a> (From const &amp;<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html#a325d516a4e5165abddf9e2f395a25700">alphabet</a>)</td></tr>
+<tr class="memdesc:afdb385d602d2d9022e13306094b9f849"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize an existing <a class="el" href="classlibsemigroups_1_1_to_word.html" title="Class for converting strings to word_type with specified alphabet.">ToWord</a> object.  <br /></td></tr>
+<tr class="separator:afdb385d602d2d9022e13306094b9f849"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a47999b3e69801a2f2b22b8cc6edd0d60" id="r_a47999b3e69801a2f2b22b8cc6edd0d60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991">word_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47999b3e69801a2f2b22b8cc6edd0d60">operator()</a> (From const &amp;input) const</td></tr>
 <tr class="memdesc:a47999b3e69801a2f2b22b8cc6edd0d60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a string to a <a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991" title="Type for a word over the generators of a semigroup.">word_type</a>.  <br /></td></tr>
 <tr class="separator:a47999b3e69801a2f2b22b8cc6edd0d60"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -263,12 +210,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a17f77d6873f03baa2eff46ebe5064c5b" id="r_a17f77d6873f03baa2eff46ebe5064c5b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17f77d6873f03baa2eff46ebe5064c5b">operator()</a> (<a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991">word_type</a> &amp;output, From const &amp;input) const</td></tr>
 <tr class="memdesc:a17f77d6873f03baa2eff46ebe5064c5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a string to a <a class="el" href="group__types__group.html#ga4c833ae5c1a57b830205688bf18f9991" title="Type for a word over the generators of a semigroup.">word_type</a>.  <br /></td></tr>
 <tr class="separator:a17f77d6873f03baa2eff46ebe5064c5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a784b17ffbb5b0d78e981502e5fc00b34" id="r_a784b17ffbb5b0d78e981502e5fc00b34"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a784b17ffbb5b0d78e981502e5fc00b34">operator=</a> (<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&amp;)</td></tr>
-<tr class="memdesc:a784b17ffbb5b0d78e981502e5fc00b34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default move assignment.  <br /></td></tr>
-<tr class="separator:a784b17ffbb5b0d78e981502e5fc00b34"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a55375a9077cf1b35615dd309f3800862" id="r_a55375a9077cf1b35615dd309f3800862"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55375a9077cf1b35615dd309f3800862">operator=</a> (<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> const &amp;)</td></tr>
-<tr class="memdesc:a55375a9077cf1b35615dd309f3800862"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default copy assignment.  <br /></td></tr>
-<tr class="separator:a55375a9077cf1b35615dd309f3800862"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d62730ed5ff7a4a247d8714798d787a" id="r_a6d62730ed5ff7a4a247d8714798d787a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d62730ed5ff7a4a247d8714798d787a">operator=</a> (<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&amp;)</td></tr>
+<tr class="memdesc:a6d62730ed5ff7a4a247d8714798d787a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> move assignment.  <br /></td></tr>
+<tr class="separator:a6d62730ed5ff7a4a247d8714798d787a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56ebef2c5af7fa4960e38e171d4d01a8" id="r_a56ebef2c5af7fa4960e38e171d4d01a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56ebef2c5af7fa4960e38e171d4d01a8">operator=</a> (<a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> const &amp;)</td></tr>
+<tr class="memdesc:a56ebef2c5af7fa4960e38e171d4d01a8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> copy assignment.  <br /></td></tr>
+<tr class="separator:a56ebef2c5af7fa4960e38e171d4d01a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad4cce5c8b723dcb6364394bbc0fc3e29" name="ad4cce5c8b723dcb6364394bbc0fc3e29"></a>
@@ -306,9 +253,6 @@ template&lt;typename From&gt; </div>
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename From&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> </td>
@@ -317,13 +261,8 @@ template&lt;typename From&gt; </div>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-<p>Default copy constructor. </p>
+<p><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> copy constructor. </p>
 
 </div>
 </div>
@@ -334,9 +273,6 @@ template&lt;typename From&gt; </div>
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename From&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> </td>
@@ -345,13 +281,8 @@ template&lt;typename From&gt; </div>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-<p>Default move constructor. </p>
+<p><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> move constructor. </p>
 
 </div>
 </div>
@@ -396,8 +327,8 @@ template&lt;typename From&gt; </div>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a799c4a95efbd55357df9897ad5e0ca0c" name="a799c4a95efbd55357df9897ad5e0ca0c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a799c4a95efbd55357df9897ad5e0ca0c">&#9670;&#160;</a></span>alphabet()</h2>
+<a id="a325d516a4e5165abddf9e2f395a25700" name="a325d516a4e5165abddf9e2f395a25700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a325d516a4e5165abddf9e2f395a25700">&#9670;&#160;</a></span>alphabet()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -408,7 +339,7 @@ template&lt;typename From&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">From alphabet </td>
+          <td class="memname"><a class="el" href="#a32083888f2b9bcf9efc93f17b2874452">from_type</a> alphabet </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -640,8 +571,8 @@ template&lt;typename From&gt; </div>
 
 </div>
 </div>
-<a id="a310747365344d445880af582531a5620" name="a310747365344d445880af582531a5620"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a310747365344d445880af582531a5620">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
+<a id="afdb385d602d2d9022e13306094b9f849" name="afdb385d602d2d9022e13306094b9f849"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdb385d602d2d9022e13306094b9f849">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -649,7 +580,7 @@ template&lt;typename From&gt; </div>
 template&lt;typename From&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a>&lt; From &gt; &amp; init </td>
+          <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp; init </td>
           <td>(</td>
           <td class="paramtype">From const &amp;</td>          <td class="paramname"><span class="paramname"><em>alphabet</em></span></td><td>)</td>
           <td></td>
@@ -755,12 +686,12 @@ template&lt;typename InputRange, typename = std::enable_if_t&lt;rx::is_input_or_
 <div class="line"> <span class="comment">//  1111_w, 1110_w, 1101_w, 1100_w, 1011_w, 1010_w, 1001_w,</span></div>
 <div class="line"> <span class="comment">//  1000_w, 0111_w, 0110_w, 0101_w, 0100_w, 0011_w, 0010_w,</span></div>
 <div class="line"> <span class="comment">//  0001_w}));</span></div>
-<div class="ttc" id="aclasslibsemigroups_1_1_string_range_html"><div class="ttname"><a href="classlibsemigroups_1_1_string_range.html">libsemigroups::StringRange</a></div><div class="ttdoc">Class for generating strings in a given range and in a particular order.</div><div class="ttdef"><b>Definition</b> word-range.hpp:1611</div></div>
+<div class="ttc" id="aclasslibsemigroups_1_1_string_range_html"><div class="ttname"><a href="classlibsemigroups_1_1_string_range.html">libsemigroups::StringRange</a></div><div class="ttdoc">Class for generating strings in a given range and in a particular order.</div><div class="ttdef"><b>Definition</b> word-range-class.hpp:1260</div></div>
 <div class="ttc" id="aclasslibsemigroups_1_1_string_range_html_a5578aa55182e03865fb58f11c2d1d28e"><div class="ttname"><a href="classlibsemigroups_1_1_string_range.html#a5578aa55182e03865fb58f11c2d1d28e">libsemigroups::StringRange::alphabet</a></div><div class="ttdeci">StringRange &amp; alphabet(std::string const &amp;x)</div><div class="ttdoc">Set the alphabet.</div></div>
-<div class="ttc" id="aclasslibsemigroups_1_1_string_range_html_a7ba0c9c2ce02a925794aab696d347fda"><div class="ttname"><a href="classlibsemigroups_1_1_string_range.html#a7ba0c9c2ce02a925794aab696d347fda">libsemigroups::StringRange::first</a></div><div class="ttdeci">StringRange &amp; first(std::string const &amp;frst)</div><div class="ttdoc">Set the first string in the range.</div><div class="ttdef"><b>Definition</b> word-range.hpp:1789</div></div>
-<div class="ttc" id="aclasslibsemigroups_1_1_string_range_html_adc5c8f726b184272a0ef82ddf78bbfa3"><div class="ttname"><a href="classlibsemigroups_1_1_string_range.html#adc5c8f726b184272a0ef82ddf78bbfa3">libsemigroups::StringRange::last</a></div><div class="ttdeci">StringRange &amp; last(std::string const &amp;lst)</div><div class="ttdoc">Set one past the last string in the range.</div><div class="ttdef"><b>Definition</b> word-range.hpp:1825</div></div>
-<div class="ttc" id="aclasslibsemigroups_1_1v4_1_1_to_word_html_ad4cce5c8b723dcb6364394bbc0fc3e29"><div class="ttname"><a href="classlibsemigroups_1_1v4_1_1_to_word.html#ad4cce5c8b723dcb6364394bbc0fc3e29">libsemigroups::v4::ToWord::ToWord</a></div><div class="ttdeci">ToWord()</div><div class="ttdoc">Default constructor.</div><div class="ttdef"><b>Definition</b> word-range.hpp:784</div></div>
-<div class="ttc" id="anamespacelibsemigroups_1_1words_html"><div class="ttname"><a href="namespacelibsemigroups_1_1words.html">libsemigroups::words</a></div><div class="ttdoc">Namespace containing some operators for creating words.</div><div class="ttdef"><b>Definition</b> word-range.hpp:2100</div></div>
+<div class="ttc" id="aclasslibsemigroups_1_1_string_range_html_a7ba0c9c2ce02a925794aab696d347fda"><div class="ttname"><a href="classlibsemigroups_1_1_string_range.html#a7ba0c9c2ce02a925794aab696d347fda">libsemigroups::StringRange::first</a></div><div class="ttdeci">StringRange &amp; first(std::string const &amp;frst)</div><div class="ttdoc">Set the first string in the range.</div><div class="ttdef"><b>Definition</b> word-range-class.hpp:1438</div></div>
+<div class="ttc" id="aclasslibsemigroups_1_1_string_range_html_adc5c8f726b184272a0ef82ddf78bbfa3"><div class="ttname"><a href="classlibsemigroups_1_1_string_range.html#adc5c8f726b184272a0ef82ddf78bbfa3">libsemigroups::StringRange::last</a></div><div class="ttdeci">StringRange &amp; last(std::string const &amp;lst)</div><div class="ttdoc">Set one past the last string in the range.</div><div class="ttdef"><b>Definition</b> word-range-class.hpp:1474</div></div>
+<div class="ttc" id="aclasslibsemigroups_1_1v4_1_1_to_word_html_ad4cce5c8b723dcb6364394bbc0fc3e29"><div class="ttname"><a href="classlibsemigroups_1_1v4_1_1_to_word.html#ad4cce5c8b723dcb6364394bbc0fc3e29">libsemigroups::v4::ToWord::ToWord</a></div><div class="ttdeci">ToWord()</div><div class="ttdoc">Default constructor.</div><div class="ttdef"><b>Definition</b> to-word.hpp:81</div></div>
+<div class="ttc" id="anamespacelibsemigroups_1_1words_html"><div class="ttname"><a href="namespacelibsemigroups_1_1words.html">libsemigroups::words</a></div><div class="ttdoc">Namespace containing some operators for creating words.</div><div class="ttdef"><b>Definition</b> words-helpers.hpp:216</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -851,64 +782,48 @@ template&lt;typename From&gt; </div>
 
 </div>
 </div>
-<a id="a784b17ffbb5b0d78e981502e5fc00b34" name="a784b17ffbb5b0d78e981502e5fc00b34"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a784b17ffbb5b0d78e981502e5fc00b34">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+<a id="a6d62730ed5ff7a4a247d8714798d787a" name="a6d62730ed5ff7a4a247d8714798d787a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d62730ed5ff7a4a247d8714798d787a">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename From&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a>&lt; From &gt; &amp; operator= </td>
+          <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp; operator= </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a>&lt; From &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-<p>Default move assignment. </p>
+<p><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> move assignment. </p>
 
 </div>
 </div>
-<a id="a55375a9077cf1b35615dd309f3800862" name="a55375a9077cf1b35615dd309f3800862"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a55375a9077cf1b35615dd309f3800862">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+<a id="a56ebef2c5af7fa4960e38e171d4d01a8" name="a56ebef2c5af7fa4960e38e171d4d01a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56ebef2c5af7fa4960e38e171d4d01a8">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename From&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a>&lt; From &gt; &amp; operator= </td>
+          <td class="memname"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a> &amp; operator= </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classlibsemigroups_1_1v4_1_1_to_word.html">ToWord</a>&lt; From &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-<p>Default copy assignment. </p>
+<p><a class="el" href="group__orders__group.html#gab968bb90706615d0229927512c5f7d60" title="Marker type used for stateless comparison specializations.">Default</a> copy assignment. </p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/Users/jdm3/libsemigroups/include/libsemigroups/<a class="el" href="word-range_8hpp_source.html">word-range.hpp</a></li>
+<li>/Users/jdm/git/libsemigroups/include/libsemigroups/<a class="el" href="to-word_8hpp_source.html">to-word.hpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

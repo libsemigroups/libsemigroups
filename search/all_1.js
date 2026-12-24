@@ -47,7 +47,7 @@ var searchData=
   ['12_202021_44',['v2.1.3 (released 16/12/2021)',['../md_changelog-v2.html#v213-released-16122021',1,'']]],
   ['12_202022_45',['12 2022',['../md_changelog-v2.html#v240-released-01122022',1,'v2.4.0 (released 01/12/2022)'],['../md_changelog-v2.html#v241-released-06122022',1,'v2.4.1 (released 06/12/2022)'],['../md_changelog-v2.html#v250-released-14122022',1,'v2.5.0 (released 14/12/2022)'],['../md_changelog-v2.html#v251-released-22122022',1,'v2.5.1 (released 22/12/2022)']]],
   ['12_202025_46',['v3.3.0 (released 12/12/2025)',['../md_changelog-v3.html#v330-released-12122025',1,'']]],
-  ['12_202026_47',['v3.6.4 (released 11/12/2026)',['../md_changelog-v3.html#v364-released-11122026',1,'']]],
+  ['12_202026_47',['12 2026',['../md_changelog-v3.html#v364-released-11122026',1,'v3.6.4 (released 11/12/2026)'],['../md_changelog-v3.html#v370-released-24122026',1,'v3.7.0 (released 24/12/2026)']]],
   ['13_2001_202020_48',['v1.0.5 (released 13/01/2020)',['../md_changelog-v1.html#v105-released-13012020',1,'']]],
   ['14_2003_202026_49',['v3.5.2 (released 14/03/2026)',['../md_changelog-v3.html#v352-released-14032026',1,'']]],
   ['14_2012_202022_50',['v2.5.0 (released 14/12/2022)',['../md_changelog-v2.html#v250-released-14122022',1,'']]],

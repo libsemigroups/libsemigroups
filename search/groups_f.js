@@ -1,7 +1,10 @@
 var searchData=
 [
-  ['schreier_20sims_0',['Schreier-Sims',['../group__schreier__sims__group.html',1,'']]],
-  ['settings_1',['Settings',['../group__congruence__class__settings__group.html',1,'Settings'],['../group__knuth__bendix__class__settings__group.html',1,'Settings'],['../group__todd__coxeter__class__settings__group.html',1,'Settings']]],
-  ['sims_2',['Schreier-Sims',['../group__schreier__sims__group.html',1,'']]],
-  ['stephen_3',['Stephen',['../group__stephen__group.html',1,'']]]
+  ['radoszewski_20rytter_0',['Radoszewski-Rytter',['../group__freeband__group.html',1,'']]],
+  ['ranges_1',['Ranges',['../group__ranges__group.html',1,'']]],
+  ['reduce_20a_20word_2',['Reduce a word',['../group__cong__common__helpers__reduce__group.html',1,'']]],
+  ['related_20functionality_3',['Word graphs and related functionality',['../group__word__graph__group.html',1,'']]],
+  ['relations_20pbrs_4',['Partitioned binary relations (PBRs)',['../group__pbr__group.html',1,'']]],
+  ['rusinowitch_5',['Du-Narendran-Rusinowitch',['../group__du__narendran__rusinowitch__group.html',1,'']]],
+  ['rytter_6',['Radoszewski-Rytter',['../group__freeband__group.html',1,'']]]
 ];

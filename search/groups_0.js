@@ -11,5 +11,6 @@ var searchData=
   ['adapters_20for_20pbr_8',['Adapters for PBR',['../group__adapters__pbr__group.html',1,'']]],
   ['add_20generating_20pairs_9',['Add generating pairs',['../group__cong__common__helpers__add__pair__group.html',1,'']]],
   ['aho_20corasick_10',['Aho Corasick',['../group__aho__corasick__group.html',1,'']]],
-  ['and_20related_20functionality_11',['Word graphs and related functionality',['../group__word__graph__group.html',1,'']]]
+  ['alphabet_11',['to&lt;Alphabet&gt;',['../group__to__alphabet__group.html',1,'']]],
+  ['and_20related_20functionality_12',['Word graphs and related functionality',['../group__word__graph__group.html',1,'']]]
 ];

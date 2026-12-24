@@ -12,7 +12,7 @@ var searchData=
   ['onsets_9',['OnSets',['../structlibsemigroups_1_1_on_sets.html',1,'libsemigroups']]],
   ['ontuples_10',['OnTuples',['../structlibsemigroups_1_1_on_tuples.html',1,'libsemigroups']]],
   ['optional_11',['optional',['http://en.cppreference.com/w/cpp/experimental/optional.html',1,'std::experimental']]],
-  ['options_12',['options',['../structlibsemigroups_1_1_knuth_bendix_1_1options.html',1,'KnuthBendix&lt; Word, Rewriter, ReductionOrder &gt;::options'],['../structlibsemigroups_1_1_todd_coxeter_1_1options.html',1,'ToddCoxeter&lt; Word &gt;::options']]],
+  ['options_12',['options',['../structlibsemigroups_1_1_knuth_bendix_1_1options.html',1,'KnuthBendix&lt; Word, RewritingSystem, ReductionOrder &gt;::options'],['../structlibsemigroups_1_1_todd_coxeter_1_1options.html',1,'ToddCoxeter&lt; Word &gt;::options']]],
   ['ostream_13',['ostream',['http://en.cppreference.com/w/cpp/io/basic_ostream.html',1,'std']]],
   ['ostream_5fiterator_14',['ostream_iterator',['http://en.cppreference.com/w/cpp/iterator/ostream_iterator.html',1,'std']]],
   ['ostreambuf_5fiterator_15',['ostreambuf_iterator',['http://en.cppreference.com/w/cpp/iterator/ostreambuf_iterator.html',1,'std']]],

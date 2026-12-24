@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['elements_0',['Elements',['../group__elements__group.html',1,'']]],
-  ['exceptions_1',['Exceptions',['../group__exception__group.html',1,'']]]
+  ['du_20narendran_20rusinowitch_0',['Du-Narendran-Rusinowitch',['../group__du__narendran__rusinowitch__group.html',1,'']]]
 ];

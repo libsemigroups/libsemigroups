@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['8_20released_2020_2004_202020_0',['v1.0.8 (released 20/04/2020)',['../md_changelog-v1.html#v108-released-20042020',1,'']]]
+  ['installation_0',['Installation',['../md_install.html',1,'']]],
+  ['instrumenting_20todd_20coxeter_1',['Instrumenting Todd-Coxeter',['../md_todd-coxeter-report.html',1,'']]]
 ];
