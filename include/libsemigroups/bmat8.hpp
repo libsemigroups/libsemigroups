@@ -46,6 +46,25 @@ namespace HPCombi {
 #endif  // LIBSEMIGROUPS_HPCOMBI_ENABLED
 
 namespace libsemigroups {
+  class BMat8;
+
+  namespace detail {
+    template <typename BMat,
+              typename
+              = std::enable_if_t<std::is_same_v<BMat8, BMat>
+#ifdef LIBSEMIGROUPS_HPCOMBI_ENABLED
+                                 || std::is_same_v<HPCombi::BMat8, BMat>
+#endif
+                                 >>
+    [[nodiscard]] std::string to_human_readable_repr(BMat const&      x,
+                                                     std::string_view prefix,
+                                                     std::string_view braces
+                                                     = "{}");
+
+    template <typename BMat>
+    [[nodiscard]] size_t minimum_dim(BMat const& x) noexcept;
+
+  }  // namespace detail
 
   //! \defgroup bmat_index_group Boolean matrices
   //!
@@ -968,8 +987,8 @@ namespace libsemigroups {
   //! `"{}"`).
   //!
   //! \returns A string containing a representation of \p x.
-  std::string to_human_readable_repr(BMat8 const&       x,
-                                     std::string const& braces = "{}");
+  std::string to_human_readable_repr(BMat8 const&     x,
+                                     std::string_view braces = "{}");
 
   //! \ingroup bmat8_group
   //! \brief Multiplication operator.
@@ -1196,5 +1215,7 @@ namespace libsemigroups {
     }
   };
 }  // namespace libsemigroups
+
+#include "bmat8.tpp"
 
 #endif  // LIBSEMIGROUPS_BMAT8_HPP_

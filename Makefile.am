@@ -71,6 +71,7 @@ pkginclude_HEADERS += include/libsemigroups/bitset.tpp
 pkginclude_HEADERS += include/libsemigroups/bmat-adapters.hpp
 pkginclude_HEADERS += include/libsemigroups/bmat-fastest.hpp
 pkginclude_HEADERS += include/libsemigroups/bmat8.hpp
+pkginclude_HEADERS += include/libsemigroups/bmat8.tpp
 pkginclude_HEADERS += include/libsemigroups/config.hpp
 pkginclude_HEADERS += include/libsemigroups/cong-class.hpp
 pkginclude_HEADERS += include/libsemigroups/cong-class.tpp
