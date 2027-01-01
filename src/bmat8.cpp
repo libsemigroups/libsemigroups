@@ -244,38 +244,8 @@ namespace libsemigroups {
     return os;
   }
 
-  std::string to_human_readable_repr(BMat8 const&       x,
-                                     std::string const& braces) {
-    if (braces.size() != 2) {
-      LIBSEMIGROUPS_EXCEPTION(
-          "the 2nd argument (braces) must have size 2, found {}",
-          braces.size());
-    }
-
-    auto n = bmat8::minimum_dim(x);
-    if (n == 0) {
-      return "BMat8(0)";
-    }
-
-    auto lbrace = braces[0], rbrace = braces[1];
-
-    std::string result = fmt::format("BMat8({0}", lbrace);
-    std::string rindent;
-    for (size_t r = 0; r < n; ++r) {
-      result += fmt::format("{}{}", rindent, lbrace);
-      rindent          = "       ";
-      std::string csep = "";
-      for (size_t c = 0; c < n; ++c) {
-        result += fmt::format("{}{:d}", csep, x(r, c));
-        csep = ", ";
-      }
-      result += fmt::format("{}", rbrace);
-      if (r != n - 1) {
-        result += ",\n";
-      }
-    }
-    result += fmt::format("{})", rbrace);
-    return result;
+  std::string to_human_readable_repr(BMat8 const& x, std::string_view braces) {
+    return detail::to_human_readable_repr(x, "BMat8", braces);
   }
 
   ////////////////////////////////////////////////////////////////////////
@@ -362,22 +332,7 @@ namespace libsemigroups {
     }
 
     size_t minimum_dim(BMat8 const& x) noexcept {
-      size_t   i = 0;
-      uint64_t c = x.to_int();
-      if (!c) {
-        return 0;
-      }
-      uint64_t d = x.to_int();
-      uint64_t y = transpose(x).to_int();
-      uint64_t z = transpose(x).to_int();
-
-      do {
-        d = d >> 8;
-        y = y >> 8;
-        ++i;
-      } while (i < 8 && (d << (8 * i)) == c && (y << (8 * i)) == z);
-
-      return 9 - i;
+      return detail::minimum_dim(x);
     }
 
     std::vector<uint8_t> rows(BMat8 const& x) {
